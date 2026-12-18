@@ -1,7 +1,9 @@
+import { Platform } from 'react-native';
 import * as SQLite from 'expo-sqlite';
 import { SCHEMA } from './schema';
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 export async function getDb(): Promise<SQLite.SQLiteDatabase> {
+  if (Platform.OS === 'web') throw new Error('SQLite غير متاح على الويب؛ AsyncStorage هو المصدر الأساسي');
   if (!dbPromise) {
     dbPromise = (async () => { const db = await SQLite.openDatabaseAsync('heroes.db'); await db.execAsync(SCHEMA); return db; })();
   }

@@ -4,6 +4,9 @@
       "package": "com.heroesacademy.app",
       "supportsTablet": true
     },
+    "experiments": {
+      "baseUrl": "/Hero"
+    },
     "extra": {
       "defaultLocale": "ar",
       "supportsRTL": true
