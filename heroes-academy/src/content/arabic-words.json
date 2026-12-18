@@ -1,0 +1,2397 @@
+[
+ {
+  "id": "word-001",
+  "word": "باب",
+  "level": 1,
+  "emoji": "🚪",
+  "letters": [
+   "ب",
+   "ا",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: باب",
+    "answer": "باب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "باب"
+   }
+  ]
+ },
+ {
+  "id": "word-002",
+  "word": "بيت",
+  "level": 1,
+  "emoji": "🏠",
+  "letters": [
+   "ب",
+   "ي",
+   "ت"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بيت",
+    "answer": "بيت"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بيت"
+   }
+  ]
+ },
+ {
+  "id": "word-003",
+  "word": "قلم",
+  "level": 1,
+  "emoji": "✏️",
+  "letters": [
+   "ق",
+   "ل",
+   "م"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قلم",
+    "answer": "قلم"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قلم"
+   }
+  ]
+ },
+ {
+  "id": "word-004",
+  "word": "كتب",
+  "level": 1,
+  "emoji": "📚",
+  "letters": [
+   "ك",
+   "ت",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: كتب",
+    "answer": "كتب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "كتب"
+   }
+  ]
+ },
+ {
+  "id": "word-005",
+  "word": "ولد",
+  "level": 1,
+  "emoji": "👦",
+  "letters": [
+   "و",
+   "ل",
+   "د"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ولد",
+    "answer": "ولد"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ولد"
+   }
+  ]
+ },
+ {
+  "id": "word-006",
+  "word": "بنت",
+  "level": 1,
+  "emoji": "👧",
+  "letters": [
+   "ب",
+   "ن",
+   "ت"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بنت",
+    "answer": "بنت"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بنت"
+   }
+  ]
+ },
+ {
+  "id": "word-007",
+  "word": "شمس",
+  "level": 1,
+  "emoji": "☀️",
+  "letters": [
+   "ش",
+   "م",
+   "س"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: شمس",
+    "answer": "شمس"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "شمس"
+   }
+  ]
+ },
+ {
+  "id": "word-008",
+  "word": "قمر",
+  "level": 1,
+  "emoji": "🌙",
+  "letters": [
+   "ق",
+   "م",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قمر",
+    "answer": "قمر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قمر"
+   }
+  ]
+ },
+ {
+  "id": "word-009",
+  "word": "نجم",
+  "level": 1,
+  "emoji": "⭐",
+  "letters": [
+   "ن",
+   "ج",
+   "م"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نجم",
+    "answer": "نجم"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نجم"
+   }
+  ]
+ },
+ {
+  "id": "word-010",
+  "word": "بحر",
+  "level": 1,
+  "emoji": "🌊",
+  "letters": [
+   "ب",
+   "ح",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بحر",
+    "answer": "بحر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بحر"
+   }
+  ]
+ },
+ {
+  "id": "word-011",
+  "word": "نهر",
+  "level": 1,
+  "emoji": "🏞️",
+  "letters": [
+   "ن",
+   "ه",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نهر",
+    "answer": "نهر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نهر"
+   }
+  ]
+ },
+ {
+  "id": "word-012",
+  "word": "جبل",
+  "level": 1,
+  "emoji": "⛰️",
+  "letters": [
+   "ج",
+   "ب",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: جبل",
+    "answer": "جبل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "جبل"
+   }
+  ]
+ },
+ {
+  "id": "word-013",
+  "word": "شجر",
+  "level": 1,
+  "emoji": "🌳",
+  "letters": [
+   "ش",
+   "ج",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: شجر",
+    "answer": "شجر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "شجر"
+   }
+  ]
+ },
+ {
+  "id": "word-014",
+  "word": "ورد",
+  "level": 1,
+  "emoji": "🌹",
+  "letters": [
+   "و",
+   "ر",
+   "د"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ورد",
+    "answer": "ورد"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ورد"
+   }
+  ]
+ },
+ {
+  "id": "word-015",
+  "word": "ماء",
+  "level": 1,
+  "emoji": "💧",
+  "letters": [
+   "م",
+   "ا",
+   "ء"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ماء",
+    "answer": "ماء"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ماء"
+   }
+  ]
+ },
+ {
+  "id": "word-016",
+  "word": "خبز",
+  "level": 1,
+  "emoji": "🍞",
+  "letters": [
+   "خ",
+   "ب",
+   "ز"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: خبز",
+    "answer": "خبز"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "خبز"
+   }
+  ]
+ },
+ {
+  "id": "word-017",
+  "word": "لبن",
+  "level": 1,
+  "emoji": "🥛",
+  "letters": [
+   "ل",
+   "ب",
+   "ن"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: لبن",
+    "answer": "لبن"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "لبن"
+   }
+  ]
+ },
+ {
+  "id": "word-018",
+  "word": "عسل",
+  "level": 1,
+  "emoji": "🍯",
+  "letters": [
+   "ع",
+   "س",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: عسل",
+    "answer": "عسل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "عسل"
+   }
+  ]
+ },
+ {
+  "id": "word-019",
+  "word": "تمر",
+  "level": 1,
+  "emoji": "🌴",
+  "letters": [
+   "ت",
+   "م",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: تمر",
+    "answer": "تمر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "تمر"
+   }
+  ]
+ },
+ {
+  "id": "word-020",
+  "word": "عنب",
+  "level": 1,
+  "emoji": "🍇",
+  "letters": [
+   "ع",
+   "ن",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: عنب",
+    "answer": "عنب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "عنب"
+   }
+  ]
+ },
+ {
+  "id": "word-021",
+  "word": "أسد",
+  "level": 1,
+  "emoji": "🦁",
+  "letters": [
+   "أ",
+   "س",
+   "د"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: أسد",
+    "answer": "أسد"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "أسد"
+   }
+  ]
+ },
+ {
+  "id": "word-022",
+  "word": "جمل",
+  "level": 1,
+  "emoji": "🐪",
+  "letters": [
+   "ج",
+   "م",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: جمل",
+    "answer": "جمل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "جمل"
+   }
+  ]
+ },
+ {
+  "id": "word-023",
+  "word": "حصان",
+  "level": 1,
+  "emoji": "🐴",
+  "letters": [
+   "ح",
+   "ص",
+   "ا",
+   "ن"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: حصان",
+    "answer": "حصان"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "حصان"
+   }
+  ]
+ },
+ {
+  "id": "word-024",
+  "word": "سمك",
+  "level": 1,
+  "emoji": "🐟",
+  "letters": [
+   "س",
+   "م",
+   "ك"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: سمك",
+    "answer": "سمك"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "سمك"
+   }
+  ]
+ },
+ {
+  "id": "word-025",
+  "word": "طير",
+  "level": 1,
+  "emoji": "🐦",
+  "letters": [
+   "ط",
+   "ي",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: طير",
+    "answer": "طير"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "طير"
+   }
+  ]
+ },
+ {
+  "id": "word-026",
+  "word": "مدرسة",
+  "level": 2,
+  "emoji": "🏫",
+  "letters": [
+   "م",
+   "د",
+   "ر",
+   "س",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مدرسة",
+    "answer": "مدرسة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مدرسة"
+   }
+  ]
+ },
+ {
+  "id": "word-027",
+  "word": "كتاب",
+  "level": 2,
+  "emoji": "📖",
+  "letters": [
+   "ك",
+   "ت",
+   "ا",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: كتاب",
+    "answer": "كتاب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "كتاب"
+   }
+  ]
+ },
+ {
+  "id": "word-028",
+  "word": "دفتر",
+  "level": 2,
+  "emoji": "📓",
+  "letters": [
+   "د",
+   "ف",
+   "ت",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: دفتر",
+    "answer": "دفتر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "دفتر"
+   }
+  ]
+ },
+ {
+  "id": "word-029",
+  "word": "حقيبة",
+  "level": 2,
+  "emoji": "🎒",
+  "letters": [
+   "ح",
+   "ق",
+   "ي",
+   "ب",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: حقيبة",
+    "answer": "حقيبة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "حقيبة"
+   }
+  ]
+ },
+ {
+  "id": "word-030",
+  "word": "معلم",
+  "level": 2,
+  "emoji": "👨‍🏫",
+  "letters": [
+   "م",
+   "ع",
+   "ل",
+   "م"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: معلم",
+    "answer": "معلم"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "معلم"
+   }
+  ]
+ },
+ {
+  "id": "word-031",
+  "word": "فصل",
+  "level": 2,
+  "emoji": "🏫",
+  "letters": [
+   "ف",
+   "ص",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: فصل",
+    "answer": "فصل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "فصل"
+   }
+  ]
+ },
+ {
+  "id": "word-032",
+  "word": "حديقة",
+  "level": 2,
+  "emoji": "🌳",
+  "letters": [
+   "ح",
+   "د",
+   "ي",
+   "ق",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: حديقة",
+    "answer": "حديقة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "حديقة"
+   }
+  ]
+ },
+ {
+  "id": "word-033",
+  "word": "سوق",
+  "level": 2,
+  "emoji": "🏪",
+  "letters": [
+   "س",
+   "و",
+   "ق"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: سوق",
+    "answer": "سوق"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "سوق"
+   }
+  ]
+ },
+ {
+  "id": "word-034",
+  "word": "طريق",
+  "level": 2,
+  "emoji": "🛣️",
+  "letters": [
+   "ط",
+   "ر",
+   "ي",
+   "ق"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: طريق",
+    "answer": "طريق"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "طريق"
+   }
+  ]
+ },
+ {
+  "id": "word-035",
+  "word": "مدينة",
+  "level": 2,
+  "emoji": "🏙️",
+  "letters": [
+   "م",
+   "د",
+   "ي",
+   "ن",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مدينة",
+    "answer": "مدينة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مدينة"
+   }
+  ]
+ },
+ {
+  "id": "word-036",
+  "word": "قرية",
+  "level": 2,
+  "emoji": "🏡",
+  "letters": [
+   "ق",
+   "ر",
+   "ي",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قرية",
+    "answer": "قرية"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قرية"
+   }
+  ]
+ },
+ {
+  "id": "word-037",
+  "word": "مزرعة",
+  "level": 2,
+  "emoji": "🚜",
+  "letters": [
+   "م",
+   "ز",
+   "ر",
+   "ع",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مزرعة",
+    "answer": "مزرعة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مزرعة"
+   }
+  ]
+ },
+ {
+  "id": "word-038",
+  "word": "نخلة",
+  "level": 2,
+  "emoji": "🌴",
+  "letters": [
+   "ن",
+   "خ",
+   "ل",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نخلة",
+    "answer": "نخلة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نخلة"
+   }
+  ]
+ },
+ {
+  "id": "word-039",
+  "word": "ليمون",
+  "level": 2,
+  "emoji": "🍋",
+  "letters": [
+   "ل",
+   "ي",
+   "م",
+   "و",
+   "ن"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ليمون",
+    "answer": "ليمون"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ليمون"
+   }
+  ]
+ },
+ {
+  "id": "word-040",
+  "word": "موز",
+  "level": 2,
+  "emoji": "🍌",
+  "letters": [
+   "م",
+   "و",
+   "ز"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: موز",
+    "answer": "موز"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "موز"
+   }
+  ]
+ },
+ {
+  "id": "word-041",
+  "word": "تفاح",
+  "level": 2,
+  "emoji": "🍎",
+  "letters": [
+   "ت",
+   "ف",
+   "ا",
+   "ح"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: تفاح",
+    "answer": "تفاح"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "تفاح"
+   }
+  ]
+ },
+ {
+  "id": "word-042",
+  "word": "برتقال",
+  "level": 2,
+  "emoji": "🍊",
+  "letters": [
+   "ب",
+   "ر",
+   "ت",
+   "ق",
+   "ا",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: برتقال",
+    "answer": "برتقال"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "برتقال"
+   }
+  ]
+ },
+ {
+  "id": "word-043",
+  "word": "بطيخ",
+  "level": 2,
+  "emoji": "🍉",
+  "letters": [
+   "ب",
+   "ط",
+   "ي",
+   "خ"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بطيخ",
+    "answer": "بطيخ"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بطيخ"
+   }
+  ]
+ },
+ {
+  "id": "word-044",
+  "word": "دجاجة",
+  "level": 2,
+  "emoji": "🐔",
+  "letters": [
+   "د",
+   "ج",
+   "ا",
+   "ج",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: دجاجة",
+    "answer": "دجاجة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "دجاجة"
+   }
+  ]
+ },
+ {
+  "id": "word-045",
+  "word": "بطة",
+  "level": 2,
+  "emoji": "🦆",
+  "letters": [
+   "ب",
+   "ط",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بطة",
+    "answer": "بطة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بطة"
+   }
+  ]
+ },
+ {
+  "id": "word-046",
+  "word": "قطة",
+  "level": 2,
+  "emoji": "🐱",
+  "letters": [
+   "ق",
+   "ط",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قطة",
+    "answer": "قطة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قطة"
+   }
+  ]
+ },
+ {
+  "id": "word-047",
+  "word": "كلب",
+  "level": 2,
+  "emoji": "🐶",
+  "letters": [
+   "ك",
+   "ل",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: كلب",
+    "answer": "كلب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "كلب"
+   }
+  ]
+ },
+ {
+  "id": "word-048",
+  "word": "خروف",
+  "level": 2,
+  "emoji": "🐑",
+  "letters": [
+   "خ",
+   "ر",
+   "و",
+   "ف"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: خروف",
+    "answer": "خروف"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "خروف"
+   }
+  ]
+ },
+ {
+  "id": "word-049",
+  "word": "زرافة",
+  "level": 2,
+  "emoji": "🦒",
+  "letters": [
+   "ز",
+   "ر",
+   "ا",
+   "ف",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: زرافة",
+    "answer": "زرافة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "زرافة"
+   }
+  ]
+ },
+ {
+  "id": "word-050",
+  "word": "فيل",
+  "level": 2,
+  "emoji": "🐘",
+  "letters": [
+   "ف",
+   "ي",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: فيل",
+    "answer": "فيل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "فيل"
+   }
+  ]
+ },
+ {
+  "id": "word-051",
+  "word": "مكتبة",
+  "level": 3,
+  "emoji": "📚",
+  "letters": [
+   "م",
+   "ك",
+   "ت",
+   "ب",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مكتبة",
+    "answer": "مكتبة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مكتبة"
+   }
+  ]
+ },
+ {
+  "id": "word-052",
+  "word": "سبورة",
+  "level": 3,
+  "emoji": "🧑‍🏫",
+  "letters": [
+   "س",
+   "ب",
+   "و",
+   "ر",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: سبورة",
+    "answer": "سبورة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "سبورة"
+   }
+  ]
+ },
+ {
+  "id": "word-053",
+  "word": "مسطرة",
+  "level": 3,
+  "emoji": "📏",
+  "letters": [
+   "م",
+   "س",
+   "ط",
+   "ر",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مسطرة",
+    "answer": "مسطرة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مسطرة"
+   }
+  ]
+ },
+ {
+  "id": "word-054",
+  "word": "ممحاة",
+  "level": 3,
+  "emoji": "🧽",
+  "letters": [
+   "م",
+   "م",
+   "ح",
+   "ا",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ممحاة",
+    "answer": "ممحاة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ممحاة"
+   }
+  ]
+ },
+ {
+  "id": "word-055",
+  "word": "ألوان",
+  "level": 3,
+  "emoji": "🎨",
+  "letters": [
+   "أ",
+   "ل",
+   "و",
+   "ا",
+   "ن"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ألوان",
+    "answer": "ألوان"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ألوان"
+   }
+  ]
+ },
+ {
+  "id": "word-056",
+  "word": "رسمة",
+  "level": 3,
+  "emoji": "🖼️",
+  "letters": [
+   "ر",
+   "س",
+   "م",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: رسمة",
+    "answer": "رسمة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "رسمة"
+   }
+  ]
+ },
+ {
+  "id": "word-057",
+  "word": "قصة",
+  "level": 3,
+  "emoji": "📖",
+  "letters": [
+   "ق",
+   "ص",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قصة",
+    "answer": "قصة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قصة"
+   }
+  ]
+ },
+ {
+  "id": "word-058",
+  "word": "حكاية",
+  "level": 3,
+  "emoji": "📖",
+  "letters": [
+   "ح",
+   "ك",
+   "ا",
+   "ي",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: حكاية",
+    "answer": "حكاية"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "حكاية"
+   }
+  ]
+ },
+ {
+  "id": "word-059",
+  "word": "أغنية",
+  "level": 3,
+  "emoji": "🎵",
+  "letters": [
+   "أ",
+   "غ",
+   "ن",
+   "ي",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: أغنية",
+    "answer": "أغنية"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "أغنية"
+   }
+  ]
+ },
+ {
+  "id": "word-060",
+  "word": "لعبة",
+  "level": 3,
+  "emoji": "🧸",
+  "letters": [
+   "ل",
+   "ع",
+   "ب",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: لعبة",
+    "answer": "لعبة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "لعبة"
+   }
+  ]
+ },
+ {
+  "id": "word-061",
+  "word": "كرة",
+  "level": 3,
+  "emoji": "⚽",
+  "letters": [
+   "ك",
+   "ر",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: كرة",
+    "answer": "كرة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "كرة"
+   }
+  ]
+ },
+ {
+  "id": "word-062",
+  "word": "دراجة",
+  "level": 3,
+  "emoji": "🚲",
+  "letters": [
+   "د",
+   "ر",
+   "ا",
+   "ج",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: دراجة",
+    "answer": "دراجة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "دراجة"
+   }
+  ]
+ },
+ {
+  "id": "word-063",
+  "word": "طائرة",
+  "level": 3,
+  "emoji": "✈️",
+  "letters": [
+   "ط",
+   "ا",
+   "ئ",
+   "ر",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: طائرة",
+    "answer": "طائرة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "طائرة"
+   }
+  ]
+ },
+ {
+  "id": "word-064",
+  "word": "سفينة",
+  "level": 3,
+  "emoji": "🚢",
+  "letters": [
+   "س",
+   "ف",
+   "ي",
+   "ن",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: سفينة",
+    "answer": "سفينة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "سفينة"
+   }
+  ]
+ },
+ {
+  "id": "word-065",
+  "word": "قطار",
+  "level": 3,
+  "emoji": "🚆",
+  "letters": [
+   "ق",
+   "ط",
+   "ا",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قطار",
+    "answer": "قطار"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قطار"
+   }
+  ]
+ },
+ {
+  "id": "word-066",
+  "word": "سيارة",
+  "level": 3,
+  "emoji": "🚗",
+  "letters": [
+   "س",
+   "ي",
+   "ا",
+   "ر",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: سيارة",
+    "answer": "سيارة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "سيارة"
+   }
+  ]
+ },
+ {
+  "id": "word-067",
+  "word": "حافلة",
+  "level": 3,
+  "emoji": "🚌",
+  "letters": [
+   "ح",
+   "ا",
+   "ف",
+   "ل",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: حافلة",
+    "answer": "حافلة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "حافلة"
+   }
+  ]
+ },
+ {
+  "id": "word-068",
+  "word": "جسر",
+  "level": 3,
+  "emoji": "🌉",
+  "letters": [
+   "ج",
+   "س",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: جسر",
+    "answer": "جسر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "جسر"
+   }
+  ]
+ },
+ {
+  "id": "word-069",
+  "word": "برج",
+  "level": 3,
+  "emoji": "🗼",
+  "letters": [
+   "ب",
+   "ر",
+   "ج"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: برج",
+    "answer": "برج"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "برج"
+   }
+  ]
+ },
+ {
+  "id": "word-070",
+  "word": "قلعة",
+  "level": 3,
+  "emoji": "🏰",
+  "letters": [
+   "ق",
+   "ل",
+   "ع",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قلعة",
+    "answer": "قلعة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قلعة"
+   }
+  ]
+ },
+ {
+  "id": "word-071",
+  "word": "مسرح",
+  "level": 3,
+  "emoji": "🎭",
+  "letters": [
+   "م",
+   "س",
+   "ر",
+   "ح"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مسرح",
+    "answer": "مسرح"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مسرح"
+   }
+  ]
+ },
+ {
+  "id": "word-072",
+  "word": "متحف",
+  "level": 3,
+  "emoji": "🏛️",
+  "letters": [
+   "م",
+   "ت",
+   "ح",
+   "ف"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: متحف",
+    "answer": "متحف"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "متحف"
+   }
+  ]
+ },
+ {
+  "id": "word-073",
+  "word": "ملعب",
+  "level": 3,
+  "emoji": "🏟️",
+  "letters": [
+   "م",
+   "ل",
+   "ع",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ملعب",
+    "answer": "ملعب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ملعب"
+   }
+  ]
+ },
+ {
+  "id": "word-074",
+  "word": "مسبح",
+  "level": 3,
+  "emoji": "🏊",
+  "letters": [
+   "م",
+   "س",
+   "ب",
+   "ح"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مسبح",
+    "answer": "مسبح"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مسبح"
+   }
+  ]
+ },
+ {
+  "id": "word-075",
+  "word": "مطبخ",
+  "level": 3,
+  "emoji": "🍳",
+  "letters": [
+   "م",
+   "ط",
+   "ب",
+   "خ"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مطبخ",
+    "answer": "مطبخ"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مطبخ"
+   }
+  ]
+ },
+ {
+  "id": "word-076",
+  "word": "مستشفى",
+  "level": 4,
+  "emoji": "🏥",
+  "letters": [
+   "م",
+   "س",
+   "ت",
+   "ش",
+   "ف",
+   "ى"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مستشفى",
+    "answer": "مستشفى"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مستشفى"
+   }
+  ]
+ },
+ {
+  "id": "word-077",
+  "word": "طبيب",
+  "level": 4,
+  "emoji": "👨‍⚕️",
+  "letters": [
+   "ط",
+   "ب",
+   "ي",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: طبيب",
+    "answer": "طبيب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "طبيب"
+   }
+  ]
+ },
+ {
+  "id": "word-078",
+  "word": "مهندس",
+  "level": 4,
+  "emoji": "👷",
+  "letters": [
+   "م",
+   "ه",
+   "ن",
+   "د",
+   "س"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مهندس",
+    "answer": "مهندس"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مهندس"
+   }
+  ]
+ },
+ {
+  "id": "word-079",
+  "word": "مزارع",
+  "level": 4,
+  "emoji": "👨‍🌾",
+  "letters": [
+   "م",
+   "ز",
+   "ا",
+   "ر",
+   "ع"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مزارع",
+    "answer": "مزارع"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مزارع"
+   }
+  ]
+ },
+ {
+  "id": "word-080",
+  "word": "نجار",
+  "level": 4,
+  "emoji": "🪚",
+  "letters": [
+   "ن",
+   "ج",
+   "ا",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نجار",
+    "answer": "نجار"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نجار"
+   }
+  ]
+ },
+ {
+  "id": "word-081",
+  "word": "خباز",
+  "level": 4,
+  "emoji": "👨‍🍳",
+  "letters": [
+   "خ",
+   "ب",
+   "ا",
+   "ز"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: خباز",
+    "answer": "خباز"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "خباز"
+   }
+  ]
+ },
+ {
+  "id": "word-082",
+  "word": "صياد",
+  "level": 4,
+  "emoji": "🎣",
+  "letters": [
+   "ص",
+   "ي",
+   "ا",
+   "د"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: صياد",
+    "answer": "صياد"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "صياد"
+   }
+  ]
+ },
+ {
+  "id": "word-083",
+  "word": "راعي",
+  "level": 4,
+  "emoji": "🐑",
+  "letters": [
+   "ر",
+   "ا",
+   "ع",
+   "ي"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: راعي",
+    "answer": "راعي"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "راعي"
+   }
+  ]
+ },
+ {
+  "id": "word-084",
+  "word": "شرطي",
+  "level": 4,
+  "emoji": "👮",
+  "letters": [
+   "ش",
+   "ر",
+   "ط",
+   "ي"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: شرطي",
+    "answer": "شرطي"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "شرطي"
+   }
+  ]
+ },
+ {
+  "id": "word-085",
+  "word": "إطفائي",
+  "level": 4,
+  "emoji": "🧑‍🚒",
+  "letters": [
+   "إ",
+   "ط",
+   "ف",
+   "ا",
+   "ئ",
+   "ي"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: إطفائي",
+    "answer": "إطفائي"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "إطفائي"
+   }
+  ]
+ },
+ {
+  "id": "word-086",
+  "word": "طيار",
+  "level": 4,
+  "emoji": "🧑‍✈️",
+  "letters": [
+   "ط",
+   "ي",
+   "ا",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: طيار",
+    "answer": "طيار"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "طيار"
+   }
+  ]
+ },
+ {
+  "id": "word-087",
+  "word": "بحار",
+  "level": 4,
+  "emoji": "⚓",
+  "letters": [
+   "ب",
+   "ح",
+   "ا",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بحار",
+    "answer": "بحار"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بحار"
+   }
+  ]
+ },
+ {
+  "id": "word-088",
+  "word": "رسام",
+  "level": 4,
+  "emoji": "🎨",
+  "letters": [
+   "ر",
+   "س",
+   "ا",
+   "م"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: رسام",
+    "answer": "رسام"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "رسام"
+   }
+  ]
+ },
+ {
+  "id": "word-089",
+  "word": "كاتب",
+  "level": 4,
+  "emoji": "✍️",
+  "letters": [
+   "ك",
+   "ا",
+   "ت",
+   "ب"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: كاتب",
+    "answer": "كاتب"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "كاتب"
+   }
+  ]
+ },
+ {
+  "id": "word-090",
+  "word": "شاعر",
+  "level": 4,
+  "emoji": "📜",
+  "letters": [
+   "ش",
+   "ا",
+   "ع",
+   "ر"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: شاعر",
+    "answer": "شاعر"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "شاعر"
+   }
+  ]
+ },
+ {
+  "id": "word-091",
+  "word": "مخترع",
+  "level": 4,
+  "emoji": "💡",
+  "letters": [
+   "م",
+   "خ",
+   "ت",
+   "ر",
+   "ع"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: مخترع",
+    "answer": "مخترع"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "مخترع"
+   }
+  ]
+ },
+ {
+  "id": "word-092",
+  "word": "بطل",
+  "level": 4,
+  "emoji": "🦸",
+  "letters": [
+   "ب",
+   "ط",
+   "ل"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: بطل",
+    "answer": "بطل"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "بطل"
+   }
+  ]
+ },
+ {
+  "id": "word-093",
+  "word": "شجاعة",
+  "level": 4,
+  "emoji": "💪",
+  "letters": [
+   "ش",
+   "ج",
+   "ا",
+   "ع",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: شجاعة",
+    "answer": "شجاعة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "شجاعة"
+   }
+  ]
+ },
+ {
+  "id": "word-094",
+  "word": "صداقة",
+  "level": 4,
+  "emoji": "🤝",
+  "letters": [
+   "ص",
+   "د",
+   "ا",
+   "ق",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: صداقة",
+    "answer": "صداقة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "صداقة"
+   }
+  ]
+ },
+ {
+  "id": "word-095",
+  "word": "تعاون",
+  "level": 4,
+  "emoji": "🤝",
+  "letters": [
+   "ت",
+   "ع",
+   "ا",
+   "و",
+   "ن"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: تعاون",
+    "answer": "تعاون"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "تعاون"
+   }
+  ]
+ },
+ {
+  "id": "word-096",
+  "word": "نظافة",
+  "level": 4,
+  "emoji": "🧼",
+  "letters": [
+   "ن",
+   "ظ",
+   "ا",
+   "ف",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نظافة",
+    "answer": "نظافة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نظافة"
+   }
+  ]
+ },
+ {
+  "id": "word-097",
+  "word": "صحة",
+  "level": 4,
+  "emoji": "❤️",
+  "letters": [
+   "ص",
+   "ح",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: صحة",
+    "answer": "صحة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "صحة"
+   }
+  ]
+ },
+ {
+  "id": "word-098",
+  "word": "قوة",
+  "level": 4,
+  "emoji": "💪",
+  "letters": [
+   "ق",
+   "و",
+   "ة"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: قوة",
+    "answer": "قوة"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "قوة"
+   }
+  ]
+ },
+ {
+  "id": "word-099",
+  "word": "ذكاء",
+  "level": 4,
+  "emoji": "🧠",
+  "letters": [
+   "ذ",
+   "ك",
+   "ا",
+   "ء"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: ذكاء",
+    "answer": "ذكاء"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "ذكاء"
+   }
+  ]
+ },
+ {
+  "id": "word-100",
+  "word": "نجاح",
+  "level": 4,
+  "emoji": "🏆",
+  "letters": [
+   "ن",
+   "ج",
+   "ا",
+   "ح"
+  ],
+  "exercises": [
+   {
+    "type": "read-word",
+    "prompt": "اقرأ الكلمة: نجاح",
+    "answer": "نجاح"
+   },
+   {
+    "type": "build-word",
+    "prompt": "رتّب الحروف لتكوين الكلمة",
+    "answer": "نجاح"
+   }
+  ]
+ }
+]

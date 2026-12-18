@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "android": {
+      "package": "com.heroesacademy.app",
+      "supportsTablet": true
+    },
+    "extra": {
+      "defaultLocale": "ar",
+      "supportsRTL": true
+    },
+    "name": "أكاديمية الأبطال",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-asset"
+    ],
+    "scheme": "heroes-academy",
+    "slug": "heroes-academy",
+    "userInterfaceStyle": "light",
+    "version": "0.1.0"
+  }
+}

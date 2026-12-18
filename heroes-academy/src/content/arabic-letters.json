@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "ar-01",
+  "letter": "أ",
+  "name": "ألف",
+  "word": "أسد",
+  "emoji": "🦁",
+  "sound": "أ",
+  "audioKey": "ar_letter_01",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "أ",
+   "initial": "أ",
+   "medial": "ـأ",
+   "final": "ـأ"
+  },
+  "harakat": {
+   "fatha": "أَ",
+   "damma": "أُ",
+   "kasra": "أِ",
+   "sukun": "أْ",
+   "shadda": "أَّ",
+   "maddAlif": "أَا",
+   "maddWaw": "أُو",
+   "maddYa": "أِي"
+  },
+  "examples": [
+   "أسد"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ألف",
+    "answer": "أ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "أ",
+    "audioKey": "ar_letter_01"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ألف؟",
+    "answer": "أسد"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ألف بإصبعك",
+    "answer": "أ"
+   }
+  ]
+ },
+ {
+  "id": "ar-02",
+  "letter": "ب",
+  "name": "باء",
+  "word": "بطة",
+  "emoji": "🦆",
+  "sound": "ب",
+  "audioKey": "ar_letter_02",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ب",
+   "initial": "بـ",
+   "medial": "ـبـ",
+   "final": "ـب"
+  },
+  "harakat": {
+   "fatha": "بَ",
+   "damma": "بُ",
+   "kasra": "بِ",
+   "sukun": "بْ",
+   "shadda": "بَّ",
+   "maddAlif": "بَا",
+   "maddWaw": "بُو",
+   "maddYa": "بِي"
+  },
+  "examples": [
+   "بطة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف باء",
+    "answer": "ب"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ب",
+    "audioKey": "ar_letter_02"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف باء؟",
+    "answer": "بطة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف باء بإصبعك",
+    "answer": "ب"
+   }
+  ]
+ },
+ {
+  "id": "ar-03",
+  "letter": "ت",
+  "name": "تاء",
+  "word": "تفاحة",
+  "emoji": "🍎",
+  "sound": "ت",
+  "audioKey": "ar_letter_03",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ت",
+   "initial": "تـ",
+   "medial": "ـتـ",
+   "final": "ـت"
+  },
+  "harakat": {
+   "fatha": "تَ",
+   "damma": "تُ",
+   "kasra": "تِ",
+   "sukun": "تْ",
+   "shadda": "تَّ",
+   "maddAlif": "تَا",
+   "maddWaw": "تُو",
+   "maddYa": "تِي"
+  },
+  "examples": [
+   "تفاحة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف تاء",
+    "answer": "ت"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ت",
+    "audioKey": "ar_letter_03"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف تاء؟",
+    "answer": "تفاحة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف تاء بإصبعك",
+    "answer": "ت"
+   }
+  ]
+ },
+ {
+  "id": "ar-04",
+  "letter": "ث",
+  "name": "ثاء",
+  "word": "ثعلب",
+  "emoji": "🦊",
+  "sound": "ث",
+  "audioKey": "ar_letter_04",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ث",
+   "initial": "ثـ",
+   "medial": "ـثـ",
+   "final": "ـث"
+  },
+  "harakat": {
+   "fatha": "ثَ",
+   "damma": "ثُ",
+   "kasra": "ثِ",
+   "sukun": "ثْ",
+   "shadda": "ثَّ",
+   "maddAlif": "ثَا",
+   "maddWaw": "ثُو",
+   "maddYa": "ثِي"
+  },
+  "examples": [
+   "ثعلب"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ثاء",
+    "answer": "ث"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ث",
+    "audioKey": "ar_letter_04"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ثاء؟",
+    "answer": "ثعلب"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ثاء بإصبعك",
+    "answer": "ث"
+   }
+  ]
+ },
+ {
+  "id": "ar-05",
+  "letter": "ج",
+  "name": "جيم",
+  "word": "جمل",
+  "emoji": "🐪",
+  "sound": "ج",
+  "audioKey": "ar_letter_05",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ج",
+   "initial": "جـ",
+   "medial": "ـجـ",
+   "final": "ـج"
+  },
+  "harakat": {
+   "fatha": "جَ",
+   "damma": "جُ",
+   "kasra": "جِ",
+   "sukun": "جْ",
+   "shadda": "جَّ",
+   "maddAlif": "جَا",
+   "maddWaw": "جُو",
+   "maddYa": "جِي"
+  },
+  "examples": [
+   "جمل"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف جيم",
+    "answer": "ج"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ج",
+    "audioKey": "ar_letter_05"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف جيم؟",
+    "answer": "جمل"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف جيم بإصبعك",
+    "answer": "ج"
+   }
+  ]
+ },
+ {
+  "id": "ar-06",
+  "letter": "ح",
+  "name": "حاء",
+  "word": "حصان",
+  "emoji": "🐴",
+  "sound": "ح",
+  "audioKey": "ar_letter_06",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ح",
+   "initial": "حـ",
+   "medial": "ـحـ",
+   "final": "ـح"
+  },
+  "harakat": {
+   "fatha": "حَ",
+   "damma": "حُ",
+   "kasra": "حِ",
+   "sukun": "حْ",
+   "shadda": "حَّ",
+   "maddAlif": "حَا",
+   "maddWaw": "حُو",
+   "maddYa": "حِي"
+  },
+  "examples": [
+   "حصان"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف حاء",
+    "answer": "ح"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ح",
+    "audioKey": "ar_letter_06"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف حاء؟",
+    "answer": "حصان"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف حاء بإصبعك",
+    "answer": "ح"
+   }
+  ]
+ },
+ {
+  "id": "ar-07",
+  "letter": "خ",
+  "name": "خاء",
+  "word": "خبز",
+  "emoji": "🍞",
+  "sound": "خ",
+  "audioKey": "ar_letter_07",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "خ",
+   "initial": "خـ",
+   "medial": "ـخـ",
+   "final": "ـخ"
+  },
+  "harakat": {
+   "fatha": "خَ",
+   "damma": "خُ",
+   "kasra": "خِ",
+   "sukun": "خْ",
+   "shadda": "خَّ",
+   "maddAlif": "خَا",
+   "maddWaw": "خُو",
+   "maddYa": "خِي"
+  },
+  "examples": [
+   "خبز"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف خاء",
+    "answer": "خ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "خ",
+    "audioKey": "ar_letter_07"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف خاء؟",
+    "answer": "خبز"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف خاء بإصبعك",
+    "answer": "خ"
+   }
+  ]
+ },
+ {
+  "id": "ar-08",
+  "letter": "د",
+  "name": "دال",
+  "word": "دجاجة",
+  "emoji": "🐔",
+  "sound": "د",
+  "audioKey": "ar_letter_08",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "د",
+   "initial": "د",
+   "medial": "ـد",
+   "final": "ـد"
+  },
+  "harakat": {
+   "fatha": "دَ",
+   "damma": "دُ",
+   "kasra": "دِ",
+   "sukun": "دْ",
+   "shadda": "دَّ",
+   "maddAlif": "دَا",
+   "maddWaw": "دُو",
+   "maddYa": "دِي"
+  },
+  "examples": [
+   "دجاجة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف دال",
+    "answer": "د"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "د",
+    "audioKey": "ar_letter_08"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف دال؟",
+    "answer": "دجاجة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف دال بإصبعك",
+    "answer": "د"
+   }
+  ]
+ },
+ {
+  "id": "ar-09",
+  "letter": "ذ",
+  "name": "ذال",
+  "word": "ذرة",
+  "emoji": "🌽",
+  "sound": "ذ",
+  "audioKey": "ar_letter_09",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "ذ",
+   "initial": "ذ",
+   "medial": "ـذ",
+   "final": "ـذ"
+  },
+  "harakat": {
+   "fatha": "ذَ",
+   "damma": "ذُ",
+   "kasra": "ذِ",
+   "sukun": "ذْ",
+   "shadda": "ذَّ",
+   "maddAlif": "ذَا",
+   "maddWaw": "ذُو",
+   "maddYa": "ذِي"
+  },
+  "examples": [
+   "ذرة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ذال",
+    "answer": "ذ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ذ",
+    "audioKey": "ar_letter_09"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ذال؟",
+    "answer": "ذرة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ذال بإصبعك",
+    "answer": "ذ"
+   }
+  ]
+ },
+ {
+  "id": "ar-10",
+  "letter": "ر",
+  "name": "راء",
+  "word": "رمان",
+  "emoji": "🍎",
+  "sound": "ر",
+  "audioKey": "ar_letter_10",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "ر",
+   "initial": "ر",
+   "medial": "ـر",
+   "final": "ـر"
+  },
+  "harakat": {
+   "fatha": "رَ",
+   "damma": "رُ",
+   "kasra": "رِ",
+   "sukun": "رْ",
+   "shadda": "رَّ",
+   "maddAlif": "رَا",
+   "maddWaw": "رُو",
+   "maddYa": "رِي"
+  },
+  "examples": [
+   "رمان"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف راء",
+    "answer": "ر"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ر",
+    "audioKey": "ar_letter_10"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف راء؟",
+    "answer": "رمان"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف راء بإصبعك",
+    "answer": "ر"
+   }
+  ]
+ },
+ {
+  "id": "ar-11",
+  "letter": "ز",
+  "name": "زاي",
+  "word": "زرافة",
+  "emoji": "🦒",
+  "sound": "ز",
+  "audioKey": "ar_letter_11",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "ز",
+   "initial": "ز",
+   "medial": "ـز",
+   "final": "ـز"
+  },
+  "harakat": {
+   "fatha": "زَ",
+   "damma": "زُ",
+   "kasra": "زِ",
+   "sukun": "زْ",
+   "shadda": "زَّ",
+   "maddAlif": "زَا",
+   "maddWaw": "زُو",
+   "maddYa": "زِي"
+  },
+  "examples": [
+   "زرافة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف زاي",
+    "answer": "ز"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ز",
+    "audioKey": "ar_letter_11"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف زاي؟",
+    "answer": "زرافة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف زاي بإصبعك",
+    "answer": "ز"
+   }
+  ]
+ },
+ {
+  "id": "ar-12",
+  "letter": "س",
+  "name": "سين",
+  "word": "سمكة",
+  "emoji": "🐟",
+  "sound": "س",
+  "audioKey": "ar_letter_12",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "س",
+   "initial": "سـ",
+   "medial": "ـسـ",
+   "final": "ـس"
+  },
+  "harakat": {
+   "fatha": "سَ",
+   "damma": "سُ",
+   "kasra": "سِ",
+   "sukun": "سْ",
+   "shadda": "سَّ",
+   "maddAlif": "سَا",
+   "maddWaw": "سُو",
+   "maddYa": "سِي"
+  },
+  "examples": [
+   "سمكة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف سين",
+    "answer": "س"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "س",
+    "audioKey": "ar_letter_12"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف سين؟",
+    "answer": "سمكة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف سين بإصبعك",
+    "answer": "س"
+   }
+  ]
+ },
+ {
+  "id": "ar-13",
+  "letter": "ش",
+  "name": "شين",
+  "word": "شمس",
+  "emoji": "☀️",
+  "sound": "ش",
+  "audioKey": "ar_letter_13",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ش",
+   "initial": "شـ",
+   "medial": "ـشـ",
+   "final": "ـش"
+  },
+  "harakat": {
+   "fatha": "شَ",
+   "damma": "شُ",
+   "kasra": "شِ",
+   "sukun": "شْ",
+   "shadda": "شَّ",
+   "maddAlif": "شَا",
+   "maddWaw": "شُو",
+   "maddYa": "شِي"
+  },
+  "examples": [
+   "شمس"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف شين",
+    "answer": "ش"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ش",
+    "audioKey": "ar_letter_13"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف شين؟",
+    "answer": "شمس"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف شين بإصبعك",
+    "answer": "ش"
+   }
+  ]
+ },
+ {
+  "id": "ar-14",
+  "letter": "ص",
+  "name": "صاد",
+  "word": "صقر",
+  "emoji": "🦅",
+  "sound": "ص",
+  "audioKey": "ar_letter_14",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ص",
+   "initial": "صـ",
+   "medial": "ـصـ",
+   "final": "ـص"
+  },
+  "harakat": {
+   "fatha": "صَ",
+   "damma": "صُ",
+   "kasra": "صِ",
+   "sukun": "صْ",
+   "shadda": "صَّ",
+   "maddAlif": "صَا",
+   "maddWaw": "صُو",
+   "maddYa": "صِي"
+  },
+  "examples": [
+   "صقر"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف صاد",
+    "answer": "ص"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ص",
+    "audioKey": "ar_letter_14"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف صاد؟",
+    "answer": "صقر"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف صاد بإصبعك",
+    "answer": "ص"
+   }
+  ]
+ },
+ {
+  "id": "ar-15",
+  "letter": "ض",
+  "name": "ضاد",
+  "word": "ضفدع",
+  "emoji": "🐸",
+  "sound": "ض",
+  "audioKey": "ar_letter_15",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ض",
+   "initial": "ضـ",
+   "medial": "ـضـ",
+   "final": "ـض"
+  },
+  "harakat": {
+   "fatha": "ضَ",
+   "damma": "ضُ",
+   "kasra": "ضِ",
+   "sukun": "ضْ",
+   "shadda": "ضَّ",
+   "maddAlif": "ضَا",
+   "maddWaw": "ضُو",
+   "maddYa": "ضِي"
+  },
+  "examples": [
+   "ضفدع"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ضاد",
+    "answer": "ض"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ض",
+    "audioKey": "ar_letter_15"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ضاد؟",
+    "answer": "ضفدع"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ضاد بإصبعك",
+    "answer": "ض"
+   }
+  ]
+ },
+ {
+  "id": "ar-16",
+  "letter": "ط",
+  "name": "طاء",
+  "word": "طائرة",
+  "emoji": "✈️",
+  "sound": "ط",
+  "audioKey": "ar_letter_16",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ط",
+   "initial": "طـ",
+   "medial": "ـطـ",
+   "final": "ـط"
+  },
+  "harakat": {
+   "fatha": "طَ",
+   "damma": "طُ",
+   "kasra": "طِ",
+   "sukun": "طْ",
+   "shadda": "طَّ",
+   "maddAlif": "طَا",
+   "maddWaw": "طُو",
+   "maddYa": "طِي"
+  },
+  "examples": [
+   "طائرة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف طاء",
+    "answer": "ط"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ط",
+    "audioKey": "ar_letter_16"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف طاء؟",
+    "answer": "طائرة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف طاء بإصبعك",
+    "answer": "ط"
+   }
+  ]
+ },
+ {
+  "id": "ar-17",
+  "letter": "ظ",
+  "name": "ظاء",
+  "word": "ظبي",
+  "emoji": "🦌",
+  "sound": "ظ",
+  "audioKey": "ar_letter_17",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ظ",
+   "initial": "ظـ",
+   "medial": "ـظـ",
+   "final": "ـظ"
+  },
+  "harakat": {
+   "fatha": "ظَ",
+   "damma": "ظُ",
+   "kasra": "ظِ",
+   "sukun": "ظْ",
+   "shadda": "ظَّ",
+   "maddAlif": "ظَا",
+   "maddWaw": "ظُو",
+   "maddYa": "ظِي"
+  },
+  "examples": [
+   "ظبي"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ظاء",
+    "answer": "ظ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ظ",
+    "audioKey": "ar_letter_17"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ظاء؟",
+    "answer": "ظبي"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ظاء بإصبعك",
+    "answer": "ظ"
+   }
+  ]
+ },
+ {
+  "id": "ar-18",
+  "letter": "ع",
+  "name": "عين",
+  "word": "عنب",
+  "emoji": "🍇",
+  "sound": "ع",
+  "audioKey": "ar_letter_18",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ع",
+   "initial": "عـ",
+   "medial": "ـعـ",
+   "final": "ـع"
+  },
+  "harakat": {
+   "fatha": "عَ",
+   "damma": "عُ",
+   "kasra": "عِ",
+   "sukun": "عْ",
+   "shadda": "عَّ",
+   "maddAlif": "عَا",
+   "maddWaw": "عُو",
+   "maddYa": "عِي"
+  },
+  "examples": [
+   "عنب"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف عين",
+    "answer": "ع"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ع",
+    "audioKey": "ar_letter_18"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف عين؟",
+    "answer": "عنب"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف عين بإصبعك",
+    "answer": "ع"
+   }
+  ]
+ },
+ {
+  "id": "ar-19",
+  "letter": "غ",
+  "name": "غين",
+  "word": "غيمة",
+  "emoji": "☁️",
+  "sound": "غ",
+  "audioKey": "ar_letter_19",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "غ",
+   "initial": "غـ",
+   "medial": "ـغـ",
+   "final": "ـغ"
+  },
+  "harakat": {
+   "fatha": "غَ",
+   "damma": "غُ",
+   "kasra": "غِ",
+   "sukun": "غْ",
+   "shadda": "غَّ",
+   "maddAlif": "غَا",
+   "maddWaw": "غُو",
+   "maddYa": "غِي"
+  },
+  "examples": [
+   "غيمة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف غين",
+    "answer": "غ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "غ",
+    "audioKey": "ar_letter_19"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف غين؟",
+    "answer": "غيمة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف غين بإصبعك",
+    "answer": "غ"
+   }
+  ]
+ },
+ {
+  "id": "ar-20",
+  "letter": "ف",
+  "name": "فاء",
+  "word": "فيل",
+  "emoji": "🐘",
+  "sound": "ف",
+  "audioKey": "ar_letter_20",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ف",
+   "initial": "فـ",
+   "medial": "ـفـ",
+   "final": "ـف"
+  },
+  "harakat": {
+   "fatha": "فَ",
+   "damma": "فُ",
+   "kasra": "فِ",
+   "sukun": "فْ",
+   "shadda": "فَّ",
+   "maddAlif": "فَا",
+   "maddWaw": "فُو",
+   "maddYa": "فِي"
+  },
+  "examples": [
+   "فيل"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف فاء",
+    "answer": "ف"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ف",
+    "audioKey": "ar_letter_20"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف فاء؟",
+    "answer": "فيل"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف فاء بإصبعك",
+    "answer": "ف"
+   }
+  ]
+ },
+ {
+  "id": "ar-21",
+  "letter": "ق",
+  "name": "قاف",
+  "word": "قمر",
+  "emoji": "🌙",
+  "sound": "ق",
+  "audioKey": "ar_letter_21",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ق",
+   "initial": "قـ",
+   "medial": "ـقـ",
+   "final": "ـق"
+  },
+  "harakat": {
+   "fatha": "قَ",
+   "damma": "قُ",
+   "kasra": "قِ",
+   "sukun": "قْ",
+   "shadda": "قَّ",
+   "maddAlif": "قَا",
+   "maddWaw": "قُو",
+   "maddYa": "قِي"
+  },
+  "examples": [
+   "قمر"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف قاف",
+    "answer": "ق"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ق",
+    "audioKey": "ar_letter_21"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف قاف؟",
+    "answer": "قمر"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف قاف بإصبعك",
+    "answer": "ق"
+   }
+  ]
+ },
+ {
+  "id": "ar-22",
+  "letter": "ك",
+  "name": "كاف",
+  "word": "كتاب",
+  "emoji": "📖",
+  "sound": "ك",
+  "audioKey": "ar_letter_22",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ك",
+   "initial": "كـ",
+   "medial": "ـكـ",
+   "final": "ـك"
+  },
+  "harakat": {
+   "fatha": "كَ",
+   "damma": "كُ",
+   "kasra": "كِ",
+   "sukun": "كْ",
+   "shadda": "كَّ",
+   "maddAlif": "كَا",
+   "maddWaw": "كُو",
+   "maddYa": "كِي"
+  },
+  "examples": [
+   "كتاب"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف كاف",
+    "answer": "ك"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ك",
+    "audioKey": "ar_letter_22"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف كاف؟",
+    "answer": "كتاب"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف كاف بإصبعك",
+    "answer": "ك"
+   }
+  ]
+ },
+ {
+  "id": "ar-23",
+  "letter": "ل",
+  "name": "لام",
+  "word": "ليمون",
+  "emoji": "🍋",
+  "sound": "ل",
+  "audioKey": "ar_letter_23",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ل",
+   "initial": "لـ",
+   "medial": "ـلـ",
+   "final": "ـل"
+  },
+  "harakat": {
+   "fatha": "لَ",
+   "damma": "لُ",
+   "kasra": "لِ",
+   "sukun": "لْ",
+   "shadda": "لَّ",
+   "maddAlif": "لَا",
+   "maddWaw": "لُو",
+   "maddYa": "لِي"
+  },
+  "examples": [
+   "ليمون"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف لام",
+    "answer": "ل"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ل",
+    "audioKey": "ar_letter_23"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف لام؟",
+    "answer": "ليمون"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف لام بإصبعك",
+    "answer": "ل"
+   }
+  ]
+ },
+ {
+  "id": "ar-24",
+  "letter": "م",
+  "name": "ميم",
+  "word": "موز",
+  "emoji": "🍌",
+  "sound": "م",
+  "audioKey": "ar_letter_24",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "م",
+   "initial": "مـ",
+   "medial": "ـمـ",
+   "final": "ـم"
+  },
+  "harakat": {
+   "fatha": "مَ",
+   "damma": "مُ",
+   "kasra": "مِ",
+   "sukun": "مْ",
+   "shadda": "مَّ",
+   "maddAlif": "مَا",
+   "maddWaw": "مُو",
+   "maddYa": "مِي"
+  },
+  "examples": [
+   "موز"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ميم",
+    "answer": "م"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "م",
+    "audioKey": "ar_letter_24"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ميم؟",
+    "answer": "موز"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ميم بإصبعك",
+    "answer": "م"
+   }
+  ]
+ },
+ {
+  "id": "ar-25",
+  "letter": "ن",
+  "name": "نون",
+  "word": "نجمة",
+  "emoji": "⭐",
+  "sound": "ن",
+  "audioKey": "ar_letter_25",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ن",
+   "initial": "نـ",
+   "medial": "ـنـ",
+   "final": "ـن"
+  },
+  "harakat": {
+   "fatha": "نَ",
+   "damma": "نُ",
+   "kasra": "نِ",
+   "sukun": "نْ",
+   "shadda": "نَّ",
+   "maddAlif": "نَا",
+   "maddWaw": "نُو",
+   "maddYa": "نِي"
+  },
+  "examples": [
+   "نجمة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف نون",
+    "answer": "ن"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ن",
+    "audioKey": "ar_letter_25"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف نون؟",
+    "answer": "نجمة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف نون بإصبعك",
+    "answer": "ن"
+   }
+  ]
+ },
+ {
+  "id": "ar-26",
+  "letter": "هـ",
+  "name": "هاء",
+  "word": "هلال",
+  "emoji": "🌙",
+  "sound": "هـ",
+  "audioKey": "ar_letter_26",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "هـ",
+   "initial": "هـ",
+   "medial": "ـهـ",
+   "final": "ـه"
+  },
+  "harakat": {
+   "fatha": "هَ",
+   "damma": "هُ",
+   "kasra": "هِ",
+   "sukun": "هْ",
+   "shadda": "هَّ",
+   "maddAlif": "هَا",
+   "maddWaw": "هُو",
+   "maddYa": "هِي"
+  },
+  "examples": [
+   "هلال"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف هاء",
+    "answer": "هـ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "هـ",
+    "audioKey": "ar_letter_26"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف هاء؟",
+    "answer": "هلال"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف هاء بإصبعك",
+    "answer": "هـ"
+   }
+  ]
+ },
+ {
+  "id": "ar-27",
+  "letter": "و",
+  "name": "واو",
+  "word": "وردة",
+  "emoji": "🌹",
+  "sound": "و",
+  "audioKey": "ar_letter_27",
+  "connectsAfter": false,
+  "forms": {
+   "isolated": "و",
+   "initial": "و",
+   "medial": "ـو",
+   "final": "ـو"
+  },
+  "harakat": {
+   "fatha": "وَ",
+   "damma": "وُ",
+   "kasra": "وِ",
+   "sukun": "وْ",
+   "shadda": "وَّ",
+   "maddAlif": "وَا",
+   "maddWaw": "وُو",
+   "maddYa": "وِي"
+  },
+  "examples": [
+   "وردة"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف واو",
+    "answer": "و"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "و",
+    "audioKey": "ar_letter_27"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف واو؟",
+    "answer": "وردة"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف واو بإصبعك",
+    "answer": "و"
+   }
+  ]
+ },
+ {
+  "id": "ar-28",
+  "letter": "ي",
+  "name": "ياء",
+  "word": "يد",
+  "emoji": "✋",
+  "sound": "ي",
+  "audioKey": "ar_letter_28",
+  "connectsAfter": true,
+  "forms": {
+   "isolated": "ي",
+   "initial": "يـ",
+   "medial": "ـيـ",
+   "final": "ـي"
+  },
+  "harakat": {
+   "fatha": "يَ",
+   "damma": "يُ",
+   "kasra": "يِ",
+   "sukun": "يْ",
+   "shadda": "يَّ",
+   "maddAlif": "يَا",
+   "maddWaw": "يُو",
+   "maddYa": "يِي"
+  },
+  "examples": [
+   "يد"
+  ],
+  "exercises": [
+   {
+    "type": "choose-letter",
+    "prompt": "اختر حرف ياء",
+    "answer": "ي"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الحرف الصحيح",
+    "answer": "ي",
+    "audioKey": "ar_letter_28"
+   },
+   {
+    "type": "word-starts",
+    "prompt": "أي كلمة تبدأ بحرف ياء؟",
+    "answer": "يد"
+   },
+   {
+    "type": "trace",
+    "prompt": "تتبّع حرف ياء بإصبعك",
+    "answer": "ي"
+   }
+  ]
+ }
+]

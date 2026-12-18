@@ -1,0 +1,458 @@
+[
+ {
+  "id": "topic-colors",
+  "title": "الألوان",
+  "items": [
+   {
+    "word": "Red",
+    "arabic": "أحمر",
+    "emoji": "🔴",
+    "audioKey": "en_colors_0"
+   },
+   {
+    "word": "Blue",
+    "arabic": "أزرق",
+    "emoji": "🔵",
+    "audioKey": "en_colors_1"
+   },
+   {
+    "word": "Green",
+    "arabic": "أخضر",
+    "emoji": "🟢",
+    "audioKey": "en_colors_2"
+   },
+   {
+    "word": "Yellow",
+    "arabic": "أصفر",
+    "emoji": "🟡",
+    "audioKey": "en_colors_3"
+   },
+   {
+    "word": "Orange",
+    "arabic": "برتقالي",
+    "emoji": "🟠",
+    "audioKey": "en_colors_4"
+   },
+   {
+    "word": "Purple",
+    "arabic": "بنفسجي",
+    "emoji": "🟣",
+    "audioKey": "en_colors_5"
+   },
+   {
+    "word": "Pink",
+    "arabic": "وردي",
+    "emoji": "🌸",
+    "audioKey": "en_colors_6"
+   },
+   {
+    "word": "Black",
+    "arabic": "أسود",
+    "emoji": "⚫",
+    "audioKey": "en_colors_7"
+   },
+   {
+    "word": "White",
+    "arabic": "أبيض",
+    "emoji": "⚪",
+    "audioKey": "en_colors_8"
+   },
+   {
+    "word": "Brown",
+    "arabic": "بني",
+    "emoji": "🟤",
+    "audioKey": "en_colors_9"
+   }
+  ]
+ },
+ {
+  "id": "topic-numbers",
+  "title": "الأرقام",
+  "items": [
+   {
+    "word": "One",
+    "arabic": "واحد",
+    "emoji": "1️⃣",
+    "audioKey": "en_numbers_0"
+   },
+   {
+    "word": "Two",
+    "arabic": "اثنان",
+    "emoji": "2️⃣",
+    "audioKey": "en_numbers_1"
+   },
+   {
+    "word": "Three",
+    "arabic": "ثلاثة",
+    "emoji": "3️⃣",
+    "audioKey": "en_numbers_2"
+   },
+   {
+    "word": "Four",
+    "arabic": "أربعة",
+    "emoji": "4️⃣",
+    "audioKey": "en_numbers_3"
+   },
+   {
+    "word": "Five",
+    "arabic": "خمسة",
+    "emoji": "5️⃣",
+    "audioKey": "en_numbers_4"
+   },
+   {
+    "word": "Six",
+    "arabic": "ستة",
+    "emoji": "6️⃣",
+    "audioKey": "en_numbers_5"
+   },
+   {
+    "word": "Seven",
+    "arabic": "سبعة",
+    "emoji": "7️⃣",
+    "audioKey": "en_numbers_6"
+   },
+   {
+    "word": "Eight",
+    "arabic": "ثمانية",
+    "emoji": "8️⃣",
+    "audioKey": "en_numbers_7"
+   },
+   {
+    "word": "Nine",
+    "arabic": "تسعة",
+    "emoji": "9️⃣",
+    "audioKey": "en_numbers_8"
+   },
+   {
+    "word": "Ten",
+    "arabic": "عشرة",
+    "emoji": "🔟",
+    "audioKey": "en_numbers_9"
+   }
+  ]
+ },
+ {
+  "id": "topic-animals",
+  "title": "الحيوانات",
+  "items": [
+   {
+    "word": "Cat",
+    "arabic": "قطة",
+    "emoji": "🐱",
+    "audioKey": "en_animals_0"
+   },
+   {
+    "word": "Dog",
+    "arabic": "كلب",
+    "emoji": "🐶",
+    "audioKey": "en_animals_1"
+   },
+   {
+    "word": "Lion",
+    "arabic": "أسد",
+    "emoji": "🦁",
+    "audioKey": "en_animals_2"
+   },
+   {
+    "word": "Elephant",
+    "arabic": "فيل",
+    "emoji": "🐘",
+    "audioKey": "en_animals_3"
+   },
+   {
+    "word": "Horse",
+    "arabic": "حصان",
+    "emoji": "🐴",
+    "audioKey": "en_animals_4"
+   },
+   {
+    "word": "Bird",
+    "arabic": "طائر",
+    "emoji": "🐦",
+    "audioKey": "en_animals_5"
+   },
+   {
+    "word": "Fish",
+    "arabic": "سمكة",
+    "emoji": "🐟",
+    "audioKey": "en_animals_6"
+   },
+   {
+    "word": "Duck",
+    "arabic": "بطة",
+    "emoji": "🦆",
+    "audioKey": "en_animals_7"
+   },
+   {
+    "word": "Cow",
+    "arabic": "بقرة",
+    "emoji": "🐄",
+    "audioKey": "en_animals_8"
+   },
+   {
+    "word": "Goat",
+    "arabic": "ماعز",
+    "emoji": "🐐",
+    "audioKey": "en_animals_9"
+   }
+  ]
+ },
+ {
+  "id": "topic-family",
+  "title": "الأسرة",
+  "items": [
+   {
+    "word": "Mother",
+    "arabic": "أم",
+    "emoji": "👩",
+    "audioKey": "en_family_0"
+   },
+   {
+    "word": "Father",
+    "arabic": "أب",
+    "emoji": "👨",
+    "audioKey": "en_family_1"
+   },
+   {
+    "word": "Brother",
+    "arabic": "أخ",
+    "emoji": "👦",
+    "audioKey": "en_family_2"
+   },
+   {
+    "word": "Sister",
+    "arabic": "أخت",
+    "emoji": "👧",
+    "audioKey": "en_family_3"
+   },
+   {
+    "word": "Baby",
+    "arabic": "طفل",
+    "emoji": "👶",
+    "audioKey": "en_family_4"
+   },
+   {
+    "word": "Grandmother",
+    "arabic": "جدة",
+    "emoji": "👵",
+    "audioKey": "en_family_5"
+   },
+   {
+    "word": "Grandfather",
+    "arabic": "جد",
+    "emoji": "👴",
+    "audioKey": "en_family_6"
+   }
+  ]
+ },
+ {
+  "id": "topic-body",
+  "title": "أجزاء الجسم",
+  "items": [
+   {
+    "word": "Head",
+    "arabic": "رأس",
+    "emoji": "🗣️",
+    "audioKey": "en_body_0"
+   },
+   {
+    "word": "Eye",
+    "arabic": "عين",
+    "emoji": "👁️",
+    "audioKey": "en_body_1"
+   },
+   {
+    "word": "Ear",
+    "arabic": "أذن",
+    "emoji": "👂",
+    "audioKey": "en_body_2"
+   },
+   {
+    "word": "Nose",
+    "arabic": "أنف",
+    "emoji": "👃",
+    "audioKey": "en_body_3"
+   },
+   {
+    "word": "Hand",
+    "arabic": "يد",
+    "emoji": "✋",
+    "audioKey": "en_body_4"
+   },
+   {
+    "word": "Foot",
+    "arabic": "قدم",
+    "emoji": "🦶",
+    "audioKey": "en_body_5"
+   },
+   {
+    "word": "Hair",
+    "arabic": "شعر",
+    "emoji": "💇",
+    "audioKey": "en_body_6"
+   }
+  ]
+ },
+ {
+  "id": "topic-days",
+  "title": "أيام الأسبوع",
+  "items": [
+   {
+    "word": "Saturday",
+    "arabic": "Saturday",
+    "emoji": "📅",
+    "audioKey": "en_days_0"
+   },
+   {
+    "word": "Sunday",
+    "arabic": "Sunday",
+    "emoji": "📅",
+    "audioKey": "en_days_1"
+   },
+   {
+    "word": "Monday",
+    "arabic": "Monday",
+    "emoji": "📅",
+    "audioKey": "en_days_2"
+   },
+   {
+    "word": "Tuesday",
+    "arabic": "Tuesday",
+    "emoji": "📅",
+    "audioKey": "en_days_3"
+   },
+   {
+    "word": "Wednesday",
+    "arabic": "Wednesday",
+    "emoji": "📅",
+    "audioKey": "en_days_4"
+   },
+   {
+    "word": "Thursday",
+    "arabic": "Thursday",
+    "emoji": "📅",
+    "audioKey": "en_days_5"
+   },
+   {
+    "word": "Friday",
+    "arabic": "Friday",
+    "emoji": "📅",
+    "audioKey": "en_days_6"
+   }
+  ]
+ },
+ {
+  "id": "topic-months",
+  "title": "أشهر السنة",
+  "items": [
+   {
+    "word": "January",
+    "arabic": "January",
+    "emoji": "🗓️",
+    "audioKey": "en_months_0"
+   },
+   {
+    "word": "February",
+    "arabic": "February",
+    "emoji": "🗓️",
+    "audioKey": "en_months_1"
+   },
+   {
+    "word": "March",
+    "arabic": "March",
+    "emoji": "🗓️",
+    "audioKey": "en_months_2"
+   },
+   {
+    "word": "April",
+    "arabic": "April",
+    "emoji": "🗓️",
+    "audioKey": "en_months_3"
+   },
+   {
+    "word": "May",
+    "arabic": "May",
+    "emoji": "🗓️",
+    "audioKey": "en_months_4"
+   },
+   {
+    "word": "June",
+    "arabic": "June",
+    "emoji": "🗓️",
+    "audioKey": "en_months_5"
+   },
+   {
+    "word": "July",
+    "arabic": "July",
+    "emoji": "🗓️",
+    "audioKey": "en_months_6"
+   },
+   {
+    "word": "August",
+    "arabic": "August",
+    "emoji": "🗓️",
+    "audioKey": "en_months_7"
+   },
+   {
+    "word": "September",
+    "arabic": "September",
+    "emoji": "🗓️",
+    "audioKey": "en_months_8"
+   },
+   {
+    "word": "October",
+    "arabic": "October",
+    "emoji": "🗓️",
+    "audioKey": "en_months_9"
+   },
+   {
+    "word": "November",
+    "arabic": "November",
+    "emoji": "🗓️",
+    "audioKey": "en_months_10"
+   },
+   {
+    "word": "December",
+    "arabic": "December",
+    "emoji": "🗓️",
+    "audioKey": "en_months_11"
+   }
+  ]
+ },
+ {
+  "id": "topic-greetings",
+  "title": "التحيات",
+  "items": [
+   {
+    "word": "Hello",
+    "arabic": "مرحبًا",
+    "emoji": "👋",
+    "audioKey": "en_greetings_0"
+   },
+   {
+    "word": "Good morning",
+    "arabic": "صباح الخير",
+    "emoji": "🌅",
+    "audioKey": "en_greetings_1"
+   },
+   {
+    "word": "Thank you",
+    "arabic": "شكرًا",
+    "emoji": "🙏",
+    "audioKey": "en_greetings_2"
+   },
+   {
+    "word": "Please",
+    "arabic": "من فضلك",
+    "emoji": "🤲",
+    "audioKey": "en_greetings_3"
+   },
+   {
+    "word": "Goodbye",
+    "arabic": "إلى اللقاء",
+    "emoji": "👋",
+    "audioKey": "en_greetings_4"
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+// قالب لعبة جديدة: انسخ هذا الملف إلى app/games/<name>.tsx ثم عدّل النصوص والأسئلة.
+// 1) غيّر العنوان والسؤال. 2) استبدل البيانات ببيانات لعبتك من src/content.
+// 3) أضف اللعبة في src/content/index.ts داخل games. 4) اختبر: الإجابة الصحيحة تزيد النقاط.
+import { View, Text, StyleSheet } from 'react-native';
+import { colors, spacing } from '../../src/theme/colors';
+export default function NewGame() {
+  return (<View style={s.wrap}><Text style={s.title}>🎮 لعبة جديدة</Text></View>);
+}
+const s = StyleSheet.create({ wrap: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', padding: spacing.lg }, title: { fontSize: 28, fontWeight: '800', color: colors.text } });

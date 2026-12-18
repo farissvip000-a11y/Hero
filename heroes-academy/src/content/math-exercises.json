@@ -1,0 +1,2506 @@
+[
+ {
+  "id": "m-count-0",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "—",
+  "answer": 0,
+  "options": [
+   1,
+   2,
+   5,
+   0
+  ]
+ },
+ {
+  "id": "m-count-1",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐",
+  "answer": 1,
+  "options": [
+   3,
+   2,
+   6,
+   1
+  ]
+ },
+ {
+  "id": "m-count-2",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐",
+  "answer": 2,
+  "options": [
+   4,
+   1,
+   5,
+   2
+  ]
+ },
+ {
+  "id": "m-count-3",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐",
+  "answer": 3,
+  "options": [
+   8,
+   1,
+   6,
+   3
+  ]
+ },
+ {
+  "id": "m-count-4",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐",
+  "answer": 4,
+  "options": [
+   9,
+   2,
+   4,
+   1
+  ]
+ },
+ {
+  "id": "m-count-5",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐",
+  "answer": 5,
+  "options": [
+   3,
+   6,
+   5,
+   8
+  ]
+ },
+ {
+  "id": "m-count-6",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐",
+  "answer": 6,
+  "options": [
+   7,
+   6,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "m-count-7",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 7,
+  "options": [
+   7,
+   2,
+   10,
+   6
+  ]
+ },
+ {
+  "id": "m-count-8",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 8,
+  "options": [
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "id": "m-count-9",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 9,
+  "options": [
+   10,
+   14,
+   9,
+   11
+  ]
+ },
+ {
+  "id": "m-count-10",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 10,
+  "options": [
+   15,
+   7,
+   10,
+   13
+  ]
+ },
+ {
+  "id": "m-count-11",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 11,
+  "options": [
+   11,
+   12,
+   14,
+   6
+  ]
+ },
+ {
+  "id": "m-count-12",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 12,
+  "options": [
+   11,
+   12,
+   14,
+   13
+  ]
+ },
+ {
+  "id": "m-count-13",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 13,
+  "options": [
+   16,
+   14,
+   13,
+   18
+  ]
+ },
+ {
+  "id": "m-count-14",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 14,
+  "options": [
+   11,
+   14,
+   13,
+   12
+  ]
+ },
+ {
+  "id": "m-count-15",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 15,
+  "options": [
+   20,
+   10,
+   15,
+   13
+  ]
+ },
+ {
+  "id": "m-count-16",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 16,
+  "options": [
+   14,
+   19,
+   18,
+   16
+  ]
+ },
+ {
+  "id": "m-count-17",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 17,
+  "options": [
+   17,
+   16,
+   14,
+   12
+  ]
+ },
+ {
+  "id": "m-count-18",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 18,
+  "options": [
+   19,
+   16,
+   20,
+   18
+  ]
+ },
+ {
+  "id": "m-count-19",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 19,
+  "options": [
+   22,
+   19,
+   14,
+   16
+  ]
+ },
+ {
+  "id": "m-count-20",
+  "skill": "numbers-0-20",
+  "type": "count",
+  "prompt": "عدّ النجوم",
+  "visual": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+  "answer": 20,
+  "options": [
+   22,
+   17,
+   21,
+   20
+  ]
+ },
+ {
+  "id": "m-add-0",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "6 + 47 = ؟",
+  "answer": 53,
+  "options": [
+   48,
+   53,
+   52,
+   51
+  ]
+ },
+ {
+  "id": "m-add-1",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "36 + 11 = ؟",
+  "answer": 47,
+  "options": [
+   48,
+   47,
+   52,
+   49
+  ]
+ },
+ {
+  "id": "m-add-2",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "26 + 43 = ؟",
+  "answer": 69,
+  "options": [
+   69,
+   64,
+   72,
+   67
+  ]
+ },
+ {
+  "id": "m-add-3",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "22 + 2 = ؟",
+  "answer": 24,
+  "options": [
+   25,
+   21,
+   22,
+   24
+  ]
+ },
+ {
+  "id": "m-add-4",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "3 + 22 = ؟",
+  "answer": 25,
+  "options": [
+   26,
+   27,
+   25,
+   23
+  ]
+ },
+ {
+  "id": "m-add-5",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "47 + 37 = ؟",
+  "answer": 84,
+  "options": [
+   79,
+   85,
+   89,
+   84
+  ]
+ },
+ {
+  "id": "m-add-6",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "43 + 28 = ؟",
+  "answer": 71,
+  "options": [
+   76,
+   71,
+   66,
+   74
+  ]
+ },
+ {
+  "id": "m-add-7",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "4 + 26 = ؟",
+  "answer": 30,
+  "options": [
+   30,
+   31,
+   33,
+   28
+  ]
+ },
+ {
+  "id": "m-add-8",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "9 + 28 = ؟",
+  "answer": 37,
+  "options": [
+   37,
+   39,
+   32,
+   36
+  ]
+ },
+ {
+  "id": "m-add-9",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "36 + 7 = ؟",
+  "answer": 43,
+  "options": [
+   40,
+   43,
+   44,
+   41
+  ]
+ },
+ {
+  "id": "m-add-10",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "31 + 14 = ؟",
+  "answer": 45,
+  "options": [
+   45,
+   42,
+   50,
+   44
+  ]
+ },
+ {
+  "id": "m-add-11",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "17 + 30 = ؟",
+  "answer": 47,
+  "options": [
+   52,
+   47,
+   49,
+   42
+  ]
+ },
+ {
+  "id": "m-add-12",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "14 + 4 = ؟",
+  "answer": 18,
+  "options": [
+   15,
+   21,
+   18,
+   13
+  ]
+ },
+ {
+  "id": "m-add-13",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "12 + 5 = ؟",
+  "answer": 17,
+  "options": [
+   18,
+   15,
+   22,
+   17
+  ]
+ },
+ {
+  "id": "m-add-14",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "38 + 39 = ؟",
+  "answer": 77,
+  "options": [
+   77,
+   82,
+   74,
+   75
+  ]
+ },
+ {
+  "id": "m-add-15",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "43 + 46 = ؟",
+  "answer": 89,
+  "options": [
+   91,
+   90,
+   89,
+   92
+  ]
+ },
+ {
+  "id": "m-add-16",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "30 + 21 = ؟",
+  "answer": 51,
+  "options": [
+   49,
+   51,
+   46,
+   48
+  ]
+ },
+ {
+  "id": "m-add-17",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "33 + 17 = ؟",
+  "answer": 50,
+  "options": [
+   48,
+   50,
+   53,
+   49
+  ]
+ },
+ {
+  "id": "m-add-18",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "11 + 29 = ؟",
+  "answer": 40,
+  "options": [
+   37,
+   40,
+   38,
+   42
+  ]
+ },
+ {
+  "id": "m-add-19",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "7 + 48 = ؟",
+  "answer": 55,
+  "options": [
+   55,
+   57,
+   56,
+   54
+  ]
+ },
+ {
+  "id": "m-add-20",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "33 + 32 = ؟",
+  "answer": 65,
+  "options": [
+   62,
+   65,
+   67,
+   63
+  ]
+ },
+ {
+  "id": "m-add-21",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "1 + 22 = ؟",
+  "answer": 23,
+  "options": [
+   18,
+   25,
+   22,
+   23
+  ]
+ },
+ {
+  "id": "m-add-22",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "8 + 5 = ؟",
+  "answer": 13,
+  "options": [
+   12,
+   16,
+   13,
+   10
+  ]
+ },
+ {
+  "id": "m-add-23",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "3 + 20 = ؟",
+  "answer": 23,
+  "options": [
+   23,
+   24,
+   20,
+   26
+  ]
+ },
+ {
+  "id": "m-add-24",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "23 + 50 = ؟",
+  "answer": 73,
+  "options": [
+   74,
+   78,
+   72,
+   73
+  ]
+ },
+ {
+  "id": "m-add-25",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "2 + 12 = ؟",
+  "answer": 14,
+  "options": [
+   19,
+   15,
+   17,
+   14
+  ]
+ },
+ {
+  "id": "m-add-26",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "25 + 3 = ؟",
+  "answer": 28,
+  "options": [
+   28,
+   23,
+   31,
+   29
+  ]
+ },
+ {
+  "id": "m-add-27",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "2 + 43 = ؟",
+  "answer": 45,
+  "options": [
+   46,
+   50,
+   48,
+   45
+  ]
+ },
+ {
+  "id": "m-add-28",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "23 + 42 = ؟",
+  "answer": 65,
+  "options": [
+   68,
+   70,
+   65,
+   62
+  ]
+ },
+ {
+  "id": "m-add-29",
+  "skill": "addition",
+  "type": "add",
+  "prompt": "38 + 17 = ؟",
+  "answer": 55,
+  "options": [
+   52,
+   53,
+   55,
+   60
+  ]
+ },
+ {
+  "id": "m-sub-0",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "60 − 39 = ؟",
+  "answer": 21,
+  "options": [
+   22,
+   19,
+   26,
+   21
+  ]
+ },
+ {
+  "id": "m-sub-1",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "5 − 5 = ؟",
+  "answer": 0,
+  "options": [
+   5,
+   1,
+   3,
+   0
+  ]
+ },
+ {
+  "id": "m-sub-2",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "45 − 43 = ؟",
+  "answer": 2,
+  "options": [
+   0,
+   7,
+   2,
+   4
+  ]
+ },
+ {
+  "id": "m-sub-3",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "75 − 17 = ؟",
+  "answer": 58,
+  "options": [
+   63,
+   57,
+   58,
+   59
+  ]
+ },
+ {
+  "id": "m-sub-4",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "43 − 19 = ؟",
+  "answer": 24,
+  "options": [
+   24,
+   27,
+   25,
+   29
+  ]
+ },
+ {
+  "id": "m-sub-5",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "32 − 31 = ؟",
+  "answer": 1,
+  "options": [
+   3,
+   1,
+   4,
+   0
+  ]
+ },
+ {
+  "id": "m-sub-6",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "33 − 13 = ؟",
+  "answer": 20,
+  "options": [
+   19,
+   17,
+   20,
+   21
+  ]
+ },
+ {
+  "id": "m-sub-7",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "63 − 27 = ؟",
+  "answer": 36,
+  "options": [
+   36,
+   37,
+   41,
+   31
+  ]
+ },
+ {
+  "id": "m-sub-8",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "5 − 1 = ؟",
+  "answer": 4,
+  "options": [
+   3,
+   4,
+   9,
+   5
+  ]
+ },
+ {
+  "id": "m-sub-9",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "20 − 15 = ؟",
+  "answer": 5,
+  "options": [
+   0,
+   8,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "m-sub-10",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "75 − 58 = ؟",
+  "answer": 17,
+  "options": [
+   16,
+   12,
+   19,
+   17
+  ]
+ },
+ {
+  "id": "m-sub-11",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "71 − 63 = ؟",
+  "answer": 8,
+  "options": [
+   3,
+   9,
+   10,
+   8
+  ]
+ },
+ {
+  "id": "m-sub-12",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "35 − 18 = ؟",
+  "answer": 17,
+  "options": [
+   20,
+   15,
+   16,
+   17
+  ]
+ },
+ {
+  "id": "m-sub-13",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "24 − 23 = ؟",
+  "answer": 1,
+  "options": [
+   4,
+   1,
+   2,
+   6
+  ]
+ },
+ {
+  "id": "m-sub-14",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "31 − 27 = ؟",
+  "answer": 4,
+  "options": [
+   9,
+   7,
+   4,
+   1
+  ]
+ },
+ {
+  "id": "m-sub-15",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "73 − 70 = ؟",
+  "answer": 3,
+  "options": [
+   4,
+   3,
+   8,
+   5
+  ]
+ },
+ {
+  "id": "m-sub-16",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "48 − 43 = ؟",
+  "answer": 5,
+  "options": [
+   5,
+   0,
+   4,
+   10
+  ]
+ },
+ {
+  "id": "m-sub-17",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "55 − 38 = ؟",
+  "answer": 17,
+  "options": [
+   14,
+   17,
+   15,
+   22
+  ]
+ },
+ {
+  "id": "m-sub-18",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "11 − 5 = ؟",
+  "answer": 6,
+  "options": [
+   9,
+   6,
+   11,
+   7
+  ]
+ },
+ {
+  "id": "m-sub-19",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "53 − 18 = ؟",
+  "answer": 35,
+  "options": [
+   33,
+   35,
+   40,
+   37
+  ]
+ },
+ {
+  "id": "m-sub-20",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "49 − 15 = ؟",
+  "answer": 34,
+  "options": [
+   31,
+   35,
+   32,
+   34
+  ]
+ },
+ {
+  "id": "m-sub-21",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "35 − 9 = ؟",
+  "answer": 26,
+  "options": [
+   24,
+   26,
+   27,
+   21
+  ]
+ },
+ {
+  "id": "m-sub-22",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "52 − 11 = ؟",
+  "answer": 41,
+  "options": [
+   41,
+   39,
+   43,
+   40
+  ]
+ },
+ {
+  "id": "m-sub-23",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "44 − 37 = ؟",
+  "answer": 7,
+  "options": [
+   5,
+   7,
+   8,
+   12
+  ]
+ },
+ {
+  "id": "m-sub-24",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "20 − 19 = ؟",
+  "answer": 1,
+  "options": [
+   4,
+   1,
+   0,
+   6
+  ]
+ },
+ {
+  "id": "m-sub-25",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "73 − 62 = ؟",
+  "answer": 11,
+  "options": [
+   11,
+   6,
+   16,
+   13
+  ]
+ },
+ {
+  "id": "m-sub-26",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "40 − 29 = ؟",
+  "answer": 11,
+  "options": [
+   6,
+   11,
+   16,
+   12
+  ]
+ },
+ {
+  "id": "m-sub-27",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "46 − 12 = ؟",
+  "answer": 34,
+  "options": [
+   37,
+   29,
+   34,
+   35
+  ]
+ },
+ {
+  "id": "m-sub-28",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "40 − 36 = ؟",
+  "answer": 4,
+  "options": [
+   1,
+   5,
+   4,
+   2
+  ]
+ },
+ {
+  "id": "m-sub-29",
+  "skill": "subtraction",
+  "type": "subtract",
+  "prompt": "67 − 31 = ؟",
+  "answer": 36,
+  "options": [
+   31,
+   34,
+   33,
+   36
+  ]
+ },
+ {
+  "id": "m-mul-0",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 4 = ؟",
+  "answer": 28,
+  "options": [
+   28,
+   31,
+   25,
+   24
+  ]
+ },
+ {
+  "id": "m-mul-1",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "5 × 2 = ؟",
+  "answer": 10,
+  "options": [
+   7,
+   10,
+   13,
+   9
+  ]
+ },
+ {
+  "id": "m-mul-2",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "2 × 3 = ؟",
+  "answer": 6,
+  "options": [
+   2,
+   5,
+   1,
+   6
+  ]
+ },
+ {
+  "id": "m-mul-3",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "2 × 4 = ؟",
+  "answer": 8,
+  "options": [
+   6,
+   9,
+   11,
+   8
+  ]
+ },
+ {
+  "id": "m-mul-4",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "4 × 3 = ؟",
+  "answer": 12,
+  "options": [
+   12,
+   7,
+   14,
+   11
+  ]
+ },
+ {
+  "id": "m-mul-5",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "2 × 5 = ؟",
+  "answer": 10,
+  "options": [
+   10,
+   15,
+   13,
+   14
+  ]
+ },
+ {
+  "id": "m-mul-6",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 6 = ؟",
+  "answer": 42,
+  "options": [
+   40,
+   41,
+   39,
+   42
+  ]
+ },
+ {
+  "id": "m-mul-7",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 9 = ؟",
+  "answer": 63,
+  "options": [
+   63,
+   58,
+   60,
+   64
+  ]
+ },
+ {
+  "id": "m-mul-8",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "4 × 7 = ؟",
+  "answer": 28,
+  "options": [
+   26,
+   31,
+   28,
+   32
+  ]
+ },
+ {
+  "id": "m-mul-9",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 7 = ؟",
+  "answer": 49,
+  "options": [
+   51,
+   44,
+   49,
+   53
+  ]
+ },
+ {
+  "id": "m-mul-10",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "6 × 9 = ؟",
+  "answer": 54,
+  "options": [
+   50,
+   54,
+   51,
+   55
+  ]
+ },
+ {
+  "id": "m-mul-11",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 2 = ؟",
+  "answer": 14,
+  "options": [
+   12,
+   14,
+   18,
+   16
+  ]
+ },
+ {
+  "id": "m-mul-12",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "5 × 6 = ؟",
+  "answer": 30,
+  "options": [
+   29,
+   33,
+   28,
+   30
+  ]
+ },
+ {
+  "id": "m-mul-13",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "4 × 9 = ؟",
+  "answer": 36,
+  "options": [
+   41,
+   37,
+   39,
+   36
+  ]
+ },
+ {
+  "id": "m-mul-14",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "8 × 7 = ؟",
+  "answer": 56,
+  "options": [
+   59,
+   54,
+   55,
+   56
+  ]
+ },
+ {
+  "id": "m-mul-15",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "5 × 5 = ؟",
+  "answer": 25,
+  "options": [
+   25,
+   20,
+   21,
+   29
+  ]
+ },
+ {
+  "id": "m-mul-16",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "2 × 4 = ؟",
+  "answer": 8,
+  "options": [
+   10,
+   13,
+   8,
+   11
+  ]
+ },
+ {
+  "id": "m-mul-17",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "9 × 8 = ؟",
+  "answer": 72,
+  "options": [
+   75,
+   76,
+   72,
+   69
+  ]
+ },
+ {
+  "id": "m-mul-18",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "3 × 5 = ؟",
+  "answer": 15,
+  "options": [
+   12,
+   19,
+   15,
+   13
+  ]
+ },
+ {
+  "id": "m-mul-19",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "3 × 2 = ؟",
+  "answer": 6,
+  "options": [
+   4,
+   6,
+   11,
+   1
+  ]
+ },
+ {
+  "id": "m-mul-20",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "3 × 5 = ؟",
+  "answer": 15,
+  "options": [
+   10,
+   15,
+   18,
+   13
+  ]
+ },
+ {
+  "id": "m-mul-21",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "9 × 3 = ؟",
+  "answer": 27,
+  "options": [
+   27,
+   28,
+   31,
+   24
+  ]
+ },
+ {
+  "id": "m-mul-22",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 6 = ؟",
+  "answer": 42,
+  "options": [
+   46,
+   42,
+   47,
+   40
+  ]
+ },
+ {
+  "id": "m-mul-23",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "4 × 2 = ؟",
+  "answer": 8,
+  "options": [
+   8,
+   9,
+   13,
+   5
+  ]
+ },
+ {
+  "id": "m-mul-24",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "4 × 7 = ؟",
+  "answer": 28,
+  "options": [
+   30,
+   33,
+   28,
+   27
+  ]
+ },
+ {
+  "id": "m-mul-25",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "5 × 8 = ؟",
+  "answer": 40,
+  "options": [
+   44,
+   40,
+   39,
+   45
+  ]
+ },
+ {
+  "id": "m-mul-26",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "2 × 6 = ؟",
+  "answer": 12,
+  "options": [
+   16,
+   13,
+   11,
+   12
+  ]
+ },
+ {
+  "id": "m-mul-27",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "7 × 3 = ؟",
+  "answer": 21,
+  "options": [
+   20,
+   25,
+   21,
+   18
+  ]
+ },
+ {
+  "id": "m-mul-28",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "9 × 2 = ؟",
+  "answer": 18,
+  "options": [
+   22,
+   15,
+   20,
+   18
+  ]
+ },
+ {
+  "id": "m-mul-29",
+  "skill": "multiplication",
+  "type": "multiply",
+  "prompt": "9 × 4 = ؟",
+  "answer": 36,
+  "options": [
+   33,
+   38,
+   36,
+   39
+  ]
+ },
+ {
+  "id": "m-div-0",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "12 ÷ 3 = ؟",
+  "answer": 4,
+  "options": [
+   0,
+   4,
+   2,
+   8
+  ]
+ },
+ {
+  "id": "m-div-1",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "28 ÷ 7 = ؟",
+  "answer": 4,
+  "options": [
+   9,
+   4,
+   2,
+   0
+  ]
+ },
+ {
+  "id": "m-div-2",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "32 ÷ 4 = ؟",
+  "answer": 8,
+  "options": [
+   4,
+   8,
+   7,
+   9
+  ]
+ },
+ {
+  "id": "m-div-3",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "42 ÷ 7 = ؟",
+  "answer": 6,
+  "options": [
+   6,
+   11,
+   4,
+   9
+  ]
+ },
+ {
+  "id": "m-div-4",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "72 ÷ 9 = ؟",
+  "answer": 8,
+  "options": [
+   4,
+   13,
+   8,
+   6
+  ]
+ },
+ {
+  "id": "m-div-5",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "16 ÷ 4 = ؟",
+  "answer": 4,
+  "options": [
+   4,
+   2,
+   1,
+   8
+  ]
+ },
+ {
+  "id": "m-div-6",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "6 ÷ 3 = ؟",
+  "answer": 2,
+  "options": [
+   2,
+   1,
+   3,
+   7
+  ]
+ },
+ {
+  "id": "m-div-7",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "27 ÷ 3 = ؟",
+  "answer": 9,
+  "options": [
+   9,
+   14,
+   4,
+   11
+  ]
+ },
+ {
+  "id": "m-div-8",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "81 ÷ 9 = ؟",
+  "answer": 9,
+  "options": [
+   10,
+   8,
+   14,
+   9
+  ]
+ },
+ {
+  "id": "m-div-9",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "24 ÷ 8 = ؟",
+  "answer": 3,
+  "options": [
+   5,
+   7,
+   6,
+   3
+  ]
+ },
+ {
+  "id": "m-div-10",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "24 ÷ 8 = ؟",
+  "answer": 3,
+  "options": [
+   0,
+   4,
+   3,
+   2
+  ]
+ },
+ {
+  "id": "m-div-11",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "24 ÷ 4 = ؟",
+  "answer": 6,
+  "options": [
+   6,
+   5,
+   4,
+   10
+  ]
+ },
+ {
+  "id": "m-div-12",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "20 ÷ 4 = ؟",
+  "answer": 5,
+  "options": [
+   8,
+   3,
+   10,
+   5
+  ]
+ },
+ {
+  "id": "m-div-13",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "35 ÷ 5 = ؟",
+  "answer": 7,
+  "options": [
+   9,
+   3,
+   7,
+   4
+  ]
+ },
+ {
+  "id": "m-div-14",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "18 ÷ 9 = ؟",
+  "answer": 2,
+  "options": [
+   4,
+   2,
+   7,
+   5
+  ]
+ },
+ {
+  "id": "m-div-15",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "15 ÷ 3 = ؟",
+  "answer": 5,
+  "options": [
+   5,
+   1,
+   6,
+   2
+  ]
+ },
+ {
+  "id": "m-div-16",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "48 ÷ 8 = ؟",
+  "answer": 6,
+  "options": [
+   9,
+   11,
+   4,
+   6
+  ]
+ },
+ {
+  "id": "m-div-17",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "18 ÷ 3 = ؟",
+  "answer": 6,
+  "options": [
+   4,
+   6,
+   2,
+   9
+  ]
+ },
+ {
+  "id": "m-div-18",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "18 ÷ 3 = ؟",
+  "answer": 6,
+  "options": [
+   5,
+   6,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "m-div-19",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "18 ÷ 9 = ؟",
+  "answer": 2,
+  "options": [
+   4,
+   2,
+   7,
+   5
+  ]
+ },
+ {
+  "id": "m-div-20",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "10 ÷ 2 = ؟",
+  "answer": 5,
+  "options": [
+   3,
+   5,
+   6,
+   2
+  ]
+ },
+ {
+  "id": "m-div-21",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "36 ÷ 6 = ؟",
+  "answer": 6,
+  "options": [
+   5,
+   11,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "m-div-22",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "42 ÷ 6 = ؟",
+  "answer": 7,
+  "options": [
+   8,
+   7,
+   12,
+   3
+  ]
+ },
+ {
+  "id": "m-div-23",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "45 ÷ 5 = ؟",
+  "answer": 9,
+  "options": [
+   9,
+   12,
+   13,
+   6
+  ]
+ },
+ {
+  "id": "m-div-24",
+  "skill": "division",
+  "type": "divide",
+  "prompt": "25 ÷ 5 = ؟",
+  "answer": 5,
+  "options": [
+   5,
+   3,
+   4,
+   7
+  ]
+ },
+ {
+  "id": "m-frac-0",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 8 = ؟",
+  "answer": 4,
+  "options": [
+   4,
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "m-frac-1",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 12 = ؟",
+  "answer": 6,
+  "options": [
+   2,
+   9,
+   6,
+   3
+  ]
+ },
+ {
+  "id": "m-frac-2",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 10 = ؟",
+  "answer": 5,
+  "options": [
+   6,
+   9,
+   1,
+   5
+  ]
+ },
+ {
+  "id": "m-frac-3",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 20 = ؟",
+  "answer": 10,
+  "options": [
+   10,
+   6,
+   11,
+   14
+  ]
+ },
+ {
+  "id": "m-frac-4",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ثلث 9 = ؟",
+  "answer": 3,
+  "options": [
+   4,
+   5,
+   2,
+   3
+  ]
+ },
+ {
+  "id": "m-frac-5",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ثلث 12 = ؟",
+  "answer": 4,
+  "options": [
+   1,
+   8,
+   7,
+   4
+  ]
+ },
+ {
+  "id": "m-frac-6",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ثلث 15 = ؟",
+  "answer": 5,
+  "options": [
+   4,
+   5,
+   10,
+   1
+  ]
+ },
+ {
+  "id": "m-frac-7",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ربع 16 = ؟",
+  "answer": 4,
+  "options": [
+   4,
+   2,
+   0,
+   7
+  ]
+ },
+ {
+  "id": "m-frac-8",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ربع 20 = ؟",
+  "answer": 5,
+  "options": [
+   2,
+   6,
+   5,
+   4
+  ]
+ },
+ {
+  "id": "m-frac-9",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ربع 24 = ؟",
+  "answer": 6,
+  "options": [
+   10,
+   8,
+   6,
+   4
+  ]
+ },
+ {
+  "id": "m-frac-10",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "خمس 25 = ؟",
+  "answer": 5,
+  "options": [
+   5,
+   8,
+   10,
+   1
+  ]
+ },
+ {
+  "id": "m-frac-11",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "خمس 30 = ؟",
+  "answer": 6,
+  "options": [
+   3,
+   5,
+   6,
+   1
+  ]
+ },
+ {
+  "id": "m-frac-12",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "ثلث 18 = ؟",
+  "answer": 6,
+  "options": [
+   9,
+   8,
+   3,
+   6
+  ]
+ },
+ {
+  "id": "m-frac-13",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 14 = ؟",
+  "answer": 7,
+  "options": [
+   6,
+   3,
+   12,
+   7
+  ]
+ },
+ {
+  "id": "m-frac-14",
+  "skill": "fractions",
+  "type": "fraction",
+  "prompt": "نصف 22 = ؟",
+  "answer": 11,
+  "options": [
+   16,
+   15,
+   11,
+   8
+  ]
+ },
+ {
+  "id": "m-place-0",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 774؟",
+  "answer": 7,
+  "options": [
+   11,
+   7,
+   8,
+   4
+  ]
+ },
+ {
+  "id": "m-place-1",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 247؟",
+  "answer": 4,
+  "options": [
+   8,
+   1,
+   4,
+   7
+  ]
+ },
+ {
+  "id": "m-place-2",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 796؟",
+  "answer": 9,
+  "options": [
+   9,
+   5,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "m-place-3",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 350؟",
+  "answer": 5,
+  "options": [
+   5,
+   6,
+   3,
+   0
+  ]
+ },
+ {
+  "id": "m-place-4",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 508؟",
+  "answer": 0,
+  "options": [
+   0,
+   5,
+   1,
+   4
+  ]
+ },
+ {
+  "id": "m-place-5",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 488؟",
+  "answer": 8,
+  "options": [
+   7,
+   13,
+   8,
+   5
+  ]
+ },
+ {
+  "id": "m-place-6",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 28؟",
+  "answer": 2,
+  "options": [
+   2,
+   6,
+   3,
+   7
+  ]
+ },
+ {
+  "id": "m-place-7",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 225؟",
+  "answer": 2,
+  "options": [
+   7,
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "m-place-8",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 628؟",
+  "answer": 2,
+  "options": [
+   2,
+   4,
+   7,
+   3
+  ]
+ },
+ {
+  "id": "m-place-9",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 414؟",
+  "answer": 1,
+  "options": [
+   1,
+   4,
+   5,
+   2
+  ]
+ },
+ {
+  "id": "m-place-10",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 396؟",
+  "answer": 9,
+  "options": [
+   9,
+   6,
+   11,
+   5
+  ]
+ },
+ {
+  "id": "m-place-11",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 133؟",
+  "answer": 3,
+  "options": [
+   5,
+   4,
+   3,
+   2
+  ]
+ },
+ {
+  "id": "m-place-12",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 901؟",
+  "answer": 0,
+  "options": [
+   2,
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "m-place-13",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 63؟",
+  "answer": 6,
+  "options": [
+   4,
+   7,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "m-place-14",
+  "skill": "place-value",
+  "type": "place",
+  "prompt": "كم عدد العشرات في 205؟",
+  "answer": 0,
+  "options": [
+   5,
+   0,
+   3,
+   2
+  ]
+ },
+ {
+  "id": "m-cmp-0",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 7 أم 94؟",
+  "answer": 94,
+  "options": [
+   89,
+   94,
+   98,
+   97
+  ]
+ },
+ {
+  "id": "m-cmp-1",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 63 أم 7؟",
+  "answer": 63,
+  "options": [
+   67,
+   61,
+   68,
+   63
+  ]
+ },
+ {
+  "id": "m-cmp-2",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 39 أم 33؟",
+  "answer": 39,
+  "options": [
+   40,
+   39,
+   42,
+   38
+  ]
+ },
+ {
+  "id": "m-cmp-3",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 16 أم 22؟",
+  "answer": 22,
+  "options": [
+   20,
+   19,
+   21,
+   22
+  ]
+ },
+ {
+  "id": "m-cmp-4",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 58 أم 43؟",
+  "answer": 58,
+  "options": [
+   62,
+   61,
+   56,
+   58
+  ]
+ },
+ {
+  "id": "m-cmp-5",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 23 أم 44؟",
+  "answer": 44,
+  "options": [
+   49,
+   46,
+   41,
+   44
+  ]
+ },
+ {
+  "id": "m-cmp-6",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 73 أم 26؟",
+  "answer": 73,
+  "options": [
+   73,
+   69,
+   78,
+   76
+  ]
+ },
+ {
+  "id": "m-cmp-7",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 44 أم 97؟",
+  "answer": 97,
+  "options": [
+   101,
+   98,
+   97,
+   93
+  ]
+ },
+ {
+  "id": "m-cmp-8",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 12 أم 35؟",
+  "answer": 35,
+  "options": [
+   38,
+   34,
+   35,
+   39
+  ]
+ },
+ {
+  "id": "m-cmp-9",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 17 أم 5؟",
+  "answer": 17,
+  "options": [
+   12,
+   20,
+   17,
+   21
+  ]
+ },
+ {
+  "id": "m-cmp-10",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 51 أم 68؟",
+  "answer": 68,
+  "options": [
+   68,
+   67,
+   72,
+   65
+  ]
+ },
+ {
+  "id": "m-cmp-11",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 67 أم 88؟",
+  "answer": 88,
+  "options": [
+   93,
+   92,
+   85,
+   88
+  ]
+ },
+ {
+  "id": "m-cmp-12",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 30 أم 73؟",
+  "answer": 73,
+  "options": [
+   73,
+   74,
+   71,
+   69
+  ]
+ },
+ {
+  "id": "m-cmp-13",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 90 أم 98؟",
+  "answer": 98,
+  "options": [
+   98,
+   103,
+   95,
+   99
+  ]
+ },
+ {
+  "id": "m-cmp-14",
+  "skill": "compare",
+  "type": "compare",
+  "prompt": "ما العدد الأكبر: 29 أم 77؟",
+  "answer": 77,
+  "options": [
+   73,
+   77,
+   82,
+   78
+  ]
+ },
+ {
+  "id": "m-life-0",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم ضلعًا للمثلث؟",
+  "answer": 3,
+  "options": [
+   7,
+   8,
+   3,
+   2
+  ]
+ },
+ {
+  "id": "m-life-1",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم ضلعًا للمربع؟",
+  "answer": 4,
+  "options": [
+   4,
+   5,
+   7,
+   0
+  ]
+ },
+ {
+  "id": "m-life-2",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم دقيقة في الساعة؟",
+  "answer": 60,
+  "options": [
+   63,
+   57,
+   64,
+   60
+  ]
+ },
+ {
+  "id": "m-life-3",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم يومًا في الأسبوع؟",
+  "answer": 7,
+  "options": [
+   7,
+   11,
+   6,
+   9
+  ]
+ },
+ {
+  "id": "m-life-4",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم شهرًا في السنة؟",
+  "answer": 12,
+  "options": [
+   14,
+   15,
+   12,
+   11
+  ]
+ },
+ {
+  "id": "m-life-5",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "معك 10 جنيهات واشتريت بـ4، كم بقي؟",
+  "answer": 6,
+  "options": [
+   6,
+   7,
+   10,
+   5
+  ]
+ },
+ {
+  "id": "m-life-6",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم سنتيمترًا في المتر؟",
+  "answer": 100,
+  "options": [
+   99,
+   97,
+   100,
+   101
+  ]
+ },
+ {
+  "id": "m-life-7",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم ضلعًا للخماسي؟",
+  "answer": 5,
+  "options": [
+   9,
+   5,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "m-life-8",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "كم ساعة في اليوم؟",
+  "answer": 24,
+  "options": [
+   27,
+   23,
+   20,
+   24
+  ]
+ },
+ {
+  "id": "m-life-9",
+  "skill": "life-math",
+  "type": "word",
+  "prompt": "اشتريت 3 أقلام بـ2 جنيه لكل قلم، كم دفعت؟",
+  "answer": 6,
+  "options": [
+   9,
+   4,
+   2,
+   6
+  ]
+ }
+]

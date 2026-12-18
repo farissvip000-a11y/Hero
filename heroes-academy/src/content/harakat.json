@@ -1,0 +1,326 @@
+[
+ {
+  "id": "haraka-1",
+  "title": "الفتحة",
+  "symbol": "َ",
+  "explanation": "صوت قصير مفتوح فوق الحرف",
+  "examples": [
+   "بَ",
+   "مَ",
+   "تَ",
+   "كَ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بَ",
+    "options": [
+     "بَ",
+     "مَ",
+     "تَ",
+     "كَ"
+    ],
+    "answer": "بَ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بَ",
+     "مَ",
+     "تَ",
+     "كَ"
+    ],
+    "answer": "بَ"
+   }
+  ]
+ },
+ {
+  "id": "haraka-2",
+  "title": "الضمة",
+  "symbol": "ُ",
+  "explanation": "صوت قصير مضموم فوق الحرف",
+  "examples": [
+   "بُ",
+   "مُ",
+   "تُ",
+   "كُ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بُ",
+    "options": [
+     "بُ",
+     "مُ",
+     "تُ",
+     "كُ"
+    ],
+    "answer": "بُ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بُ",
+     "مُ",
+     "تُ",
+     "كُ"
+    ],
+    "answer": "بُ"
+   }
+  ]
+ },
+ {
+  "id": "haraka-3",
+  "title": "الكسرة",
+  "symbol": "ِ",
+  "explanation": "صوت قصير تحت الحرف",
+  "examples": [
+   "بِ",
+   "مِ",
+   "تِ",
+   "كِ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بِ",
+    "options": [
+     "بِ",
+     "مِ",
+     "تِ",
+     "كِ"
+    ],
+    "answer": "بِ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بِ",
+     "مِ",
+     "تِ",
+     "كِ"
+    ],
+    "answer": "بِ"
+   }
+  ]
+ },
+ {
+  "id": "haraka-4",
+  "title": "السكون",
+  "symbol": "ْ",
+  "explanation": "الحرف ساكن بلا صوت قصير",
+  "examples": [
+   "بْ",
+   "مْ",
+   "أَبْ",
+   "أَمْ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بْ",
+    "options": [
+     "بْ",
+     "مْ",
+     "أَبْ",
+     "أَمْ"
+    ],
+    "answer": "بْ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بْ",
+     "مْ",
+     "أَبْ",
+     "أَمْ"
+    ],
+    "answer": "بْ"
+   }
+  ]
+ },
+ {
+  "id": "haraka-5",
+  "title": "الشدة",
+  "symbol": "ّ",
+  "explanation": "الحرف يُنطق مرتين",
+  "examples": [
+   "بَّ",
+   "مَّ",
+   "حَبَّ",
+   "أُمّ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بَّ",
+    "options": [
+     "بَّ",
+     "مَّ",
+     "حَبَّ",
+     "أُمّ"
+    ],
+    "answer": "بَّ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بَّ",
+     "مَّ",
+     "حَبَّ",
+     "أُمّ"
+    ],
+    "answer": "بَّ"
+   }
+  ]
+ },
+ {
+  "id": "haraka-6",
+  "title": "المد بالألف",
+  "symbol": "ا",
+  "explanation": "صوت طويل بعد الفتحة",
+  "examples": [
+   "با",
+   "ما",
+   "تا",
+   "باب"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: با",
+    "options": [
+     "با",
+     "ما",
+     "تا",
+     "باب"
+    ],
+    "answer": "با"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "با",
+     "ما",
+     "تا",
+     "باب"
+    ],
+    "answer": "با"
+   }
+  ]
+ },
+ {
+  "id": "haraka-7",
+  "title": "المد بالواو",
+  "symbol": "و",
+  "explanation": "صوت طويل بعد الضمة",
+  "examples": [
+   "بو",
+   "مو",
+   "نور",
+   "سور"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بو",
+    "options": [
+     "بو",
+     "مو",
+     "نور",
+     "سور"
+    ],
+    "answer": "بو"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بو",
+     "مو",
+     "نور",
+     "سور"
+    ],
+    "answer": "بو"
+   }
+  ]
+ },
+ {
+  "id": "haraka-8",
+  "title": "المد بالياء",
+  "symbol": "ي",
+  "explanation": "صوت طويل بعد الكسرة",
+  "examples": [
+   "بي",
+   "مي",
+   "نيل",
+   "قميص"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: بي",
+    "options": [
+     "بي",
+     "مي",
+     "نيل",
+     "قميص"
+    ],
+    "answer": "بي"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "بي",
+     "مي",
+     "نيل",
+     "قميص"
+    ],
+    "answer": "بي"
+   }
+  ]
+ },
+ {
+  "id": "haraka-9",
+  "title": "التنوين",
+  "symbol": "ً ٌ ٍ",
+  "explanation": "نطق نون في آخر الكلمة",
+  "examples": [
+   "كتابٌ",
+   "قلمًا",
+   "بابٍ",
+   "ولدٌ"
+  ],
+  "exercises": [
+   {
+    "type": "choose-reading",
+    "prompt": "اقرأ: كتابٌ",
+    "options": [
+     "كتابٌ",
+     "قلمًا",
+     "بابٍ",
+     "ولدٌ"
+    ],
+    "answer": "كتابٌ"
+   },
+   {
+    "type": "listen-choose",
+    "prompt": "اسمع واختر الصوت الصحيح",
+    "options": [
+     "كتابٌ",
+     "قلمًا",
+     "بابٍ",
+     "ولدٌ"
+    ],
+    "answer": "كتابٌ"
+   }
+  ]
+ }
+]

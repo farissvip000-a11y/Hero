@@ -1,0 +1,626 @@
+[
+ {
+  "id": "en-A",
+  "upper": "A",
+  "lower": "a",
+  "word": "Apple",
+  "emoji": "🍎",
+  "sound": "a",
+  "audioKey": "en_letter_a",
+  "phonics": "a",
+  "sentence": "A is for Apple.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "A",
+    "audioKey": "en_letter_a"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with A?",
+    "answer": "Apple"
+   }
+  ]
+ },
+ {
+  "id": "en-B",
+  "upper": "B",
+  "lower": "b",
+  "word": "Ball",
+  "emoji": "⚽",
+  "sound": "b",
+  "audioKey": "en_letter_b",
+  "phonics": "b",
+  "sentence": "B is for Ball.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "B",
+    "audioKey": "en_letter_b"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with B?",
+    "answer": "Ball"
+   }
+  ]
+ },
+ {
+  "id": "en-C",
+  "upper": "C",
+  "lower": "c",
+  "word": "Cat",
+  "emoji": "🐱",
+  "sound": "c",
+  "audioKey": "en_letter_c",
+  "phonics": "k",
+  "sentence": "C is for Cat.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "C",
+    "audioKey": "en_letter_c"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with C?",
+    "answer": "Cat"
+   }
+  ]
+ },
+ {
+  "id": "en-D",
+  "upper": "D",
+  "lower": "d",
+  "word": "Dog",
+  "emoji": "🐶",
+  "sound": "d",
+  "audioKey": "en_letter_d",
+  "phonics": "d",
+  "sentence": "D is for Dog.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "D",
+    "audioKey": "en_letter_d"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with D?",
+    "answer": "Dog"
+   }
+  ]
+ },
+ {
+  "id": "en-E",
+  "upper": "E",
+  "lower": "e",
+  "word": "Egg",
+  "emoji": "🥚",
+  "sound": "e",
+  "audioKey": "en_letter_e",
+  "phonics": "e",
+  "sentence": "E is for Egg.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "E",
+    "audioKey": "en_letter_e"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with E?",
+    "answer": "Egg"
+   }
+  ]
+ },
+ {
+  "id": "en-F",
+  "upper": "F",
+  "lower": "f",
+  "word": "Fish",
+  "emoji": "🐟",
+  "sound": "f",
+  "audioKey": "en_letter_f",
+  "phonics": "f",
+  "sentence": "F is for Fish.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "F",
+    "audioKey": "en_letter_f"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with F?",
+    "answer": "Fish"
+   }
+  ]
+ },
+ {
+  "id": "en-G",
+  "upper": "G",
+  "lower": "g",
+  "word": "Goat",
+  "emoji": "🐐",
+  "sound": "g",
+  "audioKey": "en_letter_g",
+  "phonics": "g",
+  "sentence": "G is for Goat.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "G",
+    "audioKey": "en_letter_g"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with G?",
+    "answer": "Goat"
+   }
+  ]
+ },
+ {
+  "id": "en-H",
+  "upper": "H",
+  "lower": "h",
+  "word": "Hat",
+  "emoji": "🎩",
+  "sound": "h",
+  "audioKey": "en_letter_h",
+  "phonics": "h",
+  "sentence": "H is for Hat.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "H",
+    "audioKey": "en_letter_h"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with H?",
+    "answer": "Hat"
+   }
+  ]
+ },
+ {
+  "id": "en-I",
+  "upper": "I",
+  "lower": "i",
+  "word": "Ice",
+  "emoji": "🧊",
+  "sound": "i",
+  "audioKey": "en_letter_i",
+  "phonics": "i",
+  "sentence": "I is for Ice.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "I",
+    "audioKey": "en_letter_i"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with I?",
+    "answer": "Ice"
+   }
+  ]
+ },
+ {
+  "id": "en-J",
+  "upper": "J",
+  "lower": "j",
+  "word": "Juice",
+  "emoji": "🧃",
+  "sound": "j",
+  "audioKey": "en_letter_j",
+  "phonics": "j",
+  "sentence": "J is for Juice.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "J",
+    "audioKey": "en_letter_j"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with J?",
+    "answer": "Juice"
+   }
+  ]
+ },
+ {
+  "id": "en-K",
+  "upper": "K",
+  "lower": "k",
+  "word": "Kite",
+  "emoji": "🪁",
+  "sound": "k",
+  "audioKey": "en_letter_k",
+  "phonics": "k",
+  "sentence": "K is for Kite.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "K",
+    "audioKey": "en_letter_k"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with K?",
+    "answer": "Kite"
+   }
+  ]
+ },
+ {
+  "id": "en-L",
+  "upper": "L",
+  "lower": "l",
+  "word": "Lion",
+  "emoji": "🦁",
+  "sound": "l",
+  "audioKey": "en_letter_l",
+  "phonics": "l",
+  "sentence": "L is for Lion.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "L",
+    "audioKey": "en_letter_l"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with L?",
+    "answer": "Lion"
+   }
+  ]
+ },
+ {
+  "id": "en-M",
+  "upper": "M",
+  "lower": "m",
+  "word": "Moon",
+  "emoji": "🌙",
+  "sound": "m",
+  "audioKey": "en_letter_m",
+  "phonics": "m",
+  "sentence": "M is for Moon.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "M",
+    "audioKey": "en_letter_m"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with M?",
+    "answer": "Moon"
+   }
+  ]
+ },
+ {
+  "id": "en-N",
+  "upper": "N",
+  "lower": "n",
+  "word": "Nose",
+  "emoji": "👃",
+  "sound": "n",
+  "audioKey": "en_letter_n",
+  "phonics": "n",
+  "sentence": "N is for Nose.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "N",
+    "audioKey": "en_letter_n"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with N?",
+    "answer": "Nose"
+   }
+  ]
+ },
+ {
+  "id": "en-O",
+  "upper": "O",
+  "lower": "o",
+  "word": "Orange",
+  "emoji": "🍊",
+  "sound": "o",
+  "audioKey": "en_letter_o",
+  "phonics": "o",
+  "sentence": "O is for Orange.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "O",
+    "audioKey": "en_letter_o"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with O?",
+    "answer": "Orange"
+   }
+  ]
+ },
+ {
+  "id": "en-P",
+  "upper": "P",
+  "lower": "p",
+  "word": "Pen",
+  "emoji": "🖊️",
+  "sound": "p",
+  "audioKey": "en_letter_p",
+  "phonics": "p",
+  "sentence": "P is for Pen.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "P",
+    "audioKey": "en_letter_p"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with P?",
+    "answer": "Pen"
+   }
+  ]
+ },
+ {
+  "id": "en-Q",
+  "upper": "Q",
+  "lower": "q",
+  "word": "Queen",
+  "emoji": "👑",
+  "sound": "q",
+  "audioKey": "en_letter_q",
+  "phonics": "kw",
+  "sentence": "Q is for Queen.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "Q",
+    "audioKey": "en_letter_q"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with Q?",
+    "answer": "Queen"
+   }
+  ]
+ },
+ {
+  "id": "en-R",
+  "upper": "R",
+  "lower": "r",
+  "word": "Rain",
+  "emoji": "🌧️",
+  "sound": "r",
+  "audioKey": "en_letter_r",
+  "phonics": "r",
+  "sentence": "R is for Rain.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "R",
+    "audioKey": "en_letter_r"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with R?",
+    "answer": "Rain"
+   }
+  ]
+ },
+ {
+  "id": "en-S",
+  "upper": "S",
+  "lower": "s",
+  "word": "Sun",
+  "emoji": "☀️",
+  "sound": "s",
+  "audioKey": "en_letter_s",
+  "phonics": "s",
+  "sentence": "S is for Sun.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "S",
+    "audioKey": "en_letter_s"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with S?",
+    "answer": "Sun"
+   }
+  ]
+ },
+ {
+  "id": "en-T",
+  "upper": "T",
+  "lower": "t",
+  "word": "Tree",
+  "emoji": "🌳",
+  "sound": "t",
+  "audioKey": "en_letter_t",
+  "phonics": "t",
+  "sentence": "T is for Tree.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "T",
+    "audioKey": "en_letter_t"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with T?",
+    "answer": "Tree"
+   }
+  ]
+ },
+ {
+  "id": "en-U",
+  "upper": "U",
+  "lower": "u",
+  "word": "Umbrella",
+  "emoji": "☂️",
+  "sound": "u",
+  "audioKey": "en_letter_u",
+  "phonics": "u",
+  "sentence": "U is for Umbrella.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "U",
+    "audioKey": "en_letter_u"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with U?",
+    "answer": "Umbrella"
+   }
+  ]
+ },
+ {
+  "id": "en-V",
+  "upper": "V",
+  "lower": "v",
+  "word": "Van",
+  "emoji": "🚐",
+  "sound": "v",
+  "audioKey": "en_letter_v",
+  "phonics": "v",
+  "sentence": "V is for Van.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "V",
+    "audioKey": "en_letter_v"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with V?",
+    "answer": "Van"
+   }
+  ]
+ },
+ {
+  "id": "en-W",
+  "upper": "W",
+  "lower": "w",
+  "word": "Water",
+  "emoji": "💧",
+  "sound": "w",
+  "audioKey": "en_letter_w",
+  "phonics": "w",
+  "sentence": "W is for Water.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "W",
+    "audioKey": "en_letter_w"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with W?",
+    "answer": "Water"
+   }
+  ]
+ },
+ {
+  "id": "en-X",
+  "upper": "X",
+  "lower": "x",
+  "word": "Box",
+  "emoji": "📦",
+  "sound": "x",
+  "audioKey": "en_letter_x",
+  "phonics": "ks",
+  "sentence": "X is for Box.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "X",
+    "audioKey": "en_letter_x"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with X?",
+    "answer": "Box"
+   }
+  ]
+ },
+ {
+  "id": "en-Y",
+  "upper": "Y",
+  "lower": "y",
+  "word": "Yo-yo",
+  "emoji": "🪀",
+  "sound": "y",
+  "audioKey": "en_letter_y",
+  "phonics": "y",
+  "sentence": "Y is for Yo-yo.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "Y",
+    "audioKey": "en_letter_y"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with Y?",
+    "answer": "Yo-yo"
+   }
+  ]
+ },
+ {
+  "id": "en-Z",
+  "upper": "Z",
+  "lower": "z",
+  "word": "Zebra",
+  "emoji": "🦓",
+  "sound": "z",
+  "audioKey": "en_letter_z",
+  "phonics": "z",
+  "sentence": "Z is for Zebra.",
+  "exercises": [
+   {
+    "type": "listen-choose",
+    "prompt": "Listen and choose the letter",
+    "answer": "Z",
+    "audioKey": "en_letter_z"
+   },
+   {
+    "type": "word-match",
+    "prompt": "Which word starts with Z?",
+    "answer": "Zebra"
+   }
+  ]
+ }
+]
