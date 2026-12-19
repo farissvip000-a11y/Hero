@@ -1,15 +1,70 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+// Local-only storage v2. All child data stays on the device (AsyncStorage);
+// nothing is sent anywhere. V1 records migrate lazily on first read and via
+// migrateStorage(), without data loss. Legacy exported APIs keep working
+// with their original signatures (SkillProgress is now an alias of the v2
+// SkillEvidence, so existing screens type-check unchanged).
 
-export interface SkillProgress { attempts: number; correct: number; streak: number; lastDay: string; sessions: number; nextReview: string; }
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  applyAttempt,
+  applyIndependentTest,
+  emptyEvidence,
+  getMasteryState,
+  isDueForRetention,
+  overallAccuracy,
+  type SkillEvidence,
+} from '../engine/mastery';
+import { isLegacyRecord, migrateMasteryRecord } from '../engine/migrate';
+import { parseBackup, restoreBackupData, serializeBackup, type BackupData } from '../engine/backup';
+import type { PlacementResult } from '../engine/placement';
+import { normalizeSessionSettings, type SessionSettings } from '../engine/sessionPacing';
+import {
+  makePinRecord,
+  nextPinGuardState,
+  verifyPinRecord,
+  type AttemptLogEntry,
+  type PinGuardState,
+} from '../engine/parentAudit';
+
+export type { SessionSettings, AttemptLogEntry };
+
+export type { SkillEvidence };
+/** Backward-compatible alias: screens written against v1 keep compiling. */
+export type SkillProgress = SkillEvidence;
+
 export interface Profile { name: string; age: string; grade: string; avatar: string; }
 export interface RewardsState { xp: number; coins: number; stars: number; }
+export interface AppSettings { textScale: number; reduceMotion: boolean; soundOn: boolean; }
+
+export const STORAGE_VERSION = 2;
+export const DEFAULT_SETTINGS: AppSettings = { textScale: 1, reduceMotion: false, soundOn: true };
 
 const today = () => new Date().toISOString().slice(0, 10);
-function addDays(days: number): string { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
 async function readJson<T>(key: string, fallback: T): Promise<T> {
   try { const raw = await AsyncStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; }
 }
 async function writeJson(key: string, value: unknown): Promise<void> { await AsyncStorage.setItem(key, JSON.stringify(value)); }
+
+// ---------------------------------------------------------------------------
+// Migration
+// ---------------------------------------------------------------------------
+
+/** Upgrades stored v1 mastery records to v2 evidence and stamps the version. Idempotent. */
+export async function migrateStorage(): Promise<void> {
+  const version = Number((await AsyncStorage.getItem('storageVersion')) ?? 1);
+  const raw = await readJson<Record<string, unknown>>('mastery', {});
+  const needsMigration = version < STORAGE_VERSION || Object.values(raw).some((r) => isLegacyRecord(r));
+  if (needsMigration) {
+    const migrated: Record<string, SkillEvidence> = {};
+    for (const [id, rec] of Object.entries(raw)) migrated[id] = migrateMasteryRecord(rec);
+    await writeJson('mastery', migrated);
+  }
+  if (version < STORAGE_VERSION) await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
+}
+
+// ---------------------------------------------------------------------------
+// Profile & rewards
+// ---------------------------------------------------------------------------
 
 export async function getProfile(): Promise<Profile | null> { return readJson<Profile | null>('profile', null); }
 export async function saveProfile(p: Profile): Promise<void> { await writeJson('profile', p); }
@@ -20,46 +75,283 @@ export async function addXp(amount: number): Promise<RewardsState> {
   r.xp += amount; r.coins += Math.floor(amount / 10); if (amount >= 20) r.stars += 1;
   await writeJson('rewards', r); return r;
 }
+/** Adds an exact reward computed by engine computeReward (no re-derivation). */
+export async function applyReward(reward: { xp: number; coins: number; stars: number }): Promise<RewardsState> {
+  const r = await getRewards();
+  r.xp += reward.xp; r.coins += reward.coins; r.stars += reward.stars;
+  await writeJson('rewards', r); return r;
+}
 export async function spendCoins(amount: number): Promise<boolean> {
   const r = await getRewards(); if (r.coins < amount) return false;
   r.coins -= amount; await writeJson('rewards', r); return true;
 }
 
-export async function getAllMastery(): Promise<Record<string, SkillProgress>> { return readJson('mastery', {}); }
-export async function recordAttempt(skillId: string, correct: boolean): Promise<SkillProgress> {
-  const all = await getAllMastery();
-  const prev: SkillProgress = all[skillId] ?? { attempts: 0, correct: 0, streak: 0, lastDay: '', sessions: 0, nextReview: today() };
-  const isNewDay = prev.lastDay !== today();
-  const next: SkillProgress = {
-    attempts: prev.attempts + 1,
-    correct: prev.correct + (correct ? 1 : 0),
-    streak: correct ? prev.streak + 1 : 0,
-    lastDay: today(),
-    sessions: prev.sessions + (isNewDay ? 1 : 0),
-    nextReview: addDays(!correct ? 1 : prev.streak >= 3 ? 7 : prev.streak >= 2 ? 3 : 1),
-  };
-  all[skillId] = next; await writeJson('mastery', all); return next;
+// ---------------------------------------------------------------------------
+// Mastery evidence
+// ---------------------------------------------------------------------------
+
+export async function getAllMastery(): Promise<Record<string, SkillEvidence>> {
+  const raw = await readJson<Record<string, unknown>>('mastery', {});
+  const entries = Object.entries(raw);
+  if (entries.some(([, r]) => isLegacyRecord(r))) {
+    const migrated: Record<string, SkillEvidence> = {};
+    for (const [id, rec] of entries) migrated[id] = migrateMasteryRecord(rec);
+    await writeJson('mastery', migrated);
+    await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
+    return migrated;
+  }
+  const out: Record<string, SkillEvidence> = {};
+  for (const [id, rec] of entries) out[id] = migrateMasteryRecord(rec);
+  return out;
 }
-export function masteryScore(p: SkillProgress): number { return p.attempts ? p.correct / p.attempts : 0; }
-export function isMastered(p: SkillProgress): boolean { return p.attempts >= 8 && p.sessions >= 2 && masteryScore(p) >= 0.8; }
-export async function getDueReviews(): Promise<string[]> {
-  const all = await getAllMastery();
-  return Object.entries(all).filter(([, p]) => p.nextReview <= today() && !isMastered(p)).map(([id]) => id);
+
+export interface RecordAttemptOptions {
+  independent?: boolean;
+  hintLevel?: number;
+  errorType?: string;
+  now?: Date;
 }
+
+/** Records one attempt and saves immediately. Two-argument legacy calls keep working. */
+export async function recordAttempt(skillId: string, correct: boolean, opts?: RecordAttemptOptions): Promise<SkillEvidence> {
+  const all = await getAllMastery();
+  const now = opts?.now ?? new Date();
+  const hintLevel = Math.max(0, Math.floor(opts?.hintLevel ?? 0));
+  const next = applyAttempt(all[skillId] ?? emptyEvidence(), {
+    correct,
+    independent: opts?.independent,
+    hintLevel: opts?.hintLevel,
+    errorType: opts?.errorType,
+    now,
+  });
+  all[skillId] = next;
+  await writeJson('mastery', all);
+  // Round 2: also append to the capped attempt log (date-bucketed parent trend).
+  await recordAttemptLog({
+    at: now.toISOString(),
+    skillId,
+    correct,
+    independent: (opts?.independent ?? true) && hintLevel === 0,
+    hintLevel,
+    errorType: opts?.errorType,
+  });
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Attempt log (round 2): capped at 500 entries, newest last
+// ---------------------------------------------------------------------------
+
+export const ATTEMPT_LOG_CAP = 500;
+
+export async function getAttemptLog(): Promise<AttemptLogEntry[]> {
+  const log = await readJson<AttemptLogEntry[]>('attemptLog', []);
+  return Array.isArray(log) ? log : [];
+}
+
+/** Appends one attempt-log entry, dropping the oldest beyond the cap. */
+export async function recordAttemptLog(entry: AttemptLogEntry): Promise<AttemptLogEntry[]> {
+  const log = await getAttemptLog();
+  log.push(entry);
+  const capped = log.slice(-ATTEMPT_LOG_CAP);
+  await writeJson('attemptLog', capped);
+  return capped;
+}
+
+/** Records a whole independent test result (score out of total) for a skill. */
+export async function recordIndependentTest(skillId: string, score: number, total: number, now?: Date): Promise<SkillEvidence> {
+  const all = await getAllMastery();
+  const next = applyIndependentTest(all[skillId] ?? emptyEvidence(), score, total, now ?? new Date());
+  all[skillId] = next;
+  await writeJson('mastery', all);
+  return next;
+}
+
+export function masteryScore(p: SkillEvidence): number { return overallAccuracy(p); }
+export function isMastered(p: SkillEvidence): boolean {
+  const state = getMasteryState(p);
+  return state === 'temp-mastered' || state === 'stable-mastered';
+}
+export function isStableMastered(p: SkillEvidence): boolean { return getMasteryState(p) === 'stable-mastered'; }
+
+/**
+ * Skills due for review: overdue retention checks first (oldest first),
+ * then skills whose short-review date has passed (stable-mastered excluded).
+ */
+export async function getDueReviews(now: Date = new Date()): Promise<string[]> {
+  const all = await getAllMastery();
+  const retentionDue: { id: string; due: string }[] = [];
+  const shortDue: { id: string; due: string }[] = [];
+  for (const [id, ev] of Object.entries(all)) {
+    if (ev.attempts === 0) continue;
+    if (isDueForRetention(ev, now)) {
+      retentionDue.push({ id, due: ev.retention.nextDueAt ?? '' });
+    } else if (ev.nextReview && ev.nextReview <= today() && getMasteryState(ev, now) !== 'stable-mastered') {
+      shortDue.push({ id, due: ev.nextReview });
+    }
+  }
+  retentionDue.sort((x, y) => x.due.localeCompare(y.due));
+  shortDue.sort((x, y) => x.due.localeCompare(y.due));
+  return [...retentionDue.map((x) => x.id), ...shortDue.map((x) => x.id)];
+}
+
 export async function getWeakSkills(limit = 8): Promise<string[]> {
   const all = await getAllMastery();
-  return Object.entries(all).filter(([, p]) => p.attempts >= 2 && masteryScore(p) < 0.7)
-    .sort((a, b) => masteryScore(a[1]) - masteryScore(b[1])).slice(0, limit).map(([id]) => id);
+  return Object.entries(all)
+    .filter(([, p]) => (p.attempts >= 2 && masteryScore(p) < 0.7) || getMasteryState(p) === 'needs-review')
+    .sort((a, b) => masteryScore(a[1]) - masteryScore(b[1]))
+    .slice(0, limit)
+    .map(([id]) => id);
 }
+
 export async function getMasteredSkills(): Promise<string[]> {
   const all = await getAllMastery();
   return Object.entries(all).filter(([, p]) => isMastered(p)).map(([id]) => id);
 }
 
-function hashPin(pin: string): string { let h = 0; for (let i = 0; i < pin.length; i++) h = (h * 31 + pin.charCodeAt(i)) >>> 0; return String(h); }
+export async function getStableMasteredSkills(): Promise<string[]> {
+  const all = await getAllMastery();
+  return Object.entries(all).filter(([, p]) => isStableMastered(p)).map(([id]) => id);
+}
+
+// ---------------------------------------------------------------------------
+// Settings (accessibility)
+// ---------------------------------------------------------------------------
+
+export async function getSettings(): Promise<AppSettings> {
+  const stored = await readJson<Partial<AppSettings>>('settings', {});
+  return { ...DEFAULT_SETTINGS, ...stored };
+}
+export async function saveSettings(patch: Partial<AppSettings>): Promise<AppSettings> {
+  const next = { ...(await getSettings()), ...patch };
+  await writeJson('settings', next);
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Session pacing settings (round 2) + granted achievements (anti-farm)
+// ---------------------------------------------------------------------------
+
+export async function getSessionSettings(): Promise<SessionSettings> {
+  return normalizeSessionSettings(await readJson<Partial<SessionSettings>>('sessionSettings', {}));
+}
+
+export async function saveSessionSettings(patch: Partial<SessionSettings>): Promise<SessionSettings> {
+  const next = normalizeSessionSettings({ ...(await getSessionSettings()), ...patch });
+  await writeJson('sessionSettings', next);
+  return next;
+}
+
+export async function getGrantedAchievements(): Promise<string[]> {
+  const granted = await readJson<string[]>('grantedAchievements', []);
+  return Array.isArray(granted) ? [...new Set(granted.filter((x) => typeof x === 'string'))] : [];
+}
+
+export interface GrantAchievementResult {
+  granted: boolean;
+  alreadyGranted: boolean;
+  grantedAchievements: string[];
+}
+
+/** Idempotent: granting the same achievement twice grants it once (no farm on reload/reset of UI state). */
+export async function grantAchievement(id: string): Promise<GrantAchievementResult> {
+  const granted = await getGrantedAchievements();
+  if (granted.includes(id)) return { granted: false, alreadyGranted: true, grantedAchievements: granted };
+  const next = [...granted, id];
+  await writeJson('grantedAchievements', next);
+  return { granted: true, alreadyGranted: false, grantedAchievements: next };
+}
+
+export async function hasAchievement(id: string): Promise<boolean> {
+  return (await getGrantedAchievements()).includes(id);
+}
+
+// ---------------------------------------------------------------------------
+// Parent PIN (salted, iterated SHA-256; legacy hashes migrate on success)
+// ---------------------------------------------------------------------------
+
+function makeSalt(): string {
+  let s = '';
+  for (let i = 0; i < 16; i++) s += Math.floor(Math.random() * 16).toString(16);
+  return s + Date.now().toString(16);
+}
+
 export async function hasParentPin(): Promise<boolean> { return (await AsyncStorage.getItem('parentPin')) !== null; }
-export async function setParentPin(pin: string): Promise<void> { await AsyncStorage.setItem('parentPin', hashPin(pin)); }
-export async function checkParentPin(pin: string): Promise<boolean> { return (await AsyncStorage.getItem('parentPin')) === hashPin(pin); }
+
+export async function setParentPin(pin: string): Promise<void> {
+  await AsyncStorage.setItem('parentPin', makePinRecord(pin, makeSalt()));
+  await writeJson('pinGuard', { failures: 0, lockedUntil: 0 });
+}
+
+export async function checkParentPin(pin: string): Promise<boolean> {
+  const stored = await AsyncStorage.getItem('parentPin');
+  const { ok, needsUpgrade } = verifyPinRecord(stored, pin);
+  // Legacy v1 hash: transparently upgrade storage to v2 on success.
+  if (ok && needsUpgrade) await setParentPin(pin);
+  return ok;
+}
+
+export interface PinGuardResult { ok: boolean; locked: boolean; retryAfterSec: number; }
+
+/** PIN check with brute-force protection: 5 failures lock entry for 5 minutes (pure logic in parentAudit). */
+export async function checkParentPinGuarded(pin: string): Promise<PinGuardResult> {
+  const guard = await readJson<PinGuardState>('pinGuard', { failures: 0, lockedUntil: 0 });
+  const now = Date.now();
+  if (guard.lockedUntil > now) {
+    const locked = nextPinGuardState(guard, false, now);
+    return { ok: false, locked: true, retryAfterSec: locked.retryAfterSec };
+  }
+  const outcome = nextPinGuardState(guard, await checkParentPin(pin), now);
+  await writeJson('pinGuard', outcome.state);
+  return { ok: outcome.ok, locked: outcome.locked, retryAfterSec: outcome.retryAfterSec };
+}
+
+// ---------------------------------------------------------------------------
+// Backup export / import (local file content; checksum-verified)
+// ---------------------------------------------------------------------------
+
+const PLACEMENT_DOMAINS = ['arabic', 'math', 'english'] as const;
+
+export async function exportBackup(): Promise<string> {
+  const placements: Record<string, string | null> = {};
+  for (const d of PLACEMENT_DOMAINS) placements[d] = await getPlacement(d);
+  const data: BackupData = {
+    profile: await getProfile(),
+    rewards: await getRewards(),
+    mastery: await getAllMastery(),
+    settings: await getSettings(),
+    placements,
+    attemptLog: await getAttemptLog(),
+    grantedAchievements: await getGrantedAchievements(),
+    sessionSettings: await getSessionSettings(),
+  };
+  return serializeBackup(data);
+}
+
+/** Validates app/version/checksum first; corrupt backups change nothing. */
+export async function importBackup(json: string): Promise<{ ok: boolean; error?: string }> {
+  const parsed = parseBackup(json);
+  if (parsed.ok === false) return { ok: false, error: parsed.error };
+  const restored = restoreBackupData(parsed.data);
+  if (restored.profile) await writeJson('profile', restored.profile);
+  await writeJson('rewards', restored.rewards);
+  await writeJson('mastery', restored.mastery);
+  if (restored.settings) await writeJson('settings', { ...DEFAULT_SETTINGS, ...(restored.settings as Partial<AppSettings>) });
+  await writeJson('attemptLog', restored.attemptLog);
+  await writeJson('grantedAchievements', restored.grantedAchievements);
+  if (restored.sessionSettings) await writeJson('sessionSettings', normalizeSessionSettings(restored.sessionSettings as Partial<SessionSettings>));
+  for (const d of PLACEMENT_DOMAINS) {
+    const placed = restored.placements?.[d];
+    if (placed) await AsyncStorage.setItem(`placement:${d}`, placed);
+    else await AsyncStorage.removeItem(`placement:${d}`);
+  }
+  await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Session time, placement, reset
+// ---------------------------------------------------------------------------
 
 export async function addSessionSeconds(seconds: number): Promise<void> {
   const total = Number((await AsyncStorage.getItem('totalSeconds')) ?? 0);
@@ -68,4 +360,21 @@ export async function addSessionSeconds(seconds: number): Promise<void> {
 export async function getTotalMinutes(): Promise<number> { return Math.round(Number((await AsyncStorage.getItem('totalSeconds')) ?? 0) / 60); }
 export async function saveAssessment(subject: string, placedSkill: string): Promise<void> { await AsyncStorage.setItem(`placement:${subject}`, placedSkill); }
 export async function getPlacement(subject: string): Promise<string | null> { return AsyncStorage.getItem(`placement:${subject}`); }
-export async function resetAllProgress(): Promise<void> { await AsyncStorage.multiRemove(['mastery', 'rewards', 'totalSeconds', 'placement:arabic', 'placement:math', 'placement:english']); }
+
+/** Stores a full placement result and sets the domain's start skill. */
+export async function savePlacementResult(result: PlacementResult): Promise<void> {
+  await writeJson(`placementResult:${result.domain}`, result);
+  if (result.startSkillId) await saveAssessment(result.domain, result.startSkillId);
+}
+export async function getPlacementResult(domain: 'arabic' | 'math' | 'english'): Promise<PlacementResult | null> {
+  return readJson<PlacementResult | null>(`placementResult:${domain}`, null);
+}
+
+/** Clears progress data; keeps the parent PIN, profile, and accessibility settings. */
+export async function resetAllProgress(): Promise<void> {
+  await AsyncStorage.multiRemove([
+    'mastery', 'rewards', 'totalSeconds', 'pinGuard', 'attemptLog', 'grantedAchievements',
+    'placement:arabic', 'placement:math', 'placement:english',
+    'placementResult:arabic', 'placementResult:math', 'placementResult:english',
+  ]);
+}

@@ -7,10 +7,26 @@ import stories from './stories.json';
 import harakat from './harakat.json';
 import arabicWords from './arabic-words.json';
 import englishTopics from './english-topics.json';
+import skills from './skills.json';
+import arabicPhonics from './arabic-phonics.json';
+import similarLetters from './similar-letters.json';
+import dictation from './dictation.json';
+import wordProblems from './word-problems.json';
+import englishPhonics from './english-phonics.json';
+import englishReading from './english-reading.json';
+import englishWriting from './english-writing.json';
+import arabicFluency from './arabic-fluency.json';
+import englishDialogues from './english-dialogues.json';
+import englishProduction from './english-production.json';
+import curriculumArabic from './curriculum-arabic.json';
+import curriculumMath from './curriculum-math.json';
+import curriculum from './curriculum.json';
+import weeklyPlan from './weekly-plan.json';
 
-export const content = { arabicLetters, englishLetters, mathExercises, stories, harakat, arabicWords, englishTopics };
+export const content = { arabicLetters, englishLetters, mathExercises, stories, harakat, arabicWords, englishTopics, skills, arabicPhonics, similarLetters, dictation, wordProblems, englishPhonics, englishReading, englishWriting, arabicFluency, englishDialogues, englishProduction, curriculumArabic, curriculumMath, curriculum, weeklyPlan };
 
 export const worlds: World[] = [
+  { id: 'curriculum', route: '/curriculum', emoji: '📚', title: 'منهج الصف الرابع', desc: 'وحدات الكتاب: عربي ورياضيات' },
   { id: 'arabic', route: '/arabic', emoji: '🔤', title: 'عالم العربية', desc: 'حروف وكلمات وقصص' },
   { id: 'math', route: '/math', emoji: '🔢', title: 'مدينة الأرقام', desc: 'عدّ وجمع وطرح' },
   { id: 'english', route: '/english', emoji: '🌍', title: 'English Adventure', desc: 'Letters and words' },
