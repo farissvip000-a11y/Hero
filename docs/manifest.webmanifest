@@ -1,0 +1,17 @@
+{
+  "name": "أكاديمية الأبطال",
+  "short_name": "الأبطال",
+  "description": "تطبيق تعليمي عربي للأطفال: قراءة وحساب وإنجليزية، يعمل دون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "display": "standalone",
+  "start_url": "/Hero/",
+  "scope": "/Hero/",
+  "theme_color": "#8B5CF6",
+  "background_color": "#FFF7E6",
+  "icons": [
+    { "src": "/Hero/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/Hero/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/Hero/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
