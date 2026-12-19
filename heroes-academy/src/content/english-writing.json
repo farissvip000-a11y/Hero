@@ -1,0 +1,450 @@
+{
+ "exercises": [
+  {
+   "id": "enwrite-1",
+   "type": "copy-letter",
+   "prompt": "Copy the letter: A",
+   "answer": "A"
+  },
+  {
+   "id": "enwrite-2",
+   "type": "copy-letter",
+   "prompt": "Copy the letter: B",
+   "answer": "B"
+  },
+  {
+   "id": "enwrite-3",
+   "type": "copy-letter",
+   "prompt": "Write the small letter for: M",
+   "answer": "m"
+  },
+  {
+   "id": "enwrite-4",
+   "type": "copy-letter",
+   "prompt": "Write the capital letter for: s",
+   "answer": "S"
+  },
+  {
+   "id": "enwrite-5",
+   "type": "copy-word",
+   "prompt": "Copy the word: cat",
+   "answer": "cat"
+  },
+  {
+   "id": "enwrite-6",
+   "type": "copy-word",
+   "prompt": "Copy the word: sun",
+   "answer": "sun"
+  },
+  {
+   "id": "enwrite-7",
+   "type": "copy-word",
+   "prompt": "Write the word for 🐶 (dog)",
+   "answer": "dog"
+  },
+  {
+   "id": "enwrite-8",
+   "type": "copy-word",
+   "prompt": "Write the word for 🍎 (apple)",
+   "answer": "apple"
+  },
+  {
+   "id": "enwrite-9",
+   "type": "pronoun",
+   "prompt": "Choose: ___ am a student.",
+   "answer": "I",
+   "options": [
+    "I",
+    "He",
+    "She"
+   ]
+  },
+  {
+   "id": "enwrite-10",
+   "type": "pronoun",
+   "prompt": "Choose: ___ is my mother.",
+   "answer": "She",
+   "options": [
+    "She",
+    "He",
+    "It"
+   ]
+  },
+  {
+   "id": "enwrite-11",
+   "type": "pronoun",
+   "prompt": "Choose: ___ is a boy.",
+   "answer": "He",
+   "options": [
+    "He",
+    "She",
+    "We"
+   ]
+  },
+  {
+   "id": "enwrite-12",
+   "type": "pronoun",
+   "prompt": "Choose: ___ are friends.",
+   "answer": "We",
+   "options": [
+    "We",
+    "I",
+    "He"
+   ]
+  },
+  {
+   "id": "enwrite-13",
+   "type": "pronoun",
+   "prompt": "Choose: ___ is a cat. (for animals/things)",
+   "answer": "It",
+   "options": [
+    "It",
+    "He",
+    "She"
+   ]
+  },
+  {
+   "id": "enwrite-14",
+   "type": "pronoun",
+   "prompt": "Choose: ___ are my friends. (they)",
+   "answer": "They",
+   "options": [
+    "They",
+    "We",
+    "I"
+   ]
+  },
+  {
+   "id": "enwrite-15",
+   "type": "verb-be",
+   "prompt": "Choose: I ___ happy.",
+   "answer": "am",
+   "options": [
+    "am",
+    "is",
+    "are"
+   ]
+  },
+  {
+   "id": "enwrite-16",
+   "type": "verb-be",
+   "prompt": "Choose: She ___ a teacher.",
+   "answer": "is",
+   "options": [
+    "is",
+    "am",
+    "are"
+   ]
+  },
+  {
+   "id": "enwrite-17",
+   "type": "verb-be",
+   "prompt": "Choose: We ___ at school.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ]
+  },
+  {
+   "id": "enwrite-18",
+   "type": "verb-be",
+   "prompt": "Choose: He ___ my brother.",
+   "answer": "is",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ]
+  },
+  {
+   "id": "enwrite-19",
+   "type": "verb-be",
+   "prompt": "Choose: They ___ playing.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ]
+  },
+  {
+   "id": "enwrite-20",
+   "type": "verb-be",
+   "prompt": "Choose: The cat ___ black.",
+   "answer": "is",
+   "options": [
+    "is",
+    "am",
+    "are"
+   ]
+  },
+  {
+   "id": "enwrite-21",
+   "type": "singular-plural",
+   "prompt": "Write the plural of: cat",
+   "answer": "cats"
+  },
+  {
+   "id": "enwrite-22",
+   "type": "singular-plural",
+   "prompt": "Write the plural of: book",
+   "answer": "books"
+  },
+  {
+   "id": "enwrite-23",
+   "type": "singular-plural",
+   "prompt": "Choose the plural of: box",
+   "answer": "boxes",
+   "options": [
+    "boxes",
+    "boxs",
+    "box"
+   ]
+  },
+  {
+   "id": "enwrite-24",
+   "type": "singular-plural",
+   "prompt": "Write the plural of: baby",
+   "answer": "babies"
+  },
+  {
+   "id": "enwrite-25",
+   "type": "singular-plural",
+   "prompt": "Choose: Two ___ (dog)",
+   "answer": "dogs",
+   "options": [
+    "dogs",
+    "dog",
+    "doges"
+   ]
+  },
+  {
+   "id": "enwrite-26",
+   "type": "singular-plural",
+   "prompt": "Write the plural of: bus",
+   "answer": "buses"
+  },
+  {
+   "id": "enwrite-27",
+   "type": "singular-plural",
+   "prompt": "Choose the singular of: children",
+   "answer": "child",
+   "options": [
+    "child",
+    "childs",
+    "children"
+   ]
+  },
+  {
+   "id": "enwrite-28",
+   "type": "question-word",
+   "prompt": "Choose: ___ is your name?",
+   "answer": "What",
+   "options": [
+    "What",
+    "Where",
+    "Who"
+   ]
+  },
+  {
+   "id": "enwrite-29",
+   "type": "question-word",
+   "prompt": "Choose: ___ do you live?",
+   "answer": "Where",
+   "options": [
+    "Where",
+    "What",
+    "Who"
+   ]
+  },
+  {
+   "id": "enwrite-30",
+   "type": "question-word",
+   "prompt": "Choose: ___ is your teacher?",
+   "answer": "Who",
+   "options": [
+    "Who",
+    "What",
+    "Where"
+   ]
+  },
+  {
+   "id": "enwrite-31",
+   "type": "question-word",
+   "prompt": "Choose: ___ books do you have?",
+   "answer": "How many",
+   "options": [
+    "How many",
+    "What",
+    "Who"
+   ]
+  },
+  {
+   "id": "enwrite-32",
+   "type": "question-word",
+   "prompt": "Choose: ___ are you? — I am fine.",
+   "answer": "How",
+   "options": [
+    "How",
+    "What",
+    "Where"
+   ]
+  },
+  {
+   "id": "enwrite-33",
+   "type": "question-word",
+   "prompt": "Choose: ___ is the cat? — On the bed.",
+   "answer": "Where",
+   "options": [
+    "Where",
+    "Who",
+    "What"
+   ]
+  },
+  {
+   "id": "enwrite-34",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (cat / The / black / is)",
+   "answer": "The cat is black.",
+   "options": [
+    "The",
+    "cat",
+    "is",
+    "black"
+   ]
+  },
+  {
+   "id": "enwrite-35",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (school / go / I / to)",
+   "answer": "I go to school.",
+   "options": [
+    "I",
+    "go",
+    "to",
+    "school"
+   ]
+  },
+  {
+   "id": "enwrite-36",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (a / have / book / I)",
+   "answer": "I have a book.",
+   "options": [
+    "I",
+    "have",
+    "a",
+    "book"
+   ]
+  },
+  {
+   "id": "enwrite-37",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (my / She / mother / is)",
+   "answer": "She is my mother.",
+   "options": [
+    "She",
+    "is",
+    "my",
+    "mother"
+   ]
+  },
+  {
+   "id": "enwrite-38",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (football / We / play)",
+   "answer": "We play football.",
+   "options": [
+    "We",
+    "play",
+    "football"
+   ]
+  },
+  {
+   "id": "enwrite-39",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (milk / The / drinks / cat)",
+   "answer": "The cat drinks milk.",
+   "options": [
+    "The",
+    "cat",
+    "drinks",
+    "milk"
+   ]
+  },
+  {
+   "id": "enwrite-40",
+   "type": "build-sentence",
+   "prompt": "Build a sentence: (happy / am / I)",
+   "answer": "I am happy.",
+   "options": [
+    "I",
+    "am",
+    "happy"
+   ]
+  },
+  {
+   "id": "enwrite-41",
+   "type": "build-sentence",
+   "prompt": "Choose the correct sentence:",
+   "answer": "The dog runs fast.",
+   "options": [
+    "The dog runs fast.",
+    "Dog the fast runs.",
+    "Runs dog the fast."
+   ]
+  },
+  {
+   "id": "enwrite-42",
+   "type": "build-sentence",
+   "prompt": "Choose the correct sentence:",
+   "answer": "She reads a book.",
+   "options": [
+    "She reads a book.",
+    "Book a she reads.",
+    "Reads she book a."
+   ]
+  },
+  {
+   "id": "enwrite-43",
+   "type": "copy-word",
+   "prompt": "Write the word for 🌙 (moon)",
+   "answer": "moon"
+  },
+  {
+   "id": "enwrite-44",
+   "type": "pronoun",
+   "prompt": "Choose: ___ have a pen. (you)",
+   "answer": "You",
+   "options": [
+    "You",
+    "He",
+    "It"
+   ]
+  },
+  {
+   "id": "enwrite-45",
+   "type": "verb-be",
+   "prompt": "Choose: You ___ my friend.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ]
+  },
+  {
+   "id": "enwrite-46",
+   "type": "question-word",
+   "prompt": "Choose: ___ is this? — This is a pen.",
+   "answer": "What",
+   "options": [
+    "What",
+    "Who",
+    "Where"
+   ]
+  }
+ ]
+}

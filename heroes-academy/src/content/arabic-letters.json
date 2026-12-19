@@ -49,7 +49,14 @@
     "prompt": "تتبّع حرف ألف بإصبعك",
     "answer": "أ"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [
+   "ع"
+  ],
+  "soundExample": "أَ",
+  "audioKeySound": "ar_letter_01_sound"
  },
  {
   "id": "ar-02",
@@ -101,7 +108,17 @@
     "prompt": "تتبّع حرف باء بإصبعك",
     "answer": "ب"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ت",
+   "ث",
+   "ن",
+   "ي"
+  ],
+  "similarSound": [],
+  "soundExample": "بَ",
+  "audioKeySound": "ar_letter_02_sound"
  },
  {
   "id": "ar-03",
@@ -153,7 +170,19 @@
     "prompt": "تتبّع حرف تاء بإصبعك",
     "answer": "ت"
    }
-  ]
+  ],
+  "dots": 2,
+  "similarShape": [
+   "ب",
+   "ث",
+   "ن",
+   "ي"
+  ],
+  "similarSound": [
+   "ط"
+  ],
+  "soundExample": "تَ",
+  "audioKeySound": "ar_letter_03_sound"
  },
  {
   "id": "ar-04",
@@ -205,7 +234,19 @@
     "prompt": "تتبّع حرف ثاء بإصبعك",
     "answer": "ث"
    }
-  ]
+  ],
+  "dots": 3,
+  "similarShape": [
+   "ب",
+   "ت",
+   "ن",
+   "ي"
+  ],
+  "similarSound": [
+   "س"
+  ],
+  "soundExample": "ثَ",
+  "audioKeySound": "ar_letter_04_sound"
  },
  {
   "id": "ar-05",
@@ -257,7 +298,15 @@
     "prompt": "تتبّع حرف جيم بإصبعك",
     "answer": "ج"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ح",
+   "خ"
+  ],
+  "similarSound": [],
+  "soundExample": "جَ",
+  "audioKeySound": "ar_letter_05_sound"
  },
  {
   "id": "ar-06",
@@ -309,7 +358,17 @@
     "prompt": "تتبّع حرف حاء بإصبعك",
     "answer": "ح"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ج",
+   "خ"
+  ],
+  "similarSound": [
+   "ه"
+  ],
+  "soundExample": "حَ",
+  "audioKeySound": "ar_letter_06_sound"
  },
  {
   "id": "ar-07",
@@ -361,7 +420,15 @@
     "prompt": "تتبّع حرف خاء بإصبعك",
     "answer": "خ"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ج",
+   "ح"
+  ],
+  "similarSound": [],
+  "soundExample": "خَ",
+  "audioKeySound": "ar_letter_07_sound"
  },
  {
   "id": "ar-08",
@@ -413,7 +480,16 @@
     "prompt": "تتبّع حرف دال بإصبعك",
     "answer": "د"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ذ"
+  ],
+  "similarSound": [
+   "ض"
+  ],
+  "soundExample": "دَ",
+  "audioKeySound": "ar_letter_08_sound"
  },
  {
   "id": "ar-09",
@@ -465,7 +541,17 @@
     "prompt": "تتبّع حرف ذال بإصبعك",
     "answer": "ذ"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "د"
+  ],
+  "similarSound": [
+   "ز",
+   "ظ"
+  ],
+  "soundExample": "ذَ",
+  "audioKeySound": "ar_letter_09_sound"
  },
  {
   "id": "ar-10",
@@ -517,7 +603,14 @@
     "prompt": "تتبّع حرف راء بإصبعك",
     "answer": "ر"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ز"
+  ],
+  "similarSound": [],
+  "soundExample": "رَ",
+  "audioKeySound": "ar_letter_10_sound"
  },
  {
   "id": "ar-11",
@@ -569,7 +662,17 @@
     "prompt": "تتبّع حرف زاي بإصبعك",
     "answer": "ز"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ر"
+  ],
+  "similarSound": [
+   "ذ",
+   "ظ"
+  ],
+  "soundExample": "زَ",
+  "audioKeySound": "ar_letter_11_sound"
  },
  {
   "id": "ar-12",
@@ -621,7 +724,16 @@
     "prompt": "تتبّع حرف سين بإصبعك",
     "answer": "س"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ش"
+  ],
+  "similarSound": [
+   "ص"
+  ],
+  "soundExample": "سَ",
+  "audioKeySound": "ar_letter_12_sound"
  },
  {
   "id": "ar-13",
@@ -673,7 +785,14 @@
     "prompt": "تتبّع حرف شين بإصبعك",
     "answer": "ش"
    }
-  ]
+  ],
+  "dots": 3,
+  "similarShape": [
+   "س"
+  ],
+  "similarSound": [],
+  "soundExample": "شَ",
+  "audioKeySound": "ar_letter_13_sound"
  },
  {
   "id": "ar-14",
@@ -725,7 +844,16 @@
     "prompt": "تتبّع حرف صاد بإصبعك",
     "answer": "ص"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ض"
+  ],
+  "similarSound": [
+   "س"
+  ],
+  "soundExample": "صَ",
+  "audioKeySound": "ar_letter_14_sound"
  },
  {
   "id": "ar-15",
@@ -777,7 +905,16 @@
     "prompt": "تتبّع حرف ضاد بإصبعك",
     "answer": "ض"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ص"
+  ],
+  "similarSound": [
+   "د"
+  ],
+  "soundExample": "ضَ",
+  "audioKeySound": "ar_letter_15_sound"
  },
  {
   "id": "ar-16",
@@ -829,7 +966,16 @@
     "prompt": "تتبّع حرف طاء بإصبعك",
     "answer": "ط"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "ظ"
+  ],
+  "similarSound": [
+   "ت"
+  ],
+  "soundExample": "طَ",
+  "audioKeySound": "ar_letter_16_sound"
  },
  {
   "id": "ar-17",
@@ -881,7 +1027,17 @@
     "prompt": "تتبّع حرف ظاء بإصبعك",
     "answer": "ظ"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ط"
+  ],
+  "similarSound": [
+   "ذ",
+   "ز"
+  ],
+  "soundExample": "ظَ",
+  "audioKeySound": "ar_letter_17_sound"
  },
  {
   "id": "ar-18",
@@ -933,7 +1089,16 @@
     "prompt": "تتبّع حرف عين بإصبعك",
     "answer": "ع"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [
+   "غ"
+  ],
+  "similarSound": [
+   "أ"
+  ],
+  "soundExample": "عَ",
+  "audioKeySound": "ar_letter_18_sound"
  },
  {
   "id": "ar-19",
@@ -985,7 +1150,14 @@
     "prompt": "تتبّع حرف غين بإصبعك",
     "answer": "غ"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ع"
+  ],
+  "similarSound": [],
+  "soundExample": "غَ",
+  "audioKeySound": "ar_letter_19_sound"
  },
  {
   "id": "ar-20",
@@ -1037,7 +1209,14 @@
     "prompt": "تتبّع حرف فاء بإصبعك",
     "answer": "ف"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ق"
+  ],
+  "similarSound": [],
+  "soundExample": "فَ",
+  "audioKeySound": "ar_letter_20_sound"
  },
  {
   "id": "ar-21",
@@ -1089,7 +1268,16 @@
     "prompt": "تتبّع حرف قاف بإصبعك",
     "answer": "ق"
    }
-  ]
+  ],
+  "dots": 2,
+  "similarShape": [
+   "ف"
+  ],
+  "similarSound": [
+   "ك"
+  ],
+  "soundExample": "قَ",
+  "audioKeySound": "ar_letter_21_sound"
  },
  {
   "id": "ar-22",
@@ -1141,7 +1329,14 @@
     "prompt": "تتبّع حرف كاف بإصبعك",
     "answer": "ك"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [
+   "ق"
+  ],
+  "soundExample": "كَ",
+  "audioKeySound": "ar_letter_22_sound"
  },
  {
   "id": "ar-23",
@@ -1193,7 +1388,12 @@
     "prompt": "تتبّع حرف لام بإصبعك",
     "answer": "ل"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [],
+  "soundExample": "لَ",
+  "audioKeySound": "ar_letter_23_sound"
  },
  {
   "id": "ar-24",
@@ -1245,7 +1445,12 @@
     "prompt": "تتبّع حرف ميم بإصبعك",
     "answer": "م"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [],
+  "soundExample": "مَ",
+  "audioKeySound": "ar_letter_24_sound"
  },
  {
   "id": "ar-25",
@@ -1297,7 +1502,17 @@
     "prompt": "تتبّع حرف نون بإصبعك",
     "answer": "ن"
    }
-  ]
+  ],
+  "dots": 1,
+  "similarShape": [
+   "ب",
+   "ت",
+   "ث",
+   "ي"
+  ],
+  "similarSound": [],
+  "soundExample": "نَ",
+  "audioKeySound": "ar_letter_25_sound"
  },
  {
   "id": "ar-26",
@@ -1349,7 +1564,14 @@
     "prompt": "تتبّع حرف هاء بإصبعك",
     "answer": "هـ"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [
+   "ح"
+  ],
+  "soundExample": "هَ",
+  "audioKeySound": "ar_letter_26_sound"
  },
  {
   "id": "ar-27",
@@ -1401,7 +1623,12 @@
     "prompt": "تتبّع حرف واو بإصبعك",
     "answer": "و"
    }
-  ]
+  ],
+  "dots": 0,
+  "similarShape": [],
+  "similarSound": [],
+  "soundExample": "وَ",
+  "audioKeySound": "ar_letter_27_sound"
  },
  {
   "id": "ar-28",
@@ -1453,6 +1680,16 @@
     "prompt": "تتبّع حرف ياء بإصبعك",
     "answer": "ي"
    }
-  ]
+  ],
+  "dots": 2,
+  "similarShape": [
+   "ب",
+   "ت",
+   "ث",
+   "ن"
+  ],
+  "similarSound": [],
+  "soundExample": "يَ",
+  "audioKeySound": "ar_letter_28_sound"
  }
 ]

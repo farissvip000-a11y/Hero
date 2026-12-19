@@ -1,0 +1,986 @@
+{
+ "sentenceBuilding": [
+  {
+   "id": "enprod-build-1",
+   "target": "The cat is black.",
+   "scrambled": [
+    "The",
+    "is",
+    "black",
+    "cat"
+   ],
+   "words": [
+    "The",
+    "cat",
+    "is",
+    "black"
+   ]
+  },
+  {
+   "id": "enprod-build-2",
+   "target": "I go to school.",
+   "scrambled": [
+    "I",
+    "school",
+    "to",
+    "go"
+   ],
+   "words": [
+    "I",
+    "go",
+    "to",
+    "school"
+   ]
+  },
+  {
+   "id": "enprod-build-3",
+   "target": "She reads a book.",
+   "scrambled": [
+    "She",
+    "book",
+    "a",
+    "reads"
+   ],
+   "words": [
+    "She",
+    "reads",
+    "a",
+    "book"
+   ]
+  },
+  {
+   "id": "enprod-build-4",
+   "target": "We play football.",
+   "scrambled": [
+    "football",
+    "play",
+    "We"
+   ],
+   "words": [
+    "We",
+    "play",
+    "football"
+   ]
+  },
+  {
+   "id": "enprod-build-5",
+   "target": "The dog runs fast.",
+   "scrambled": [
+    "dog",
+    "runs",
+    "fast",
+    "The"
+   ],
+   "words": [
+    "The",
+    "dog",
+    "runs",
+    "fast"
+   ]
+  },
+  {
+   "id": "enprod-build-6",
+   "target": "I have a red ball.",
+   "scrambled": [
+    "have",
+    "I",
+    "red",
+    "a",
+    "ball"
+   ],
+   "words": [
+    "I",
+    "have",
+    "a",
+    "red",
+    "ball"
+   ]
+  },
+  {
+   "id": "enprod-build-7",
+   "target": "Mother cooks rice.",
+   "scrambled": [
+    "rice",
+    "cooks",
+    "Mother"
+   ],
+   "words": [
+    "Mother",
+    "cooks",
+    "rice"
+   ]
+  },
+  {
+   "id": "enprod-build-8",
+   "target": "The bird sings in the tree.",
+   "scrambled": [
+    "The",
+    "sings",
+    "tree",
+    "in",
+    "the",
+    "bird"
+   ],
+   "words": [
+    "The",
+    "bird",
+    "sings",
+    "in",
+    "the",
+    "tree"
+   ]
+  },
+  {
+   "id": "enprod-build-9",
+   "target": "He drinks cold water.",
+   "scrambled": [
+    "water",
+    "He",
+    "cold",
+    "drinks"
+   ],
+   "words": [
+    "He",
+    "drinks",
+    "cold",
+    "water"
+   ]
+  },
+  {
+   "id": "enprod-build-10",
+   "target": "My bag is heavy.",
+   "scrambled": [
+    "heavy",
+    "bag",
+    "My",
+    "is"
+   ],
+   "words": [
+    "My",
+    "bag",
+    "is",
+    "heavy"
+   ]
+  },
+  {
+   "id": "enprod-build-11",
+   "target": "They swim in the river.",
+   "scrambled": [
+    "They",
+    "in",
+    "river",
+    "swim",
+    "the"
+   ],
+   "words": [
+    "They",
+    "swim",
+    "in",
+    "the",
+    "river"
+   ]
+  },
+  {
+   "id": "enprod-build-12",
+   "target": "I love my family.",
+   "scrambled": [
+    "I",
+    "my",
+    "family",
+    "love"
+   ],
+   "words": [
+    "I",
+    "love",
+    "my",
+    "family"
+   ]
+  },
+  {
+   "id": "enprod-build-13",
+   "target": "The sun is hot today.",
+   "scrambled": [
+    "The",
+    "sun",
+    "today",
+    "is",
+    "hot"
+   ],
+   "words": [
+    "The",
+    "sun",
+    "is",
+    "hot",
+    "today"
+   ]
+  },
+  {
+   "id": "enprod-build-14",
+   "target": "She writes with a pen.",
+   "scrambled": [
+    "a",
+    "writes",
+    "pen",
+    "with",
+    "She"
+   ],
+   "words": [
+    "She",
+    "writes",
+    "with",
+    "a",
+    "pen"
+   ]
+  },
+  {
+   "id": "enprod-build-15",
+   "target": "We eat mangoes at home.",
+   "scrambled": [
+    "mangoes",
+    "at",
+    "home",
+    "We",
+    "eat"
+   ],
+   "words": [
+    "We",
+    "eat",
+    "mangoes",
+    "at",
+    "home"
+   ]
+  },
+  {
+   "id": "enprod-build-16",
+   "target": "The baby sleeps in bed.",
+   "scrambled": [
+    "in",
+    "bed",
+    "The",
+    "baby",
+    "sleeps"
+   ],
+   "words": [
+    "The",
+    "baby",
+    "sleeps",
+    "in",
+    "bed"
+   ]
+  },
+  {
+   "id": "enprod-build-17",
+   "target": "Khalid kicks the ball.",
+   "scrambled": [
+    "kicks",
+    "ball",
+    "Khalid",
+    "the"
+   ],
+   "words": [
+    "Khalid",
+    "kicks",
+    "the",
+    "ball"
+   ]
+  },
+  {
+   "id": "enprod-build-18",
+   "target": "I read a story every day.",
+   "scrambled": [
+    "a",
+    "story",
+    "I",
+    "every",
+    "day",
+    "read"
+   ],
+   "words": [
+    "I",
+    "read",
+    "a",
+    "story",
+    "every",
+    "day"
+   ]
+  }
+ ],
+ "writingPrompts": [
+  {
+   "id": "enprod-write-1",
+   "promptEn": "Write about your cat or dog.",
+   "promptAr": "اكتب عن قطتك أو كلبك",
+   "wordBank": [
+    "cat",
+    "dog",
+    "black",
+    "small",
+    "runs",
+    "drinks",
+    "milk",
+    "happy"
+   ],
+   "minWords": 4,
+   "example": "My cat is small and black."
+  },
+  {
+   "id": "enprod-write-2",
+   "promptEn": "Write about your school.",
+   "promptAr": "اكتب عن مدرستك",
+   "wordBank": [
+    "school",
+    "teacher",
+    "book",
+    "read",
+    "friends",
+    "happy",
+    "class"
+   ],
+   "minWords": 4,
+   "example": "I read a book at school."
+  },
+  {
+   "id": "enprod-write-3",
+   "promptEn": "Write about your family.",
+   "promptAr": "اكتب عن أسرتك",
+   "wordBank": [
+    "mother",
+    "father",
+    "brother",
+    "sister",
+    "love",
+    "happy",
+    "home"
+   ],
+   "minWords": 4,
+   "example": "I love my mother and father."
+  },
+  {
+   "id": "enprod-write-4",
+   "promptEn": "Write about the sun and sky.",
+   "promptAr": "اكتب عن الشمس والسماء",
+   "wordBank": [
+    "sun",
+    "sky",
+    "blue",
+    "hot",
+    "day",
+    "play",
+    "outside"
+   ],
+   "minWords": 4,
+   "example": "The sky is blue and the sun is hot."
+  },
+  {
+   "id": "enprod-write-5",
+   "promptEn": "Write about your breakfast.",
+   "promptAr": "اكتب عن فطورك",
+   "wordBank": [
+    "bread",
+    "milk",
+    "egg",
+    "eat",
+    "drink",
+    "morning"
+   ],
+   "minWords": 4,
+   "example": "I eat bread and drink milk."
+  },
+  {
+   "id": "enprod-write-6",
+   "promptEn": "Write about a bird.",
+   "promptAr": "اكتب عن طائر",
+   "wordBank": [
+    "bird",
+    "tree",
+    "sings",
+    "flies",
+    "small",
+    "song"
+   ],
+   "minWords": 4,
+   "example": "The bird sings in the tree."
+  },
+  {
+   "id": "enprod-write-7",
+   "promptEn": "Write about your friend.",
+   "promptAr": "اكتب عن صديقك",
+   "wordBank": [
+    "friend",
+    "plays",
+    "football",
+    "kind",
+    "happy",
+    "school"
+   ],
+   "minWords": 4,
+   "example": "My friend plays football with me."
+  },
+  {
+   "id": "enprod-write-8",
+   "promptEn": "Write about the rain.",
+   "promptAr": "اكتب عن المطر",
+   "wordBank": [
+    "rain",
+    "water",
+    "wet",
+    "home",
+    "coat",
+    "falls"
+   ],
+   "minWords": 4,
+   "example": "Rain falls and the ground is wet."
+  },
+  {
+   "id": "enprod-write-9",
+   "promptEn": "Write about your bag.",
+   "promptAr": "اكتب عن حقيبتك",
+   "wordBank": [
+    "bag",
+    "book",
+    "pen",
+    "heavy",
+    "red",
+    "school"
+   ],
+   "minWords": 4,
+   "example": "My bag is red and heavy."
+  },
+  {
+   "id": "enprod-write-10",
+   "promptEn": "Write about the market.",
+   "promptAr": "اكتب عن السوق",
+   "wordBank": [
+    "market",
+    "mangoes",
+    "bread",
+    "buy",
+    "mother",
+    "sweet"
+   ],
+   "minWords": 4,
+   "example": "Mother buys sweet mangoes at the market."
+  },
+  {
+   "id": "enprod-write-11",
+   "promptEn": "Write about your dream job.",
+   "promptAr": "اكتب عن عمل أحلامك",
+   "wordBank": [
+    "doctor",
+    "teacher",
+    "help",
+    "people",
+    "study",
+    "hospital"
+   ],
+   "minWords": 4,
+   "example": "I want to be a doctor and help people."
+  },
+  {
+   "id": "enprod-write-12",
+   "promptEn": "Write about the river.",
+   "promptAr": "اكتب عن النهر",
+   "wordBank": [
+    "river",
+    "water",
+    "fish",
+    "boats",
+    "blue",
+    "swim"
+   ],
+   "minWords": 4,
+   "example": "Fish swim in the blue river."
+  }
+ ],
+ "decodingSets": [
+  {
+   "id": "dec-stage-1",
+   "skillId": "en-cvc",
+   "taughtGraphemes": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d"
+   ],
+   "words": [
+    {
+     "word": "sat",
+     "graphemes": [
+      "s",
+      "a",
+      "t"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "pin",
+     "graphemes": [
+      "p",
+      "i",
+      "n"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "tap",
+     "graphemes": [
+      "t",
+      "a",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "map",
+     "graphemes": [
+      "m",
+      "a",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "sad",
+     "graphemes": [
+      "s",
+      "a",
+      "d"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "nap",
+     "graphemes": [
+      "n",
+      "a",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "sit",
+     "graphemes": [
+      "s",
+      "i",
+      "t"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "pat",
+     "graphemes": [
+      "p",
+      "a",
+      "t"
+     ],
+     "isSightWord": false
+    }
+   ]
+  },
+  {
+   "id": "dec-stage-2",
+   "skillId": "en-short-vowels",
+   "taughtGraphemes": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "e",
+    "o",
+    "u",
+    "c",
+    "k",
+    "g",
+    "b",
+    "f",
+    "l",
+    "r",
+    "h"
+   ],
+   "words": [
+    {
+     "word": "bed",
+     "graphemes": [
+      "b",
+      "e",
+      "d"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "cup",
+     "graphemes": [
+      "c",
+      "u",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "dog",
+     "graphemes": [
+      "d",
+      "o",
+      "g"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "hen",
+     "graphemes": [
+      "h",
+      "e",
+      "n"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "bus",
+     "graphemes": [
+      "b",
+      "u",
+      "s"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "leg",
+     "graphemes": [
+      "l",
+      "e",
+      "g"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "run",
+     "graphemes": [
+      "r",
+      "u",
+      "n"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "pig",
+     "graphemes": [
+      "p",
+      "i",
+      "g"
+     ],
+     "isSightWord": false
+    }
+   ]
+  },
+  {
+   "id": "dec-stage-3",
+   "skillId": "en-digraphs",
+   "taughtGraphemes": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "e",
+    "o",
+    "u",
+    "c",
+    "k",
+    "g",
+    "b",
+    "f",
+    "l",
+    "r",
+    "h",
+    "sh",
+    "ch",
+    "th",
+    "ck",
+    "ng"
+   ],
+   "words": [
+    {
+     "word": "ship",
+     "graphemes": [
+      "sh",
+      "i",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "chip",
+     "graphemes": [
+      "ch",
+      "i",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "thin",
+     "graphemes": [
+      "th",
+      "i",
+      "n"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "duck",
+     "graphemes": [
+      "d",
+      "u",
+      "ck"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "sing",
+     "graphemes": [
+      "s",
+      "i",
+      "ng"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "shop",
+     "graphemes": [
+      "sh",
+      "o",
+      "p"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "bath",
+     "graphemes": [
+      "b",
+      "a",
+      "th"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "chin",
+     "graphemes": [
+      "ch",
+      "i",
+      "n"
+     ],
+     "isSightWord": false
+    }
+   ]
+  },
+  {
+   "id": "dec-stage-4",
+   "skillId": "en-long-vowels",
+   "taughtGraphemes": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n",
+    "m",
+    "d",
+    "e",
+    "o",
+    "u",
+    "c",
+    "k",
+    "g",
+    "b",
+    "f",
+    "l",
+    "r",
+    "h",
+    "sh",
+    "ch",
+    "th",
+    "ck",
+    "ng",
+    "a_e",
+    "i_e",
+    "o_e",
+    "ee",
+    "ai",
+    "tr",
+    "bl",
+    "st"
+   ],
+   "words": [
+    {
+     "word": "cake",
+     "graphemes": [
+      "c",
+      "a_e",
+      "k"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "bike",
+     "graphemes": [
+      "b",
+      "i_e",
+      "k"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "home",
+     "graphemes": [
+      "h",
+      "o_e",
+      "m"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "tree",
+     "graphemes": [
+      "tr",
+      "ee"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "rain",
+     "graphemes": [
+      "r",
+      "ai",
+      "n"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "kite",
+     "graphemes": [
+      "k",
+      "i_e",
+      "t"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "see",
+     "graphemes": [
+      "s",
+      "ee"
+     ],
+     "isSightWord": false
+    },
+    {
+     "word": "train",
+     "graphemes": [
+      "tr",
+      "ai",
+      "n"
+     ],
+     "isSightWord": false
+    }
+   ]
+  }
+ ],
+ "sightWords": [
+  {
+   "word": "the",
+   "sentence": "The cat is black.",
+   "isSightWord": true
+  },
+  {
+   "word": "said",
+   "sentence": "She said hello.",
+   "isSightWord": true
+  },
+  {
+   "word": "was",
+   "sentence": "The cat was small.",
+   "isSightWord": true
+  },
+  {
+   "word": "they",
+   "sentence": "They go to school.",
+   "isSightWord": true
+  },
+  {
+   "word": "have",
+   "sentence": "I have a pen.",
+   "isSightWord": true
+  },
+  {
+   "word": "come",
+   "sentence": "Come here, please.",
+   "isSightWord": true
+  }
+ ],
+ "reviewSets": [
+  {
+   "id": "review-1",
+   "coversStages": [
+    "dec-stage-1"
+   ],
+   "words": [
+    "sat",
+    "pin",
+    "map",
+    "sad"
+   ],
+   "sentences": [
+    "The cat sat.",
+    "I pin the map."
+   ]
+  },
+  {
+   "id": "review-2",
+   "coversStages": [
+    "dec-stage-1",
+    "dec-stage-2"
+   ],
+   "words": [
+    "bed",
+    "cup",
+    "dog",
+    "hen",
+    "run"
+   ],
+   "sentences": [
+    "The dog can run.",
+    "The hen is in bed."
+   ]
+  },
+  {
+   "id": "review-3",
+   "coversStages": [
+    "dec-stage-1",
+    "dec-stage-2",
+    "dec-stage-3",
+    "dec-stage-4"
+   ],
+   "words": [
+    "ship",
+    "duck",
+    "cake",
+    "tree",
+    "rain"
+   ],
+   "sentences": [
+    "The ship is big.",
+    "We see a cake and a tree."
+   ]
+  }
+ ]
+}

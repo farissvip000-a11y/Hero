@@ -1,0 +1,582 @@
+{
+ "listening": [
+  {
+   "id": "endial-listen-1",
+   "kind": "instruction",
+   "audioText": "Stand up, please.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Stand up",
+    "Sit down",
+    "Open the book"
+   ],
+   "answer": "Stand up"
+  },
+  {
+   "id": "endial-listen-2",
+   "kind": "instruction",
+   "audioText": "Open your book.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Open the book",
+    "Close the book",
+    "Read the letter"
+   ],
+   "answer": "Open the book"
+  },
+  {
+   "id": "endial-listen-3",
+   "kind": "instruction",
+   "audioText": "Sit down and listen.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Sit and listen",
+    "Stand and run",
+    "Write now"
+   ],
+   "answer": "Sit and listen"
+  },
+  {
+   "id": "endial-listen-4",
+   "kind": "instruction",
+   "audioText": "Look at the board.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Look at the board",
+    "Look at the door",
+    "Look at the floor"
+   ],
+   "answer": "Look at the board"
+  },
+  {
+   "id": "endial-listen-5",
+   "kind": "instruction",
+   "audioText": "Write your name.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Write your name",
+    "Read your name",
+    "Say your name"
+   ],
+   "answer": "Write your name"
+  },
+  {
+   "id": "endial-listen-6",
+   "kind": "instruction",
+   "audioText": "Raise your hand.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Put your hand up",
+    "Put your hand down",
+    "Clap your hands"
+   ],
+   "answer": "Put your hand up"
+  },
+  {
+   "id": "endial-listen-7",
+   "kind": "sentence",
+   "audioText": "The cat is under the table.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "The cat is under the table",
+    "The cat is on the table",
+    "The cat is in the bag"
+   ],
+   "answer": "The cat is under the table"
+  },
+  {
+   "id": "endial-listen-8",
+   "kind": "sentence",
+   "audioText": "She is drinking water.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "She drinks water",
+    "She eats bread",
+    "She reads a book"
+   ],
+   "answer": "She drinks water"
+  },
+  {
+   "id": "endial-listen-9",
+   "kind": "sentence",
+   "audioText": "The boy is playing football.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "The boy plays football",
+    "The boy reads",
+    "The boy sleeps"
+   ],
+   "answer": "The boy plays football"
+  },
+  {
+   "id": "endial-listen-10",
+   "kind": "sentence",
+   "audioText": "It is raining today.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Rain falls today",
+    "The sun is hot",
+    "It is night"
+   ],
+   "answer": "Rain falls today"
+  },
+  {
+   "id": "endial-listen-11",
+   "kind": "sentence",
+   "audioText": "My bag is heavy.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "My bag is heavy",
+    "My bag is light",
+    "My bag is red"
+   ],
+   "answer": "My bag is heavy"
+  },
+  {
+   "id": "endial-listen-12",
+   "kind": "sentence",
+   "audioText": "The bird is in the tree.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "The bird is in the tree",
+    "The bird is in the water",
+    "The bird is on the roof"
+   ],
+   "answer": "The bird is in the tree"
+  },
+  {
+   "id": "endial-listen-13",
+   "kind": "instruction",
+   "audioText": "Close the door, please.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Close the door",
+    "Open the door",
+    "Clean the door"
+   ],
+   "answer": "Close the door"
+  },
+  {
+   "id": "endial-listen-14",
+   "kind": "instruction",
+   "audioText": "Come here, please.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Come here",
+    "Go there",
+    "Stay here"
+   ],
+   "answer": "Come here"
+  },
+  {
+   "id": "endial-listen-15",
+   "kind": "sentence",
+   "audioText": "He has two pencils.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "He has two pencils",
+    "He has one pencil",
+    "He has two books"
+   ],
+   "answer": "He has two pencils"
+  },
+  {
+   "id": "endial-listen-16",
+   "kind": "sentence",
+   "audioText": "We go to school by bus.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "We go by bus",
+    "We walk to school",
+    "We go by car"
+   ],
+   "answer": "We go by bus"
+  },
+  {
+   "id": "endial-listen-17",
+   "kind": "sentence",
+   "audioText": "The baby is sleeping.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "The baby sleeps",
+    "The baby cries",
+    "The baby plays"
+   ],
+   "answer": "The baby sleeps"
+  },
+  {
+   "id": "endial-listen-18",
+   "kind": "instruction",
+   "audioText": "Draw a circle.",
+   "prompt": "Listen and choose the meaning",
+   "options": [
+    "Draw a circle",
+    "Draw a square",
+    "Draw a house"
+   ],
+   "answer": "Draw a circle"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "endial-1",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "Good morning, Sami."
+    },
+    {
+     "speaker": "Sami",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Good morning, teacher.",
+    "Good night.",
+    "I am hungry."
+   ],
+   "answer": "Good morning, teacher."
+  },
+  {
+   "id": "endial-2",
+   "turns": [
+    {
+     "speaker": "Mother",
+     "text": "Are you hungry?"
+    },
+    {
+     "speaker": "Layla",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Yes, I want bread.",
+    "I am happy.",
+    "It is red."
+   ],
+   "answer": "Yes, I want bread."
+  },
+  {
+   "id": "endial-3",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "What is your name?"
+    },
+    {
+     "speaker": "Omar",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "My name is Omar.",
+    "I am nine.",
+    "I live here."
+   ],
+   "answer": "My name is Omar."
+  },
+  {
+   "id": "endial-4",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "Where is your book?"
+    },
+    {
+     "speaker": "Noura",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "It is in my bag.",
+    "It is red.",
+    "I like it."
+   ],
+   "answer": "It is in my bag."
+  },
+  {
+   "id": "endial-5",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "Do you like mangoes?"
+    },
+    {
+     "speaker": "Khalid",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Yes, they are sweet.",
+    "No, I am tall.",
+    "It is a book."
+   ],
+   "answer": "Yes, they are sweet."
+  },
+  {
+   "id": "endial-6",
+   "turns": [
+    {
+     "speaker": "Mother",
+     "text": "How are you today?"
+    },
+    {
+     "speaker": "Sara",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I am fine, thank you.",
+    "I am a student.",
+    "It is Monday."
+   ],
+   "answer": "I am fine, thank you."
+  },
+  {
+   "id": "endial-7",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "Who can read this word?"
+    },
+    {
+     "speaker": "Yusuf",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I can, teacher.",
+    "It is a cat.",
+    "Goodbye."
+   ],
+   "answer": "I can, teacher."
+  },
+  {
+   "id": "endial-8",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "Can you play with me?"
+    },
+    {
+     "speaker": "Ahmed",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Yes, let us play.",
+    "I am hungry.",
+    "It is blue."
+   ],
+   "answer": "Yes, let us play."
+  },
+  {
+   "id": "endial-9",
+   "turns": [
+    {
+     "speaker": "Shopkeeper",
+     "text": "What do you want?"
+    },
+    {
+     "speaker": "Fatima",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I want an apple, please.",
+    "I am fine.",
+    "Good morning."
+   ],
+   "answer": "I want an apple, please."
+  },
+  {
+   "id": "endial-10",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "What color is the sky?"
+    },
+    {
+     "speaker": "Mariam",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "The sky is blue.",
+    "The sky is big.",
+    "I like the sky."
+   ],
+   "answer": "The sky is blue."
+  },
+  {
+   "id": "endial-11",
+   "turns": [
+    {
+     "speaker": "Father",
+     "text": "Where are you going?"
+    },
+    {
+     "speaker": "Tariq",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I am going to school.",
+    "I am happy.",
+    "It is seven."
+   ],
+   "answer": "I am going to school."
+  },
+  {
+   "id": "endial-12",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "How old are you?"
+    },
+    {
+     "speaker": "Huda",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I am nine years old.",
+    "I am Huda.",
+    "I am fine."
+   ],
+   "answer": "I am nine years old."
+  },
+  {
+   "id": "endial-13",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "Please sit down."
+    },
+    {
+     "speaker": "Class",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Yes, teacher.",
+    "No, thank you.",
+    "Good night."
+   ],
+   "answer": "Yes, teacher."
+  },
+  {
+   "id": "endial-14",
+   "turns": [
+    {
+     "speaker": "Mother",
+     "text": "Did you wash your hands?"
+    },
+    {
+     "speaker": "Salim",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Yes, I did.",
+    "I am hungry.",
+    "It is clean."
+   ],
+   "answer": "Yes, I did."
+  },
+  {
+   "id": "endial-15",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "What is this?"
+    },
+    {
+     "speaker": "Zainab",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "This is a pen.",
+    "I am Zainab.",
+    "It is mine."
+   ],
+   "answer": "This is a pen."
+  },
+  {
+   "id": "endial-16",
+   "turns": [
+    {
+     "speaker": "Teacher",
+     "text": "Why are you late?"
+    },
+    {
+     "speaker": "Bilal",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "Sorry, the bus was late.",
+    "I am fine.",
+    "It is a book."
+   ],
+   "answer": "Sorry, the bus was late."
+  },
+  {
+   "id": "endial-17",
+   "turns": [
+    {
+     "speaker": "Friend",
+     "text": "See you tomorrow!"
+    },
+    {
+     "speaker": "Amal",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "See you!",
+    "Good morning!",
+    "Thank you!"
+   ],
+   "answer": "See you!"
+  },
+  {
+   "id": "endial-18",
+   "turns": [
+    {
+     "speaker": "Doctor",
+     "text": "How do you feel?"
+    },
+    {
+     "speaker": "Rana",
+     "text": "___"
+    }
+   ],
+   "prompt": "Choose the best reply",
+   "options": [
+    "I feel sick.",
+    "I am a doctor.",
+    "It is hot."
+   ],
+   "answer": "I feel sick."
+  }
+ ]
+}

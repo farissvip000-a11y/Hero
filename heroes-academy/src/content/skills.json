@@ -1,0 +1,706 @@
+[
+ {
+  "id": "ar-letter-names",
+  "domain": "arabic",
+  "titleAr": "أسماء الحروف",
+  "order": 1,
+  "prerequisites": [],
+  "route": "/arabic",
+  "descriptionAr": "يعرف اسم كل حرف وشكله المنفصل",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-letter-sounds",
+  "domain": "arabic",
+  "titleAr": "أصوات الحروف",
+  "order": 2,
+  "prerequisites": [
+   "ar-letter-names"
+  ],
+  "route": "/arabic",
+  "descriptionAr": "ينطق صوت الحرف منفردًا",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-letter-forms",
+  "domain": "arabic",
+  "titleAr": "أشكال الحروف",
+  "order": 3,
+  "prerequisites": [
+   "ar-letter-names"
+  ],
+  "route": "/arabic",
+  "descriptionAr": "يميز الحرف في أول الكلمة ووسطها وآخرها",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-similar-letters",
+  "domain": "arabic",
+  "titleAr": "الحروف المتشابهة",
+  "order": 4,
+  "prerequisites": [
+   "ar-letter-forms",
+   "ar-letter-sounds"
+  ],
+  "route": "/arabic/phonics",
+  "descriptionAr": "يميز الحروف المتشابهة شكلًا وصوتًا بالنقاط والصوت",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-sound-awareness",
+  "domain": "arabic",
+  "titleAr": "الوعي بالأصوات",
+  "order": 5,
+  "prerequisites": [
+   "ar-letter-sounds"
+  ],
+  "route": "/arabic/phonics",
+  "descriptionAr": "يسمع الصوت الأول والأخير والقافية في الكلمات",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-short-vowels",
+  "domain": "arabic",
+  "titleAr": "الحركات القصيرة",
+  "order": 6,
+  "prerequisites": [
+   "ar-letter-sounds"
+  ],
+  "route": "/arabic/harakat",
+  "descriptionAr": "يقرأ الحرف بالفتحة والضمة والكسرة",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-long-vowels",
+  "domain": "arabic",
+  "titleAr": "المدود",
+  "order": 7,
+  "prerequisites": [
+   "ar-short-vowels"
+  ],
+  "route": "/arabic/harakat",
+  "descriptionAr": "يقرأ المد بالألف والواو والياء",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-sukoon",
+  "domain": "arabic",
+  "titleAr": "السكون",
+  "order": 8,
+  "prerequisites": [
+   "ar-short-vowels"
+  ],
+  "route": "/arabic/harakat",
+  "descriptionAr": "يقرأ الحرف الساكن في المقطع",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-shadda",
+  "domain": "arabic",
+  "titleAr": "الشدة",
+  "order": 9,
+  "prerequisites": [
+   "ar-sukoon"
+  ],
+  "route": "/arabic/harakat",
+  "descriptionAr": "ينطق الحرف المشدد مرتين",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-tanween",
+  "domain": "arabic",
+  "titleAr": "التنوين",
+  "order": 10,
+  "prerequisites": [
+   "ar-short-vowels"
+  ],
+  "route": "/arabic/harakat",
+  "descriptionAr": "يقرأ تنوين الفتح والضم والكسر",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-syllables",
+  "domain": "arabic",
+  "titleAr": "المقاطع",
+  "order": 11,
+  "prerequisites": [
+   "ar-short-vowels",
+   "ar-sukoon"
+  ],
+  "route": "/arabic/phonics",
+  "descriptionAr": "يقسم الكلمة إلى مقاطع صوتية",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-blending",
+  "domain": "arabic",
+  "titleAr": "دمج المقاطع",
+  "order": 12,
+  "prerequisites": [
+   "ar-syllables",
+   "ar-short-vowels"
+  ],
+  "route": "/arabic/phonics",
+  "descriptionAr": "يدمج المقاطع ليقرأ الكلمة كاملة",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-words-easy",
+  "domain": "arabic",
+  "titleAr": "كلمات سهلة",
+  "order": 13,
+  "prerequisites": [
+   "ar-blending"
+  ],
+  "route": "/arabic/words",
+  "descriptionAr": "يقرأ كلمات قصيرة واضحة المقاطع",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-words-medium",
+  "domain": "arabic",
+  "titleAr": "كلمات متوسطة",
+  "order": 14,
+  "prerequisites": [
+   "ar-words-easy",
+   "ar-long-vowels",
+   "ar-shadda"
+  ],
+  "route": "/arabic/words",
+  "descriptionAr": "يقرأ كلمات فيها مد وشدة وسكون",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-sentences",
+  "domain": "arabic",
+  "titleAr": "قراءة الجمل",
+  "order": 15,
+  "prerequisites": [
+   "ar-words-medium"
+  ],
+  "route": "/arabic/phonics",
+  "descriptionAr": "يقرأ جملًا قصيرة بطلاقة",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-stories-l1",
+  "domain": "arabic",
+  "titleAr": "قصص المستوى الأول",
+  "order": 16,
+  "prerequisites": [
+   "ar-sentences"
+  ],
+  "route": "/stories",
+  "descriptionAr": "يقرأ قصصًا قصيرة مشكولة ويفهمها",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-stories-l2",
+  "domain": "arabic",
+  "titleAr": "قصص المستوى الثاني",
+  "order": 17,
+  "prerequisites": [
+   "ar-stories-l1"
+  ],
+  "route": "/stories",
+  "descriptionAr": "يقرأ قصصًا أطول بتشكيل جزئي",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-stories-l3",
+  "domain": "arabic",
+  "titleAr": "قصص المستوى الثالث",
+  "order": 18,
+  "prerequisites": [
+   "ar-stories-l2"
+  ],
+  "route": "/stories",
+  "descriptionAr": "يقرأ قصصًا دون تشكيل ويستنتج",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-dictation",
+  "domain": "arabic",
+  "titleAr": "الإملاء",
+  "order": 19,
+  "prerequisites": [
+   "ar-words-medium"
+  ],
+  "route": "/arabic/dictation",
+  "descriptionAr": "يكتب الكلمات المسموعة كتابة صحيحة",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-writing",
+  "domain": "arabic",
+  "titleAr": "الكتابة",
+  "order": 20,
+  "prerequisites": [
+   "ar-letter-forms",
+   "ar-dictation"
+  ],
+  "route": "/arabic/write",
+  "descriptionAr": "يتتبع الحروف ويكتب كلمات وجملًا",
+  "legacyIds": []
+ },
+ {
+  "id": "math-counting",
+  "domain": "math",
+  "titleAr": "العد",
+  "order": 1,
+  "prerequisites": [],
+  "route": "/math",
+  "descriptionAr": "يعد الأشياء والأعداد حتى ١٠٠",
+  "legacyIds": [
+   "numbers-0-20"
+  ]
+ },
+ {
+  "id": "math-quantity-match",
+  "domain": "math",
+  "titleAr": "مطابقة الكمية",
+  "order": 2,
+  "prerequisites": [
+   "math-counting"
+  ],
+  "route": "/math",
+  "descriptionAr": "يطابق العدد مع كمية الأشياء",
+  "legacyIds": [
+   "numbers-0-20"
+  ]
+ },
+ {
+  "id": "math-compare-order",
+  "domain": "math",
+  "titleAr": "المقارنة والترتيب",
+  "order": 3,
+  "prerequisites": [
+   "math-counting"
+  ],
+  "route": "/math",
+  "descriptionAr": "يقارن الأعداد ويرتبها من الأصغر للأكبر",
+  "legacyIds": [
+   "compare"
+  ]
+ },
+ {
+  "id": "math-before-after",
+  "domain": "math",
+  "titleAr": "قبل وبعد",
+  "order": 4,
+  "prerequisites": [
+   "math-counting"
+  ],
+  "route": "/math",
+  "descriptionAr": "يعرف العدد قبل وبعد وبين عددين",
+  "legacyIds": []
+ },
+ {
+  "id": "math-place-value",
+  "domain": "math",
+  "titleAr": "القيمة المكانية",
+  "order": 5,
+  "prerequisites": [
+   "math-compare-order"
+  ],
+  "route": "/math",
+  "descriptionAr": "يميز الآحاد والعشرات والمئات",
+  "legacyIds": [
+   "place-value"
+  ]
+ },
+ {
+  "id": "math-add-concrete",
+  "domain": "math",
+  "titleAr": "الجمع بالأشياء",
+  "order": 6,
+  "prerequisites": [
+   "math-quantity-match"
+  ],
+  "route": "/math",
+  "descriptionAr": "يجمع باستخدام أشياء محسوسة وخط الأعداد",
+  "legacyIds": [
+   "addition"
+  ]
+ },
+ {
+  "id": "math-add-carry",
+  "domain": "math",
+  "titleAr": "الجمع بالحمل",
+  "order": 7,
+  "prerequisites": [
+   "math-add-concrete",
+   "math-place-value"
+  ],
+  "route": "/math",
+  "descriptionAr": "يجمع عددين مع الحمل",
+  "legacyIds": [
+   "addition"
+  ]
+ },
+ {
+  "id": "math-sub-borrow",
+  "domain": "math",
+  "titleAr": "الطرح بالاستلاف",
+  "order": 8,
+  "prerequisites": [
+   "math-add-concrete",
+   "math-place-value"
+  ],
+  "route": "/math",
+  "descriptionAr": "يطرح مع الاستلاف من العشرات",
+  "legacyIds": [
+   "subtraction"
+  ]
+ },
+ {
+  "id": "math-multiplication",
+  "domain": "math",
+  "titleAr": "الضرب",
+  "order": 9,
+  "prerequisites": [
+   "math-add-carry"
+  ],
+  "route": "/math",
+  "descriptionAr": "يفهم الضرب كجمع متكرر ويحفظ الجداول",
+  "legacyIds": [
+   "multiplication"
+  ]
+ },
+ {
+  "id": "math-division",
+  "domain": "math",
+  "titleAr": "القسمة",
+  "order": 10,
+  "prerequisites": [
+   "math-multiplication"
+  ],
+  "route": "/math",
+  "descriptionAr": "يقسم بالتساوي ويربط القسمة بالضرب",
+  "legacyIds": [
+   "division"
+  ]
+ },
+ {
+  "id": "math-fractions",
+  "domain": "math",
+  "titleAr": "الكسور",
+  "order": 11,
+  "prerequisites": [
+   "math-division"
+  ],
+  "route": "/math",
+  "descriptionAr": "يعرف النصف والثلث والربع من كمية",
+  "legacyIds": [
+   "fractions"
+  ]
+ },
+ {
+  "id": "math-geometry",
+  "domain": "math",
+  "titleAr": "الأشكال الهندسية",
+  "order": 12,
+  "prerequisites": [
+   "math-counting"
+  ],
+  "route": "/math",
+  "descriptionAr": "يعرف المثلث والمربع والدائرة وعدد الأضلاع",
+  "legacyIds": [
+   "life-math"
+  ]
+ },
+ {
+  "id": "math-measurement",
+  "domain": "math",
+  "titleAr": "القياس",
+  "order": 13,
+  "prerequisites": [
+   "math-counting"
+  ],
+  "route": "/math",
+  "descriptionAr": "يقيس الطول والوقت بوحدات بسيطة",
+  "legacyIds": [
+   "life-math"
+  ]
+ },
+ {
+  "id": "math-money",
+  "domain": "math",
+  "titleAr": "النقود",
+  "order": 14,
+  "prerequisites": [
+   "math-add-carry",
+   "math-sub-borrow"
+  ],
+  "route": "/math",
+  "descriptionAr": "يتعامل مع الجنيهات في الشراء والباقي",
+  "legacyIds": [
+   "life-math"
+  ]
+ },
+ {
+  "id": "math-word-problems",
+  "domain": "math",
+  "titleAr": "المسائل اللفظية",
+  "order": 15,
+  "prerequisites": [
+   "math-money",
+   "math-multiplication"
+  ],
+  "route": "/math",
+  "descriptionAr": "يحل مسائل من الحياة اليومية بخطوات",
+  "legacyIds": []
+ },
+ {
+  "id": "en-letter-names",
+  "domain": "english",
+  "titleAr": "أسماء الحروف الإنجليزية",
+  "order": 1,
+  "prerequisites": [],
+  "route": "/english",
+  "descriptionAr": "يعرف أسماء الحروف الإنجليزية وأشكالها",
+  "legacyIds": []
+ },
+ {
+  "id": "en-letter-sounds",
+  "domain": "english",
+  "titleAr": "أصوات الحروف الإنجليزية",
+  "order": 2,
+  "prerequisites": [
+   "en-letter-names"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "ينطق صوت كل حرف إنجليزي",
+  "legacyIds": []
+ },
+ {
+  "id": "en-short-vowels",
+  "domain": "english",
+  "titleAr": "الحروف المتحركة القصيرة",
+  "order": 3,
+  "prerequisites": [
+   "en-letter-sounds"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يميز أصوات a e i o u القصيرة",
+  "legacyIds": []
+ },
+ {
+  "id": "en-long-vowels",
+  "domain": "english",
+  "titleAr": "الحروف المتحركة الطويلة",
+  "order": 4,
+  "prerequisites": [
+   "en-short-vowels"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يقرأ الأصوات الطويلة مثل cake و bike",
+  "legacyIds": []
+ },
+ {
+  "id": "en-cvc",
+  "domain": "english",
+  "titleAr": "كلمات CVC",
+  "order": 5,
+  "prerequisites": [
+   "en-short-vowels"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يقرأ كلمات قصيرة مثل cat و sun",
+  "legacyIds": []
+ },
+ {
+  "id": "en-digraphs",
+  "domain": "english",
+  "titleAr": "الأصوات الثنائية",
+  "order": 6,
+  "prerequisites": [
+   "en-cvc"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يقرأ sh و ch و th و wh و ck",
+  "legacyIds": []
+ },
+ {
+  "id": "en-blends",
+  "domain": "english",
+  "titleAr": "المزج الصوتي",
+  "order": 7,
+  "prerequisites": [
+   "en-cvc"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يقرأ كلمات تبدأ بـ bl و st و tr",
+  "legacyIds": []
+ },
+ {
+  "id": "en-sight-words",
+  "domain": "english",
+  "titleAr": "الكلمات البصرية",
+  "order": 8,
+  "prerequisites": [
+   "en-letter-sounds"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يقرأ كلمات شائعة من النظر دون تهجئة",
+  "legacyIds": []
+ },
+ {
+  "id": "en-vocab",
+  "domain": "english",
+  "titleAr": "المفردات",
+  "order": 9,
+  "prerequisites": [
+   "en-letter-sounds"
+  ],
+  "route": "/english",
+  "descriptionAr": "يعرف كلمات من مواضيع الحياة اليومية",
+  "legacyIds": []
+ },
+ {
+  "id": "en-listening",
+  "domain": "english",
+  "titleAr": "الاستماع",
+  "order": 10,
+  "prerequisites": [
+   "en-letter-sounds"
+  ],
+  "route": "/english/phonics",
+  "descriptionAr": "يسمع الكلمة ويختارها صحيحة",
+  "legacyIds": []
+ },
+ {
+  "id": "en-reading-sentences",
+  "domain": "english",
+  "titleAr": "قراءة الجمل",
+  "order": 11,
+  "prerequisites": [
+   "en-cvc",
+   "en-sight-words"
+  ],
+  "route": "/english/reading",
+  "descriptionAr": "يقرأ جملًا إنجليزية قصيرة",
+  "legacyIds": []
+ },
+ {
+  "id": "en-reading-stories",
+  "domain": "english",
+  "titleAr": "قراءة القصص",
+  "order": 12,
+  "prerequisites": [
+   "en-reading-sentences",
+   "en-digraphs"
+  ],
+  "route": "/english/reading",
+  "descriptionAr": "يقرأ نصوصًا قصيرة ويجيب عن أسئلة",
+  "legacyIds": []
+ },
+ {
+  "id": "en-writing",
+  "domain": "english",
+  "titleAr": "الكتابة الإنجليزية",
+  "order": 13,
+  "prerequisites": [
+   "en-reading-sentences"
+  ],
+  "route": "/english/reading",
+  "descriptionAr": "يكتب حروفًا وكلمات وجملًا بسيطة",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-curriculum-reading",
+  "domain": "arabic",
+  "titleAr": "قراءة نصوص المنهج",
+  "order": 21,
+  "prerequisites": [
+   "ar-stories-l2"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "يقرأ نصوص وحدات كتاب الصف الرابع ويفهمها",
+  "legacyIds": []
+ },
+ {
+  "id": "ar-grammar",
+  "domain": "arabic",
+  "titleAr": "قواعد اللغة",
+  "order": 22,
+  "prerequisites": [
+   "ar-sentences"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "الضمائر وأسماء الإشارة والموصولة والهمزة وفعل الأمر",
+  "legacyIds": []
+ },
+ {
+  "id": "math-large-numbers",
+  "domain": "math",
+  "titleAr": "الأعداد الكبيرة",
+  "order": 16,
+  "prerequisites": [
+   "math-place-value"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "قراءة وكتابة الأعداد حتى الملايين ومقارنتها والأولية والزوجية",
+  "legacyIds": []
+ },
+ {
+  "id": "math-divisibility",
+  "domain": "math",
+  "titleAr": "قابلية القسمة",
+  "order": 17,
+  "prerequisites": [
+   "math-division"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "قابلية القسمة على ٢ و٣ و٥ و١٠",
+  "legacyIds": []
+ },
+ {
+  "id": "math-factors",
+  "domain": "math",
+  "titleAr": "العوامل وق.م.أ وم.م.أ",
+  "order": 18,
+  "prerequisites": [
+   "math-divisibility"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "التحليل لعوامل أولية والقاسم المشترك الأكبر والمضاعف المشترك الأصغر",
+  "legacyIds": []
+ },
+ {
+  "id": "math-capacity",
+  "domain": "math",
+  "titleAr": "السعة والمكاييل",
+  "order": 19,
+  "prerequisites": [
+   "math-measurement"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "تحويلات اللتر والمليلتر ومكاييل الذرة السودانية",
+  "legacyIds": []
+ },
+ {
+  "id": "math-ratio",
+  "domain": "math",
+  "titleAr": "النسبة",
+  "order": 20,
+  "prerequisites": [
+   "math-fractions"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "مفهوم النسبة وكتابتها ومسائلها",
+  "legacyIds": []
+ },
+ {
+  "id": "math-angles",
+  "domain": "math",
+  "titleAr": "الزوايا والمستقيمات",
+  "order": 21,
+  "prerequisites": [
+   "math-geometry"
+  ],
+  "route": "/curriculum",
+  "descriptionAr": "قياس الزوايا وأنواعها والتوازي والتعامد",
+  "legacyIds": []
+ }
+]

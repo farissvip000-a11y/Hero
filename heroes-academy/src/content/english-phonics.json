@@ -1,0 +1,870 @@
+{
+ "stages": [
+  {
+   "id": "enstage-letter-sounds",
+   "skillId": "en-letter-sounds",
+   "title": "Letter Sounds",
+   "drills": [
+    {
+     "id": "enph-letter-sounds-1",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the letter you hear",
+     "options": [
+      "B",
+      "D",
+      "P"
+     ],
+     "answer": "B",
+     "audioText": "B"
+    },
+    {
+     "id": "enph-letter-sounds-2",
+     "type": "sound",
+     "prompt": "What sound does the letter M make?",
+     "options": [
+      "mmm",
+      "sss",
+      "ttt"
+     ],
+     "answer": "mmm",
+     "audioText": "M"
+    },
+    {
+     "id": "enph-letter-sounds-3",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the letter you hear",
+     "options": [
+      "S",
+      "F",
+      "T"
+     ],
+     "answer": "S",
+     "audioText": "S"
+    },
+    {
+     "id": "enph-letter-sounds-4",
+     "type": "sound",
+     "prompt": "Which letter makes the sound \"nnn\"?",
+     "options": [
+      "N",
+      "M",
+      "L"
+     ],
+     "answer": "N",
+     "audioText": "N"
+    },
+    {
+     "id": "enph-letter-sounds-5",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the first letter of \"cat\"",
+     "options": [
+      "C",
+      "K",
+      "G"
+     ],
+     "answer": "C",
+     "audioText": "cat"
+    },
+    {
+     "id": "enph-letter-sounds-6",
+     "type": "sound",
+     "prompt": "What sound does the letter T make?",
+     "options": [
+      "ttt",
+      "ddd",
+      "ppp"
+     ],
+     "answer": "ttt",
+     "audioText": "T"
+    },
+    {
+     "id": "enph-letter-sounds-7",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the letter you hear",
+     "options": [
+      "P",
+      "B",
+      "D"
+     ],
+     "answer": "P",
+     "audioText": "P"
+    }
+   ]
+  },
+  {
+   "id": "enstage-short-vowels",
+   "skillId": "en-short-vowels",
+   "title": "Short Vowels",
+   "drills": [
+    {
+     "id": "enph-short-vowels-1",
+     "type": "listen-choose",
+     "prompt": "Listen: which word has the short \"a\" sound?",
+     "options": [
+      "cat",
+      "cake",
+      "car"
+     ],
+     "answer": "cat",
+     "audioText": "cat"
+    },
+    {
+     "id": "enph-short-vowels-2",
+     "type": "read",
+     "prompt": "Read the word: \"sun\". What is the vowel sound?",
+     "options": [
+      "u",
+      "a",
+      "o"
+     ],
+     "answer": "u",
+     "audioText": "sun"
+    },
+    {
+     "id": "enph-short-vowels-3",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "pin",
+      "pan",
+      "pen"
+     ],
+     "answer": "pin",
+     "audioText": "pin"
+    },
+    {
+     "id": "enph-short-vowels-4",
+     "type": "read",
+     "prompt": "Which word has the short \"e\" sound?",
+     "options": [
+      "bed",
+      "bee",
+      "bus"
+     ],
+     "answer": "bed",
+     "audioText": "bed"
+    },
+    {
+     "id": "enph-short-vowels-5",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "hot",
+      "hat",
+      "hit"
+     ],
+     "answer": "hot",
+     "audioText": "hot"
+    },
+    {
+     "id": "enph-short-vowels-6",
+     "type": "read",
+     "prompt": "Read: \"pig\". Choose the middle sound",
+     "options": [
+      "i",
+      "a",
+      "u"
+     ],
+     "answer": "i",
+     "audioText": "pig"
+    },
+    {
+     "id": "enph-short-vowels-7",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "cup",
+      "cap",
+      "cop"
+     ],
+     "answer": "cup",
+     "audioText": "cup"
+    }
+   ]
+  },
+  {
+   "id": "enstage-long-vowels",
+   "skillId": "en-long-vowels",
+   "title": "Long Vowels",
+   "drills": [
+    {
+     "id": "enph-long-vowels-1",
+     "type": "read",
+     "prompt": "Which word has a long \"a\" sound?",
+     "options": [
+      "cake",
+      "cat",
+      "cap"
+     ],
+     "answer": "cake",
+     "audioText": "cake"
+    },
+    {
+     "id": "enph-long-vowels-2",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "bike",
+      "big",
+      "bit"
+     ],
+     "answer": "bike",
+     "audioText": "bike"
+    },
+    {
+     "id": "enph-long-vowels-3",
+     "type": "read",
+     "prompt": "Which word has a long \"o\" sound?",
+     "options": [
+      "home",
+      "hot",
+      "hop"
+     ],
+     "answer": "home",
+     "audioText": "home"
+    },
+    {
+     "id": "enph-long-vowels-4",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "tree",
+      "ten",
+      "tap"
+     ],
+     "answer": "tree",
+     "audioText": "tree"
+    },
+    {
+     "id": "enph-long-vowels-5",
+     "type": "read",
+     "prompt": "Which word has a long \"u\" sound?",
+     "options": [
+      "cube",
+      "cup",
+      "cut"
+     ],
+     "answer": "cube",
+     "audioText": "cube"
+    },
+    {
+     "id": "enph-long-vowels-6",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "rain",
+      "ran",
+      "rat"
+     ],
+     "answer": "rain",
+     "audioText": "rain"
+    },
+    {
+     "id": "enph-long-vowels-7",
+     "type": "read",
+     "prompt": "Which word has a long \"i\" sound?",
+     "options": [
+      "kite",
+      "kit",
+      "kid"
+     ],
+     "answer": "kite",
+     "audioText": "kite"
+    }
+   ]
+  },
+  {
+   "id": "enstage-cvc",
+   "skillId": "en-cvc",
+   "title": "CVC Words",
+   "drills": [
+    {
+     "id": "enph-cvc-1",
+     "type": "blend",
+     "prompt": "Blend the sounds: c-a-t",
+     "options": [
+      "cat",
+      "cut",
+      "cot"
+     ],
+     "answer": "cat",
+     "audioText": "cat"
+    },
+    {
+     "id": "enph-cvc-2",
+     "type": "segment",
+     "prompt": "What are the sounds in \"dog\"?",
+     "options": [
+      "d-o-g",
+      "d-a-g",
+      "g-o-d"
+     ],
+     "answer": "d-o-g",
+     "audioText": "dog"
+    },
+    {
+     "id": "enph-cvc-3",
+     "type": "blend",
+     "prompt": "Blend the sounds: s-u-n",
+     "options": [
+      "sun",
+      "sin",
+      "son"
+     ],
+     "answer": "sun",
+     "audioText": "sun"
+    },
+    {
+     "id": "enph-cvc-4",
+     "type": "read",
+     "prompt": "Read the word: \"map\"",
+     "options": [
+      "map",
+      "mop",
+      "mip"
+     ],
+     "answer": "map",
+     "audioText": "map"
+    },
+    {
+     "id": "enph-cvc-5",
+     "type": "segment",
+     "prompt": "What is the last sound in \"bus\"?",
+     "options": [
+      "s",
+      "b",
+      "u"
+     ],
+     "answer": "s",
+     "audioText": "bus"
+    },
+    {
+     "id": "enph-cvc-6",
+     "type": "blend",
+     "prompt": "Blend the sounds: h-e-n",
+     "options": [
+      "hen",
+      "han",
+      "hin"
+     ],
+     "answer": "hen",
+     "audioText": "hen"
+    },
+    {
+     "id": "enph-cvc-7",
+     "type": "read",
+     "prompt": "Read the word: \"fish\" — wait, choose the CVC word",
+     "options": [
+      "pig",
+      "ship",
+      "tree"
+     ],
+     "answer": "pig",
+     "audioText": "pig"
+    }
+   ]
+  },
+  {
+   "id": "enstage-digraphs",
+   "skillId": "en-digraphs",
+   "title": "Digraphs sh ch th wh ck",
+   "drills": [
+    {
+     "id": "enph-digraphs-1",
+     "type": "read",
+     "prompt": "Which word starts with \"sh\"?",
+     "options": [
+      "ship",
+      "chip",
+      "thin"
+     ],
+     "answer": "ship",
+     "audioText": "ship"
+    },
+    {
+     "id": "enph-digraphs-2",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "chair",
+      "share",
+      "hair"
+     ],
+     "answer": "chair",
+     "audioText": "chair"
+    },
+    {
+     "id": "enph-digraphs-3",
+     "type": "read",
+     "prompt": "Which word ends with \"ck\"?",
+     "options": [
+      "duck",
+      "dish",
+      "bath"
+     ],
+     "answer": "duck",
+     "audioText": "duck"
+    },
+    {
+     "id": "enph-digraphs-4",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "thin",
+      "shin",
+      "chin"
+     ],
+     "answer": "thin",
+     "audioText": "thin"
+    },
+    {
+     "id": "enph-digraphs-5",
+     "type": "read",
+     "prompt": "Which word starts with \"wh\"?",
+     "options": [
+      "whale",
+      "chat",
+      "shop"
+     ],
+     "answer": "whale",
+     "audioText": "whale"
+    },
+    {
+     "id": "enph-digraphs-6",
+     "type": "blend",
+     "prompt": "Blend: sh-o-p",
+     "options": [
+      "shop",
+      "chop",
+      "ship"
+     ],
+     "answer": "shop",
+     "audioText": "shop"
+    },
+    {
+     "id": "enph-digraphs-7",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "bath",
+      "back",
+      "bash"
+     ],
+     "answer": "bath",
+     "audioText": "bath"
+    }
+   ]
+  },
+  {
+   "id": "enstage-blends",
+   "skillId": "en-blends",
+   "title": "Blends",
+   "drills": [
+    {
+     "id": "enph-blends-1",
+     "type": "read",
+     "prompt": "Which word starts with \"bl\"?",
+     "options": [
+      "blue",
+      "cube",
+      "stop"
+     ],
+     "answer": "blue",
+     "audioText": "blue"
+    },
+    {
+     "id": "enph-blends-2",
+     "type": "blend",
+     "prompt": "Blend: st-a-r",
+     "options": [
+      "star",
+      "tar",
+      "sta"
+     ],
+     "answer": "star",
+     "audioText": "star"
+    },
+    {
+     "id": "enph-blends-3",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "tree",
+      "three",
+      "free"
+     ],
+     "answer": "tree",
+     "audioText": "tree"
+    },
+    {
+     "id": "enph-blends-4",
+     "type": "read",
+     "prompt": "Which word starts with \"fl\"?",
+     "options": [
+      "flag",
+      "frog",
+      "play"
+     ],
+     "answer": "flag",
+     "audioText": "flag"
+    },
+    {
+     "id": "enph-blends-5",
+     "type": "blend",
+     "prompt": "Blend: cl-a-p",
+     "options": [
+      "clap",
+      "cap",
+      "lap"
+     ],
+     "answer": "clap",
+     "audioText": "clap"
+    },
+    {
+     "id": "enph-blends-6",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "swim",
+      "slim",
+      "stem"
+     ],
+     "answer": "swim",
+     "audioText": "swim"
+    },
+    {
+     "id": "enph-blends-7",
+     "type": "read",
+     "prompt": "Which word starts with \"tr\"?",
+     "options": [
+      "train",
+      "rain",
+      "chain"
+     ],
+     "answer": "train",
+     "audioText": "train"
+    }
+   ]
+  },
+  {
+   "id": "enstage-sight-words",
+   "skillId": "en-sight-words",
+   "title": "Sight Words",
+   "drills": [
+    {
+     "id": "enph-sight-words-1",
+     "type": "read",
+     "prompt": "Read the word: \"the\"",
+     "options": [
+      "the",
+      "ten",
+      "she"
+     ],
+     "answer": "the",
+     "audioText": "the"
+    },
+    {
+     "id": "enph-sight-words-2",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "said",
+      "sad",
+      "sand"
+     ],
+     "answer": "said",
+     "audioText": "said"
+    },
+    {
+     "id": "enph-sight-words-3",
+     "type": "read",
+     "prompt": "Read the word: \"was\"",
+     "options": [
+      "was",
+      "saw",
+      "has"
+     ],
+     "answer": "was",
+     "audioText": "was"
+    },
+    {
+     "id": "enph-sight-words-4",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "they",
+      "day",
+      "play"
+     ],
+     "answer": "they",
+     "audioText": "they"
+    },
+    {
+     "id": "enph-sight-words-5",
+     "type": "read",
+     "prompt": "Read the word: \"have\"",
+     "options": [
+      "have",
+      "gave",
+      "hive"
+     ],
+     "answer": "have",
+     "audioText": "have"
+    },
+    {
+     "id": "enph-sight-words-6",
+     "type": "listen-choose",
+     "prompt": "Listen and choose the word",
+     "options": [
+      "come",
+      "home",
+      "some"
+     ],
+     "answer": "come",
+     "audioText": "come"
+    },
+    {
+     "id": "enph-sight-words-7",
+     "type": "read",
+     "prompt": "Read the word: \"look\"",
+     "options": [
+      "look",
+      "book",
+      "took"
+     ],
+     "answer": "look",
+     "audioText": "look"
+    }
+   ]
+  },
+  {
+   "id": "enstage-segmenting",
+   "skillId": "en-cvc",
+   "title": "Segmenting Sounds",
+   "drills": [
+    {
+     "id": "enph-segmenting-1",
+     "type": "segment",
+     "prompt": "How many sounds in \"cat\"?",
+     "options": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": "3",
+     "audioText": "cat"
+    },
+    {
+     "id": "enph-segmenting-2",
+     "type": "segment",
+     "prompt": "What is the first sound in \"sun\"?",
+     "options": [
+      "s",
+      "u",
+      "n"
+     ],
+     "answer": "s",
+     "audioText": "sun"
+    },
+    {
+     "id": "enph-segmenting-3",
+     "type": "segment",
+     "prompt": "What is the last sound in \"dog\"?",
+     "options": [
+      "g",
+      "d",
+      "o"
+     ],
+     "answer": "g",
+     "audioText": "dog"
+    },
+    {
+     "id": "enph-segmenting-4",
+     "type": "segment",
+     "prompt": "Segment \"ship\"",
+     "options": [
+      "sh-i-p",
+      "s-h-i-p",
+      "sh-i"
+     ],
+     "answer": "sh-i-p",
+     "audioText": "ship"
+    },
+    {
+     "id": "enph-segmenting-5",
+     "type": "segment",
+     "prompt": "What is the middle sound in \"pig\"?",
+     "options": [
+      "i",
+      "p",
+      "g"
+     ],
+     "answer": "i",
+     "audioText": "pig"
+    },
+    {
+     "id": "enph-segmenting-6",
+     "type": "segment",
+     "prompt": "How many sounds in \"tree\"?",
+     "options": [
+      "3",
+      "4",
+      "2"
+     ],
+     "answer": "3",
+     "audioText": "tree"
+    },
+    {
+     "id": "enph-segmenting-7",
+     "type": "segment",
+     "prompt": "Segment \"bus\"",
+     "options": [
+      "b-u-s",
+      "b-s",
+      "u-b-s"
+     ],
+     "answer": "b-u-s",
+     "audioText": "bus"
+    }
+   ]
+  }
+ ],
+ "sightWords": [
+  {
+   "word": "the",
+   "sentence": "The cat is black."
+  },
+  {
+   "word": "and",
+   "sentence": "I see a cat and a dog."
+  },
+  {
+   "word": "is",
+   "sentence": "She is my friend."
+  },
+  {
+   "word": "a",
+   "sentence": "I have a book."
+  },
+  {
+   "word": "I",
+   "sentence": "I am happy."
+  },
+  {
+   "word": "you",
+   "sentence": "You are my friend."
+  },
+  {
+   "word": "he",
+   "sentence": "He is a boy."
+  },
+  {
+   "word": "she",
+   "sentence": "She is a girl."
+  },
+  {
+   "word": "we",
+   "sentence": "We play together."
+  },
+  {
+   "word": "they",
+   "sentence": "They go to school."
+  },
+  {
+   "word": "my",
+   "sentence": "My bag is red."
+  },
+  {
+   "word": "have",
+   "sentence": "I have a pen."
+  },
+  {
+   "word": "has",
+   "sentence": "He has a ball."
+  },
+  {
+   "word": "can",
+   "sentence": "I can read."
+  },
+  {
+   "word": "see",
+   "sentence": "I see the sun."
+  },
+  {
+   "word": "look",
+   "sentence": "Look at the bird."
+  },
+  {
+   "word": "go",
+   "sentence": "We go to school."
+  },
+  {
+   "word": "come",
+   "sentence": "Come here, please."
+  },
+  {
+   "word": "said",
+   "sentence": "She said hello."
+  },
+  {
+   "word": "was",
+   "sentence": "The cat was small."
+  },
+  {
+   "word": "are",
+   "sentence": "We are friends."
+  },
+  {
+   "word": "am",
+   "sentence": "I am a student."
+  },
+  {
+   "word": "in",
+   "sentence": "The book is in the bag."
+  },
+  {
+   "word": "on",
+   "sentence": "The cat is on the bed."
+  },
+  {
+   "word": "at",
+   "sentence": "Look at me."
+  },
+  {
+   "word": "this",
+   "sentence": "This is my book."
+  },
+  {
+   "word": "that",
+   "sentence": "That is a tree."
+  },
+  {
+   "word": "with",
+   "sentence": "I play with my brother."
+  },
+  {
+   "word": "for",
+   "sentence": "This gift is for you."
+  },
+  {
+   "word": "to",
+   "sentence": "I go to school."
+  },
+  {
+   "word": "of",
+   "sentence": "A cup of water."
+  },
+  {
+   "word": "like",
+   "sentence": "I like mangoes."
+  },
+  {
+   "word": "play",
+   "sentence": "We play football."
+  },
+  {
+   "word": "read",
+   "sentence": "I read a story."
+  }
+ ]
+}

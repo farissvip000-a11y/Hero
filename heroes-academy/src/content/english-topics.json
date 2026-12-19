@@ -7,61 +7,71 @@
     "word": "Red",
     "arabic": "أحمر",
     "emoji": "🔴",
-    "audioKey": "en_colors_0"
+    "audioKey": "en_colors_0",
+    "example": "The apple is red."
    },
    {
     "word": "Blue",
     "arabic": "أزرق",
     "emoji": "🔵",
-    "audioKey": "en_colors_1"
+    "audioKey": "en_colors_1",
+    "example": "The sky is blue."
    },
    {
     "word": "Green",
     "arabic": "أخضر",
     "emoji": "🟢",
-    "audioKey": "en_colors_2"
+    "audioKey": "en_colors_2",
+    "example": "The grass is green."
    },
    {
     "word": "Yellow",
     "arabic": "أصفر",
     "emoji": "🟡",
-    "audioKey": "en_colors_3"
+    "audioKey": "en_colors_3",
+    "example": "The sun is yellow."
    },
    {
     "word": "Orange",
     "arabic": "برتقالي",
     "emoji": "🟠",
-    "audioKey": "en_colors_4"
+    "audioKey": "en_colors_4",
+    "example": "The orange is orange."
    },
    {
     "word": "Purple",
     "arabic": "بنفسجي",
     "emoji": "🟣",
-    "audioKey": "en_colors_5"
+    "audioKey": "en_colors_5",
+    "example": "The flower is purple."
    },
    {
     "word": "Pink",
     "arabic": "وردي",
     "emoji": "🌸",
-    "audioKey": "en_colors_6"
+    "audioKey": "en_colors_6",
+    "example": "Her dress is pink."
    },
    {
     "word": "Black",
     "arabic": "أسود",
     "emoji": "⚫",
-    "audioKey": "en_colors_7"
+    "audioKey": "en_colors_7",
+    "example": "The cat is black."
    },
    {
     "word": "White",
     "arabic": "أبيض",
     "emoji": "⚪",
-    "audioKey": "en_colors_8"
+    "audioKey": "en_colors_8",
+    "example": "The milk is white."
    },
    {
     "word": "Brown",
     "arabic": "بني",
     "emoji": "🟤",
-    "audioKey": "en_colors_9"
+    "audioKey": "en_colors_9",
+    "example": "The horse is brown."
    }
   ]
  },
@@ -73,61 +83,71 @@
     "word": "One",
     "arabic": "واحد",
     "emoji": "1️⃣",
-    "audioKey": "en_numbers_0"
+    "audioKey": "en_numbers_0",
+    "example": "I have one book."
    },
    {
     "word": "Two",
     "arabic": "اثنان",
     "emoji": "2️⃣",
-    "audioKey": "en_numbers_1"
+    "audioKey": "en_numbers_1",
+    "example": "I have two hands."
    },
    {
     "word": "Three",
     "arabic": "ثلاثة",
     "emoji": "3️⃣",
-    "audioKey": "en_numbers_2"
+    "audioKey": "en_numbers_2",
+    "example": "Three birds fly."
    },
    {
     "word": "Four",
     "arabic": "أربعة",
     "emoji": "4️⃣",
-    "audioKey": "en_numbers_3"
+    "audioKey": "en_numbers_3",
+    "example": "Four legs on the table."
    },
    {
     "word": "Five",
     "arabic": "خمسة",
     "emoji": "5️⃣",
-    "audioKey": "en_numbers_4"
+    "audioKey": "en_numbers_4",
+    "example": "Five fingers on my hand."
    },
    {
     "word": "Six",
     "arabic": "ستة",
     "emoji": "6️⃣",
-    "audioKey": "en_numbers_5"
+    "audioKey": "en_numbers_5",
+    "example": "Six eggs in the box."
    },
    {
     "word": "Seven",
     "arabic": "سبعة",
     "emoji": "7️⃣",
-    "audioKey": "en_numbers_6"
+    "audioKey": "en_numbers_6",
+    "example": "Seven days in a week."
    },
    {
     "word": "Eight",
     "arabic": "ثمانية",
     "emoji": "8️⃣",
-    "audioKey": "en_numbers_7"
+    "audioKey": "en_numbers_7",
+    "example": "Eight books on the shelf."
    },
    {
     "word": "Nine",
     "arabic": "تسعة",
     "emoji": "9️⃣",
-    "audioKey": "en_numbers_8"
+    "audioKey": "en_numbers_8",
+    "example": "Nine stars in the sky."
    },
    {
     "word": "Ten",
     "arabic": "عشرة",
     "emoji": "🔟",
-    "audioKey": "en_numbers_9"
+    "audioKey": "en_numbers_9",
+    "example": "Ten toes on my feet."
    }
   ]
  },
@@ -139,61 +159,71 @@
     "word": "Cat",
     "arabic": "قطة",
     "emoji": "🐱",
-    "audioKey": "en_animals_0"
+    "audioKey": "en_animals_0",
+    "example": "The cat drinks milk."
    },
    {
     "word": "Dog",
     "arabic": "كلب",
     "emoji": "🐶",
-    "audioKey": "en_animals_1"
+    "audioKey": "en_animals_1",
+    "example": "The dog runs fast."
    },
    {
     "word": "Lion",
     "arabic": "أسد",
     "emoji": "🦁",
-    "audioKey": "en_animals_2"
+    "audioKey": "en_animals_2",
+    "example": "The lion is strong."
    },
    {
     "word": "Elephant",
     "arabic": "فيل",
     "emoji": "🐘",
-    "audioKey": "en_animals_3"
+    "audioKey": "en_animals_3",
+    "example": "The elephant is big."
    },
    {
     "word": "Horse",
     "arabic": "حصان",
     "emoji": "🐴",
-    "audioKey": "en_animals_4"
+    "audioKey": "en_animals_4",
+    "example": "The horse runs in the field."
    },
    {
     "word": "Bird",
     "arabic": "طائر",
     "emoji": "🐦",
-    "audioKey": "en_animals_5"
+    "audioKey": "en_animals_5",
+    "example": "The bird sings."
    },
    {
     "word": "Fish",
     "arabic": "سمكة",
     "emoji": "🐟",
-    "audioKey": "en_animals_6"
+    "audioKey": "en_animals_6",
+    "example": "The fish swims."
    },
    {
     "word": "Duck",
     "arabic": "بطة",
     "emoji": "🦆",
-    "audioKey": "en_animals_7"
+    "audioKey": "en_animals_7",
+    "example": "The duck swims in the pond."
    },
    {
     "word": "Cow",
     "arabic": "بقرة",
     "emoji": "🐄",
-    "audioKey": "en_animals_8"
+    "audioKey": "en_animals_8",
+    "example": "The cow gives milk."
    },
    {
     "word": "Goat",
     "arabic": "ماعز",
     "emoji": "🐐",
-    "audioKey": "en_animals_9"
+    "audioKey": "en_animals_9",
+    "example": "The goat eats grass."
    }
   ]
  },
@@ -205,43 +235,71 @@
     "word": "Mother",
     "arabic": "أم",
     "emoji": "👩",
-    "audioKey": "en_family_0"
+    "audioKey": "en_family_0",
+    "example": "My mother cooks food."
    },
    {
     "word": "Father",
     "arabic": "أب",
     "emoji": "👨",
-    "audioKey": "en_family_1"
+    "audioKey": "en_family_1",
+    "example": "My father works hard."
    },
    {
     "word": "Brother",
     "arabic": "أخ",
     "emoji": "👦",
-    "audioKey": "en_family_2"
+    "audioKey": "en_family_2",
+    "example": "My brother plays football."
    },
    {
     "word": "Sister",
     "arabic": "أخت",
     "emoji": "👧",
-    "audioKey": "en_family_3"
+    "audioKey": "en_family_3",
+    "example": "My sister reads a book."
    },
    {
     "word": "Baby",
     "arabic": "طفل",
     "emoji": "👶",
-    "audioKey": "en_family_4"
+    "audioKey": "en_family_4",
+    "example": "The baby sleeps."
    },
    {
     "word": "Grandmother",
     "arabic": "جدة",
     "emoji": "👵",
-    "audioKey": "en_family_5"
+    "audioKey": "en_family_5",
+    "example": "My grandmother tells stories."
    },
    {
     "word": "Grandfather",
     "arabic": "جد",
     "emoji": "👴",
-    "audioKey": "en_family_6"
+    "audioKey": "en_family_6",
+    "example": "My grandfather is kind."
+   },
+   {
+    "word": "Uncle",
+    "arabic": "عم / خال",
+    "emoji": "👨",
+    "audioKey": "en_family_7",
+    "example": "My uncle lives in Khartoum."
+   },
+   {
+    "word": "Aunt",
+    "arabic": "عمة / خالة",
+    "emoji": "👩",
+    "audioKey": "en_family_8",
+    "example": "My aunt makes tea."
+   },
+   {
+    "word": "Cousin",
+    "arabic": "ابن العم",
+    "emoji": "🧒",
+    "audioKey": "en_family_9",
+    "example": "My cousin is my friend."
    }
   ]
  },
@@ -253,43 +311,71 @@
     "word": "Head",
     "arabic": "رأس",
     "emoji": "🗣️",
-    "audioKey": "en_body_0"
+    "audioKey": "en_body_0",
+    "example": "I nod my head."
    },
    {
     "word": "Eye",
     "arabic": "عين",
     "emoji": "👁️",
-    "audioKey": "en_body_1"
+    "audioKey": "en_body_1",
+    "example": "I see with my eye."
    },
    {
     "word": "Ear",
     "arabic": "أذن",
     "emoji": "👂",
-    "audioKey": "en_body_2"
+    "audioKey": "en_body_2",
+    "example": "I hear with my ear."
    },
    {
     "word": "Nose",
     "arabic": "أنف",
     "emoji": "👃",
-    "audioKey": "en_body_3"
+    "audioKey": "en_body_3",
+    "example": "I smell with my nose."
    },
    {
     "word": "Hand",
     "arabic": "يد",
     "emoji": "✋",
-    "audioKey": "en_body_4"
+    "audioKey": "en_body_4",
+    "example": "I write with my hand."
    },
    {
     "word": "Foot",
     "arabic": "قدم",
     "emoji": "🦶",
-    "audioKey": "en_body_5"
+    "audioKey": "en_body_5",
+    "example": "I kick with my foot."
    },
    {
     "word": "Hair",
     "arabic": "شعر",
     "emoji": "💇",
-    "audioKey": "en_body_6"
+    "audioKey": "en_body_6",
+    "example": "Her hair is black."
+   },
+   {
+    "word": "Mouth",
+    "arabic": "فم",
+    "emoji": "👄",
+    "audioKey": "en_body_7",
+    "example": "I eat with my mouth."
+   },
+   {
+    "word": "Arm",
+    "arabic": "ذراع",
+    "emoji": "💪",
+    "audioKey": "en_body_8",
+    "example": "My arm is strong."
+   },
+   {
+    "word": "Leg",
+    "arabic": "ساق",
+    "emoji": "🦵",
+    "audioKey": "en_body_9",
+    "example": "I run with my legs."
    }
   ]
  },
@@ -301,43 +387,57 @@
     "word": "Saturday",
     "arabic": "Saturday",
     "emoji": "📅",
-    "audioKey": "en_days_0"
+    "audioKey": "en_days_0",
+    "example": "We play on Saturday."
    },
    {
     "word": "Sunday",
     "arabic": "Sunday",
     "emoji": "📅",
-    "audioKey": "en_days_1"
+    "audioKey": "en_days_1",
+    "example": "Sunday is a school day."
    },
    {
     "word": "Monday",
     "arabic": "Monday",
     "emoji": "📅",
-    "audioKey": "en_days_2"
+    "audioKey": "en_days_2",
+    "example": "We read on Monday."
    },
    {
     "word": "Tuesday",
     "arabic": "Tuesday",
     "emoji": "📅",
-    "audioKey": "en_days_3"
+    "audioKey": "en_days_3",
+    "example": "We draw on Tuesday."
    },
    {
     "word": "Wednesday",
     "arabic": "Wednesday",
     "emoji": "📅",
-    "audioKey": "en_days_4"
+    "audioKey": "en_days_4",
+    "example": "We sing on Wednesday."
    },
    {
     "word": "Thursday",
     "arabic": "Thursday",
     "emoji": "📅",
-    "audioKey": "en_days_5"
+    "audioKey": "en_days_5",
+    "example": "We play football on Thursday."
    },
    {
     "word": "Friday",
     "arabic": "Friday",
     "emoji": "📅",
-    "audioKey": "en_days_6"
+    "audioKey": "en_days_6",
+    "example": "Friday is a holiday."
+   },
+   {
+    "word": "Today",
+    "arabic": "اليوم",
+    "emoji": "📆",
+    "audioKey": "en_days_7",
+    "example": "Today is a sunny day."
    }
   ]
  },
@@ -349,73 +449,85 @@
     "word": "January",
     "arabic": "January",
     "emoji": "🗓️",
-    "audioKey": "en_months_0"
+    "audioKey": "en_months_0",
+    "example": "January is a month of the year."
    },
    {
     "word": "February",
     "arabic": "February",
     "emoji": "🗓️",
-    "audioKey": "en_months_1"
+    "audioKey": "en_months_1",
+    "example": "February is a month of the year."
    },
    {
     "word": "March",
     "arabic": "March",
     "emoji": "🗓️",
-    "audioKey": "en_months_2"
+    "audioKey": "en_months_2",
+    "example": "March is a month of the year."
    },
    {
     "word": "April",
     "arabic": "April",
     "emoji": "🗓️",
-    "audioKey": "en_months_3"
+    "audioKey": "en_months_3",
+    "example": "April is a month of the year."
    },
    {
     "word": "May",
     "arabic": "May",
     "emoji": "🗓️",
-    "audioKey": "en_months_4"
+    "audioKey": "en_months_4",
+    "example": "May is a month of the year."
    },
    {
     "word": "June",
     "arabic": "June",
     "emoji": "🗓️",
-    "audioKey": "en_months_5"
+    "audioKey": "en_months_5",
+    "example": "June is a month of the year."
    },
    {
     "word": "July",
     "arabic": "July",
     "emoji": "🗓️",
-    "audioKey": "en_months_6"
+    "audioKey": "en_months_6",
+    "example": "July is a month of the year."
    },
    {
     "word": "August",
     "arabic": "August",
     "emoji": "🗓️",
-    "audioKey": "en_months_7"
+    "audioKey": "en_months_7",
+    "example": "August is a month of the year."
    },
    {
     "word": "September",
     "arabic": "September",
     "emoji": "🗓️",
-    "audioKey": "en_months_8"
+    "audioKey": "en_months_8",
+    "example": "September is a month of the year."
    },
    {
     "word": "October",
     "arabic": "October",
     "emoji": "🗓️",
-    "audioKey": "en_months_9"
+    "audioKey": "en_months_9",
+    "example": "October is a month of the year."
    },
    {
     "word": "November",
     "arabic": "November",
     "emoji": "🗓️",
-    "audioKey": "en_months_10"
+    "audioKey": "en_months_10",
+    "example": "November is a month of the year."
    },
    {
     "word": "December",
     "arabic": "December",
     "emoji": "🗓️",
-    "audioKey": "en_months_11"
+    "audioKey": "en_months_11",
+    "example": "December is a month of the year."
    }
   ]
  },
@@ -427,31 +539,305 @@
     "word": "Hello",
     "arabic": "مرحبًا",
     "emoji": "👋",
-    "audioKey": "en_greetings_0"
+    "audioKey": "en_greetings_0",
+    "example": "Hello, my friend!"
    },
    {
     "word": "Good morning",
     "arabic": "صباح الخير",
     "emoji": "🌅",
-    "audioKey": "en_greetings_1"
+    "audioKey": "en_greetings_1",
+    "example": "Good morning, teacher."
    },
    {
     "word": "Thank you",
     "arabic": "شكرًا",
     "emoji": "🙏",
-    "audioKey": "en_greetings_2"
+    "audioKey": "en_greetings_2",
+    "example": "Thank you very much."
    },
    {
     "word": "Please",
     "arabic": "من فضلك",
     "emoji": "🤲",
-    "audioKey": "en_greetings_3"
+    "audioKey": "en_greetings_3",
+    "example": "Please sit down."
    },
    {
     "word": "Goodbye",
     "arabic": "إلى اللقاء",
     "emoji": "👋",
-    "audioKey": "en_greetings_4"
+    "audioKey": "en_greetings_4",
+    "example": "Goodbye, see you tomorrow."
+   },
+   {
+    "word": "Good afternoon",
+    "arabic": "مساء الخير",
+    "emoji": "🌇",
+    "audioKey": "en_greetings_5",
+    "example": "Good afternoon, mother."
+   },
+   {
+    "word": "See you",
+    "arabic": "إلى اللقاء قريبًا",
+    "emoji": "👋",
+    "audioKey": "en_greetings_6",
+    "example": "See you at school."
+   },
+   {
+    "word": "Excuse me",
+    "arabic": "عفوًا",
+    "emoji": "🙏",
+    "audioKey": "en_greetings_7",
+    "example": "Excuse me, please."
+   }
+  ]
+ },
+ {
+  "id": "topic-home",
+  "title": "البيت",
+  "items": [
+   {
+    "word": "House",
+    "arabic": "بيت",
+    "emoji": "🏠",
+    "audioKey": "en_home_0",
+    "example": "This is my house."
+   },
+   {
+    "word": "Room",
+    "arabic": "غرفة",
+    "emoji": "🚪",
+    "audioKey": "en_home_1",
+    "example": "My room is clean."
+   },
+   {
+    "word": "Bed",
+    "arabic": "سرير",
+    "emoji": "🛏️",
+    "audioKey": "en_home_2",
+    "example": "I sleep on my bed."
+   },
+   {
+    "word": "Door",
+    "arabic": "باب",
+    "emoji": "🚪",
+    "audioKey": "en_home_3",
+    "example": "Open the door, please."
+   },
+   {
+    "word": "Window",
+    "arabic": "نافذة",
+    "emoji": "🪟",
+    "audioKey": "en_home_4",
+    "example": "The window is open."
+   },
+   {
+    "word": "Kitchen",
+    "arabic": "مطبخ",
+    "emoji": "🍳",
+    "audioKey": "en_home_5",
+    "example": "Mother cooks in the kitchen."
+   },
+   {
+    "word": "Chair",
+    "arabic": "كرسي",
+    "emoji": "🪑",
+    "audioKey": "en_home_6",
+    "example": "Sit on the chair."
+   },
+   {
+    "word": "Table",
+    "arabic": "طاولة",
+    "emoji": "🍽️",
+    "audioKey": "en_home_7",
+    "example": "The book is on the table."
+   }
+  ]
+ },
+ {
+  "id": "topic-school",
+  "title": "المدرسة",
+  "items": [
+   {
+    "word": "Book",
+    "arabic": "كتاب",
+    "emoji": "📖",
+    "audioKey": "en_school_0",
+    "example": "I read my book."
+   },
+   {
+    "word": "Pen",
+    "arabic": "قلم",
+    "emoji": "🖊️",
+    "audioKey": "en_school_1",
+    "example": "I write with a pen."
+   },
+   {
+    "word": "Bag",
+    "arabic": "حقيبة",
+    "emoji": "🎒",
+    "audioKey": "en_school_2",
+    "example": "My bag is heavy."
+   },
+   {
+    "word": "Teacher",
+    "arabic": "معلم",
+    "emoji": "👨‍🏫",
+    "audioKey": "en_school_3",
+    "example": "The teacher is kind."
+   },
+   {
+    "word": "Student",
+    "arabic": "طالب",
+    "emoji": "🧑‍🎓",
+    "audioKey": "en_school_4",
+    "example": "I am a student."
+   },
+   {
+    "word": "Classroom",
+    "arabic": "فصل",
+    "emoji": "🏫",
+    "audioKey": "en_school_5",
+    "example": "Our classroom is clean."
+   },
+   {
+    "word": "Board",
+    "arabic": "سبورة",
+    "emoji": "🧑‍🏫",
+    "audioKey": "en_school_6",
+    "example": "The teacher writes on the board."
+   },
+   {
+    "word": "Ruler",
+    "arabic": "مسطرة",
+    "emoji": "📏",
+    "audioKey": "en_school_7",
+    "example": "I draw with a ruler."
+   }
+  ]
+ },
+ {
+  "id": "topic-food",
+  "title": "الطعام",
+  "items": [
+   {
+    "word": "Bread",
+    "arabic": "خبز / عيش",
+    "emoji": "🍞",
+    "audioKey": "en_food_0",
+    "example": "I eat bread for breakfast."
+   },
+   {
+    "word": "Milk",
+    "arabic": "لبن",
+    "emoji": "🥛",
+    "audioKey": "en_food_1",
+    "example": "I drink milk."
+   },
+   {
+    "word": "Water",
+    "arabic": "ماء / موية",
+    "emoji": "💧",
+    "audioKey": "en_food_2",
+    "example": "Water is life."
+   },
+   {
+    "word": "Rice",
+    "arabic": "أرز",
+    "emoji": "🍚",
+    "audioKey": "en_food_3",
+    "example": "We eat rice at lunch."
+   },
+   {
+    "word": "Egg",
+    "arabic": "بيضة",
+    "emoji": "🥚",
+    "audioKey": "en_food_4",
+    "example": "The egg is white."
+   },
+   {
+    "word": "Mango",
+    "arabic": "مانجو",
+    "emoji": "🥭",
+    "audioKey": "en_food_5",
+    "example": "The mango is sweet."
+   },
+   {
+    "word": "Dates",
+    "arabic": "تمر",
+    "emoji": "🌴",
+    "audioKey": "en_food_6",
+    "example": "Dates are sweet."
+   },
+   {
+    "word": "Tea",
+    "arabic": "شاي",
+    "emoji": "🍵",
+    "audioKey": "en_food_7",
+    "example": "Father drinks tea."
+   }
+  ]
+ },
+ {
+  "id": "topic-clothes",
+  "title": "الملابس",
+  "items": [
+   {
+    "word": "Shirt",
+    "arabic": "قميص",
+    "emoji": "👕",
+    "audioKey": "en_clothes_0",
+    "example": "My shirt is blue."
+   },
+   {
+    "word": "Dress",
+    "arabic": "فستان",
+    "emoji": "👗",
+    "audioKey": "en_clothes_1",
+    "example": "Her dress is pink."
+   },
+   {
+    "word": "Shoes",
+    "arabic": "حذاء",
+    "emoji": "👟",
+    "audioKey": "en_clothes_2",
+    "example": "My shoes are new."
+   },
+   {
+    "word": "Hat",
+    "arabic": "قبعة",
+    "emoji": "🧢",
+    "audioKey": "en_clothes_3",
+    "example": "The hat is on my head."
+   },
+   {
+    "word": "Trousers",
+    "arabic": "بنطلون",
+    "emoji": "👖",
+    "audioKey": "en_clothes_4",
+    "example": "His trousers are black."
+   },
+   {
+    "word": "Socks",
+    "arabic": "جوارب",
+    "emoji": "🧦",
+    "audioKey": "en_clothes_5",
+    "example": "My socks are white."
+   },
+   {
+    "word": "Coat",
+    "arabic": "معطف",
+    "emoji": "🧥",
+    "audioKey": "en_clothes_6",
+    "example": "I wear a coat in winter."
+   },
+   {
+    "word": "Bag",
+    "arabic": "حقيبة",
+    "emoji": "👜",
+    "audioKey": "en_clothes_7",
+    "example": "Her bag is red."
    }
   ]
  }

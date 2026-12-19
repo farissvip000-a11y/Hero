@@ -1,0 +1,172 @@
+{
+ "id": "curriculum-grade4",
+ "title": "منهج الصف الرابع",
+ "arabicUnits": [
+  {
+   "id": "path-ar-u1",
+   "unitId": "ar-u1",
+   "title": "قيم وآداب",
+   "emoji": "🌟",
+   "lessonIds": [
+    "ar-u1-l1",
+    "ar-u1-l2",
+    "ar-u1-l3",
+    "ar-u1-l4",
+    "ar-u1-l5"
+   ]
+  },
+  {
+   "id": "path-ar-u2",
+   "unitId": "ar-u2",
+   "title": "البيئة",
+   "emoji": "🌿",
+   "lessonIds": [
+    "ar-u2-l1",
+    "ar-u2-l2",
+    "ar-u2-l3",
+    "ar-u2-l4",
+    "ar-u2-l5"
+   ]
+  },
+  {
+   "id": "path-ar-u3",
+   "unitId": "ar-u3",
+   "title": "عظماء من بلادي",
+   "emoji": "🏅",
+   "lessonIds": [
+    "ar-u3-l1",
+    "ar-u3-l2",
+    "ar-u3-l3",
+    "ar-u3-l4",
+    "ar-u3-l5"
+   ]
+  },
+  {
+   "id": "path-ar-u4",
+   "unitId": "ar-u4",
+   "title": "من قصص الحيوان",
+   "emoji": "🦁",
+   "lessonIds": [
+    "ar-u4-l1",
+    "ar-u4-l2",
+    "ar-u4-l3",
+    "ar-u4-l4",
+    "ar-u4-l5"
+   ]
+  },
+  {
+   "id": "path-ar-u5",
+   "unitId": "ar-u5",
+   "title": "موضوعات متنوعة",
+   "emoji": "🌈",
+   "lessonIds": [
+    "ar-u5-l1",
+    "ar-u5-l2",
+    "ar-u5-l3",
+    "ar-u5-l4",
+    "ar-u5-l5"
+   ]
+  }
+ ],
+ "mathUnits": [
+  {
+   "id": "path-m-u1",
+   "unitId": "m-u1",
+   "title": "مجموعة الأعداد الكلية",
+   "emoji": "🔢",
+   "lessonIds": [
+    "m1-1",
+    "m1-2",
+    "m1-3",
+    "m1-4",
+    "m1-5",
+    "m1-6"
+   ]
+  },
+  {
+   "id": "path-m-u2",
+   "unitId": "m-u2",
+   "title": "العمليات على الأعداد الكلية",
+   "emoji": "✖️",
+   "lessonIds": [
+    "m2-1",
+    "m2-2",
+    "m2-3",
+    "m2-4",
+    "m2-5",
+    "m2-6",
+    "m2-7",
+    "m2-8",
+    "m2-9",
+    "m2-10",
+    "m2-11"
+   ]
+  },
+  {
+   "id": "path-m-u3",
+   "unitId": "m-u3",
+   "title": "القياس",
+   "emoji": "📏",
+   "lessonIds": [
+    "m3-1",
+    "m3-2"
+   ]
+  },
+  {
+   "id": "path-m-u4",
+   "unitId": "m-u4",
+   "title": "الكسور العادية",
+   "emoji": "🍕",
+   "lessonIds": [
+    "m4-1",
+    "m4-2",
+    "m4-3",
+    "m4-4"
+   ]
+  },
+  {
+   "id": "path-m-u5",
+   "unitId": "m-u5",
+   "title": "النسبة",
+   "emoji": "⚖️",
+   "lessonIds": [
+    "m5-1",
+    "m5-2",
+    "m5-3",
+    "m5-4"
+   ]
+  },
+  {
+   "id": "path-m-u6",
+   "unitId": "m-u6",
+   "title": "الهندسة",
+   "emoji": "📐",
+   "lessonIds": [
+    "m6-1",
+    "m6-2",
+    "m6-3",
+    "m6-4",
+    "m6-5",
+    "m6-6",
+    "m6-7",
+    "m6-8",
+    "m6-9",
+    "m6-10",
+    "m6-11",
+    "m6-12",
+    "m6-13"
+   ]
+  }
+ ],
+ "grammarIds": [
+  "gr-1",
+  "gr-2",
+  "gr-3",
+  "gr-4",
+  "gr-5",
+  "gr-6",
+  "gr-7",
+  "gr-8",
+  "gr-9"
+ ]
+}

@@ -1,0 +1,1198 @@
+{
+ "stages": [
+  {
+   "id": "phstage-sound-awareness",
+   "skillId": "ar-sound-awareness",
+   "titleAr": "الوعي بالأصوات",
+   "descriptionAr": "نسمع الصوت الأول والأخير والقافية",
+   "drills": [
+    {
+     "id": "ph-sound-awareness-1",
+     "type": "sound-awareness",
+     "promptAr": "اسمع الكلمة: ما الصوت الأول في «باب»؟",
+     "options": [
+      "ب",
+      "ا",
+      "م"
+     ],
+     "answer": "ب",
+     "hintAr": "انطق الكلمة ببطء: بَـا ب",
+     "audioText": "باب"
+    },
+    {
+     "id": "ph-sound-awareness-2",
+     "type": "sound-awareness",
+     "promptAr": "ما الصوت الأخير في «قمر»؟",
+     "options": [
+      "ق",
+      "م",
+      "ر"
+     ],
+     "answer": "ر",
+     "hintAr": "ركز على نهاية الكلمة",
+     "audioText": "قمر"
+    },
+    {
+     "id": "ph-sound-awareness-3",
+     "type": "sound-awareness",
+     "promptAr": "أي كلمة تبدأ بصوت «س»؟",
+     "options": [
+      "سمك",
+      "قلم",
+      "باب"
+     ],
+     "answer": "سمك",
+     "hintAr": "اسمع بداية كل كلمة",
+     "audioText": "سمك"
+    },
+    {
+     "id": "ph-sound-awareness-4",
+     "type": "sound-awareness",
+     "promptAr": "أي كلمة تنتهي بصوت «م»؟",
+     "options": [
+      "قلم",
+      "باب",
+      "نهر"
+     ],
+     "answer": "قلم",
+     "hintAr": "اسمع نهاية الكلمة",
+     "audioText": "قلم"
+    },
+    {
+     "id": "ph-sound-awareness-5",
+     "type": "sound-awareness",
+     "promptAr": "أي كلمتين لهما نفس النهاية (قافية)؟",
+     "options": [
+      "نور / سور",
+      "باب / قلم",
+      "ماء / نجم"
+     ],
+     "answer": "نور / سور",
+     "hintAr": "القافية هي تشابه نهاية الكلمتين",
+     "audioText": "نور"
+    },
+    {
+     "id": "ph-sound-awareness-6",
+     "type": "sound-awareness",
+     "promptAr": "ما الصوت الأول في «شمس»؟",
+     "options": [
+      "ش",
+      "م",
+      "س"
+     ],
+     "answer": "ش",
+     "hintAr": "انطق أول صوت فقط",
+     "audioText": "شمس"
+    },
+    {
+     "id": "ph-sound-awareness-7",
+     "type": "sound-awareness",
+     "promptAr": "أي كلمة تبدأ بصوت «م»؟",
+     "options": [
+      "ماء",
+      "باب",
+      "تمر"
+     ],
+     "answer": "ماء",
+     "hintAr": "اسمع البداية",
+     "audioText": "ماء"
+    }
+   ]
+  },
+  {
+   "id": "phstage-discrimination",
+   "skillId": "ar-similar-letters",
+   "titleAr": "تمييز الأصوات المتشابهة",
+   "descriptionAr": "نفرّق بين الأصوات القريبة مثل س وص",
+   "drills": [
+    {
+     "id": "ph-discrimination-1",
+     "type": "discrimination",
+     "promptAr": "اسمع: «صابون» — ما الحرف الأول؟",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "ص",
+     "hintAr": "الصاد صوتها مفخم",
+     "audioText": "صابون"
+    },
+    {
+     "id": "ph-discrimination-2",
+     "type": "discrimination",
+     "promptAr": "اسمع: «سمك» — ما الحرف الأول؟",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "س",
+     "hintAr": "السين صوتها خفيف",
+     "audioText": "سمك"
+    },
+    {
+     "id": "ph-discrimination-3",
+     "type": "discrimination",
+     "promptAr": "اسمع: «طير» — ما الحرف الأول؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ط",
+     "hintAr": "الطاء مفخمة",
+     "audioText": "طير"
+    },
+    {
+     "id": "ph-discrimination-4",
+     "type": "discrimination",
+     "promptAr": "اسمع: «تمر» — ما الحرف الأول؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ت",
+     "hintAr": "التاء خفيفة",
+     "audioText": "تمر"
+    },
+    {
+     "id": "ph-discrimination-5",
+     "type": "discrimination",
+     "promptAr": "اسمع: «قمر» — ما الحرف الأول؟",
+     "options": [
+      "ق",
+      "ك"
+     ],
+     "answer": "ق",
+     "hintAr": "القاف من آخر الحلق",
+     "audioText": "قمر"
+    },
+    {
+     "id": "ph-discrimination-6",
+     "type": "discrimination",
+     "promptAr": "اسمع: «حصان» — ما الحرف الأول؟",
+     "options": [
+      "ح",
+      "ه"
+     ],
+     "answer": "ح",
+     "hintAr": "الحاء من الحلق",
+     "audioText": "حصان"
+    },
+    {
+     "id": "ph-discrimination-7",
+     "type": "discrimination",
+     "promptAr": "اسمع: «بيض» — ما الحرف الأخير؟",
+     "options": [
+      "د",
+      "ض"
+     ],
+     "answer": "ض",
+     "hintAr": "الضاد مفخمة",
+     "audioText": "بيض"
+    }
+   ]
+  },
+  {
+   "id": "phstage-analysis",
+   "skillId": "ar-syllables",
+   "titleAr": "تحليل الكلمات",
+   "descriptionAr": "نقسم الكلمة إلى أصوات ومقاطع",
+   "drills": [
+    {
+     "id": "ph-analysis-1",
+     "type": "analysis",
+     "promptAr": "قسم كلمة «باب» إلى أصوات",
+     "options": [
+      "ب + ا + ب",
+      "ب + ب",
+      "ا + ب"
+     ],
+     "answer": "ب + ا + ب",
+     "hintAr": "كل حرف له صوت",
+     "audioText": "باب"
+    },
+    {
+     "id": "ph-analysis-2",
+     "type": "analysis",
+     "promptAr": "كم صوتًا في كلمة «قلم»؟",
+     "options": [
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": "3",
+     "hintAr": "قَ لَ م",
+     "audioText": "قلم"
+    },
+    {
+     "id": "ph-analysis-3",
+     "type": "analysis",
+     "promptAr": "ما المقطع الأول في «كتاب»؟",
+     "options": [
+      "كِ",
+      "تا",
+      "ب"
+     ],
+     "answer": "كِ",
+     "hintAr": "الكلمة: كِـ ـتَا ب",
+     "audioText": "كتاب"
+    },
+    {
+     "id": "ph-analysis-4",
+     "type": "analysis",
+     "promptAr": "قسم «مدرسة» إلى مقاطع",
+     "options": [
+      "مَدْ + رَ + سَة",
+      "مَد + رَس",
+      "م + درسة"
+     ],
+     "answer": "مَدْ + رَ + سَة",
+     "hintAr": "اسمع كل مقطع",
+     "audioText": "مدرسة"
+    },
+    {
+     "id": "ph-analysis-5",
+     "type": "analysis",
+     "promptAr": "ما الصوت الأوسط في «نهر»؟",
+     "options": [
+      "ن",
+      "ه",
+      "ر"
+     ],
+     "answer": "ه",
+     "hintAr": "الأصوات: ن هـ ر",
+     "audioText": "نهر"
+    },
+    {
+     "id": "ph-analysis-6",
+     "type": "analysis",
+     "promptAr": "كم مقطعًا في «سمك»؟",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": "2",
+     "hintAr": "سَـ مَك",
+     "audioText": "سمك"
+    },
+    {
+     "id": "ph-analysis-7",
+     "type": "analysis",
+     "promptAr": "قسم «شمس» إلى أصوات",
+     "options": [
+      "ش + م + س",
+      "ش + س",
+      "م + س"
+     ],
+     "answer": "ش + م + س",
+     "hintAr": "ثلاثة أصوات",
+     "audioText": "شمس"
+    }
+   ]
+  },
+  {
+   "id": "phstage-short-vowels",
+   "skillId": "ar-short-vowels",
+   "titleAr": "الحركات القصيرة",
+   "descriptionAr": "الفتحة والضمة والكسرة",
+   "drills": [
+    {
+     "id": "ph-short-vowels-1",
+     "type": "decode",
+     "promptAr": "اقرأ: بَ",
+     "options": [
+      "بَ",
+      "بُ",
+      "بِ"
+     ],
+     "answer": "بَ",
+     "hintAr": "الفتحة فوق الحرف",
+     "audioText": "بَ"
+    },
+    {
+     "id": "ph-short-vowels-2",
+     "type": "decode",
+     "promptAr": "اقرأ: مُ",
+     "options": [
+      "مَ",
+      "مُ",
+      "مِ"
+     ],
+     "answer": "مُ",
+     "hintAr": "الضمة فوق الحرف",
+     "audioText": "مُ"
+    },
+    {
+     "id": "ph-short-vowels-3",
+     "type": "decode",
+     "promptAr": "اقرأ: سِ",
+     "options": [
+      "سَ",
+      "سُ",
+      "سِ"
+     ],
+     "answer": "سِ",
+     "hintAr": "الكسرة تحت الحرف",
+     "audioText": "سِ"
+    },
+    {
+     "id": "ph-short-vowels-4",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «كَ»",
+     "options": [
+      "كَ",
+      "كُ",
+      "كِ"
+     ],
+     "answer": "كَ",
+     "hintAr": "صوت مفتوح قصير",
+     "audioText": "كَ"
+    },
+    {
+     "id": "ph-short-vowels-5",
+     "type": "decode",
+     "promptAr": "اقرأ: نُ",
+     "options": [
+      "نَ",
+      "نُ",
+      "نِ"
+     ],
+     "answer": "نُ",
+     "hintAr": "ضم الشفتين",
+     "audioText": "نُ"
+    },
+    {
+     "id": "ph-short-vowels-6",
+     "type": "decode",
+     "promptAr": "اقرأ: رِ",
+     "options": [
+      "رَ",
+      "رُ",
+      "رِ"
+     ],
+     "answer": "رِ",
+     "hintAr": "كسرة تحت الراء",
+     "audioText": "رِ"
+    },
+    {
+     "id": "ph-short-vowels-7",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «تُ»",
+     "options": [
+      "تَ",
+      "تُ",
+      "تِ"
+     ],
+     "answer": "تُ",
+     "hintAr": "صوت مضموم",
+     "audioText": "تُ"
+    }
+   ]
+  },
+  {
+   "id": "phstage-long-vowels",
+   "skillId": "ar-long-vowels",
+   "titleAr": "المدود",
+   "descriptionAr": "المد بالألف والواو والياء",
+   "drills": [
+    {
+     "id": "ph-long-vowels-1",
+     "type": "decode",
+     "promptAr": "اقرأ: بَا",
+     "options": [
+      "بَ",
+      "بَا",
+      "بِ"
+     ],
+     "answer": "بَا",
+     "hintAr": "المد بالألف صوت طويل",
+     "audioText": "بَا"
+    },
+    {
+     "id": "ph-long-vowels-2",
+     "type": "decode",
+     "promptAr": "اقرأ: نُور",
+     "options": [
+      "نُور",
+      "نَر",
+      "نِير"
+     ],
+     "answer": "نُور",
+     "hintAr": "المد بالواو بعد الضمة",
+     "audioText": "نُور"
+    },
+    {
+     "id": "ph-long-vowels-3",
+     "type": "decode",
+     "promptAr": "اقرأ: نِيل",
+     "options": [
+      "نَل",
+      "نُيل",
+      "نِيل"
+     ],
+     "answer": "نِيل",
+     "hintAr": "المد بالياء بعد الكسرة",
+     "audioText": "نِيل"
+    },
+    {
+     "id": "ph-long-vowels-4",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها مد بالألف؟",
+     "options": [
+      "باب",
+      "قلم",
+      "نهر"
+     ],
+     "answer": "باب",
+     "hintAr": "الألف بعد الباء مد",
+     "audioText": "باب"
+    },
+    {
+     "id": "ph-long-vowels-5",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها مد بالواو؟",
+     "options": [
+      "سور",
+      "باب",
+      "قلم"
+     ],
+     "answer": "سور",
+     "hintAr": "الواو مد بعد السين",
+     "audioText": "سور"
+    },
+    {
+     "id": "ph-long-vowels-6",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها مد بالياء؟",
+     "options": [
+      "قميص",
+      "باب",
+      "تمر"
+     ],
+     "answer": "قميص",
+     "hintAr": "الياء مد في قميص",
+     "audioText": "قميص"
+    },
+    {
+     "id": "ph-long-vowels-7",
+     "type": "decode",
+     "promptAr": "اقرأ: مَا",
+     "options": [
+      "مَ",
+      "مَا",
+      "مِ"
+     ],
+     "answer": "مَا",
+     "hintAr": "صوت طويل مفتوح",
+     "audioText": "مَا"
+    }
+   ]
+  },
+  {
+   "id": "phstage-sukoon",
+   "skillId": "ar-sukoon",
+   "titleAr": "السكون",
+   "descriptionAr": "الحرف الساكن يقف بلا حركة",
+   "drills": [
+    {
+     "id": "ph-sukoon-1",
+     "type": "decode",
+     "promptAr": "اقرأ: أَبْ",
+     "options": [
+      "أَبْ",
+      "أَبَ",
+      "أَبِ"
+     ],
+     "answer": "أَبْ",
+     "hintAr": "الباء ساكنة في النهاية",
+     "audioText": "أَبْ"
+    },
+    {
+     "id": "ph-sukoon-2",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها سكون؟",
+     "options": [
+      "شَمْس",
+      "قَمَر",
+      "كِتَاب"
+     ],
+     "answer": "شَمْس",
+     "hintAr": "الميم ساكنة",
+     "audioText": "شَمْس"
+    },
+    {
+     "id": "ph-sukoon-3",
+     "type": "decode",
+     "promptAr": "اقرأ: نَجْم",
+     "options": [
+      "نَجْم",
+      "نَجَم",
+      "نَجِم"
+     ],
+     "answer": "نَجْم",
+     "hintAr": "الجيم ساكنة",
+     "audioText": "نَجْم"
+    },
+    {
+     "id": "ph-sukoon-4",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «بَحْر»",
+     "options": [
+      "بَحْر",
+      "بَحَر",
+      "بَحِر"
+     ],
+     "answer": "بَحْر",
+     "hintAr": "الحاء ساكنة",
+     "audioText": "بَحْر"
+    },
+    {
+     "id": "ph-sukoon-5",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها سكون؟",
+     "options": [
+      "بِنْت",
+      "وَلَد",
+      "قَمَر"
+     ],
+     "answer": "بِنْت",
+     "hintAr": "النون ساكنة",
+     "audioText": "بِنْت"
+    },
+    {
+     "id": "ph-sukoon-6",
+     "type": "decode",
+     "promptAr": "اقرأ: مَسْجِد",
+     "options": [
+      "مَسْجِد",
+      "مَسَجِد",
+      "مَسِجِد"
+     ],
+     "answer": "مَسْجِد",
+     "hintAr": "السين ساكنة",
+     "audioText": "مَسْجِد"
+    },
+    {
+     "id": "ph-sukoon-7",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «قَلْب»",
+     "options": [
+      "قَلْب",
+      "قَلَب",
+      "قَلِب"
+     ],
+     "answer": "قَلْب",
+     "hintAr": "اللام ساكنة",
+     "audioText": "قَلْب"
+    }
+   ]
+  },
+  {
+   "id": "phstage-shadda",
+   "skillId": "ar-shadda",
+   "titleAr": "الشدة",
+   "descriptionAr": "الحرف المشدد ينطق مرتين",
+   "drills": [
+    {
+     "id": "ph-shadda-1",
+     "type": "decode",
+     "promptAr": "اقرأ: أُمّ",
+     "options": [
+      "أُمّ",
+      "أُمَ",
+      "أَمّ"
+     ],
+     "answer": "أُمّ",
+     "hintAr": "الميم مشددة",
+     "audioText": "أُمّ"
+    },
+    {
+     "id": "ph-shadda-2",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها شدة؟",
+     "options": [
+      "حَبَّ",
+      "كَتَبَ",
+      "قَمَر"
+     ],
+     "answer": "حَبَّ",
+     "hintAr": "الباء مشددة",
+     "audioText": "حَبَّ"
+    },
+    {
+     "id": "ph-shadda-3",
+     "type": "decode",
+     "promptAr": "اقرأ: مُعَلِّم",
+     "options": [
+      "مُعَلِّم",
+      "مُعَلِم",
+      "مَعَلِّم"
+     ],
+     "answer": "مُعَلِّم",
+     "hintAr": "اللام مشددة",
+     "audioText": "مُعَلِّم"
+    },
+    {
+     "id": "ph-shadda-4",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «سَيَّارَة»",
+     "options": [
+      "سَيَّارَة",
+      "سَيَارَة",
+      "سَيَّارَ"
+     ],
+     "answer": "سَيَّارَة",
+     "hintAr": "الياء مشددة",
+     "audioText": "سَيَّارَة"
+    },
+    {
+     "id": "ph-shadda-5",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها شدة؟",
+     "options": [
+      "قِطَّة",
+      "قَمَر",
+      "نَهْر"
+     ],
+     "answer": "قِطَّة",
+     "hintAr": "الطاء مشددة",
+     "audioText": "قِطَّة"
+    },
+    {
+     "id": "ph-shadda-6",
+     "type": "decode",
+     "promptAr": "اقرأ: شَمْسِيَّة",
+     "options": [
+      "شَمْسِيَّة",
+      "شَمْسِيَة",
+      "شَمِسِيَّة"
+     ],
+     "answer": "شَمْسِيَّة",
+     "hintAr": "الياء مشددة",
+     "audioText": "شَمْسِيَّة"
+    },
+    {
+     "id": "ph-shadda-7",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «بَطَّة»",
+     "options": [
+      "بَطَّة",
+      "بَطَة",
+      "بَطِّة"
+     ],
+     "answer": "بَطَّة",
+     "hintAr": "الطاء مشددة",
+     "audioText": "بَطَّة"
+    }
+   ]
+  },
+  {
+   "id": "phstage-tanween",
+   "skillId": "ar-tanween",
+   "titleAr": "التنوين",
+   "descriptionAr": "نون زائدة في آخر الكلمة",
+   "drills": [
+    {
+     "id": "ph-tanween-1",
+     "type": "decode",
+     "promptAr": "اقرأ: كِتَابٌ",
+     "options": [
+      "كِتَابٌ",
+      "كِتَابًا",
+      "كِتَابٍ"
+     ],
+     "answer": "كِتَابٌ",
+     "hintAr": "تنوين ضم",
+     "audioText": "كِتَابٌ"
+    },
+    {
+     "id": "ph-tanween-2",
+     "type": "decode",
+     "promptAr": "اقرأ: قَلَمًا",
+     "options": [
+      "قَلَمٌ",
+      "قَلَمًا",
+      "قَلَمٍ"
+     ],
+     "answer": "قَلَمًا",
+     "hintAr": "تنوين فتح مع ألف",
+     "audioText": "قَلَمًا"
+    },
+    {
+     "id": "ph-tanween-3",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «بَابٍ»",
+     "options": [
+      "بَابٌ",
+      "بَابًا",
+      "بَابٍ"
+     ],
+     "answer": "بَابٍ",
+     "hintAr": "تنوين كسر",
+     "audioText": "بَابٍ"
+    },
+    {
+     "id": "ph-tanween-4",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها تنوين ضم؟",
+     "options": [
+      "وَلَدٌ",
+      "وَلَدًا",
+      "وَلَدٍ"
+     ],
+     "answer": "وَلَدٌ",
+     "hintAr": "ضمتان في النهاية",
+     "audioText": "وَلَدٌ"
+    },
+    {
+     "id": "ph-tanween-5",
+     "type": "decode",
+     "promptAr": "اقرأ: هَدَفًا",
+     "options": [
+      "هَدَفٌ",
+      "هَدَفًا",
+      "هَدَفٍ"
+     ],
+     "answer": "هَدَفًا",
+     "hintAr": "فتحتان مع ألف",
+     "audioText": "هَدَفًا"
+    },
+    {
+     "id": "ph-tanween-6",
+     "type": "decode",
+     "promptAr": "اسمع واختر: «نَجْمٌ»",
+     "options": [
+      "نَجْمٌ",
+      "نَجْمًا",
+      "نَجْمٍ"
+     ],
+     "answer": "نَجْمٌ",
+     "hintAr": "تنوين ضم",
+     "audioText": "نَجْمٌ"
+    },
+    {
+     "id": "ph-tanween-7",
+     "type": "decode",
+     "promptAr": "أي كلمة فيها تنوين كسر؟",
+     "options": [
+      "مَدْرَسَةٍ",
+      "مَدْرَسَةٌ",
+      "مَدْرَسَةً"
+     ],
+     "answer": "مَدْرَسَةٍ",
+     "hintAr": "كسرتان في النهاية",
+     "audioText": "مَدْرَسَةٍ"
+    }
+   ]
+  },
+  {
+   "id": "phstage-syllables",
+   "skillId": "ar-syllables",
+   "titleAr": "المقاطع",
+   "descriptionAr": "نبني الكلمة مقطعًا مقطعًا",
+   "drills": [
+    {
+     "id": "ph-syllables-1",
+     "type": "analysis",
+     "promptAr": "ما مقاطع «قَمَر»؟",
+     "options": [
+      "قَ + مَر",
+      "قَم + ر",
+      "ق + مر"
+     ],
+     "answer": "قَ + مَر",
+     "hintAr": "مقطعان",
+     "audioText": "قَمَر"
+    },
+    {
+     "id": "ph-syllables-2",
+     "type": "analysis",
+     "promptAr": "ما المقطع الثاني في «كِتَاب»؟",
+     "options": [
+      "كِ",
+      "تَاب",
+      "ب"
+     ],
+     "answer": "تَاب",
+     "hintAr": "كِـ تَاب",
+     "audioText": "كِتَاب"
+    },
+    {
+     "id": "ph-syllables-3",
+     "type": "analysis",
+     "promptAr": "كم مقطعًا في «مَدْرَسَة»؟",
+     "options": [
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": "3",
+     "hintAr": "مَدْ رَ سَة",
+     "audioText": "مَدْرَسَة"
+    },
+    {
+     "id": "ph-syllables-4",
+     "type": "analysis",
+     "promptAr": "ما مقاطع «سَمَك»؟",
+     "options": [
+      "سَ + مَك",
+      "سَم + ك",
+      "س + مك"
+     ],
+     "answer": "سَ + مَك",
+     "hintAr": "مقطعان",
+     "audioText": "سَمَك"
+    },
+    {
+     "id": "ph-syllables-5",
+     "type": "analysis",
+     "promptAr": "ما المقطع الأول في «حَقِيبَة»؟",
+     "options": [
+      "حَ",
+      "قِي",
+      "بَة"
+     ],
+     "answer": "حَ",
+     "hintAr": "حَـ قِيـ بَة",
+     "audioText": "حَقِيبَة"
+    },
+    {
+     "id": "ph-syllables-6",
+     "type": "analysis",
+     "promptAr": "ما مقاطع «شَمْس»؟",
+     "options": [
+      "شَمْ + س",
+      "شَ + مْس",
+      "شمس"
+     ],
+     "answer": "شَمْ + س",
+     "hintAr": "الشين والميم مقطع",
+     "audioText": "شَمْس"
+    },
+    {
+     "id": "ph-syllables-7",
+     "type": "analysis",
+     "promptAr": "كم مقطعًا في «بَطِيخ»؟",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": "2",
+     "hintAr": "بَـ طِيخ",
+     "audioText": "بَطِيخ"
+    }
+   ]
+  },
+  {
+   "id": "phstage-blending",
+   "skillId": "ar-blending",
+   "titleAr": "دمج المقاطع",
+   "descriptionAr": "نجمع المقاطع لنقرأ الكلمة",
+   "drills": [
+    {
+     "id": "ph-blending-1",
+     "type": "blend",
+     "promptAr": "ادمج: بَـا + ب = ؟",
+     "options": [
+      "باب",
+      "بيت",
+      "قلم"
+     ],
+     "answer": "باب",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "باب"
+    },
+    {
+     "id": "ph-blending-2",
+     "type": "blend",
+     "promptAr": "ادمج: قَـ + مَر = ؟",
+     "options": [
+      "قمر",
+      "قلم",
+      "نهر"
+     ],
+     "answer": "قمر",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "قمر"
+    },
+    {
+     "id": "ph-blending-3",
+     "type": "blend",
+     "promptAr": "ادمج: مَدْ + رَ + سَة = ؟",
+     "options": [
+      "مدرسة",
+      "مكتبة",
+      "حديقة"
+     ],
+     "answer": "مدرسة",
+     "hintAr": "ثلاثة مقاطع",
+     "audioText": "مدرسة"
+    },
+    {
+     "id": "ph-blending-4",
+     "type": "blend",
+     "promptAr": "ادمج: كِـ + تَاب = ؟",
+     "options": [
+      "كتاب",
+      "كاتب",
+      "كتب"
+     ],
+     "answer": "كتاب",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "كتاب"
+    },
+    {
+     "id": "ph-blending-5",
+     "type": "blend",
+     "promptAr": "ادمج: سَـ + مَك = ؟",
+     "options": [
+      "سمك",
+      "سوق",
+      "شمس"
+     ],
+     "answer": "سمك",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "سمك"
+    },
+    {
+     "id": "ph-blending-6",
+     "type": "blend",
+     "promptAr": "ادمج: نَـ + خْلَة = ؟",
+     "options": [
+      "نخلة",
+      "نجمة",
+      "نهر"
+     ],
+     "answer": "نخلة",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "نخلة"
+    },
+    {
+     "id": "ph-blending-7",
+     "type": "blend",
+     "promptAr": "ادمج: بَـ + طِيخ = ؟",
+     "options": [
+      "بطيخ",
+      "بطة",
+      "باب"
+     ],
+     "answer": "بطيخ",
+     "hintAr": "اجمع المقاطع",
+     "audioText": "بطيخ"
+    }
+   ]
+  },
+  {
+   "id": "phstage-decode-unseen",
+   "skillId": "ar-words-medium",
+   "titleAr": "قراءة كلمات جديدة",
+   "descriptionAr": "كلمات حقيقية لم ترها من قبل — اقرأها بالمقاطع",
+   "drills": [
+    {
+     "id": "ph-decode-unseen-1",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: رَمْل",
+     "options": [
+      "رمل",
+      "نمل",
+      "قمر"
+     ],
+     "answer": "رمل",
+     "hintAr": "رَمْـ ل",
+     "audioText": "رَمْل"
+    },
+    {
+     "id": "ph-decode-unseen-2",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: غَيْم",
+     "options": [
+      "غيم",
+      "قمر",
+      "نهر"
+     ],
+     "answer": "غيم",
+     "hintAr": "غَيْـ م",
+     "audioText": "غَيْم"
+    },
+    {
+     "id": "ph-decode-unseen-3",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: حِبْر",
+     "options": [
+      "حبر",
+      "بحر",
+      "حبل"
+     ],
+     "answer": "حبر",
+     "hintAr": "حِبْـ ر",
+     "audioText": "حِبْر"
+    },
+    {
+     "id": "ph-decode-unseen-4",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: وَرَق",
+     "options": [
+      "ورق",
+      "ورد",
+      "قمر"
+     ],
+     "answer": "ورق",
+     "hintAr": "وَ رَق",
+     "audioText": "وَرَق"
+    },
+    {
+     "id": "ph-decode-unseen-5",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: مَطَر",
+     "options": [
+      "مطر",
+      "تمر",
+      "قطر"
+     ],
+     "answer": "مطر",
+     "hintAr": "مَـ طَر",
+     "audioText": "مَطَر"
+    },
+    {
+     "id": "ph-decode-unseen-6",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: سُلَّم",
+     "options": [
+      "سلم",
+      "سوق",
+      "سمك"
+     ],
+     "answer": "سلم",
+     "hintAr": "سُلْـ لَم",
+     "audioText": "سُلَّم"
+    },
+    {
+     "id": "ph-decode-unseen-7",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: قَصَب",
+     "options": [
+      "قصب",
+      "قمر",
+      "قلم"
+     ],
+     "answer": "قصب",
+     "hintAr": "قَـ صَب",
+     "audioText": "قَصَب"
+    },
+    {
+     "id": "ph-decode-unseen-8",
+     "type": "decode",
+     "promptAr": "اقرأ الكلمة: ثَمَر",
+     "options": [
+      "ثمر",
+      "تمر",
+      "قمر"
+     ],
+     "answer": "ثمر",
+     "hintAr": "ثَـ مَر",
+     "audioText": "ثَمَر"
+    }
+   ]
+  },
+  {
+   "id": "phstage-sentences",
+   "skillId": "ar-sentences",
+   "titleAr": "قراءة الجمل",
+   "descriptionAr": "نقرأ جملًا قصيرة كاملة",
+   "drills": [
+    {
+     "id": "ph-sentences-1",
+     "type": "decode",
+     "promptAr": "اقرأ الجملة: «ذهب سامي إلى المدرسة» — إلى أين ذهب سامي؟",
+     "options": [
+      "إلى المدرسة",
+      "إلى السوق",
+      "إلى البيت"
+     ],
+     "answer": "إلى المدرسة",
+     "hintAr": "اقرأ الجملة كلمة كلمة",
+     "audioText": "ذهب سامي إلى المدرسة"
+    },
+    {
+     "id": "ph-sentences-2",
+     "type": "decode",
+     "promptAr": "اقرأ: «شرب القط اللبن» — ماذا شرب القط؟",
+     "options": [
+      "الماء",
+      "اللبن",
+      "العصير"
+     ],
+     "answer": "اللبن",
+     "hintAr": "ابحث عن الكلمة بعد «شرب»",
+     "audioText": "شرب القط اللبن"
+    },
+    {
+     "id": "ph-sentences-3",
+     "type": "decode",
+     "promptAr": "اقرأ: «لعب عمر بالكرة» — بماذا لعب عمر؟",
+     "options": [
+      "بالكرة",
+      "بالقلم",
+      "بالكتاب"
+     ],
+     "answer": "بالكرة",
+     "hintAr": "آخر كلمة في الجملة",
+     "audioText": "لعب عمر بالكرة"
+    },
+    {
+     "id": "ph-sentences-4",
+     "type": "decode",
+     "promptAr": "اقرأ: «سقت نورة الوردة بالماء» — ماذا سقت نورة؟",
+     "options": [
+      "الشجرة",
+      "الوردة",
+      "البذرة"
+     ],
+     "answer": "الوردة",
+     "hintAr": "اقرأ ببطء",
+     "audioText": "سقت نورة الوردة بالماء"
+    },
+    {
+     "id": "ph-sentences-5",
+     "type": "decode",
+     "promptAr": "اقرأ: «ركب خالد القطار» — ماذا ركب خالد؟",
+     "options": [
+      "السيارة",
+      "القطار",
+      "الحافلة"
+     ],
+     "answer": "القطار",
+     "hintAr": "آخر كلمة",
+     "audioText": "ركب خالد القطار"
+    },
+    {
+     "id": "ph-sentences-6",
+     "type": "decode",
+     "promptAr": "اقرأ: «صنعت النحلة عسلًا» — ماذا صنعت النحلة؟",
+     "options": [
+      "لبنًا",
+      "عسلًا",
+      "سكرًا"
+     ],
+     "answer": "عسلًا",
+     "hintAr": "اقرأ الجملة كاملة",
+     "audioText": "صنعت النحلة عسلًا"
+    },
+    {
+     "id": "ph-sentences-7",
+     "type": "decode",
+     "promptAr": "اقرأ: «اشترت فاطمة تفاحًا» — ماذا اشترت فاطمة؟",
+     "options": [
+      "موزًا",
+      "عنبًا",
+      "تفاحًا"
+     ],
+     "answer": "تفاحًا",
+     "hintAr": "آخر كلمة",
+     "audioText": "اشترت فاطمة تفاحًا"
+    }
+   ]
+  }
+ ]
+}

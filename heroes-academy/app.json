@@ -1,8 +1,19 @@
 {
   "expo": {
     "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#8B5CF6",
+        "foregroundImage": "./assets/icon-maskable-512.png"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "package": "com.heroesacademy.app",
-      "supportsTablet": true
+      "permissions": [
+        "android.permission.VIBRATE"
+      ],
+      "supportsTablet": true,
+      "versionCode": 2
     },
     "experiments": {
       "baseUrl": "/Hero"
@@ -11,16 +22,34 @@
       "defaultLocale": "ar",
       "supportsRTL": true
     },
+    "icon": "./assets/icon-512.png",
     "name": "أكاديمية الأبطال",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "heroes-academy",
     "slug": "heroes-academy",
     "userInterfaceStyle": "light",
-    "version": "0.1.0"
+    "version": "0.2.0",
+    "web": {
+      "backgroundColor": "#FFF7E6",
+      "bundler": "metro",
+      "dir": "rtl",
+      "display": "standalone",
+      "favicon": "./assets/icon-192.png",
+      "lang": "ar",
+      "name": "أكاديمية الأبطال",
+      "shortName": "الأبطال",
+      "themeColor": "#8B5CF6"
+    }
   }
 }

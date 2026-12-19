@@ -20,7 +20,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "باب"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "مدخل البيت",
+  "exampleAr": "فتحت باب البيت",
+  "syllables": [
+   "بَا",
+   "ب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-002",
@@ -43,7 +51,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بيت"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "مكان نسكن فيه",
+  "exampleAr": "بيتنا قريب من المدرسة",
+  "syllables": [
+   "بَيْ",
+   "ت"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-003",
@@ -66,7 +82,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قلم"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "نكتب به",
+  "exampleAr": "أكتب بقلمي في الدفتر",
+  "syllables": [
+   "قَ",
+   "لَم"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-004",
@@ -89,7 +113,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "كتب"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "جمع كتاب نقرأها",
+  "exampleAr": "عندي كتب كثيرة",
+  "syllables": [
+   "كُ",
+   "تُب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-005",
@@ -112,7 +144,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ولد"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "طفل ذكر",
+  "exampleAr": "الولد يلعب في الحوش",
+  "syllables": [
+   "وَ",
+   "لَد"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-006",
@@ -135,7 +175,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بنت"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "طفلة أنثى",
+  "exampleAr": "البنت ترسم صورة",
+  "syllables": [
+   "بِنْ",
+   "ت"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-007",
@@ -158,7 +206,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "شمس"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "تضيء النهار",
+  "exampleAr": "الشمس حارة في الصيف",
+  "syllables": [
+   "شَمْ",
+   "س"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-008",
@@ -181,7 +237,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قمر"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "يظهر في الليل",
+  "exampleAr": "القمر جميل الليلة",
+  "syllables": [
+   "قَ",
+   "مَر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-009",
@@ -204,7 +268,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نجم"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نقطة مضيئة في السماء",
+  "exampleAr": "رأيت نجمًا في السماء",
+  "syllables": [
+   "نَجْ",
+   "م"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-010",
@@ -227,7 +299,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بحر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "ماء واسع كبير",
+  "exampleAr": "نسبح في البحر الأحمر",
+  "syllables": [
+   "بَحْ",
+   "ر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-011",
@@ -250,7 +330,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نهر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "ماء يجري مثل النيل",
+  "exampleAr": "النيل نهر عظيم",
+  "syllables": [
+   "نَهْ",
+   "ر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-012",
@@ -273,7 +361,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "جبل"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "أرض عالية",
+  "exampleAr": "صعدنا الجبل في الصباح",
+  "syllables": [
+   "جَ",
+   "بَل"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-013",
@@ -296,7 +392,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "شجر"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "نباتات خضراء كبيرة",
+  "exampleAr": "الشجر يظلل الحوش",
+  "syllables": [
+   "شَ",
+   "جَر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-014",
@@ -319,7 +423,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ورد"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "أزهار جميلة",
+  "exampleAr": "أهديت أمي وردًا",
+  "syllables": [
+   "وَرْ",
+   "د"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-015",
@@ -342,7 +454,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ماء"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نشربه ونقول له موية",
+  "exampleAr": "أشرب الموية بعد اللعب",
+  "syllables": [
+   "مَا",
+   "ء"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-016",
@@ -365,7 +485,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "خبز"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نأكله ونقول له عيش",
+  "exampleAr": "أكلت عيشًا مع الفول",
+  "syllables": [
+   "خُبْ",
+   "ز"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-017",
@@ -388,7 +516,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "لبن"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "حليب نشربه",
+  "exampleAr": "أشرب اللبن في الصباح",
+  "syllables": [
+   "لَ",
+   "بَن"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-018",
@@ -411,7 +547,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "عسل"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "حلو تصنعه النحلة",
+  "exampleAr": "العسل حلو ومفيد",
+  "syllables": [
+   "عَ",
+   "سَل"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-019",
@@ -434,7 +578,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "تمر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "فاكهة النخلة",
+  "exampleAr": "نأكل التمر في رمضان",
+  "syllables": [
+   "تَمْ",
+   "ر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-020",
@@ -457,7 +609,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "عنب"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "فاكهة حلوة",
+  "exampleAr": "العنب لذيذ",
+  "syllables": [
+   "عِ",
+   "نَب"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-021",
@@ -480,7 +640,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "أسد"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "ملك الغابة",
+  "exampleAr": "الأسد حيوان قوي",
+  "syllables": [
+   "أَ",
+   "سَد"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-022",
@@ -503,7 +671,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "جمل"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "سفينة الصحراء",
+  "exampleAr": "الجمل يمشي في الصحراء",
+  "syllables": [
+   "جَ",
+   "مَل"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-023",
@@ -527,7 +703,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "حصان"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حيوان سريع نركبه",
+  "exampleAr": "الحصان يجري بسرعة",
+  "syllables": [
+   "حِ",
+   "صَان"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-024",
@@ -550,7 +734,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "سمك"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "يعيش في الماء",
+  "exampleAr": "أكلنا سمكًا من النيل",
+  "syllables": [
+   "سَ",
+   "مَك"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-025",
@@ -573,7 +765,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "طير"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يطير في السماء",
+  "exampleAr": "الطير يغني فوق الشجرة",
+  "syllables": [
+   "طَيْ",
+   "ر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-026",
@@ -598,7 +798,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مدرسة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "مكان نتعلم فيه",
+  "exampleAr": "أذهب إلى المدرسة صباحًا",
+  "syllables": [
+   "مَدْ",
+   "رَ",
+   "سَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-027",
@@ -622,7 +831,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "كتاب"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نقرأ فيه",
+  "exampleAr": "كتابي جديد",
+  "syllables": [
+   "كِ",
+   "تَاب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-028",
@@ -646,7 +863,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "دفتر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نكتب فيه الدروس",
+  "exampleAr": "أكتب في الدفتر",
+  "syllables": [
+   "دَفْ",
+   "تَر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-029",
@@ -671,7 +896,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "حقيبة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نحمل فيها الكتب",
+  "exampleAr": "حقيبتي على ظهري",
+  "syllables": [
+   "حَ",
+   "قِي",
+   "بَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-030",
@@ -695,7 +929,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "معلم"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يعلمنا في المدرسة",
+  "exampleAr": "المعلم يشرح الدرس",
+  "syllables": [
+   "مُ",
+   "عَلْ",
+   "لِم"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-031",
@@ -718,7 +961,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "فصل"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "غرفة الدراسة",
+  "exampleAr": "فصلنا نظيف",
+  "syllables": [
+   "فَصْ",
+   "ل"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-032",
@@ -743,7 +994,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "حديقة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "مكان فيه شجر وورد",
+  "exampleAr": "نلعب في الحديقة",
+  "syllables": [
+   "حَ",
+   "دِي",
+   "قَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-033",
@@ -766,7 +1026,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "سوق"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نشتري منه الحاجات",
+  "exampleAr": "ذهبت أمي إلى السوق",
+  "syllables": [
+   "سُو",
+   "ق"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-034",
@@ -790,7 +1058,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "طريق"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نمضي عليه",
+  "exampleAr": "الطريق طويل",
+  "syllables": [
+   "طَ",
+   "رِيق"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-035",
@@ -815,7 +1091,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مدينة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "مكان كبير فيه ناس كثيرون",
+  "exampleAr": "الخرطوم مدينة كبيرة",
+  "syllables": [
+   "مَ",
+   "دِي",
+   "نَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-036",
@@ -839,7 +1124,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قرية"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "مكان صغير هادئ",
+  "exampleAr": "قريتنا قرب النيل",
+  "syllables": [
+   "قَرْ",
+   "يَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-037",
@@ -864,7 +1157,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مزرعة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نزرع فيها المحاصيل",
+  "exampleAr": "المزارع يعمل في المزرعة",
+  "syllables": [
+   "مَزْ",
+   "رَ",
+   "عَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-038",
@@ -888,7 +1190,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نخلة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "شجرة التمر",
+  "exampleAr": "النخلة طويلة",
+  "syllables": [
+   "نَخْ",
+   "لَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-039",
@@ -913,7 +1223,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ليمون"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "فاكهة حامضة",
+  "exampleAr": "أشرب عصير الليمون",
+  "syllables": [
+   "لَيْ",
+   "مُون"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-040",
@@ -936,7 +1254,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "موز"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "فاكهة صفراء",
+  "exampleAr": "الموز حلو",
+  "syllables": [
+   "مَوْ",
+   "ز"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-041",
@@ -960,7 +1286,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "تفاح"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "فاكهة حمراء أو خضراء",
+  "exampleAr": "أكلت تفاحة",
+  "syllables": [
+   "تُفْ",
+   "فَاح"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-042",
@@ -986,7 +1320,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "برتقال"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "فاكهة برتقالية اللون",
+  "exampleAr": "البرتقال غني بالفيتامين",
+  "syllables": [
+   "بُرْ",
+   "تُ",
+   "قَال"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-043",
@@ -1010,7 +1353,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بطيخ"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "فاكهة كبيرة حمراء من الداخل",
+  "exampleAr": "البطيخ بارد وحلو",
+  "syllables": [
+   "بَ",
+   "طِيخ"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-044",
@@ -1035,7 +1386,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "دجاجة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "طائر نأكل بيضه",
+  "exampleAr": "الدجاجة في الحوش",
+  "syllables": [
+   "دَ",
+   "جَا",
+   "جَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-045",
@@ -1058,7 +1418,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بطة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "طائر يسبح في الماء",
+  "exampleAr": "البطة تسبح في البركة",
+  "syllables": [
+   "بَطْ",
+   "طَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-046",
@@ -1081,7 +1449,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قطة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حيوان أليف صغير",
+  "exampleAr": "القطة تشرب اللبن",
+  "syllables": [
+   "قِطْ",
+   "طَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-047",
@@ -1104,7 +1480,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "كلب"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حيوان وفي يحرس البيت",
+  "exampleAr": "الكلب ينبح عند الباب",
+  "syllables": [
+   "كَلْ",
+   "ب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-048",
@@ -1128,7 +1512,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "خروف"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حيوان له صوف",
+  "exampleAr": "الخروف يأكل العشب",
+  "syllables": [
+   "خَ",
+   "رُوف"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-049",
@@ -1153,7 +1545,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "زرافة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "حيوان رقبته طويلة",
+  "exampleAr": "الزرافة تأكل أوراق الشجر",
+  "syllables": [
+   "زَ",
+   "رَا",
+   "فَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-050",
@@ -1176,7 +1577,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "فيل"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "أكبر حيوان بري",
+  "exampleAr": "الفيل له خرطوم طويل",
+  "syllables": [
+   "فِي",
+   "ل"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-051",
@@ -1201,7 +1610,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مكتبة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "مكان فيه كتب كثيرة",
+  "exampleAr": "أقرأ في المكتبة",
+  "syllables": [
+   "مَكْ",
+   "تَ",
+   "بَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-052",
@@ -1226,7 +1644,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "سبورة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "يكتب عليها المعلم",
+  "exampleAr": "المعلم يكتب على السبورة",
+  "syllables": [
+   "سَبْ",
+   "بُو",
+   "رَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-053",
@@ -1251,7 +1678,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مسطرة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نرسم بها خطًا مستقيمًا",
+  "exampleAr": "أقيس بالمسطرة",
+  "syllables": [
+   "مِسْ",
+   "طَ",
+   "رَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-054",
@@ -1276,7 +1712,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ممحاة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نمسح بها الخطأ",
+  "exampleAr": "أمسح الخطأ بالممحاة",
+  "syllables": [
+   "مِمْ",
+   "حَاة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-055",
@@ -1301,7 +1745,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ألوان"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نلون بها الرسومات",
+  "exampleAr": "ألواني جميلة",
+  "syllables": [
+   "أَلْ",
+   "وَان"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-056",
@@ -1325,7 +1777,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "رسمة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "صورة نرسمها",
+  "exampleAr": "رسمت رسمة جميلة",
+  "syllables": [
+   "رَسْ",
+   "مَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-057",
@@ -1348,7 +1808,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قصة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حكاية نقرأها",
+  "exampleAr": "أمي تحكي لي قصة",
+  "syllables": [
+   "قِصْ",
+   "صَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-058",
@@ -1373,7 +1841,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "حكاية"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "قصة مسلية",
+  "exampleAr": "سمعت حكاية عن الأرنب",
+  "syllables": [
+   "حِ",
+   "كَايَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-059",
@@ -1398,7 +1874,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "أغنية"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "كلمات نغنيها",
+  "exampleAr": "أغني أغنية جميلة",
+  "syllables": [
+   "أُغْ",
+   "نِيَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-060",
@@ -1422,7 +1906,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "لعبة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نلعب بها",
+  "exampleAr": "لعبتي المفضلة الكرة",
+  "syllables": [
+   "لُعْ",
+   "بَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-061",
@@ -1445,7 +1937,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "كرة"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "نلعب بها كرة القدم",
+  "exampleAr": "ألعب بالكرة مع أصدقائي",
+  "syllables": [
+   "كُ",
+   "رَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-062",
@@ -1470,7 +1970,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "دراجة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نركبها ونحركها بالقدم",
+  "exampleAr": "أركب الدراجة في الحي",
+  "syllables": [
+   "دَرْ",
+   "رَا",
+   "جَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-063",
@@ -1495,7 +2004,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "طائرة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "تطير في السماء",
+  "exampleAr": "الطائرة سريعة",
+  "syllables": [
+   "طَا",
+   "ئِ",
+   "رَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-064",
@@ -1520,7 +2038,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "سفينة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "تسير في البحر",
+  "exampleAr": "السفينة كبيرة",
+  "syllables": [
+   "سَ",
+   "فِي",
+   "نَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-065",
@@ -1544,7 +2071,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قطار"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يسير على السكة",
+  "exampleAr": "ركبنا القطار إلى عطبرة",
+  "syllables": [
+   "قِ",
+   "طَار"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-066",
@@ -1569,7 +2104,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "سيارة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نركبها في الطريق",
+  "exampleAr": "السيارة حمراء",
+  "syllables": [
+   "سَيَّا",
+   "رَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-067",
@@ -1594,7 +2137,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "حافلة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "تنقل الناس",
+  "exampleAr": "نركب الحافلة إلى المدرسة",
+  "syllables": [
+   "حَا",
+   "فِ",
+   "لَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-068",
@@ -1617,7 +2169,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "جسر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نعبر به النهر",
+  "exampleAr": "عبرنا جسر النيل",
+  "syllables": [
+   "جِسْ",
+   "ر"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-069",
@@ -1640,7 +2200,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "برج"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "بناء عالٍ",
+  "exampleAr": "البرج عالٍ",
+  "syllables": [
+   "بُرْ",
+   "ج"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-070",
@@ -1664,7 +2232,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قلعة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "حصن قديم قوي",
+  "exampleAr": "بنى طارق قلعة من الرمل",
+  "syllables": [
+   "قَلْ",
+   "عَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-071",
@@ -1688,7 +2264,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مسرح"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نرى فيه المسرحيات",
+  "exampleAr": "ذهبنا إلى المسرح",
+  "syllables": [
+   "مَسْ",
+   "رَح"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-072",
@@ -1712,7 +2296,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "متحف"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نرى فيه أشياء قديمة",
+  "exampleAr": "المتحف فيه آثار قديمة",
+  "syllables": [
+   "مَتْ",
+   "حَف"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-073",
@@ -1736,7 +2328,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ملعب"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نلعب فيه الرياضة",
+  "exampleAr": "نلعب كرة القدم في الملعب",
+  "syllables": [
+   "مَلْ",
+   "عَب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-074",
@@ -1760,7 +2360,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مسبح"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نسبح فيه",
+  "exampleAr": "أسبح في المسبح",
+  "syllables": [
+   "مَسْ",
+   "بَح"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-075",
@@ -1784,7 +2392,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مطبخ"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نطبخ فيه الطعام",
+  "exampleAr": "أمي تطبخ في المطبخ",
+  "syllables": [
+   "مَطْ",
+   "بَخ"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-076",
@@ -1810,7 +2426,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مستشفى"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "يعالج فيه المرضى",
+  "exampleAr": "المريض في المستشفى",
+  "syllables": [
+   "مُسْ",
+   "تَشْ",
+   "فَى"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-077",
@@ -1834,7 +2459,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "طبيب"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يعالج المرضى",
+  "exampleAr": "الطبيب يساعد الناس",
+  "syllables": [
+   "طَ",
+   "بِيب"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-078",
@@ -1859,7 +2492,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مهندس"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "يبني البيوت والجسور",
+  "exampleAr": "المهندس يبني الجسر",
+  "syllables": [
+   "مُ",
+   "هَنْ",
+   "دِس"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-079",
@@ -1884,7 +2526,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مزارع"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يزرع الأرض",
+  "exampleAr": "المزارع يزرع القمح",
+  "syllables": [
+   "مُ",
+   "زَا",
+   "رِع"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-080",
@@ -1908,7 +2559,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نجار"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يصنع الأشياء من الخشب",
+  "exampleAr": "النجار صنع الباب",
+  "syllables": [
+   "نَجْ",
+   "جَار"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-081",
@@ -1932,7 +2591,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "خباز"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يصنع العيش",
+  "exampleAr": "الخباز يعمل في الفرن",
+  "syllables": [
+   "خَبْ",
+   "بَاز"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-082",
@@ -1956,7 +2623,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "صياد"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يصيد السمك",
+  "exampleAr": "الصياد في النيل",
+  "syllables": [
+   "صَيَّا",
+   "د"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-083",
@@ -1980,7 +2655,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "راعي"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يرعى الغنم",
+  "exampleAr": "الراعي مع الخراف",
+  "syllables": [
+   "رَا",
+   "عِي"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-084",
@@ -2004,7 +2687,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "شرطي"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يحفظ الأمن",
+  "exampleAr": "الشرطي ينظم الطريق",
+  "syllables": [
+   "شُرْ",
+   "طِي"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-085",
@@ -2030,7 +2721,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "إطفائي"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "يطفئ الحريق",
+  "exampleAr": "الإطفائي شجاع",
+  "syllables": [
+   "إِطْ",
+   "فَا",
+   "ئِي"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-086",
@@ -2054,7 +2754,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "طيار"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يقود الطائرة",
+  "exampleAr": "الطيار يقود الطائرة",
+  "syllables": [
+   "طَيَّا",
+   "ر"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-087",
@@ -2078,7 +2786,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بحار"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يعمل في البحر",
+  "exampleAr": "البحار يسافر بالسفينة",
+  "syllables": [
+   "بَحَّا",
+   "ر"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-088",
@@ -2102,7 +2818,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "رسام"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يرسم الصور",
+  "exampleAr": "الرسام يرسم اللوحات",
+  "syllables": [
+   "رَسَّا",
+   "م"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-089",
@@ -2126,7 +2850,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "كاتب"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يكتب القصص",
+  "exampleAr": "الكاتب كتب قصة جميلة",
+  "syllables": [
+   "كَ",
+   "اتِب"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-090",
@@ -2150,7 +2882,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "شاعر"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "يكتب الشعر",
+  "exampleAr": "الشاعر يكتب أبياتًا جميلة",
+  "syllables": [
+   "شَا",
+   "عِر"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-091",
@@ -2175,7 +2915,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "مخترع"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "يخترع أشياء جديدة",
+  "exampleAr": "المخترع صنع آلة جديدة",
+  "syllables": [
+   "مُخْ",
+   "تَ",
+   "رِع"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-092",
@@ -2198,7 +2947,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "بطل"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "شخص شجاع قوي",
+  "exampleAr": "أنا بطل القراءة",
+  "syllables": [
+   "بَ",
+   "طَل"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-093",
@@ -2223,7 +2980,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "شجاعة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "لا نخاف ونقدم",
+  "exampleAr": "الشجاعة صفة الأبطال",
+  "syllables": [
+   "شَ",
+   "جَا",
+   "عَة"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-094",
@@ -2248,7 +3014,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "صداقة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "علاقة جميلة بين الأصدقاء",
+  "exampleAr": "الصداقة كنز",
+  "syllables": [
+   "صَ",
+   "دَا",
+   "قَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-095",
@@ -2273,7 +3048,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "تعاون"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "نساعد بعضنا",
+  "exampleAr": "التعاون يجعلنا أقوى",
+  "syllables": [
+   "تَ",
+   "عَا",
+   "وُن"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-096",
@@ -2298,7 +3082,16 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نظافة"
    }
-  ]
+  ],
+  "phoneticLevel": 3,
+  "meaningAr": "نحافظ على نظافة أجسامنا وبيوتنا",
+  "exampleAr": "النظافة من الإيمان",
+  "syllables": [
+   "نَ",
+   "ظَا",
+   "فَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-097",
@@ -2321,7 +3114,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "صحة"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "أن يكون جسمنا سليمًا",
+  "exampleAr": "الصحة نعمة كبيرة",
+  "syllables": [
+   "صِحْ",
+   "حَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-098",
@@ -2344,7 +3145,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "قوة"
    }
-  ]
+  ],
+  "phoneticLevel": 1,
+  "meaningAr": "قدرة الجسم والعقل",
+  "exampleAr": "الغذاء يعطينا القوة",
+  "syllables": [
+   "قُوْ",
+   "وَة"
+  ],
+  "sudanese": true
  },
  {
   "id": "word-099",
@@ -2368,7 +3177,15 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "ذكاء"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "سرعة الفهم",
+  "exampleAr": "الذكاء يساعدنا في التعلم",
+  "syllables": [
+   "ذَ",
+   "كَاء"
+  ],
+  "sudanese": false
  },
  {
   "id": "word-100",
@@ -2392,6 +3209,14 @@
     "prompt": "رتّب الحروف لتكوين الكلمة",
     "answer": "نجاح"
    }
-  ]
+  ],
+  "phoneticLevel": 2,
+  "meaningAr": "تحقيق الهدف",
+  "exampleAr": "النجاح ثمرة الاجتهاد",
+  "syllables": [
+   "نَ",
+   "جَاح"
+  ],
+  "sudanese": true
  }
 ]

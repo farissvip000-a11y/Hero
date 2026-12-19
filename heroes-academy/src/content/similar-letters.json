@@ -1,0 +1,687 @@
+{
+ "shapeGroups": [
+  {
+   "id": "shape-ba",
+   "letters": [
+    "ب",
+    "ت",
+    "ث",
+    "ن",
+    "ي"
+   ],
+   "noteAr": "ب ت ث ن ي: نفس الشكل والنقاط تفرّق بينها",
+   "drills": [
+    {
+     "id": "shape-ba-d1",
+     "promptAr": "أي حرف له نقطة واحدة تحت؟",
+     "options": [
+      "ب",
+      "ت",
+      "ث"
+     ],
+     "answer": "ب"
+    },
+    {
+     "id": "shape-ba-d2",
+     "promptAr": "أي حرف له ثلاث نقاط فوق؟",
+     "options": [
+      "ت",
+      "ث",
+      "ن"
+     ],
+     "answer": "ث"
+    },
+    {
+     "id": "shape-ba-d3",
+     "promptAr": "اختر حرف التاء في كلمة «كتاب»",
+     "options": [
+      "ب",
+      "ت",
+      "ي"
+     ],
+     "answer": "ت"
+    },
+    {
+     "id": "shape-ba-d4",
+     "promptAr": "أي حرف له نقطتان فوق؟",
+     "options": [
+      "ن",
+      "ت",
+      "ي"
+     ],
+     "answer": "ن"
+    }
+   ]
+  },
+  {
+   "id": "shape-jim",
+   "letters": [
+    "ج",
+    "ح",
+    "خ"
+   ],
+   "noteAr": "ج ح خ: نفس الجسم والنقطة تفرّق",
+   "drills": [
+    {
+     "id": "shape-jim-d1",
+     "promptAr": "أي حرف له نقطة فوق؟",
+     "options": [
+      "ج",
+      "ح",
+      "خ"
+     ],
+     "answer": "خ"
+    },
+    {
+     "id": "shape-jim-d2",
+     "promptAr": "اختر حرف الجيم في كلمة «جمل»",
+     "options": [
+      "ج",
+      "ح",
+      "خ"
+     ],
+     "answer": "ج"
+    },
+    {
+     "id": "shape-jim-d3",
+     "promptAr": "أي حرف بلا نقاط؟",
+     "options": [
+      "ج",
+      "ح",
+      "خ"
+     ],
+     "answer": "ح"
+    },
+    {
+     "id": "shape-jim-d4",
+     "promptAr": "اختر حرف الخاء في كلمة «خبز»",
+     "options": [
+      "ج",
+      "ح",
+      "خ"
+     ],
+     "answer": "خ"
+    }
+   ]
+  },
+  {
+   "id": "shape-dal",
+   "letters": [
+    "د",
+    "ذ"
+   ],
+   "noteAr": "د ذ: الذال لها نقطة فوق",
+   "drills": [
+    {
+     "id": "shape-dal-d1",
+     "promptAr": "أي حرف له نقطة؟",
+     "options": [
+      "د",
+      "ذ"
+     ],
+     "answer": "ذ"
+    },
+    {
+     "id": "shape-dal-d2",
+     "promptAr": "اختر حرف الدال في كلمة «يد»",
+     "options": [
+      "د",
+      "ذ"
+     ],
+     "answer": "د"
+    },
+    {
+     "id": "shape-dal-d3",
+     "promptAr": "اختر حرف الذال في كلمة «ذئب»",
+     "options": [
+      "د",
+      "ذ"
+     ],
+     "answer": "ذ"
+    }
+   ]
+  },
+  {
+   "id": "shape-ra",
+   "letters": [
+    "ر",
+    "ز"
+   ],
+   "noteAr": "ر ز: الزاي لها نقطة فوق",
+   "drills": [
+    {
+     "id": "shape-ra-d1",
+     "promptAr": "أي حرف له نقطة؟",
+     "options": [
+      "ر",
+      "ز"
+     ],
+     "answer": "ز"
+    },
+    {
+     "id": "shape-ra-d2",
+     "promptAr": "اختر حرف الراء في كلمة «قمر»",
+     "options": [
+      "ر",
+      "ز"
+     ],
+     "answer": "ر"
+    },
+    {
+     "id": "shape-ra-d3",
+     "promptAr": "اختر حرف الزاي في كلمة «موز»",
+     "options": [
+      "ر",
+      "ز"
+     ],
+     "answer": "ز"
+    }
+   ]
+  },
+  {
+   "id": "shape-sin",
+   "letters": [
+    "س",
+    "ش"
+   ],
+   "noteAr": "س ش: الشين لها ثلاث نقاط",
+   "drills": [
+    {
+     "id": "shape-sin-d1",
+     "promptAr": "أي حرف له ثلاث نقاط؟",
+     "options": [
+      "س",
+      "ش"
+     ],
+     "answer": "ش"
+    },
+    {
+     "id": "shape-sin-d2",
+     "promptAr": "اختر حرف السين في كلمة «شمس» الأولى",
+     "options": [
+      "س",
+      "ش"
+     ],
+     "answer": "س"
+    },
+    {
+     "id": "shape-sin-d3",
+     "promptAr": "اختر حرف الشين في كلمة «شجرة»",
+     "options": [
+      "س",
+      "ش"
+     ],
+     "answer": "ش"
+    }
+   ]
+  },
+  {
+   "id": "shape-sad",
+   "letters": [
+    "ص",
+    "ض"
+   ],
+   "noteAr": "ص ض: الضاد لها نقطة فوق",
+   "drills": [
+    {
+     "id": "shape-sad-d1",
+     "promptAr": "أي حرف له نقطة؟",
+     "options": [
+      "ص",
+      "ض"
+     ],
+     "answer": "ض"
+    },
+    {
+     "id": "shape-sad-d2",
+     "promptAr": "اختر حرف الصاد في كلمة «صابون»",
+     "options": [
+      "ص",
+      "ض"
+     ],
+     "answer": "ص"
+    },
+    {
+     "id": "shape-sad-d3",
+     "promptAr": "اختر حرف الضاد في كلمة «بيض»",
+     "options": [
+      "ص",
+      "ض"
+     ],
+     "answer": "ض"
+    }
+   ]
+  },
+  {
+   "id": "shape-ta",
+   "letters": [
+    "ط",
+    "ظ"
+   ],
+   "noteAr": "ط ظ: الظاء لها نقطة فوق",
+   "drills": [
+    {
+     "id": "shape-ta-d1",
+     "promptAr": "أي حرف له نقطة؟",
+     "options": [
+      "ط",
+      "ظ"
+     ],
+     "answer": "ظ"
+    },
+    {
+     "id": "shape-ta-d2",
+     "promptAr": "اختر حرف الطاء في كلمة «بطيخ»",
+     "options": [
+      "ط",
+      "ظ"
+     ],
+     "answer": "ط"
+    },
+    {
+     "id": "shape-ta-d3",
+     "promptAr": "اختر حرف الظاء في كلمة «ظبي»",
+     "options": [
+      "ط",
+      "ظ"
+     ],
+     "answer": "ظ"
+    }
+   ]
+  },
+  {
+   "id": "shape-ain",
+   "letters": [
+    "ع",
+    "غ"
+   ],
+   "noteAr": "ع غ: الغين لها نقطة فوق",
+   "drills": [
+    {
+     "id": "shape-ain-d1",
+     "promptAr": "أي حرف له نقطة؟",
+     "options": [
+      "ع",
+      "غ"
+     ],
+     "answer": "غ"
+    },
+    {
+     "id": "shape-ain-d2",
+     "promptAr": "اختر حرف العين في كلمة «عنب»",
+     "options": [
+      "ع",
+      "غ"
+     ],
+     "answer": "ع"
+    },
+    {
+     "id": "shape-ain-d3",
+     "promptAr": "اختر حرف الغين في كلمة «غيمة»",
+     "options": [
+      "ع",
+      "غ"
+     ],
+     "answer": "غ"
+    }
+   ]
+  },
+  {
+   "id": "shape-fa",
+   "letters": [
+    "ف",
+    "ق"
+   ],
+   "noteAr": "ف ق: الفاء نقطة واحدة والقاف نقطتان",
+   "drills": [
+    {
+     "id": "shape-fa-d1",
+     "promptAr": "أي حرف له نقطتان؟",
+     "options": [
+      "ف",
+      "ق"
+     ],
+     "answer": "ق"
+    },
+    {
+     "id": "shape-fa-d2",
+     "promptAr": "اختر حرف الفاء في كلمة «فيل»",
+     "options": [
+      "ف",
+      "ق"
+     ],
+     "answer": "ف"
+    },
+    {
+     "id": "shape-fa-d3",
+     "promptAr": "اختر حرف القاف في كلمة «قمر»",
+     "options": [
+      "ف",
+      "ق"
+     ],
+     "answer": "ق"
+    }
+   ]
+  }
+ ],
+ "soundGroups": [
+  {
+   "id": "sound-sin-sad",
+   "letters": [
+    "س",
+    "ص"
+   ],
+   "noteAr": "سين خفيفة وصاد مفخمة",
+   "drills": [
+    {
+     "id": "sound-sin-sad-d1",
+     "promptAr": "اسمع: «سيف» — أي حرف سمعت في أول الكلمة؟",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "س"
+    },
+    {
+     "id": "sound-sin-sad-d2",
+     "promptAr": "اسمع: «صابون» — أي حرف سمعت؟",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "ص"
+    },
+    {
+     "id": "sound-sin-sad-d3",
+     "promptAr": "اسمع: «سمك» — اختر الحرف الأول",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "س"
+    },
+    {
+     "id": "sound-sin-sad-d4",
+     "promptAr": "اسمع: «صندوق» — اختر الحرف الأول",
+     "options": [
+      "س",
+      "ص"
+     ],
+     "answer": "ص"
+    }
+   ]
+  },
+  {
+   "id": "sound-ta-tta",
+   "letters": [
+    "ت",
+    "ط"
+   ],
+   "noteAr": "تاء خفيفة وطاء مفخمة",
+   "drills": [
+    {
+     "id": "sound-ta-tta-d1",
+     "promptAr": "اسمع: «تمر» — أي حرف سمعت؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ت"
+    },
+    {
+     "id": "sound-ta-tta-d2",
+     "promptAr": "اسمع: «طير» — أي حرف سمعت؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ط"
+    },
+    {
+     "id": "sound-ta-tta-d3",
+     "promptAr": "اسمع: «بطيخ» — أي حرف في وسط الكلمة؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ط"
+    },
+    {
+     "id": "sound-ta-tta-d4",
+     "promptAr": "اسمع: «كتاب» — أي حرف في وسط الكلمة؟",
+     "options": [
+      "ت",
+      "ط"
+     ],
+     "answer": "ت"
+    }
+   ]
+  },
+  {
+   "id": "sound-dal-dad",
+   "letters": [
+    "د",
+    "ض"
+   ],
+   "noteAr": "دال خفيفة وضاد مفخمة",
+   "drills": [
+    {
+     "id": "sound-dal-dad-d1",
+     "promptAr": "اسمع: «يد» — أي حرف سمعت في آخر الكلمة؟",
+     "options": [
+      "د",
+      "ض"
+     ],
+     "answer": "د"
+    },
+    {
+     "id": "sound-dal-dad-d2",
+     "promptAr": "اسمع: «بيض» — أي حرف سمعت؟",
+     "options": [
+      "د",
+      "ض"
+     ],
+     "answer": "ض"
+    },
+    {
+     "id": "sound-dal-dad-d3",
+     "promptAr": "اسمع: «دار» — اختر الحرف الأول",
+     "options": [
+      "د",
+      "ض"
+     ],
+     "answer": "د"
+    }
+   ]
+  },
+  {
+   "id": "sound-thal-zay",
+   "letters": [
+    "ذ",
+    "ز",
+    "ظ"
+   ],
+   "noteAr": "أصوات متقاربة: ذ ز ظ",
+   "drills": [
+    {
+     "id": "sound-thal-zay-d1",
+     "promptAr": "اسمع: «ذئب» — أي حرف سمعت؟",
+     "options": [
+      "ذ",
+      "ز",
+      "ظ"
+     ],
+     "answer": "ذ"
+    },
+    {
+     "id": "sound-thal-zay-d2",
+     "promptAr": "اسمع: «زرافة» — أي حرف سمعت؟",
+     "options": [
+      "ذ",
+      "ز",
+      "ظ"
+     ],
+     "answer": "ز"
+    },
+    {
+     "id": "sound-thal-zay-d3",
+     "promptAr": "اسمع: «ظبي» — أي حرف سمعت؟",
+     "options": [
+      "ذ",
+      "ز",
+      "ظ"
+     ],
+     "answer": "ظ"
+    }
+   ]
+  },
+  {
+   "id": "sound-ha",
+   "letters": [
+    "ح",
+    "ه"
+   ],
+   "noteAr": "حاء من الحلق وهاء خفيفة",
+   "drills": [
+    {
+     "id": "sound-ha-d1",
+     "promptAr": "اسمع: «حصان» — أي حرف سمعت؟",
+     "options": [
+      "ح",
+      "ه"
+     ],
+     "answer": "ح"
+    },
+    {
+     "id": "sound-ha-d2",
+     "promptAr": "اسمع: «هلال» — أي حرف سمعت؟",
+     "options": [
+      "ح",
+      "ه"
+     ],
+     "answer": "ه"
+    },
+    {
+     "id": "sound-ha-d3",
+     "promptAr": "اسمع: «بحر» — أي حرف في وسط الكلمة؟",
+     "options": [
+      "ح",
+      "ه"
+     ],
+     "answer": "ح"
+    }
+   ]
+  },
+  {
+   "id": "sound-qaf-kaf",
+   "letters": [
+    "ق",
+    "ك"
+   ],
+   "noteAr": "قاف من آخر الحلق وكاف أخف",
+   "drills": [
+    {
+     "id": "sound-qaf-kaf-d1",
+     "promptAr": "اسمع: «قمر» — أي حرف سمعت؟",
+     "options": [
+      "ق",
+      "ك"
+     ],
+     "answer": "ق"
+    },
+    {
+     "id": "sound-qaf-kaf-d2",
+     "promptAr": "اسمع: «كتاب» — أي حرف سمعت؟",
+     "options": [
+      "ق",
+      "ك"
+     ],
+     "answer": "ك"
+    },
+    {
+     "id": "sound-qaf-kaf-d3",
+     "promptAr": "اسمع: «سمك» — أي حرف في آخر الكلمة؟",
+     "options": [
+      "ق",
+      "ك"
+     ],
+     "answer": "ك"
+    }
+   ]
+  },
+  {
+   "id": "sound-tha-sin",
+   "letters": [
+    "ث",
+    "س"
+   ],
+   "noteAr": "ثاء بلسان خارج وسين خفيفة",
+   "drills": [
+    {
+     "id": "sound-tha-sin-d1",
+     "promptAr": "اسمع: «ثعلب» — أي حرف سمعت؟",
+     "options": [
+      "ث",
+      "س"
+     ],
+     "answer": "ث"
+    },
+    {
+     "id": "sound-tha-sin-d2",
+     "promptAr": "اسمع: «سمك» — أي حرف سمعت؟",
+     "options": [
+      "ث",
+      "س"
+     ],
+     "answer": "س"
+    },
+    {
+     "id": "sound-tha-sin-d3",
+     "promptAr": "اسمع: «ثوب» — اختر الحرف الأول",
+     "options": [
+      "ث",
+      "س"
+     ],
+     "answer": "ث"
+    }
+   ]
+  },
+  {
+   "id": "sound-ain-hamza",
+   "letters": [
+    "ع",
+    "أ"
+   ],
+   "noteAr": "عين من الحلق وهمزة قطع",
+   "drills": [
+    {
+     "id": "sound-ain-hamza-d1",
+     "promptAr": "اسمع: «عنب» — أي حرف سمعت؟",
+     "options": [
+      "ع",
+      "أ"
+     ],
+     "answer": "ع"
+    },
+    {
+     "id": "sound-ain-hamza-d2",
+     "promptAr": "اسمع: «أسد» — أي حرف سمعت؟",
+     "options": [
+      "ع",
+      "أ"
+     ],
+     "answer": "أ"
+    },
+    {
+     "id": "sound-ain-hamza-d3",
+     "promptAr": "اسمع: «عسل» — اختر الحرف الأول",
+     "options": [
+      "ع",
+      "أ"
+     ],
+     "answer": "ع"
+    }
+   ]
+  }
+ ]
+}

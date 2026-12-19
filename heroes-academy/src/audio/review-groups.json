@@ -1,0 +1,3201 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-19T06:05:20.762734+00:00",
+ "source": "AUDIO-REVIEW.md + src/audio/clip-meta.json (scripts/build-review-groups.py)",
+ "totalUniqueKeys": 766,
+ "totalEntries": 782,
+ "groups": [
+  {
+   "id": "group-1",
+   "number": 1,
+   "titleAr": "أصوات الحروف العربية وأسماؤها",
+   "declaredCount": 84,
+   "clips": [
+    {
+     "key": "ar_letter_01",
+     "expectedText": "ألف، أسد"
+    },
+    {
+     "key": "ar_letter_02",
+     "expectedText": "باء، بطة"
+    },
+    {
+     "key": "ar_letter_03",
+     "expectedText": "تاء، تفاحة"
+    },
+    {
+     "key": "ar_letter_04",
+     "expectedText": "ثاء، ثعلب"
+    },
+    {
+     "key": "ar_letter_05",
+     "expectedText": "جيم، جمل"
+    },
+    {
+     "key": "ar_letter_06",
+     "expectedText": "حاء، حصان"
+    },
+    {
+     "key": "ar_letter_07",
+     "expectedText": "خاء، خبز"
+    },
+    {
+     "key": "ar_letter_08",
+     "expectedText": "دال، دجاجة"
+    },
+    {
+     "key": "ar_letter_09",
+     "expectedText": "ذال، ذرة"
+    },
+    {
+     "key": "ar_letter_10",
+     "expectedText": "راء، رمان"
+    },
+    {
+     "key": "ar_letter_11",
+     "expectedText": "زاي، زرافة"
+    },
+    {
+     "key": "ar_letter_12",
+     "expectedText": "سين، سمكة"
+    },
+    {
+     "key": "ar_letter_13",
+     "expectedText": "شين، شمس"
+    },
+    {
+     "key": "ar_letter_14",
+     "expectedText": "صاد، صقر"
+    },
+    {
+     "key": "ar_letter_15",
+     "expectedText": "ضاد، ضفدع"
+    },
+    {
+     "key": "ar_letter_16",
+     "expectedText": "طاء، طائرة"
+    },
+    {
+     "key": "ar_letter_17",
+     "expectedText": "ظاء، ظبي"
+    },
+    {
+     "key": "ar_letter_18",
+     "expectedText": "عين، عنب"
+    },
+    {
+     "key": "ar_letter_19",
+     "expectedText": "غين، غيمة"
+    },
+    {
+     "key": "ar_letter_20",
+     "expectedText": "فاء، فيل"
+    },
+    {
+     "key": "ar_letter_21",
+     "expectedText": "قاف، قمر"
+    },
+    {
+     "key": "ar_letter_22",
+     "expectedText": "كاف، كتاب"
+    },
+    {
+     "key": "ar_letter_23",
+     "expectedText": "لام، ليمون"
+    },
+    {
+     "key": "ar_letter_24",
+     "expectedText": "ميم، موز"
+    },
+    {
+     "key": "ar_letter_25",
+     "expectedText": "نون، نجمة"
+    },
+    {
+     "key": "ar_letter_26",
+     "expectedText": "هاء، هلال"
+    },
+    {
+     "key": "ar_letter_27",
+     "expectedText": "واو، وردة"
+    },
+    {
+     "key": "ar_letter_28",
+     "expectedText": "ياء، يد"
+    },
+    {
+     "key": "ar_name_01",
+     "expectedText": "ألف"
+    },
+    {
+     "key": "ar_name_02",
+     "expectedText": "باء"
+    },
+    {
+     "key": "ar_name_03",
+     "expectedText": "تاء"
+    },
+    {
+     "key": "ar_name_04",
+     "expectedText": "ثاء"
+    },
+    {
+     "key": "ar_name_05",
+     "expectedText": "جيم"
+    },
+    {
+     "key": "ar_name_06",
+     "expectedText": "حاء"
+    },
+    {
+     "key": "ar_name_07",
+     "expectedText": "خاء"
+    },
+    {
+     "key": "ar_name_08",
+     "expectedText": "دال"
+    },
+    {
+     "key": "ar_name_09",
+     "expectedText": "ذال"
+    },
+    {
+     "key": "ar_name_10",
+     "expectedText": "راء"
+    },
+    {
+     "key": "ar_name_11",
+     "expectedText": "زاي"
+    },
+    {
+     "key": "ar_name_12",
+     "expectedText": "سين"
+    },
+    {
+     "key": "ar_name_13",
+     "expectedText": "شين"
+    },
+    {
+     "key": "ar_name_14",
+     "expectedText": "صاد"
+    },
+    {
+     "key": "ar_name_15",
+     "expectedText": "ضاد"
+    },
+    {
+     "key": "ar_name_16",
+     "expectedText": "طاء"
+    },
+    {
+     "key": "ar_name_17",
+     "expectedText": "ظاء"
+    },
+    {
+     "key": "ar_name_18",
+     "expectedText": "عين"
+    },
+    {
+     "key": "ar_name_19",
+     "expectedText": "غين"
+    },
+    {
+     "key": "ar_name_20",
+     "expectedText": "فاء"
+    },
+    {
+     "key": "ar_name_21",
+     "expectedText": "قاف"
+    },
+    {
+     "key": "ar_name_22",
+     "expectedText": "كاف"
+    },
+    {
+     "key": "ar_name_23",
+     "expectedText": "لام"
+    },
+    {
+     "key": "ar_name_24",
+     "expectedText": "ميم"
+    },
+    {
+     "key": "ar_name_25",
+     "expectedText": "نون"
+    },
+    {
+     "key": "ar_name_26",
+     "expectedText": "هاء"
+    },
+    {
+     "key": "ar_name_27",
+     "expectedText": "واو"
+    },
+    {
+     "key": "ar_name_28",
+     "expectedText": "ياء"
+    },
+    {
+     "key": "ar_sound_01",
+     "expectedText": "أ"
+    },
+    {
+     "key": "ar_sound_02",
+     "expectedText": "ب"
+    },
+    {
+     "key": "ar_sound_03",
+     "expectedText": "ت"
+    },
+    {
+     "key": "ar_sound_04",
+     "expectedText": "ث"
+    },
+    {
+     "key": "ar_sound_05",
+     "expectedText": "ج"
+    },
+    {
+     "key": "ar_sound_06",
+     "expectedText": "ح"
+    },
+    {
+     "key": "ar_sound_07",
+     "expectedText": "خ"
+    },
+    {
+     "key": "ar_sound_08",
+     "expectedText": "د"
+    },
+    {
+     "key": "ar_sound_09",
+     "expectedText": "ذ"
+    },
+    {
+     "key": "ar_sound_10",
+     "expectedText": "ر"
+    },
+    {
+     "key": "ar_sound_11",
+     "expectedText": "ز"
+    },
+    {
+     "key": "ar_sound_12",
+     "expectedText": "س"
+    },
+    {
+     "key": "ar_sound_13",
+     "expectedText": "ش"
+    },
+    {
+     "key": "ar_sound_14",
+     "expectedText": "ص"
+    },
+    {
+     "key": "ar_sound_15",
+     "expectedText": "ض"
+    },
+    {
+     "key": "ar_sound_16",
+     "expectedText": "ط"
+    },
+    {
+     "key": "ar_sound_17",
+     "expectedText": "ظ"
+    },
+    {
+     "key": "ar_sound_18",
+     "expectedText": "ع"
+    },
+    {
+     "key": "ar_sound_19",
+     "expectedText": "غ"
+    },
+    {
+     "key": "ar_sound_20",
+     "expectedText": "ف"
+    },
+    {
+     "key": "ar_sound_21",
+     "expectedText": "ق"
+    },
+    {
+     "key": "ar_sound_22",
+     "expectedText": "ك"
+    },
+    {
+     "key": "ar_sound_23",
+     "expectedText": "ل"
+    },
+    {
+     "key": "ar_sound_24",
+     "expectedText": "م"
+    },
+    {
+     "key": "ar_sound_25",
+     "expectedText": "ن"
+    },
+    {
+     "key": "ar_sound_26",
+     "expectedText": "هـ"
+    },
+    {
+     "key": "ar_sound_27",
+     "expectedText": "و"
+    },
+    {
+     "key": "ar_sound_28",
+     "expectedText": "ي"
+    }
+   ]
+  },
+  {
+   "id": "group-2",
+   "number": 2,
+   "titleAr": "الحركات: الفتحة والضمة والكسرة والسكون والشدة والمد والتنوين",
+   "declaredCount": 240,
+   "clips": [
+    {
+     "key": "ar_haraka_01_damma",
+     "expectedText": "أُ"
+    },
+    {
+     "key": "ar_haraka_02_damma",
+     "expectedText": "بُ"
+    },
+    {
+     "key": "ar_haraka_03_damma",
+     "expectedText": "تُ"
+    },
+    {
+     "key": "ar_haraka_04_damma",
+     "expectedText": "ثُ"
+    },
+    {
+     "key": "ar_haraka_05_damma",
+     "expectedText": "جُ"
+    },
+    {
+     "key": "ar_haraka_06_damma",
+     "expectedText": "حُ"
+    },
+    {
+     "key": "ar_haraka_07_damma",
+     "expectedText": "خُ"
+    },
+    {
+     "key": "ar_haraka_08_damma",
+     "expectedText": "دُ"
+    },
+    {
+     "key": "ar_haraka_09_damma",
+     "expectedText": "ذُ"
+    },
+    {
+     "key": "ar_haraka_10_damma",
+     "expectedText": "رُ"
+    },
+    {
+     "key": "ar_haraka_11_damma",
+     "expectedText": "زُ"
+    },
+    {
+     "key": "ar_haraka_12_damma",
+     "expectedText": "سُ"
+    },
+    {
+     "key": "ar_haraka_13_damma",
+     "expectedText": "شُ"
+    },
+    {
+     "key": "ar_haraka_14_damma",
+     "expectedText": "صُ"
+    },
+    {
+     "key": "ar_haraka_15_damma",
+     "expectedText": "ضُ"
+    },
+    {
+     "key": "ar_haraka_16_damma",
+     "expectedText": "طُ"
+    },
+    {
+     "key": "ar_haraka_17_damma",
+     "expectedText": "ظُ"
+    },
+    {
+     "key": "ar_haraka_18_damma",
+     "expectedText": "عُ"
+    },
+    {
+     "key": "ar_haraka_19_damma",
+     "expectedText": "غُ"
+    },
+    {
+     "key": "ar_haraka_20_damma",
+     "expectedText": "فُ"
+    },
+    {
+     "key": "ar_haraka_21_damma",
+     "expectedText": "قُ"
+    },
+    {
+     "key": "ar_haraka_22_damma",
+     "expectedText": "كُ"
+    },
+    {
+     "key": "ar_haraka_23_damma",
+     "expectedText": "لُ"
+    },
+    {
+     "key": "ar_haraka_24_damma",
+     "expectedText": "مُ"
+    },
+    {
+     "key": "ar_haraka_25_damma",
+     "expectedText": "نُ"
+    },
+    {
+     "key": "ar_haraka_26_damma",
+     "expectedText": "هُ"
+    },
+    {
+     "key": "ar_haraka_27_damma",
+     "expectedText": "وُ"
+    },
+    {
+     "key": "ar_haraka_28_damma",
+     "expectedText": "يُ"
+    },
+    {
+     "key": "ar_haraka_01_kasra",
+     "expectedText": "أِ"
+    },
+    {
+     "key": "ar_haraka_02_kasra",
+     "expectedText": "بِ"
+    },
+    {
+     "key": "ar_haraka_03_kasra",
+     "expectedText": "تِ"
+    },
+    {
+     "key": "ar_haraka_04_kasra",
+     "expectedText": "ثِ"
+    },
+    {
+     "key": "ar_haraka_05_kasra",
+     "expectedText": "جِ"
+    },
+    {
+     "key": "ar_haraka_06_kasra",
+     "expectedText": "حِ"
+    },
+    {
+     "key": "ar_haraka_07_kasra",
+     "expectedText": "خِ"
+    },
+    {
+     "key": "ar_haraka_08_kasra",
+     "expectedText": "دِ"
+    },
+    {
+     "key": "ar_haraka_09_kasra",
+     "expectedText": "ذِ"
+    },
+    {
+     "key": "ar_haraka_10_kasra",
+     "expectedText": "رِ"
+    },
+    {
+     "key": "ar_haraka_11_kasra",
+     "expectedText": "زِ"
+    },
+    {
+     "key": "ar_haraka_12_kasra",
+     "expectedText": "سِ"
+    },
+    {
+     "key": "ar_haraka_13_kasra",
+     "expectedText": "شِ"
+    },
+    {
+     "key": "ar_haraka_14_kasra",
+     "expectedText": "صِ"
+    },
+    {
+     "key": "ar_haraka_15_kasra",
+     "expectedText": "ضِ"
+    },
+    {
+     "key": "ar_haraka_16_kasra",
+     "expectedText": "طِ"
+    },
+    {
+     "key": "ar_haraka_17_kasra",
+     "expectedText": "ظِ"
+    },
+    {
+     "key": "ar_haraka_18_kasra",
+     "expectedText": "عِ"
+    },
+    {
+     "key": "ar_haraka_19_kasra",
+     "expectedText": "غِ"
+    },
+    {
+     "key": "ar_haraka_20_kasra",
+     "expectedText": "فِ"
+    },
+    {
+     "key": "ar_haraka_21_kasra",
+     "expectedText": "قِ"
+    },
+    {
+     "key": "ar_haraka_22_kasra",
+     "expectedText": "كِ"
+    },
+    {
+     "key": "ar_haraka_23_kasra",
+     "expectedText": "لِ"
+    },
+    {
+     "key": "ar_haraka_24_kasra",
+     "expectedText": "مِ"
+    },
+    {
+     "key": "ar_haraka_25_kasra",
+     "expectedText": "نِ"
+    },
+    {
+     "key": "ar_haraka_26_kasra",
+     "expectedText": "هِ"
+    },
+    {
+     "key": "ar_haraka_27_kasra",
+     "expectedText": "وِ"
+    },
+    {
+     "key": "ar_haraka_28_kasra",
+     "expectedText": "يِ"
+    },
+    {
+     "key": "ar_haraka_01_sukun",
+     "expectedText": "أْ"
+    },
+    {
+     "key": "ar_haraka_02_sukun",
+     "expectedText": "بْ"
+    },
+    {
+     "key": "ar_haraka_03_sukun",
+     "expectedText": "تْ"
+    },
+    {
+     "key": "ar_haraka_04_sukun",
+     "expectedText": "ثْ"
+    },
+    {
+     "key": "ar_haraka_05_sukun",
+     "expectedText": "جْ"
+    },
+    {
+     "key": "ar_haraka_06_sukun",
+     "expectedText": "حْ"
+    },
+    {
+     "key": "ar_haraka_07_sukun",
+     "expectedText": "خْ"
+    },
+    {
+     "key": "ar_haraka_08_sukun",
+     "expectedText": "دْ"
+    },
+    {
+     "key": "ar_haraka_09_sukun",
+     "expectedText": "ذْ"
+    },
+    {
+     "key": "ar_haraka_10_sukun",
+     "expectedText": "رْ"
+    },
+    {
+     "key": "ar_haraka_11_sukun",
+     "expectedText": "زْ"
+    },
+    {
+     "key": "ar_haraka_12_sukun",
+     "expectedText": "سْ"
+    },
+    {
+     "key": "ar_haraka_13_sukun",
+     "expectedText": "شْ"
+    },
+    {
+     "key": "ar_haraka_14_sukun",
+     "expectedText": "صْ"
+    },
+    {
+     "key": "ar_haraka_15_sukun",
+     "expectedText": "ضْ"
+    },
+    {
+     "key": "ar_haraka_16_sukun",
+     "expectedText": "طْ"
+    },
+    {
+     "key": "ar_haraka_17_sukun",
+     "expectedText": "ظْ"
+    },
+    {
+     "key": "ar_haraka_18_sukun",
+     "expectedText": "عْ"
+    },
+    {
+     "key": "ar_haraka_19_sukun",
+     "expectedText": "غْ"
+    },
+    {
+     "key": "ar_haraka_20_sukun",
+     "expectedText": "فْ"
+    },
+    {
+     "key": "ar_haraka_21_sukun",
+     "expectedText": "قْ"
+    },
+    {
+     "key": "ar_haraka_22_sukun",
+     "expectedText": "كْ"
+    },
+    {
+     "key": "ar_haraka_23_sukun",
+     "expectedText": "لْ"
+    },
+    {
+     "key": "ar_haraka_24_sukun",
+     "expectedText": "مْ"
+    },
+    {
+     "key": "ar_haraka_25_sukun",
+     "expectedText": "نْ"
+    },
+    {
+     "key": "ar_haraka_26_sukun",
+     "expectedText": "هْ"
+    },
+    {
+     "key": "ar_haraka_27_sukun",
+     "expectedText": "وْ"
+    },
+    {
+     "key": "ar_haraka_28_sukun",
+     "expectedText": "يْ"
+    },
+    {
+     "key": "ar_haraka_01_shadda",
+     "expectedText": "أَّ"
+    },
+    {
+     "key": "ar_haraka_02_shadda",
+     "expectedText": "بَّ"
+    },
+    {
+     "key": "ar_haraka_03_shadda",
+     "expectedText": "تَّ"
+    },
+    {
+     "key": "ar_haraka_04_shadda",
+     "expectedText": "ثَّ"
+    },
+    {
+     "key": "ar_haraka_05_shadda",
+     "expectedText": "جَّ"
+    },
+    {
+     "key": "ar_haraka_06_shadda",
+     "expectedText": "حَّ"
+    },
+    {
+     "key": "ar_haraka_07_shadda",
+     "expectedText": "خَّ"
+    },
+    {
+     "key": "ar_haraka_08_shadda",
+     "expectedText": "دَّ"
+    },
+    {
+     "key": "ar_haraka_09_shadda",
+     "expectedText": "ذَّ"
+    },
+    {
+     "key": "ar_haraka_10_shadda",
+     "expectedText": "رَّ"
+    },
+    {
+     "key": "ar_haraka_11_shadda",
+     "expectedText": "زَّ"
+    },
+    {
+     "key": "ar_haraka_12_shadda",
+     "expectedText": "سَّ"
+    },
+    {
+     "key": "ar_haraka_13_shadda",
+     "expectedText": "شَّ"
+    },
+    {
+     "key": "ar_haraka_14_shadda",
+     "expectedText": "صَّ"
+    },
+    {
+     "key": "ar_haraka_15_shadda",
+     "expectedText": "ضَّ"
+    },
+    {
+     "key": "ar_haraka_16_shadda",
+     "expectedText": "طَّ"
+    },
+    {
+     "key": "ar_haraka_17_shadda",
+     "expectedText": "ظَّ"
+    },
+    {
+     "key": "ar_haraka_18_shadda",
+     "expectedText": "عَّ"
+    },
+    {
+     "key": "ar_haraka_19_shadda",
+     "expectedText": "غَّ"
+    },
+    {
+     "key": "ar_haraka_20_shadda",
+     "expectedText": "فَّ"
+    },
+    {
+     "key": "ar_haraka_21_shadda",
+     "expectedText": "قَّ"
+    },
+    {
+     "key": "ar_haraka_22_shadda",
+     "expectedText": "كَّ"
+    },
+    {
+     "key": "ar_haraka_23_shadda",
+     "expectedText": "لَّ"
+    },
+    {
+     "key": "ar_haraka_24_shadda",
+     "expectedText": "مَّ"
+    },
+    {
+     "key": "ar_haraka_25_shadda",
+     "expectedText": "نَّ"
+    },
+    {
+     "key": "ar_haraka_26_shadda",
+     "expectedText": "هَّ"
+    },
+    {
+     "key": "ar_haraka_27_shadda",
+     "expectedText": "وَّ"
+    },
+    {
+     "key": "ar_haraka_28_shadda",
+     "expectedText": "يَّ"
+    },
+    {
+     "key": "ar_haraka_01_maddAlif",
+     "expectedText": "أَا"
+    },
+    {
+     "key": "ar_haraka_02_maddAlif",
+     "expectedText": "بَا"
+    },
+    {
+     "key": "ar_haraka_03_maddAlif",
+     "expectedText": "تَا"
+    },
+    {
+     "key": "ar_haraka_04_maddAlif",
+     "expectedText": "ثَا"
+    },
+    {
+     "key": "ar_haraka_05_maddAlif",
+     "expectedText": "جَا"
+    },
+    {
+     "key": "ar_haraka_06_maddAlif",
+     "expectedText": "حَا"
+    },
+    {
+     "key": "ar_haraka_07_maddAlif",
+     "expectedText": "خَا"
+    },
+    {
+     "key": "ar_haraka_08_maddAlif",
+     "expectedText": "دَا"
+    },
+    {
+     "key": "ar_haraka_09_maddAlif",
+     "expectedText": "ذَا"
+    },
+    {
+     "key": "ar_haraka_10_maddAlif",
+     "expectedText": "رَا"
+    },
+    {
+     "key": "ar_haraka_11_maddAlif",
+     "expectedText": "زَا"
+    },
+    {
+     "key": "ar_haraka_12_maddAlif",
+     "expectedText": "سَا"
+    },
+    {
+     "key": "ar_haraka_13_maddAlif",
+     "expectedText": "شَا"
+    },
+    {
+     "key": "ar_haraka_14_maddAlif",
+     "expectedText": "صَا"
+    },
+    {
+     "key": "ar_haraka_15_maddAlif",
+     "expectedText": "ضَا"
+    },
+    {
+     "key": "ar_haraka_16_maddAlif",
+     "expectedText": "طَا"
+    },
+    {
+     "key": "ar_haraka_17_maddAlif",
+     "expectedText": "ظَا"
+    },
+    {
+     "key": "ar_haraka_18_maddAlif",
+     "expectedText": "عَا"
+    },
+    {
+     "key": "ar_haraka_19_maddAlif",
+     "expectedText": "غَا"
+    },
+    {
+     "key": "ar_haraka_20_maddAlif",
+     "expectedText": "فَا"
+    },
+    {
+     "key": "ar_haraka_21_maddAlif",
+     "expectedText": "قَا"
+    },
+    {
+     "key": "ar_haraka_22_maddAlif",
+     "expectedText": "كَا"
+    },
+    {
+     "key": "ar_haraka_23_maddAlif",
+     "expectedText": "لَا"
+    },
+    {
+     "key": "ar_haraka_24_maddAlif",
+     "expectedText": "مَا"
+    },
+    {
+     "key": "ar_haraka_25_maddAlif",
+     "expectedText": "نَا"
+    },
+    {
+     "key": "ar_haraka_26_maddAlif",
+     "expectedText": "هَا"
+    },
+    {
+     "key": "ar_haraka_27_maddAlif",
+     "expectedText": "وَا"
+    },
+    {
+     "key": "ar_haraka_28_maddAlif",
+     "expectedText": "يَا"
+    },
+    {
+     "key": "ar_haraka_01_maddWaw",
+     "expectedText": "أُو"
+    },
+    {
+     "key": "ar_haraka_02_maddWaw",
+     "expectedText": "بُو"
+    },
+    {
+     "key": "ar_haraka_03_maddWaw",
+     "expectedText": "تُو"
+    },
+    {
+     "key": "ar_haraka_04_maddWaw",
+     "expectedText": "ثُو"
+    },
+    {
+     "key": "ar_haraka_05_maddWaw",
+     "expectedText": "جُو"
+    },
+    {
+     "key": "ar_haraka_06_maddWaw",
+     "expectedText": "حُو"
+    },
+    {
+     "key": "ar_haraka_07_maddWaw",
+     "expectedText": "خُو"
+    },
+    {
+     "key": "ar_haraka_08_maddWaw",
+     "expectedText": "دُو"
+    },
+    {
+     "key": "ar_haraka_09_maddWaw",
+     "expectedText": "ذُو"
+    },
+    {
+     "key": "ar_haraka_10_maddWaw",
+     "expectedText": "رُو"
+    },
+    {
+     "key": "ar_haraka_11_maddWaw",
+     "expectedText": "زُو"
+    },
+    {
+     "key": "ar_haraka_12_maddWaw",
+     "expectedText": "سُو"
+    },
+    {
+     "key": "ar_haraka_13_maddWaw",
+     "expectedText": "شُو"
+    },
+    {
+     "key": "ar_haraka_14_maddWaw",
+     "expectedText": "صُو"
+    },
+    {
+     "key": "ar_haraka_15_maddWaw",
+     "expectedText": "ضُو"
+    },
+    {
+     "key": "ar_haraka_16_maddWaw",
+     "expectedText": "طُو"
+    },
+    {
+     "key": "ar_haraka_17_maddWaw",
+     "expectedText": "ظُو"
+    },
+    {
+     "key": "ar_haraka_18_maddWaw",
+     "expectedText": "عُو"
+    },
+    {
+     "key": "ar_haraka_19_maddWaw",
+     "expectedText": "غُو"
+    },
+    {
+     "key": "ar_haraka_20_maddWaw",
+     "expectedText": "فُو"
+    },
+    {
+     "key": "ar_haraka_21_maddWaw",
+     "expectedText": "قُو"
+    },
+    {
+     "key": "ar_haraka_22_maddWaw",
+     "expectedText": "كُو"
+    },
+    {
+     "key": "ar_haraka_23_maddWaw",
+     "expectedText": "لُو"
+    },
+    {
+     "key": "ar_haraka_24_maddWaw",
+     "expectedText": "مُو"
+    },
+    {
+     "key": "ar_haraka_25_maddWaw",
+     "expectedText": "نُو"
+    },
+    {
+     "key": "ar_haraka_26_maddWaw",
+     "expectedText": "هُو"
+    },
+    {
+     "key": "ar_haraka_27_maddWaw",
+     "expectedText": "وُو"
+    },
+    {
+     "key": "ar_haraka_28_maddWaw",
+     "expectedText": "يُو"
+    },
+    {
+     "key": "ar_haraka_01_maddYa",
+     "expectedText": "أِي"
+    },
+    {
+     "key": "ar_haraka_02_maddYa",
+     "expectedText": "بِي"
+    },
+    {
+     "key": "ar_haraka_03_maddYa",
+     "expectedText": "تِي"
+    },
+    {
+     "key": "ar_haraka_04_maddYa",
+     "expectedText": "ثِي"
+    },
+    {
+     "key": "ar_haraka_05_maddYa",
+     "expectedText": "جِي"
+    },
+    {
+     "key": "ar_haraka_06_maddYa",
+     "expectedText": "حِي"
+    },
+    {
+     "key": "ar_haraka_07_maddYa",
+     "expectedText": "خِي"
+    },
+    {
+     "key": "ar_haraka_08_maddYa",
+     "expectedText": "دِي"
+    },
+    {
+     "key": "ar_haraka_09_maddYa",
+     "expectedText": "ذِي"
+    },
+    {
+     "key": "ar_haraka_10_maddYa",
+     "expectedText": "رِي"
+    },
+    {
+     "key": "ar_haraka_11_maddYa",
+     "expectedText": "زِي"
+    },
+    {
+     "key": "ar_haraka_12_maddYa",
+     "expectedText": "سِي"
+    },
+    {
+     "key": "ar_haraka_13_maddYa",
+     "expectedText": "شِي"
+    },
+    {
+     "key": "ar_haraka_14_maddYa",
+     "expectedText": "صِي"
+    },
+    {
+     "key": "ar_haraka_15_maddYa",
+     "expectedText": "ضِي"
+    },
+    {
+     "key": "ar_haraka_16_maddYa",
+     "expectedText": "طِي"
+    },
+    {
+     "key": "ar_haraka_17_maddYa",
+     "expectedText": "ظِي"
+    },
+    {
+     "key": "ar_haraka_18_maddYa",
+     "expectedText": "عِي"
+    },
+    {
+     "key": "ar_haraka_19_maddYa",
+     "expectedText": "غِي"
+    },
+    {
+     "key": "ar_haraka_20_maddYa",
+     "expectedText": "فِي"
+    },
+    {
+     "key": "ar_haraka_21_maddYa",
+     "expectedText": "قِي"
+    },
+    {
+     "key": "ar_haraka_22_maddYa",
+     "expectedText": "كِي"
+    },
+    {
+     "key": "ar_haraka_23_maddYa",
+     "expectedText": "لِي"
+    },
+    {
+     "key": "ar_haraka_24_maddYa",
+     "expectedText": "مِي"
+    },
+    {
+     "key": "ar_haraka_25_maddYa",
+     "expectedText": "نِي"
+    },
+    {
+     "key": "ar_haraka_26_maddYa",
+     "expectedText": "هِي"
+    },
+    {
+     "key": "ar_haraka_27_maddYa",
+     "expectedText": "وِي"
+    },
+    {
+     "key": "ar_haraka_28_maddYa",
+     "expectedText": "يِي"
+    },
+    {
+     "key": "haraka_desc_haraka-1",
+     "expectedText": "صوت قصير مفتوح فوق الحرف"
+    },
+    {
+     "key": "haraka_desc_haraka-2",
+     "expectedText": "صوت قصير مضموم فوق الحرف"
+    },
+    {
+     "key": "haraka_desc_haraka-3",
+     "expectedText": "صوت قصير تحت الحرف"
+    },
+    {
+     "key": "haraka_desc_haraka-4",
+     "expectedText": "الحرف ساكن بلا صوت قصير"
+    },
+    {
+     "key": "haraka_desc_haraka-5",
+     "expectedText": "الحرف يُنطق مرتين"
+    },
+    {
+     "key": "haraka_desc_haraka-6",
+     "expectedText": "صوت طويل بعد الفتحة"
+    },
+    {
+     "key": "haraka_desc_haraka-7",
+     "expectedText": "صوت طويل بعد الضمة"
+    },
+    {
+     "key": "haraka_desc_haraka-8",
+     "expectedText": "صوت طويل بعد الكسرة"
+    },
+    {
+     "key": "haraka_desc_haraka-9",
+     "expectedText": "نطق نون في آخر الكلمة"
+    },
+    {
+     "key": "haraka_ex_haraka-4_2",
+     "expectedText": "أَبْ"
+    },
+    {
+     "key": "haraka_ex_haraka-4_3",
+     "expectedText": "أَمْ"
+    },
+    {
+     "key": "haraka_ex_haraka-5_0",
+     "expectedText": "بَّ"
+    },
+    {
+     "key": "haraka_ex_haraka-5_1",
+     "expectedText": "مَّ"
+    },
+    {
+     "key": "haraka_ex_haraka-5_2",
+     "expectedText": "حَبَّ"
+    },
+    {
+     "key": "haraka_ex_haraka-5_3",
+     "expectedText": "أُمّ"
+    },
+    {
+     "key": "haraka_ex_haraka-6_3",
+     "expectedText": "باب"
+    },
+    {
+     "key": "haraka_ex_haraka-7_2",
+     "expectedText": "نور"
+    },
+    {
+     "key": "haraka_ex_haraka-7_3",
+     "expectedText": "سور"
+    },
+    {
+     "key": "haraka_ex_haraka-8_2",
+     "expectedText": "نيل"
+    },
+    {
+     "key": "haraka_ex_haraka-8_3",
+     "expectedText": "قميص"
+    },
+    {
+     "key": "haraka_ex_haraka-9_0",
+     "expectedText": "كتابٌ"
+    },
+    {
+     "key": "haraka_ex_haraka-9_1",
+     "expectedText": "قلمًا"
+    },
+    {
+     "key": "haraka_ex_haraka-9_2",
+     "expectedText": "بابٍ"
+    },
+    {
+     "key": "haraka_ex_haraka-9_3",
+     "expectedText": "ولدٌ"
+    },
+    {
+     "key": "ph_ph-long-vowels-2",
+     "expectedText": "نُور"
+    },
+    {
+     "key": "ph_ph-long-vowels-3",
+     "expectedText": "نِيل"
+    },
+    {
+     "key": "ph_ph-shadda-3",
+     "expectedText": "مُعَلِّم"
+    },
+    {
+     "key": "ph_ph-shadda-4",
+     "expectedText": "سَيَّارَة"
+    },
+    {
+     "key": "ph_ph-shadda-5",
+     "expectedText": "قِطَّة"
+    },
+    {
+     "key": "ph_ph-shadda-6",
+     "expectedText": "شَمْسِيَّة"
+    },
+    {
+     "key": "ph_ph-shadda-7",
+     "expectedText": "بَطَّة"
+    },
+    {
+     "key": "ph_ph-sukoon-2",
+     "expectedText": "شَمْس"
+    },
+    {
+     "key": "ph_ph-sukoon-3",
+     "expectedText": "نَجْم"
+    },
+    {
+     "key": "ph_ph-sukoon-4",
+     "expectedText": "بَحْر"
+    },
+    {
+     "key": "ph_ph-sukoon-5",
+     "expectedText": "بِنْت"
+    },
+    {
+     "key": "ph_ph-sukoon-6",
+     "expectedText": "مَسْجِد"
+    },
+    {
+     "key": "ph_ph-sukoon-7",
+     "expectedText": "قَلْب"
+    },
+    {
+     "key": "ph_ph-tanween-1",
+     "expectedText": "كِتَابٌ"
+    },
+    {
+     "key": "ph_ph-tanween-2",
+     "expectedText": "قَلَمًا"
+    },
+    {
+     "key": "ph_ph-tanween-3",
+     "expectedText": "بَابٍ"
+    },
+    {
+     "key": "ph_ph-tanween-4",
+     "expectedText": "وَلَدٌ"
+    },
+    {
+     "key": "ph_ph-tanween-5",
+     "expectedText": "هَدَفًا"
+    },
+    {
+     "key": "ph_ph-tanween-6",
+     "expectedText": "نَجْمٌ"
+    },
+    {
+     "key": "ph_ph-tanween-7",
+     "expectedText": "مَدْرَسَةٍ"
+    }
+   ]
+  },
+  {
+   "id": "group-3",
+   "number": 3,
+   "titleAr": "الحروف المتشابهة صوتًا وشكلًا",
+   "declaredCount": 66,
+   "clips": [
+    {
+     "key": "sim_prompt_shape-ain-d2",
+     "expectedText": "اختر حرف العين في كلمة «عنب»"
+    },
+    {
+     "key": "sim_prompt_shape-ain-d3",
+     "expectedText": "اختر حرف الغين في كلمة «غيمة»"
+    },
+    {
+     "key": "sim_prompt_shape-ba-d1",
+     "expectedText": "أي حرف له نقطة واحدة تحت"
+    },
+    {
+     "key": "sim_prompt_shape-ba-d2",
+     "expectedText": "أي حرف له ثلاث نقاط فوق"
+    },
+    {
+     "key": "sim_prompt_shape-ba-d3",
+     "expectedText": "اختر حرف التاء في كلمة «كتاب»"
+    },
+    {
+     "key": "sim_prompt_shape-ba-d4",
+     "expectedText": "أي حرف له نقطتان فوق"
+    },
+    {
+     "key": "sim_prompt_shape-dal-d1",
+     "expectedText": "أي حرف له نقطة"
+    },
+    {
+     "key": "sim_prompt_shape-dal-d2",
+     "expectedText": "اختر حرف الدال في كلمة «يد»"
+    },
+    {
+     "key": "sim_prompt_shape-dal-d3",
+     "expectedText": "اختر حرف الذال في كلمة «ذئب»"
+    },
+    {
+     "key": "sim_prompt_shape-fa-d1",
+     "expectedText": "أي حرف له نقطتان"
+    },
+    {
+     "key": "sim_prompt_shape-fa-d2",
+     "expectedText": "اختر حرف الفاء في كلمة «فيل»"
+    },
+    {
+     "key": "sim_prompt_shape-fa-d3",
+     "expectedText": "اختر حرف القاف في كلمة «قمر»"
+    },
+    {
+     "key": "sim_prompt_shape-jim-d1",
+     "expectedText": "أي حرف له نقطة فوق"
+    },
+    {
+     "key": "sim_prompt_shape-jim-d2",
+     "expectedText": "اختر حرف الجيم في كلمة «جمل»"
+    },
+    {
+     "key": "sim_prompt_shape-jim-d3",
+     "expectedText": "أي حرف بلا نقاط"
+    },
+    {
+     "key": "sim_prompt_shape-jim-d4",
+     "expectedText": "اختر حرف الخاء في كلمة «خبز»"
+    },
+    {
+     "key": "sim_prompt_shape-ra-d2",
+     "expectedText": "اختر حرف الراء في كلمة «قمر»"
+    },
+    {
+     "key": "sim_prompt_shape-ra-d3",
+     "expectedText": "اختر حرف الزاي في كلمة «موز»"
+    },
+    {
+     "key": "sim_prompt_shape-sad-d2",
+     "expectedText": "اختر حرف الصاد في كلمة «صابون»"
+    },
+    {
+     "key": "sim_prompt_shape-sad-d3",
+     "expectedText": "اختر حرف الضاد في كلمة «بيض»"
+    },
+    {
+     "key": "sim_prompt_shape-sin-d1",
+     "expectedText": "أي حرف له ثلاث نقاط"
+    },
+    {
+     "key": "sim_prompt_shape-sin-d2",
+     "expectedText": "اختر حرف السين في كلمة «شمس» الأولى"
+    },
+    {
+     "key": "sim_prompt_shape-sin-d3",
+     "expectedText": "اختر حرف الشين في كلمة «شجرة»"
+    },
+    {
+     "key": "sim_prompt_shape-ta-d2",
+     "expectedText": "اختر حرف الطاء في كلمة «بطيخ»"
+    },
+    {
+     "key": "sim_prompt_shape-ta-d3",
+     "expectedText": "اختر حرف الظاء في كلمة «ظبي»"
+    },
+    {
+     "key": "sim_prompt_sound-ain-hamza-d1",
+     "expectedText": "اسمع: «عنب» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ain-hamza-d2",
+     "expectedText": "اسمع: «أسد» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ain-hamza-d3",
+     "expectedText": "اسمع: «عسل» — اختر الحرف الأول"
+    },
+    {
+     "key": "sim_prompt_sound-dal-dad-d1",
+     "expectedText": "اسمع: «يد» — أي حرف سمعت في آخر الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-dal-dad-d2",
+     "expectedText": "اسمع: «بيض» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-dal-dad-d3",
+     "expectedText": "اسمع: «دار» — اختر الحرف الأول"
+    },
+    {
+     "key": "sim_prompt_sound-ha-d1",
+     "expectedText": "اسمع: «حصان» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ha-d2",
+     "expectedText": "اسمع: «هلال» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ha-d3",
+     "expectedText": "اسمع: «بحر» — أي حرف في وسط الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-qaf-kaf-d1",
+     "expectedText": "اسمع: «قمر» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-qaf-kaf-d2",
+     "expectedText": "اسمع: «كتاب» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-qaf-kaf-d3",
+     "expectedText": "اسمع: «سمك» — أي حرف في آخر الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-sin-sad-d1",
+     "expectedText": "اسمع: «سيف» — أي حرف سمعت في أول الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-sin-sad-d2",
+     "expectedText": "اسمع: «صابون» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-sin-sad-d3",
+     "expectedText": "اسمع: «سمك» — اختر الحرف الأول"
+    },
+    {
+     "key": "sim_prompt_sound-sin-sad-d4",
+     "expectedText": "اسمع: «صندوق» — اختر الحرف الأول"
+    },
+    {
+     "key": "sim_prompt_sound-ta-tta-d1",
+     "expectedText": "اسمع: «تمر» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ta-tta-d2",
+     "expectedText": "اسمع: «طير» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-ta-tta-d3",
+     "expectedText": "اسمع: «بطيخ» — أي حرف في وسط الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-ta-tta-d4",
+     "expectedText": "اسمع: «كتاب» — أي حرف في وسط الكلمة"
+    },
+    {
+     "key": "sim_prompt_sound-tha-sin-d1",
+     "expectedText": "اسمع: «ثعلب» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-tha-sin-d2",
+     "expectedText": "اسمع: «سمك» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-tha-sin-d3",
+     "expectedText": "اسمع: «ثوب» — اختر الحرف الأول"
+    },
+    {
+     "key": "sim_prompt_sound-thal-zay-d1",
+     "expectedText": "اسمع: «ذئب» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-thal-zay-d2",
+     "expectedText": "اسمع: «زرافة» — أي حرف سمعت"
+    },
+    {
+     "key": "sim_prompt_sound-thal-zay-d3",
+     "expectedText": "اسمع: «ظبي» — أي حرف سمعت"
+    },
+    {
+     "key": "ar_sound_01",
+     "expectedText": "أ"
+    },
+    {
+     "key": "ar_sound_03",
+     "expectedText": "ت"
+    },
+    {
+     "key": "ar_sound_04",
+     "expectedText": "ث"
+    },
+    {
+     "key": "ar_sound_06",
+     "expectedText": "ح"
+    },
+    {
+     "key": "ar_sound_08",
+     "expectedText": "د"
+    },
+    {
+     "key": "ar_sound_09",
+     "expectedText": "ذ"
+    },
+    {
+     "key": "ar_sound_11",
+     "expectedText": "ز"
+    },
+    {
+     "key": "ar_sound_12",
+     "expectedText": "س"
+    },
+    {
+     "key": "ar_sound_14",
+     "expectedText": "ص"
+    },
+    {
+     "key": "ar_sound_15",
+     "expectedText": "ض"
+    },
+    {
+     "key": "ar_sound_16",
+     "expectedText": "ط"
+    },
+    {
+     "key": "ar_sound_17",
+     "expectedText": "ظ"
+    },
+    {
+     "key": "ar_sound_18",
+     "expectedText": "ع"
+    },
+    {
+     "key": "ar_sound_21",
+     "expectedText": "ق"
+    },
+    {
+     "key": "ar_sound_22",
+     "expectedText": "ك"
+    }
+   ]
+  },
+  {
+   "id": "group-4",
+   "number": 4,
+   "titleAr": "الكلمات السودانية",
+   "declaredCount": 76,
+   "clips": [
+    {
+     "key": "ar_word_002",
+     "expectedText": "بيت"
+    },
+    {
+     "key": "ar_word_003",
+     "expectedText": "قلم"
+    },
+    {
+     "key": "ar_word_004",
+     "expectedText": "كتب"
+    },
+    {
+     "key": "ar_word_005",
+     "expectedText": "ولد"
+    },
+    {
+     "key": "ar_word_006",
+     "expectedText": "بنت"
+    },
+    {
+     "key": "ar_word_007",
+     "expectedText": "شمس"
+    },
+    {
+     "key": "ar_word_008",
+     "expectedText": "قمر"
+    },
+    {
+     "key": "ar_word_010",
+     "expectedText": "بحر"
+    },
+    {
+     "key": "ar_word_011",
+     "expectedText": "نهر"
+    },
+    {
+     "key": "ar_word_013",
+     "expectedText": "شجر"
+    },
+    {
+     "key": "ar_word_015",
+     "expectedText": "ماء"
+    },
+    {
+     "key": "ar_word_016",
+     "expectedText": "خبز"
+    },
+    {
+     "key": "ar_word_017",
+     "expectedText": "لبن"
+    },
+    {
+     "key": "ar_word_018",
+     "expectedText": "عسل"
+    },
+    {
+     "key": "ar_word_019",
+     "expectedText": "تمر"
+    },
+    {
+     "key": "ar_word_022",
+     "expectedText": "جمل"
+    },
+    {
+     "key": "ar_word_024",
+     "expectedText": "سمك"
+    },
+    {
+     "key": "ar_word_025",
+     "expectedText": "طير"
+    },
+    {
+     "key": "ar_word_026",
+     "expectedText": "مدرسة"
+    },
+    {
+     "key": "ar_word_027",
+     "expectedText": "كتاب"
+    },
+    {
+     "key": "ar_word_028",
+     "expectedText": "دفتر"
+    },
+    {
+     "key": "ar_word_029",
+     "expectedText": "حقيبة"
+    },
+    {
+     "key": "ar_word_030",
+     "expectedText": "معلم"
+    },
+    {
+     "key": "ar_word_031",
+     "expectedText": "فصل"
+    },
+    {
+     "key": "ar_word_032",
+     "expectedText": "حديقة"
+    },
+    {
+     "key": "ar_word_033",
+     "expectedText": "سوق"
+    },
+    {
+     "key": "ar_word_034",
+     "expectedText": "طريق"
+    },
+    {
+     "key": "ar_word_035",
+     "expectedText": "مدينة"
+    },
+    {
+     "key": "ar_word_036",
+     "expectedText": "قرية"
+    },
+    {
+     "key": "ar_word_037",
+     "expectedText": "مزرعة"
+    },
+    {
+     "key": "ar_word_038",
+     "expectedText": "نخلة"
+    },
+    {
+     "key": "ar_word_039",
+     "expectedText": "ليمون"
+    },
+    {
+     "key": "ar_word_040",
+     "expectedText": "موز"
+    },
+    {
+     "key": "ar_word_041",
+     "expectedText": "تفاح"
+    },
+    {
+     "key": "ar_word_042",
+     "expectedText": "برتقال"
+    },
+    {
+     "key": "ar_word_043",
+     "expectedText": "بطيخ"
+    },
+    {
+     "key": "ar_word_044",
+     "expectedText": "دجاجة"
+    },
+    {
+     "key": "ar_word_045",
+     "expectedText": "بطة"
+    },
+    {
+     "key": "ar_word_046",
+     "expectedText": "قطة"
+    },
+    {
+     "key": "ar_word_047",
+     "expectedText": "كلب"
+    },
+    {
+     "key": "ar_word_048",
+     "expectedText": "خروف"
+    },
+    {
+     "key": "ar_word_051",
+     "expectedText": "مكتبة"
+    },
+    {
+     "key": "ar_word_052",
+     "expectedText": "سبورة"
+    },
+    {
+     "key": "ar_word_053",
+     "expectedText": "مسطرة"
+    },
+    {
+     "key": "ar_word_054",
+     "expectedText": "ممحاة"
+    },
+    {
+     "key": "ar_word_055",
+     "expectedText": "ألوان"
+    },
+    {
+     "key": "ar_word_056",
+     "expectedText": "رسمة"
+    },
+    {
+     "key": "ar_word_057",
+     "expectedText": "قصة"
+    },
+    {
+     "key": "ar_word_058",
+     "expectedText": "حكاية"
+    },
+    {
+     "key": "ar_word_060",
+     "expectedText": "لعبة"
+    },
+    {
+     "key": "ar_word_061",
+     "expectedText": "كرة"
+    },
+    {
+     "key": "ar_word_062",
+     "expectedText": "دراجة"
+    },
+    {
+     "key": "ar_word_065",
+     "expectedText": "قطار"
+    },
+    {
+     "key": "ar_word_066",
+     "expectedText": "سيارة"
+    },
+    {
+     "key": "ar_word_067",
+     "expectedText": "حافلة"
+    },
+    {
+     "key": "ar_word_068",
+     "expectedText": "جسر"
+    },
+    {
+     "key": "ar_word_073",
+     "expectedText": "ملعب"
+    },
+    {
+     "key": "ar_word_075",
+     "expectedText": "مطبخ"
+    },
+    {
+     "key": "ar_word_076",
+     "expectedText": "مستشفى"
+    },
+    {
+     "key": "ar_word_077",
+     "expectedText": "طبيب"
+    },
+    {
+     "key": "ar_word_078",
+     "expectedText": "مهندس"
+    },
+    {
+     "key": "ar_word_079",
+     "expectedText": "مزارع"
+    },
+    {
+     "key": "ar_word_080",
+     "expectedText": "نجار"
+    },
+    {
+     "key": "ar_word_081",
+     "expectedText": "خباز"
+    },
+    {
+     "key": "ar_word_082",
+     "expectedText": "صياد"
+    },
+    {
+     "key": "ar_word_083",
+     "expectedText": "راعي"
+    },
+    {
+     "key": "ar_word_084",
+     "expectedText": "شرطي"
+    },
+    {
+     "key": "ar_word_088",
+     "expectedText": "رسام"
+    },
+    {
+     "key": "ar_word_092",
+     "expectedText": "بطل"
+    },
+    {
+     "key": "ar_word_094",
+     "expectedText": "صداقة"
+    },
+    {
+     "key": "ar_word_095",
+     "expectedText": "تعاون"
+    },
+    {
+     "key": "ar_word_096",
+     "expectedText": "نظافة"
+    },
+    {
+     "key": "ar_word_097",
+     "expectedText": "صحة"
+    },
+    {
+     "key": "ar_word_098",
+     "expectedText": "قوة"
+    },
+    {
+     "key": "ar_word_100",
+     "expectedText": "نجاح"
+    },
+    {
+     "key": "haraka_ex_haraka-6_3",
+     "expectedText": "باب"
+    }
+   ]
+  },
+  {
+   "id": "group-5",
+   "number": 5,
+   "titleAr": "عينات القصص",
+   "declaredCount": 33,
+   "clips": [
+    {
+     "key": "ar_storysen_1_0",
+     "expectedText": "ذهب سامي إلى المدرسة"
+    },
+    {
+     "key": "ar_storysen_2_0",
+     "expectedText": "رأت نورة وردة حمراء"
+    },
+    {
+     "key": "ar_storysen_3_0",
+     "expectedText": "لعب القط بالكرة"
+    },
+    {
+     "key": "ar_storysen_4_0",
+     "expectedText": "لعب عمر بالكرة"
+    },
+    {
+     "key": "ar_storysen_5_0",
+     "expectedText": "نظرت ليلى إلى القمر"
+    },
+    {
+     "key": "ar_storysen_6_0",
+     "expectedText": "سبحت السمكة في النهر"
+    },
+    {
+     "key": "ar_storysen_7_0",
+     "expectedText": "ركب أحمد الدراجة"
+    },
+    {
+     "key": "ar_storysen_8_0",
+     "expectedText": "قرأت سارة قصة جميلة"
+    },
+    {
+     "key": "ar_storysen_9_0",
+     "expectedText": "طار العصفور فوق الشجرة"
+    },
+    {
+     "key": "ar_storysen_10_0",
+     "expectedText": "نزل المطر على القرية"
+    },
+    {
+     "key": "ar_storysen_11_0",
+     "expectedText": "رأت مريم فراشة ملونة"
+    },
+    {
+     "key": "ar_storysen_12_0",
+     "expectedText": "مشى الجمل في الصحراء"
+    },
+    {
+     "key": "ar_storysen_13_0",
+     "expectedText": "خبزت هبة خبزًا طيبًا"
+    },
+    {
+     "key": "ar_storysen_14_0",
+     "expectedText": "نام الأسد تحت الشجرة"
+    },
+    {
+     "key": "ar_storysen_15_0",
+     "expectedText": "ركب خالد القطار"
+    },
+    {
+     "key": "ar_storysen_16_0",
+     "expectedText": "رسمت ريم بيتًا جميلًا"
+    },
+    {
+     "key": "ar_storysen_17_0",
+     "expectedText": "طارت النحلة بين الأزهار"
+    },
+    {
+     "key": "ar_storysen_18_0",
+     "expectedText": "ذهب طارق إلى البحر"
+    },
+    {
+     "key": "ar_storysen_19_0",
+     "expectedText": "زرعت دنيا بذرة صغيرة"
+    },
+    {
+     "key": "ar_storysen_20_0",
+     "expectedText": "سبحت البطة في البركة"
+    },
+    {
+     "key": "ar_storysen_21_0",
+     "expectedText": "دخل زياد المكتبة"
+    },
+    {
+     "key": "ar_storysen_22_0",
+     "expectedText": "وقفت الفراشة على الزهرة"
+    },
+    {
+     "key": "ar_storysen_23_0",
+     "expectedText": "لعب سليم مع كلبه"
+    },
+    {
+     "key": "ar_storysen_24_0",
+     "expectedText": "يجري النيل بين الحقول"
+    },
+    {
+     "key": "ar_storysen_25_0",
+     "expectedText": "عدت آية النجوم"
+    },
+    {
+     "key": "ar_storysen_26_0",
+     "expectedText": "جرى الحصان في الميدان"
+    },
+    {
+     "key": "ar_storysen_27_0",
+     "expectedText": "ذهبت فاطمة إلى السوق"
+    },
+    {
+     "key": "ar_storysen_28_0",
+     "expectedText": "وجد الأرنب جزرة كبيرة"
+    },
+    {
+     "key": "ar_storysen_29_0",
+     "expectedText": "أضاء حسن المصباح"
+    },
+    {
+     "key": "ar_storysen_30_0",
+     "expectedText": "مشيت السلحفاة ببطء"
+    },
+    {
+     "key": "ar_story_1",
+     "expectedText": "ذهب سامي إلى المدرسة حمل سامي كتابه جلس سامي في الفصل"
+    },
+    {
+     "key": "ar_story_2",
+     "expectedText": "رأت نورة وردة حمراء سقت نورة الوردة بالماء فرحت نورة بالوردة"
+    },
+    {
+     "key": "ar_story_5",
+     "expectedText": "نظرت ليلى إلى القمر رأت ليلى نجمة لامعة قالت ليلى ما أجمل الليل"
+    }
+   ]
+  },
+  {
+   "id": "group-6",
+   "number": 6,
+   "titleAr": "أصوات الحروف الإنجليزية",
+   "declaredCount": 53,
+   "clips": [
+    {
+     "key": "en_letter_a",
+     "expectedText": "A. Apple. A is for Apple"
+    },
+    {
+     "key": "en_letter_b",
+     "expectedText": "B. Ball. B is for Ball"
+    },
+    {
+     "key": "en_letter_c",
+     "expectedText": "C. Cat. C is for Cat"
+    },
+    {
+     "key": "en_letter_d",
+     "expectedText": "D. Dog. D is for Dog"
+    },
+    {
+     "key": "en_letter_e",
+     "expectedText": "E. Egg. E is for Egg"
+    },
+    {
+     "key": "en_letter_f",
+     "expectedText": "F. Fish. F is for Fish"
+    },
+    {
+     "key": "en_letter_g",
+     "expectedText": "G. Goat. G is for Goat"
+    },
+    {
+     "key": "en_letter_h",
+     "expectedText": "H. Hat. H is for Hat"
+    },
+    {
+     "key": "en_letter_i",
+     "expectedText": "I. Ice. I is for Ice"
+    },
+    {
+     "key": "en_letter_j",
+     "expectedText": "J. Juice. J is for Juice"
+    },
+    {
+     "key": "en_letter_k",
+     "expectedText": "K. Kite. K is for Kite"
+    },
+    {
+     "key": "en_letter_l",
+     "expectedText": "L. Lion. L is for Lion"
+    },
+    {
+     "key": "en_letter_m",
+     "expectedText": "M. Moon. M is for Moon"
+    },
+    {
+     "key": "en_letter_n",
+     "expectedText": "N. Nose. N is for Nose"
+    },
+    {
+     "key": "en_letter_o",
+     "expectedText": "O. Orange. O is for Orange"
+    },
+    {
+     "key": "en_letter_p",
+     "expectedText": "P. Pen. P is for Pen"
+    },
+    {
+     "key": "en_letter_q",
+     "expectedText": "Q. Queen. Q is for Queen"
+    },
+    {
+     "key": "en_letter_r",
+     "expectedText": "R. Rain. R is for Rain"
+    },
+    {
+     "key": "en_letter_s",
+     "expectedText": "S. Sun. S is for Sun"
+    },
+    {
+     "key": "en_letter_t",
+     "expectedText": "T. Tree. T is for Tree"
+    },
+    {
+     "key": "en_letter_u",
+     "expectedText": "U. Umbrella. U is for Umbrella"
+    },
+    {
+     "key": "en_letter_v",
+     "expectedText": "V. Van. V is for Van"
+    },
+    {
+     "key": "en_letter_w",
+     "expectedText": "W. Water. W is for Water"
+    },
+    {
+     "key": "en_letter_x",
+     "expectedText": "X. Box. X is for Box"
+    },
+    {
+     "key": "en_letter_y",
+     "expectedText": "Y. Yo-yo. Y is for Yo-yo"
+    },
+    {
+     "key": "en_letter_z",
+     "expectedText": "Z. Zebra. Z is for Zebra"
+    },
+    {
+     "key": "en_name_A",
+     "expectedText": "A"
+    },
+    {
+     "key": "en_name_B",
+     "expectedText": "B"
+    },
+    {
+     "key": "en_name_C",
+     "expectedText": "C"
+    },
+    {
+     "key": "en_name_D",
+     "expectedText": "D"
+    },
+    {
+     "key": "en_name_E",
+     "expectedText": "E"
+    },
+    {
+     "key": "en_name_F",
+     "expectedText": "F"
+    },
+    {
+     "key": "en_name_G",
+     "expectedText": "G"
+    },
+    {
+     "key": "en_name_H",
+     "expectedText": "H"
+    },
+    {
+     "key": "en_name_I",
+     "expectedText": "I"
+    },
+    {
+     "key": "en_name_J",
+     "expectedText": "J"
+    },
+    {
+     "key": "en_name_K",
+     "expectedText": "K"
+    },
+    {
+     "key": "en_name_L",
+     "expectedText": "L"
+    },
+    {
+     "key": "en_name_M",
+     "expectedText": "M"
+    },
+    {
+     "key": "en_name_N",
+     "expectedText": "N"
+    },
+    {
+     "key": "en_name_O",
+     "expectedText": "O"
+    },
+    {
+     "key": "en_name_P",
+     "expectedText": "P"
+    },
+    {
+     "key": "en_name_Q",
+     "expectedText": "Q"
+    },
+    {
+     "key": "en_name_R",
+     "expectedText": "R"
+    },
+    {
+     "key": "en_name_S",
+     "expectedText": "S"
+    },
+    {
+     "key": "en_name_T",
+     "expectedText": "T"
+    },
+    {
+     "key": "en_name_U",
+     "expectedText": "U"
+    },
+    {
+     "key": "en_name_V",
+     "expectedText": "V"
+    },
+    {
+     "key": "en_name_W",
+     "expectedText": "W"
+    },
+    {
+     "key": "en_name_X",
+     "expectedText": "X"
+    },
+    {
+     "key": "en_name_Y",
+     "expectedText": "Y"
+    },
+    {
+     "key": "en_name_Z",
+     "expectedText": "Z"
+    },
+    {
+     "key": "enph_enph-letter-sounds-5",
+     "expectedText": "cat"
+    }
+   ]
+  },
+  {
+   "id": "group-7",
+   "number": 7,
+   "titleAr": "الكلمات الإنجليزية",
+   "declaredCount": 150,
+   "clips": [
+    {
+     "key": "en_word_A",
+     "expectedText": "Apple"
+    },
+    {
+     "key": "en_word_B",
+     "expectedText": "Ball"
+    },
+    {
+     "key": "en_word_C",
+     "expectedText": "Cat"
+    },
+    {
+     "key": "en_word_D",
+     "expectedText": "Dog"
+    },
+    {
+     "key": "en_word_E",
+     "expectedText": "Egg"
+    },
+    {
+     "key": "en_word_F",
+     "expectedText": "Fish"
+    },
+    {
+     "key": "en_word_G",
+     "expectedText": "Goat"
+    },
+    {
+     "key": "en_word_H",
+     "expectedText": "Hat"
+    },
+    {
+     "key": "en_word_I",
+     "expectedText": "Ice"
+    },
+    {
+     "key": "en_word_J",
+     "expectedText": "Juice"
+    },
+    {
+     "key": "en_word_K",
+     "expectedText": "Kite"
+    },
+    {
+     "key": "en_word_L",
+     "expectedText": "Lion"
+    },
+    {
+     "key": "en_word_M",
+     "expectedText": "Moon"
+    },
+    {
+     "key": "en_word_N",
+     "expectedText": "Nose"
+    },
+    {
+     "key": "en_word_O",
+     "expectedText": "Orange"
+    },
+    {
+     "key": "en_word_P",
+     "expectedText": "Pen"
+    },
+    {
+     "key": "en_word_Q",
+     "expectedText": "Queen"
+    },
+    {
+     "key": "en_word_R",
+     "expectedText": "Rain"
+    },
+    {
+     "key": "en_word_S",
+     "expectedText": "Sun"
+    },
+    {
+     "key": "en_word_T",
+     "expectedText": "Tree"
+    },
+    {
+     "key": "en_word_U",
+     "expectedText": "Umbrella"
+    },
+    {
+     "key": "en_word_V",
+     "expectedText": "Van"
+    },
+    {
+     "key": "en_word_W",
+     "expectedText": "Water"
+    },
+    {
+     "key": "en_word_X",
+     "expectedText": "Box"
+    },
+    {
+     "key": "en_word_Y",
+     "expectedText": "Yo-yo"
+    },
+    {
+     "key": "en_word_Z",
+     "expectedText": "Zebra"
+    },
+    {
+     "key": "ensightw_a",
+     "expectedText": "a"
+    },
+    {
+     "key": "ensightw_am",
+     "expectedText": "am"
+    },
+    {
+     "key": "ensightw_and",
+     "expectedText": "and"
+    },
+    {
+     "key": "ensightw_are",
+     "expectedText": "are"
+    },
+    {
+     "key": "ensightw_at",
+     "expectedText": "at"
+    },
+    {
+     "key": "ensightw_can",
+     "expectedText": "can"
+    },
+    {
+     "key": "ensightw_for",
+     "expectedText": "for"
+    },
+    {
+     "key": "ensightw_go",
+     "expectedText": "go"
+    },
+    {
+     "key": "ensightw_has",
+     "expectedText": "has"
+    },
+    {
+     "key": "ensightw_he",
+     "expectedText": "he"
+    },
+    {
+     "key": "ensightw_in",
+     "expectedText": "in"
+    },
+    {
+     "key": "ensightw_is",
+     "expectedText": "is"
+    },
+    {
+     "key": "ensightw_like",
+     "expectedText": "like"
+    },
+    {
+     "key": "ensightw_my",
+     "expectedText": "my"
+    },
+    {
+     "key": "ensightw_of",
+     "expectedText": "of"
+    },
+    {
+     "key": "ensightw_on",
+     "expectedText": "on"
+    },
+    {
+     "key": "ensightw_play",
+     "expectedText": "play"
+    },
+    {
+     "key": "ensightw_read",
+     "expectedText": "read"
+    },
+    {
+     "key": "ensightw_see",
+     "expectedText": "see"
+    },
+    {
+     "key": "ensightw_she",
+     "expectedText": "she"
+    },
+    {
+     "key": "ensightw_that",
+     "expectedText": "that"
+    },
+    {
+     "key": "ensightw_this",
+     "expectedText": "this"
+    },
+    {
+     "key": "ensightw_to",
+     "expectedText": "to"
+    },
+    {
+     "key": "ensightw_we",
+     "expectedText": "we"
+    },
+    {
+     "key": "ensightw_with",
+     "expectedText": "with"
+    },
+    {
+     "key": "ensightw_you",
+     "expectedText": "you"
+    },
+    {
+     "key": "en_animals_3",
+     "expectedText": "Elephant"
+    },
+    {
+     "key": "en_animals_4",
+     "expectedText": "Horse"
+    },
+    {
+     "key": "en_animals_5",
+     "expectedText": "Bird"
+    },
+    {
+     "key": "en_animals_7",
+     "expectedText": "Duck"
+    },
+    {
+     "key": "en_animals_8",
+     "expectedText": "Cow"
+    },
+    {
+     "key": "en_body_0",
+     "expectedText": "Head"
+    },
+    {
+     "key": "en_body_1",
+     "expectedText": "Eye"
+    },
+    {
+     "key": "en_body_2",
+     "expectedText": "Ear"
+    },
+    {
+     "key": "en_body_4",
+     "expectedText": "Hand"
+    },
+    {
+     "key": "en_body_5",
+     "expectedText": "Foot"
+    },
+    {
+     "key": "en_body_6",
+     "expectedText": "Hair"
+    },
+    {
+     "key": "en_body_7",
+     "expectedText": "Mouth"
+    },
+    {
+     "key": "en_body_8",
+     "expectedText": "Arm"
+    },
+    {
+     "key": "en_body_9",
+     "expectedText": "Leg"
+    },
+    {
+     "key": "en_clothes_0",
+     "expectedText": "Shirt"
+    },
+    {
+     "key": "en_clothes_1",
+     "expectedText": "Dress"
+    },
+    {
+     "key": "en_clothes_2",
+     "expectedText": "Shoes"
+    },
+    {
+     "key": "en_clothes_4",
+     "expectedText": "Trousers"
+    },
+    {
+     "key": "en_clothes_5",
+     "expectedText": "Socks"
+    },
+    {
+     "key": "en_clothes_6",
+     "expectedText": "Coat"
+    },
+    {
+     "key": "en_colors_0",
+     "expectedText": "Red"
+    },
+    {
+     "key": "en_colors_1",
+     "expectedText": "Blue"
+    },
+    {
+     "key": "en_colors_2",
+     "expectedText": "Green"
+    },
+    {
+     "key": "en_colors_3",
+     "expectedText": "Yellow"
+    },
+    {
+     "key": "en_colors_5",
+     "expectedText": "Purple"
+    },
+    {
+     "key": "en_colors_6",
+     "expectedText": "Pink"
+    },
+    {
+     "key": "en_colors_7",
+     "expectedText": "Black"
+    },
+    {
+     "key": "en_colors_8",
+     "expectedText": "White"
+    },
+    {
+     "key": "en_colors_9",
+     "expectedText": "Brown"
+    },
+    {
+     "key": "en_days_0",
+     "expectedText": "Saturday"
+    },
+    {
+     "key": "en_days_1",
+     "expectedText": "Sunday"
+    },
+    {
+     "key": "en_days_2",
+     "expectedText": "Monday"
+    },
+    {
+     "key": "en_days_3",
+     "expectedText": "Tuesday"
+    },
+    {
+     "key": "en_days_4",
+     "expectedText": "Wednesday"
+    },
+    {
+     "key": "en_days_5",
+     "expectedText": "Thursday"
+    },
+    {
+     "key": "en_days_6",
+     "expectedText": "Friday"
+    },
+    {
+     "key": "en_days_7",
+     "expectedText": "Today"
+    },
+    {
+     "key": "en_family_0",
+     "expectedText": "Mother"
+    },
+    {
+     "key": "en_family_1",
+     "expectedText": "Father"
+    },
+    {
+     "key": "en_family_2",
+     "expectedText": "Brother"
+    },
+    {
+     "key": "en_family_3",
+     "expectedText": "Sister"
+    },
+    {
+     "key": "en_family_4",
+     "expectedText": "Baby"
+    },
+    {
+     "key": "en_family_5",
+     "expectedText": "Grandmother"
+    },
+    {
+     "key": "en_family_6",
+     "expectedText": "Grandfather"
+    },
+    {
+     "key": "en_family_7",
+     "expectedText": "Uncle"
+    },
+    {
+     "key": "en_family_8",
+     "expectedText": "Aunt"
+    },
+    {
+     "key": "en_family_9",
+     "expectedText": "Cousin"
+    },
+    {
+     "key": "en_food_0",
+     "expectedText": "Bread"
+    },
+    {
+     "key": "en_food_1",
+     "expectedText": "Milk"
+    },
+    {
+     "key": "en_food_3",
+     "expectedText": "Rice"
+    },
+    {
+     "key": "en_food_5",
+     "expectedText": "Mango"
+    },
+    {
+     "key": "en_food_6",
+     "expectedText": "Dates"
+    },
+    {
+     "key": "en_food_7",
+     "expectedText": "Tea"
+    },
+    {
+     "key": "en_greetings_0",
+     "expectedText": "Hello"
+    },
+    {
+     "key": "en_greetings_1",
+     "expectedText": "Good morning"
+    },
+    {
+     "key": "en_greetings_2",
+     "expectedText": "Thank you"
+    },
+    {
+     "key": "en_greetings_3",
+     "expectedText": "Please"
+    },
+    {
+     "key": "en_greetings_4",
+     "expectedText": "Goodbye"
+    },
+    {
+     "key": "en_greetings_5",
+     "expectedText": "Good afternoon"
+    },
+    {
+     "key": "en_greetings_6",
+     "expectedText": "See you"
+    },
+    {
+     "key": "en_greetings_7",
+     "expectedText": "Excuse me"
+    },
+    {
+     "key": "en_home_0",
+     "expectedText": "House"
+    },
+    {
+     "key": "en_home_1",
+     "expectedText": "Room"
+    },
+    {
+     "key": "en_home_2",
+     "expectedText": "Bed"
+    },
+    {
+     "key": "en_home_3",
+     "expectedText": "Door"
+    },
+    {
+     "key": "en_home_4",
+     "expectedText": "Window"
+    },
+    {
+     "key": "en_home_5",
+     "expectedText": "Kitchen"
+    },
+    {
+     "key": "en_home_6",
+     "expectedText": "Chair"
+    },
+    {
+     "key": "en_home_7",
+     "expectedText": "Table"
+    },
+    {
+     "key": "en_months_0",
+     "expectedText": "January"
+    },
+    {
+     "key": "en_months_1",
+     "expectedText": "February"
+    },
+    {
+     "key": "en_months_10",
+     "expectedText": "November"
+    },
+    {
+     "key": "en_months_11",
+     "expectedText": "December"
+    },
+    {
+     "key": "en_months_2",
+     "expectedText": "March"
+    },
+    {
+     "key": "en_months_3",
+     "expectedText": "April"
+    },
+    {
+     "key": "en_months_4",
+     "expectedText": "May"
+    },
+    {
+     "key": "en_months_5",
+     "expectedText": "June"
+    },
+    {
+     "key": "en_months_6",
+     "expectedText": "July"
+    },
+    {
+     "key": "en_months_7",
+     "expectedText": "August"
+    },
+    {
+     "key": "en_months_8",
+     "expectedText": "September"
+    },
+    {
+     "key": "en_months_9",
+     "expectedText": "October"
+    },
+    {
+     "key": "en_numbers_0",
+     "expectedText": "One"
+    },
+    {
+     "key": "en_numbers_1",
+     "expectedText": "Two"
+    },
+    {
+     "key": "en_numbers_2",
+     "expectedText": "Three"
+    },
+    {
+     "key": "en_numbers_3",
+     "expectedText": "Four"
+    },
+    {
+     "key": "en_numbers_4",
+     "expectedText": "Five"
+    },
+    {
+     "key": "en_numbers_5",
+     "expectedText": "Six"
+    },
+    {
+     "key": "en_numbers_6",
+     "expectedText": "Seven"
+    },
+    {
+     "key": "en_numbers_7",
+     "expectedText": "Eight"
+    },
+    {
+     "key": "en_numbers_8",
+     "expectedText": "Nine"
+    },
+    {
+     "key": "en_numbers_9",
+     "expectedText": "Ten"
+    },
+    {
+     "key": "en_school_0",
+     "expectedText": "Book"
+    },
+    {
+     "key": "en_school_2",
+     "expectedText": "Bag"
+    },
+    {
+     "key": "en_school_3",
+     "expectedText": "Teacher"
+    },
+    {
+     "key": "en_school_4",
+     "expectedText": "Student"
+    },
+    {
+     "key": "en_school_5",
+     "expectedText": "Classroom"
+    },
+    {
+     "key": "en_school_6",
+     "expectedText": "Board"
+    },
+    {
+     "key": "en_school_7",
+     "expectedText": "Ruler"
+    }
+   ]
+  },
+  {
+   "id": "group-8",
+   "number": 8,
+   "titleAr": "الجمل الإنجليزية",
+   "declaredCount": 80,
+   "clips": [
+    {
+     "key": "ensight_I",
+     "expectedText": "I am happy"
+    },
+    {
+     "key": "ensight_a",
+     "expectedText": "I have a book"
+    },
+    {
+     "key": "ensight_and",
+     "expectedText": "I see a cat and a dog"
+    },
+    {
+     "key": "ensight_are",
+     "expectedText": "We are friends"
+    },
+    {
+     "key": "ensight_at",
+     "expectedText": "Look at me"
+    },
+    {
+     "key": "ensight_can",
+     "expectedText": "I can read"
+    },
+    {
+     "key": "ensight_come",
+     "expectedText": "Come here, please"
+    },
+    {
+     "key": "ensight_for",
+     "expectedText": "This gift is for you"
+    },
+    {
+     "key": "ensight_go",
+     "expectedText": "We go to school"
+    },
+    {
+     "key": "ensight_has",
+     "expectedText": "He has a ball"
+    },
+    {
+     "key": "ensight_have",
+     "expectedText": "I have a pen"
+    },
+    {
+     "key": "ensight_he",
+     "expectedText": "He is a boy"
+    },
+    {
+     "key": "ensight_in",
+     "expectedText": "The book is in the bag"
+    },
+    {
+     "key": "ensight_is",
+     "expectedText": "She is my friend"
+    },
+    {
+     "key": "ensight_like",
+     "expectedText": "I like mangoes"
+    },
+    {
+     "key": "ensight_look",
+     "expectedText": "Look at the bird"
+    },
+    {
+     "key": "ensight_my",
+     "expectedText": "My bag is red"
+    },
+    {
+     "key": "ensight_of",
+     "expectedText": "A cup of water"
+    },
+    {
+     "key": "ensight_on",
+     "expectedText": "The cat is on the bed"
+    },
+    {
+     "key": "ensight_play",
+     "expectedText": "We play football"
+    },
+    {
+     "key": "ensight_read",
+     "expectedText": "I read a story"
+    },
+    {
+     "key": "ensight_said",
+     "expectedText": "She said hello"
+    },
+    {
+     "key": "ensight_see",
+     "expectedText": "I see the sun"
+    },
+    {
+     "key": "ensight_she",
+     "expectedText": "She is a girl"
+    },
+    {
+     "key": "ensight_that",
+     "expectedText": "That is a tree"
+    },
+    {
+     "key": "ensight_they",
+     "expectedText": "They go to school"
+    },
+    {
+     "key": "ensight_this",
+     "expectedText": "This is my book"
+    },
+    {
+     "key": "ensight_to",
+     "expectedText": "I go to school"
+    },
+    {
+     "key": "ensight_was",
+     "expectedText": "The cat was small"
+    },
+    {
+     "key": "ensight_we",
+     "expectedText": "We play together"
+    },
+    {
+     "key": "ensight_with",
+     "expectedText": "I play with my brother"
+    },
+    {
+     "key": "ensight_you",
+     "expectedText": "You are my friend"
+    },
+    {
+     "key": "enread_enread-l1-10_0",
+     "expectedText": "I eat bread"
+    },
+    {
+     "key": "enread_enread-l1-11_0",
+     "expectedText": "This is my hand"
+    },
+    {
+     "key": "enread_enread-l1-12_0",
+     "expectedText": "Rain falls today"
+    },
+    {
+     "key": "enread_enread-l1-1_0",
+     "expectedText": "I have a cat"
+    },
+    {
+     "key": "enread_enread-l1-3_0",
+     "expectedText": "The sun is hot"
+    },
+    {
+     "key": "enread_enread-l1-4_0",
+     "expectedText": "This is my mother"
+    },
+    {
+     "key": "enread_enread-l1-5_0",
+     "expectedText": "I have a dog"
+    },
+    {
+     "key": "enread_enread-l1-6_0",
+     "expectedText": "The hen has an egg"
+    },
+    {
+     "key": "enread_enread-l1-7_0",
+     "expectedText": "Sami has a ball"
+    },
+    {
+     "key": "enread_enread-l1-9_0",
+     "expectedText": "A bird sits on the tree"
+    },
+    {
+     "key": "enread_enread-l2-10_0",
+     "expectedText": "The hen sits on her eggs"
+    },
+    {
+     "key": "enread_enread-l2-11_0",
+     "expectedText": "Mother buys me new shoes"
+    },
+    {
+     "key": "enread_enread-l2-12_0",
+     "expectedText": "The river is wide and blue"
+    },
+    {
+     "key": "enread_enread-l2-1_0",
+     "expectedText": "Sami has a red ball"
+    },
+    {
+     "key": "enread_enread-l2-2_0",
+     "expectedText": "Mother goes to the market"
+    },
+    {
+     "key": "enread_enread-l2-3_0",
+     "expectedText": "A duck swims in the pond"
+    },
+    {
+     "key": "enread_enread-l2-4_0",
+     "expectedText": "Dark clouds come"
+    },
+    {
+     "key": "enread_enread-l2-5_0",
+     "expectedText": "A goat lives on the farm"
+    },
+    {
+     "key": "enread_enread-l2-6_0",
+     "expectedText": "Father works on the farm"
+    },
+    {
+     "key": "enread_enread-l2-8_0",
+     "expectedText": "The bus comes at seven"
+    },
+    {
+     "key": "enread_enread-l2-9_0",
+     "expectedText": "Clouds cover the sky"
+    },
+    {
+     "key": "enread_enread-l3-10_0",
+     "expectedText": "On Saturday, we went to the big market"
+    },
+    {
+     "key": "enread_enread-l3-11_0",
+     "expectedText": "An old tree stands near our house"
+    },
+    {
+     "key": "enread_enread-l3-12_0",
+     "expectedText": "When I grow up, I want to be a doctor"
+    },
+    {
+     "key": "enread_enread-l3-1_0",
+     "expectedText": "The Nile is a long river"
+    },
+    {
+     "key": "enread_enread-l3-2_0",
+     "expectedText": "Noura saw a small bird under the tree"
+    },
+    {
+     "key": "enread_enread-l3-3_0",
+     "expectedText": "Our school has a garden"
+    },
+    {
+     "key": "enread_enread-l3-4_0",
+     "expectedText": "The train goes from Khartoum to Atbara"
+    },
+    {
+     "key": "enread_enread-l3-5_0",
+     "expectedText": "Ahmad the farmer woke up before sunrise"
+    },
+    {
+     "key": "enread_enread-l3-6_0",
+     "expectedText": "Sara wrote a letter to her friend Huda"
+    },
+    {
+     "key": "enread_enread-l3-7_0",
+     "expectedText": "The desert is hot and dry"
+    },
+    {
+     "key": "enread_enread-l3-8_0",
+     "expectedText": "Water is a gift from Allah"
+    },
+    {
+     "key": "enread_enread-l3-9_0",
+     "expectedText": "Our school team played a big match on Friday"
+    },
+    {
+     "key": "enread_full_enread-l1-1",
+     "expectedText": "I have a cat. The cat is black. The cat drinks milk"
+    },
+    {
+     "key": "enread_full_enread-l2-1",
+     "expectedText": "Sami has a red ball. He plays with his friends. They play in the yard. Sami kicks the ball and scores a goal"
+    },
+    {
+     "key": "enread_full_enread-l3-1",
+     "expectedText": "The Nile is a long river. It flows between green fields. Farmers grow wheat and vegetables near the river. People drink its water and fish in it. The Nile gives life to our land"
+    },
+    {
+     "key": "en_animals_0_ex",
+     "expectedText": "The cat drinks milk"
+    },
+    {
+     "key": "en_body_0_ex",
+     "expectedText": "I nod my head"
+    },
+    {
+     "key": "en_clothes_0_ex",
+     "expectedText": "My shirt is blue"
+    },
+    {
+     "key": "en_colors_0_ex",
+     "expectedText": "The apple is red"
+    },
+    {
+     "key": "en_days_0_ex",
+     "expectedText": "We play on Saturday"
+    },
+    {
+     "key": "en_family_0_ex",
+     "expectedText": "My mother cooks food"
+    },
+    {
+     "key": "en_food_0_ex",
+     "expectedText": "I eat bread for breakfast"
+    },
+    {
+     "key": "en_greetings_0_ex",
+     "expectedText": "Hello, my friend"
+    },
+    {
+     "key": "en_home_0_ex",
+     "expectedText": "This is my house"
+    },
+    {
+     "key": "en_months_0_ex",
+     "expectedText": "January is a month of the year"
+    },
+    {
+     "key": "en_numbers_0_ex",
+     "expectedText": "I have one book"
+    },
+    {
+     "key": "en_school_0_ex",
+     "expectedText": "I read my book"
+    }
+   ]
+  }
+ ]
+}

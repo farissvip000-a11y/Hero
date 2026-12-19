@@ -1,0 +1,1865 @@
+{
+ "levels": [
+  {
+   "level": 1,
+   "texts": [
+    {
+     "id": "enread-l1-1",
+     "title": "My Cat",
+     "sentences": [
+      "I have a cat.",
+      "The cat is black.",
+      "The cat drinks milk."
+     ],
+     "questions": [
+      {
+       "id": "enread-l1-1-q1",
+       "prompt": "What does the cat drink?",
+       "options": [
+        "milk",
+        "water",
+        "tea"
+       ],
+       "answer": "milk",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l1-1-q2",
+       "prompt": "What color is the cat?",
+       "options": [
+        "black",
+        "white",
+        "red"
+       ],
+       "answer": "black",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l1-1-q3",
+       "prompt": "Who has a cat?",
+       "options": [
+        "I",
+        "She",
+        "He"
+       ],
+       "answer": "I",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 12,
+     "targetPhonics": "cvc short vowels"
+    },
+    {
+     "id": "enread-l1-2",
+     "title": "At School",
+     "sentences": [
+      "I go to school.",
+      "I see my teacher.",
+      "I read a book."
+     ],
+     "questions": [
+      {
+       "id": "enread-l1-2-q1",
+       "prompt": "Where do I go?",
+       "options": [
+        "school",
+        "home",
+        "market"
+       ],
+       "answer": "school",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l1-2-q2",
+       "prompt": "Who do I see?",
+       "options": [
+        "my teacher",
+        "my mother",
+        "a cat"
+       ],
+       "answer": "my teacher",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l1-2-q3",
+       "prompt": "What do I read?",
+       "options": [
+        "a book",
+        "a letter",
+        "a map"
+       ],
+       "answer": "a book",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 12,
+     "targetPhonics": "cvc short vowels"
+    },
+    {
+     "id": "enread-l1-3",
+     "title": "The Sun",
+     "sentences": [
+      "The sun is hot.",
+      "The sky is blue.",
+      "We play outside."
+     ],
+     "questions": [
+      {
+       "id": "enread-l1-3-q1",
+       "prompt": "What is hot?",
+       "options": [
+        "the sun",
+        "the moon",
+        "the sea"
+       ],
+       "answer": "the sun",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l1-3-q2",
+       "prompt": "What color is the sky?",
+       "options": [
+        "blue",
+        "green",
+        "black"
+       ],
+       "answer": "blue",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l1-3-q3",
+       "prompt": "Where do we play?",
+       "options": [
+        "outside",
+        "inside",
+        "at night"
+       ],
+       "answer": "outside",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 11,
+     "targetPhonics": "cvc short vowels"
+    },
+    {
+     "id": "enread-l1-4",
+     "title": "My Family",
+     "sentences": [
+      "This is my mother.",
+      "This is my father.",
+      "We are happy."
+     ],
+     "questions": [
+      {
+       "id": "enread-l1-4-q1",
+       "prompt": "Who is this?",
+       "options": [
+        "my mother",
+        "my teacher",
+        "my friend"
+       ],
+       "answer": "my mother",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l1-4-q2",
+       "prompt": "How are we?",
+       "options": [
+        "happy",
+        "sad",
+        "tired"
+       ],
+       "answer": "happy",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l1-4-q3",
+       "prompt": "Who is in the family?",
+       "options": [
+        "mother and father",
+        "a cat",
+        "a dog"
+       ],
+       "answer": "mother and father",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 11,
+     "targetPhonics": "cvc short vowels"
+    },
+    {
+     "id": "enread-l1-5",
+     "title": "My Dog",
+     "sentences": [
+      "I have a dog.",
+      "The dog is brown.",
+      "The dog runs fast."
+     ],
+     "wordCount": 12,
+     "targetPhonics": "cvc short o",
+     "questions": [
+      {
+       "id": "enread-l1-5-q1",
+       "type": "literal",
+       "prompt": "What color is the dog?",
+       "options": [
+        "brown",
+        "black",
+        "white"
+       ],
+       "answer": "brown"
+      },
+      {
+       "id": "enread-l1-5-q2",
+       "type": "literal",
+       "prompt": "What does the dog do?",
+       "options": [
+        "runs fast",
+        "sleeps",
+        "swims"
+       ],
+       "answer": "runs fast"
+      },
+      {
+       "id": "enread-l1-5-q3",
+       "type": "vocab",
+       "prompt": "Which word means the opposite of slow?",
+       "options": [
+        "fast",
+        "big",
+        "happy"
+       ],
+       "answer": "fast"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-6",
+     "title": "The Egg",
+     "sentences": [
+      "The hen has an egg.",
+      "The egg is white.",
+      "A baby chick comes out."
+     ],
+     "wordCount": 14,
+     "targetPhonics": "cvc short e",
+     "questions": [
+      {
+       "id": "enread-l1-6-q1",
+       "type": "literal",
+       "prompt": "Who has an egg?",
+       "options": [
+        "the hen",
+        "the cat",
+        "the dog"
+       ],
+       "answer": "the hen"
+      },
+      {
+       "id": "enread-l1-6-q2",
+       "type": "sequence",
+       "prompt": "What happens last?",
+       "options": [
+        "A baby chick comes out",
+        "The hen has an egg",
+        "The egg is white"
+       ],
+       "answer": "A baby chick comes out"
+      },
+      {
+       "id": "enread-l1-6-q3",
+       "type": "literal",
+       "prompt": "What color is the egg?",
+       "options": [
+        "white",
+        "brown",
+        "blue"
+       ],
+       "answer": "white"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-7",
+     "title": "Red Ball",
+     "sentences": [
+      "Sami has a ball.",
+      "The ball is red.",
+      "Sami kicks the ball."
+     ],
+     "wordCount": 12,
+     "targetPhonics": "cvc short a",
+     "questions": [
+      {
+       "id": "enread-l1-7-q1",
+       "type": "literal",
+       "prompt": "What does Sami have?",
+       "options": [
+        "a ball",
+        "a book",
+        "a pen"
+       ],
+       "answer": "a ball"
+      },
+      {
+       "id": "enread-l1-7-q2",
+       "type": "literal",
+       "prompt": "What color is the ball?",
+       "options": [
+        "red",
+        "green",
+        "yellow"
+       ],
+       "answer": "red"
+      },
+      {
+       "id": "enread-l1-7-q3",
+       "type": "vocab",
+       "prompt": "What does Sami do with the ball?",
+       "options": [
+        "kicks it",
+        "eats it",
+        "reads it"
+       ],
+       "answer": "kicks it"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-8",
+     "title": "My Book",
+     "sentences": [
+      "This is my book.",
+      "The book is big.",
+      "I read my book every day."
+     ],
+     "wordCount": 14,
+     "targetPhonics": "cvc and sight words",
+     "questions": [
+      {
+       "id": "enread-l1-8-q1",
+       "type": "literal",
+       "prompt": "What is this?",
+       "options": [
+        "my book",
+        "my bag",
+        "my pen"
+       ],
+       "answer": "my book"
+      },
+      {
+       "id": "enread-l1-8-q2",
+       "type": "inference",
+       "prompt": "Why does he read every day?",
+       "options": [
+        "He likes reading",
+        "He is tired",
+        "He is hungry"
+       ],
+       "answer": "He likes reading"
+      },
+      {
+       "id": "enread-l1-8-q3",
+       "type": "vocab",
+       "prompt": "Which word means not small?",
+       "options": [
+        "big",
+        "red",
+        "happy"
+       ],
+       "answer": "big"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-9",
+     "title": "The Bird",
+     "sentences": [
+      "A bird sits on the tree.",
+      "The bird sings a song.",
+      "The bird flies away."
+     ],
+     "wordCount": 15,
+     "targetPhonics": "cvc short i",
+     "questions": [
+      {
+       "id": "enread-l1-9-q1",
+       "type": "literal",
+       "prompt": "Where does the bird sit?",
+       "options": [
+        "on the tree",
+        "on the bed",
+        "in the water"
+       ],
+       "answer": "on the tree"
+      },
+      {
+       "id": "enread-l1-9-q2",
+       "type": "sequence",
+       "prompt": "What does the bird do first?",
+       "options": [
+        "sits on the tree",
+        "flies away",
+        "sings"
+       ],
+       "answer": "sits on the tree"
+      },
+      {
+       "id": "enread-l1-9-q3",
+       "type": "literal",
+       "prompt": "What does the bird sing?",
+       "options": [
+        "a song",
+        "a story",
+        "a letter"
+       ],
+       "answer": "a song"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-10",
+     "title": "Milk and Bread",
+     "sentences": [
+      "I eat bread.",
+      "I drink milk.",
+      "Bread and milk are good for me."
+     ],
+     "wordCount": 13,
+     "targetPhonics": "cvc short i",
+     "questions": [
+      {
+       "id": "enread-l1-10-q1",
+       "type": "literal",
+       "prompt": "What do I eat?",
+       "options": [
+        "bread",
+        "rice",
+        "cake"
+       ],
+       "answer": "bread"
+      },
+      {
+       "id": "enread-l1-10-q2",
+       "type": "literal",
+       "prompt": "What do I drink?",
+       "options": [
+        "milk",
+        "tea",
+        "water"
+       ],
+       "answer": "milk"
+      },
+      {
+       "id": "enread-l1-10-q3",
+       "type": "inference",
+       "prompt": "Why are bread and milk good?",
+       "options": [
+        "They help me grow",
+        "They are sweet",
+        "They are hot"
+       ],
+       "answer": "They help me grow"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-11",
+     "title": "My Hand",
+     "sentences": [
+      "This is my hand.",
+      "I have five fingers.",
+      "I write with my hand."
+     ],
+     "wordCount": 13,
+     "targetPhonics": "cvc short a",
+     "questions": [
+      {
+       "id": "enread-l1-11-q1",
+       "type": "literal",
+       "prompt": "How many fingers do I have?",
+       "options": [
+        "five",
+        "four",
+        "ten"
+       ],
+       "answer": "five"
+      },
+      {
+       "id": "enread-l1-11-q2",
+       "type": "vocab",
+       "prompt": "What do I do with my hand?",
+       "options": [
+        "write",
+        "eat",
+        "run"
+       ],
+       "answer": "write"
+      },
+      {
+       "id": "enread-l1-11-q3",
+       "type": "literal",
+       "prompt": "What is this?",
+       "options": [
+        "my hand",
+        "my foot",
+        "my eye"
+       ],
+       "answer": "my hand"
+      }
+     ]
+    },
+    {
+     "id": "enread-l1-12",
+     "title": "The Rain",
+     "sentences": [
+      "Rain falls today.",
+      "The ground is wet.",
+      "We stay at home and read."
+     ],
+     "wordCount": 13,
+     "targetPhonics": "ai long a",
+     "questions": [
+      {
+       "id": "enread-l1-12-q1",
+       "type": "literal",
+       "prompt": "What falls today?",
+       "options": [
+        "rain",
+        "snow",
+        "sand"
+       ],
+       "answer": "rain"
+      },
+      {
+       "id": "enread-l1-12-q2",
+       "type": "vocab",
+       "prompt": "Which word means not dry?",
+       "options": [
+        "wet",
+        "hot",
+        "big"
+       ],
+       "answer": "wet"
+      },
+      {
+       "id": "enread-l1-12-q3",
+       "type": "inference",
+       "prompt": "Why do we stay at home?",
+       "options": [
+        "Because it rains",
+        "Because it is hot",
+        "Because we are tired"
+       ],
+       "answer": "Because it rains"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "texts": [
+    {
+     "id": "enread-l2-1",
+     "title": "Sami and the Ball",
+     "sentences": [
+      "Sami has a red ball.",
+      "He plays with his friends.",
+      "They play in the yard.",
+      "Sami kicks the ball and scores a goal."
+     ],
+     "questions": [
+      {
+       "id": "enread-l2-1-q1",
+       "prompt": "What color is the ball?",
+       "options": [
+        "red",
+        "blue",
+        "green"
+       ],
+       "answer": "red",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l2-1-q2",
+       "prompt": "Who plays with Sami?",
+       "options": [
+        "his friends",
+        "his teacher",
+        "his cat"
+       ],
+       "answer": "his friends",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l2-1-q3",
+       "prompt": "Where do they play?",
+       "options": [
+        "in the yard",
+        "in the house",
+        "in the river"
+       ],
+       "answer": "in the yard",
+       "type": "vocab"
+      },
+      {
+       "id": "enread-l2-1-q4",
+       "prompt": "What does Sami do?",
+       "options": [
+        "scores a goal",
+        "reads a book",
+        "drinks milk"
+       ],
+       "answer": "scores a goal",
+       "type": "sequence"
+      }
+     ],
+     "wordCount": 23,
+     "targetPhonics": "digraphs sh ch th and blends"
+    },
+    {
+     "id": "enread-l2-2",
+     "title": "The Market",
+     "sentences": [
+      "Mother goes to the market.",
+      "She buys mangoes and bread.",
+      "The mangoes are sweet.",
+      "We eat them at home."
+     ],
+     "questions": [
+      {
+       "id": "enread-l2-2-q1",
+       "prompt": "Where does mother go?",
+       "options": [
+        "the market",
+        "school",
+        "the farm"
+       ],
+       "answer": "the market",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l2-2-q2",
+       "prompt": "What does she buy?",
+       "options": [
+        "mangoes and bread",
+        "books",
+        "toys"
+       ],
+       "answer": "mangoes and bread",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l2-2-q3",
+       "prompt": "How are the mangoes?",
+       "options": [
+        "sweet",
+        "sour",
+        "hot"
+       ],
+       "answer": "sweet",
+       "type": "vocab"
+      },
+      {
+       "id": "enread-l2-2-q4",
+       "prompt": "Where do we eat?",
+       "options": [
+        "at home",
+        "at school",
+        "in the market"
+       ],
+       "answer": "at home",
+       "type": "sequence"
+      }
+     ],
+     "wordCount": 19,
+     "targetPhonics": "digraphs sh ch th and blends"
+    },
+    {
+     "id": "enread-l2-3",
+     "title": "The Duck",
+     "sentences": [
+      "A duck swims in the pond.",
+      "Her babies swim behind her.",
+      "The duck looks for food.",
+      "They eat and play together."
+     ],
+     "questions": [
+      {
+       "id": "enread-l2-3-q1",
+       "prompt": "Where does the duck swim?",
+       "options": [
+        "in the pond",
+        "in the sea",
+        "in the house"
+       ],
+       "answer": "in the pond",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l2-3-q2",
+       "prompt": "Who swims behind her?",
+       "options": [
+        "her babies",
+        "a cat",
+        "a fish"
+       ],
+       "answer": "her babies",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l2-3-q3",
+       "prompt": "What does the duck look for?",
+       "options": [
+        "food",
+        "a book",
+        "a ball"
+       ],
+       "answer": "food",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 21,
+     "targetPhonics": "digraphs sh ch th and blends"
+    },
+    {
+     "id": "enread-l2-4",
+     "title": "Rain Day",
+     "sentences": [
+      "Dark clouds come.",
+      "Rain falls on the village.",
+      "Yusuf wears his coat.",
+      "He plays under the rain."
+     ],
+     "questions": [
+      {
+       "id": "enread-l2-4-q1",
+       "prompt": "What falls?",
+       "options": [
+        "rain",
+        "snow",
+        "sand"
+       ],
+       "answer": "rain",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l2-4-q2",
+       "prompt": "What does Yusuf wear?",
+       "options": [
+        "his coat",
+        "his hat",
+        "his shoes"
+       ],
+       "answer": "his coat",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l2-4-q3",
+       "prompt": "Where does the rain fall?",
+       "options": [
+        "on the village",
+        "on the sea",
+        "on the school"
+       ],
+       "answer": "on the village",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 17,
+     "targetPhonics": "digraphs sh ch th and blends"
+    },
+    {
+     "id": "enread-l2-5",
+     "title": "The Goat",
+     "sentences": [
+      "A goat lives on the farm.",
+      "The goat eats green grass.",
+      "The goat gives us milk.",
+      "We love our goat."
+     ],
+     "wordCount": 20,
+     "targetPhonics": "digraphs and blends",
+     "questions": [
+      {
+       "id": "enread-l2-5-q1",
+       "type": "literal",
+       "prompt": "Where does the goat live?",
+       "options": [
+        "on the farm",
+        "in the house",
+        "in the river"
+       ],
+       "answer": "on the farm"
+      },
+      {
+       "id": "enread-l2-5-q2",
+       "type": "literal",
+       "prompt": "What does the goat eat?",
+       "options": [
+        "green grass",
+        "bread",
+        "fish"
+       ],
+       "answer": "green grass"
+      },
+      {
+       "id": "enread-l2-5-q3",
+       "type": "vocab",
+       "prompt": "What does the goat give us?",
+       "options": [
+        "milk",
+        "eggs",
+        "honey"
+       ],
+       "answer": "milk"
+      },
+      {
+       "id": "enread-l2-5-q4",
+       "type": "inference",
+       "prompt": "How do we feel about the goat?",
+       "options": [
+        "We love it",
+        "We fear it",
+        "We forget it"
+       ],
+       "answer": "We love it"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-6",
+     "title": "At the Farm",
+     "sentences": [
+      "Father works on the farm.",
+      "He plants wheat in the field.",
+      "The wheat grows tall and gold.",
+      "We help father in summer."
+     ],
+     "wordCount": 22,
+     "targetPhonics": "blends gr, pl",
+     "questions": [
+      {
+       "id": "enread-l2-6-q1",
+       "type": "literal",
+       "prompt": "Who works on the farm?",
+       "options": [
+        "father",
+        "mother",
+        "the teacher"
+       ],
+       "answer": "father"
+      },
+      {
+       "id": "enread-l2-6-q2",
+       "type": "sequence",
+       "prompt": "What happens after planting?",
+       "options": [
+        "The wheat grows",
+        "We eat",
+        "It rains"
+       ],
+       "answer": "The wheat grows"
+      },
+      {
+       "id": "enread-l2-6-q3",
+       "type": "vocab",
+       "prompt": "What color is the wheat?",
+       "options": [
+        "gold",
+        "green",
+        "red"
+       ],
+       "answer": "gold"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-7",
+     "title": "My Grandmother",
+     "sentences": [
+      "My grandmother tells stories.",
+      "She makes sweet tea for us.",
+      "We sit near her in the evening.",
+      "I love my grandmother."
+     ],
+     "wordCount": 21,
+     "targetPhonics": "digraph th",
+     "questions": [
+      {
+       "id": "enread-l2-7-q1",
+       "type": "literal",
+       "prompt": "What does grandmother tell?",
+       "options": [
+        "stories",
+        "songs",
+        "news"
+       ],
+       "answer": "stories"
+      },
+      {
+       "id": "enread-l2-7-q2",
+       "type": "literal",
+       "prompt": "When do we sit near her?",
+       "options": [
+        "in the evening",
+        "in the morning",
+        "at noon"
+       ],
+       "answer": "in the evening"
+      },
+      {
+       "id": "enread-l2-7-q3",
+       "type": "inference",
+       "prompt": "Why do we sit near her?",
+       "options": [
+        "To listen to her stories",
+        "To sleep",
+        "To play"
+       ],
+       "answer": "To listen to her stories"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-8",
+     "title": "The Bus",
+     "sentences": [
+      "The bus comes at seven.",
+      "We get on the bus.",
+      "The bus goes to school.",
+      "We sing songs on the bus."
+     ],
+     "wordCount": 21,
+     "targetPhonics": "cvc and blends",
+     "questions": [
+      {
+       "id": "enread-l2-8-q1",
+       "type": "literal",
+       "prompt": "When does the bus come?",
+       "options": [
+        "at seven",
+        "at nine",
+        "at five"
+       ],
+       "answer": "at seven"
+      },
+      {
+       "id": "enread-l2-8-q2",
+       "type": "sequence",
+       "prompt": "What do we do after the bus comes?",
+       "options": [
+        "get on the bus",
+        "sing songs",
+        "go home"
+       ],
+       "answer": "get on the bus"
+      },
+      {
+       "id": "enread-l2-8-q3",
+       "type": "literal",
+       "prompt": "Where does the bus go?",
+       "options": [
+        "to school",
+        "to the market",
+        "to the farm"
+       ],
+       "answer": "to school"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-9",
+     "title": "A Rainy Morning",
+     "sentences": [
+      "Clouds cover the sky.",
+      "Rain falls on the roofs.",
+      "Layla wears her yellow coat.",
+      "She jumps in small puddles."
+     ],
+     "wordCount": 19,
+     "targetPhonics": "ai, ow sounds",
+     "questions": [
+      {
+       "id": "enread-l2-9-q1",
+       "type": "literal",
+       "prompt": "What covers the sky?",
+       "options": [
+        "clouds",
+        "birds",
+        "stars"
+       ],
+       "answer": "clouds"
+      },
+      {
+       "id": "enread-l2-9-q2",
+       "type": "vocab",
+       "prompt": "What color is Layla coat?",
+       "options": [
+        "yellow",
+        "red",
+        "blue"
+       ],
+       "answer": "yellow"
+      },
+      {
+       "id": "enread-l2-9-q3",
+       "type": "inference",
+       "prompt": "How does Layla feel in the rain?",
+       "options": [
+        "happy",
+        "afraid",
+        "angry"
+       ],
+       "answer": "happy"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-10",
+     "title": "The Hen and Eggs",
+     "sentences": [
+      "The hen sits on her eggs.",
+      "She keeps them warm.",
+      "After many days, chicks come out.",
+      "The chicks follow their mother."
+     ],
+     "wordCount": 21,
+     "targetPhonics": "digraph ch",
+     "questions": [
+      {
+       "id": "enread-l2-10-q1",
+       "type": "literal",
+       "prompt": "What does the hen sit on?",
+       "options": [
+        "her eggs",
+        "a stone",
+        "a book"
+       ],
+       "answer": "her eggs"
+      },
+      {
+       "id": "enread-l2-10-q2",
+       "type": "sequence",
+       "prompt": "What happens after many days?",
+       "options": [
+        "chicks come out",
+        "the hen sleeps",
+        "it rains"
+       ],
+       "answer": "chicks come out"
+      },
+      {
+       "id": "enread-l2-10-q3",
+       "type": "vocab",
+       "prompt": "Which word means baby chickens?",
+       "options": [
+        "chicks",
+        "eggs",
+        "hens"
+       ],
+       "answer": "chicks"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-11",
+     "title": "My New Shoes",
+     "sentences": [
+      "Mother buys me new shoes.",
+      "The shoes are white and clean.",
+      "I wear them to school.",
+      "My friends like my shoes."
+     ],
+     "wordCount": 21,
+     "targetPhonics": "digraph sh",
+     "questions": [
+      {
+       "id": "enread-l2-11-q1",
+       "type": "literal",
+       "prompt": "Who buys the shoes?",
+       "options": [
+        "mother",
+        "father",
+        "my friend"
+       ],
+       "answer": "mother"
+      },
+      {
+       "id": "enread-l2-11-q2",
+       "type": "literal",
+       "prompt": "What color are the shoes?",
+       "options": [
+        "white",
+        "black",
+        "red"
+       ],
+       "answer": "white"
+      },
+      {
+       "id": "enread-l2-11-q3",
+       "type": "inference",
+       "prompt": "How do his friends feel?",
+       "options": [
+        "They like the shoes",
+        "They are sad",
+        "They are angry"
+       ],
+       "answer": "They like the shoes"
+      }
+     ]
+    },
+    {
+     "id": "enread-l2-12",
+     "title": "The River",
+     "sentences": [
+      "The river is wide and blue.",
+      "Fish swim in the river.",
+      "Boats sail on the water.",
+      "We sit and watch the boats."
+     ],
+     "wordCount": 22,
+     "targetPhonics": "blends and long vowels",
+     "questions": [
+      {
+       "id": "enread-l2-12-q1",
+       "type": "literal",
+       "prompt": "What swims in the river?",
+       "options": [
+        "fish",
+        "ducks only",
+        "frogs"
+       ],
+       "answer": "fish"
+      },
+      {
+       "id": "enread-l2-12-q2",
+       "type": "vocab",
+       "prompt": "Which word means very big across?",
+       "options": [
+        "wide",
+        "small",
+        "fast"
+       ],
+       "answer": "wide"
+      },
+      {
+       "id": "enread-l2-12-q3",
+       "type": "literal",
+       "prompt": "What do we watch?",
+       "options": [
+        "the boats",
+        "the fish",
+        "the sky"
+       ],
+       "answer": "the boats"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "texts": [
+    {
+     "id": "enread-l3-1",
+     "title": "The Nile River",
+     "sentences": [
+      "The Nile is a long river.",
+      "It flows between green fields.",
+      "Farmers grow wheat and vegetables near the river.",
+      "People drink its water and fish in it.",
+      "The Nile gives life to our land."
+     ],
+     "questions": [
+      {
+       "id": "enread-l3-1-q1",
+       "prompt": "What is the Nile?",
+       "options": [
+        "a long river",
+        "a sea",
+        "a lake"
+       ],
+       "answer": "a long river",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l3-1-q2",
+       "prompt": "What do farmers grow?",
+       "options": [
+        "wheat and vegetables",
+        "apples",
+        "rice only"
+       ],
+       "answer": "wheat and vegetables",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l3-1-q3",
+       "prompt": "What do people do in the Nile?",
+       "options": [
+        "fish in it",
+        "swim in winter",
+        "build houses"
+       ],
+       "answer": "fish in it",
+       "type": "vocab"
+      },
+      {
+       "id": "enread-l3-1-q4",
+       "prompt": "Why is the Nile important?",
+       "options": [
+        "It gives life to the land",
+        "It is blue",
+        "It is cold"
+       ],
+       "answer": "It gives life to the land",
+       "type": "sequence"
+      }
+     ],
+     "wordCount": 34,
+     "targetPhonics": "long vowels and blends"
+    },
+    {
+     "id": "enread-l3-2",
+     "title": "A Brave Girl",
+     "sentences": [
+      "Noura saw a small bird under the tree.",
+      "The bird could not fly.",
+      "She gave it water and seeds.",
+      "After some days, the bird flew away.",
+      "Noura was happy and proud."
+     ],
+     "questions": [
+      {
+       "id": "enread-l3-2-q1",
+       "prompt": "What did Noura see?",
+       "options": [
+        "a small bird",
+        "a cat",
+        "a dog"
+       ],
+       "answer": "a small bird",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l3-2-q2",
+       "prompt": "Why could the bird not fly?",
+       "options": [
+        "It was hurt or weak",
+        "It was sleeping",
+        "It was big"
+       ],
+       "answer": "It was hurt or weak",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l3-2-q3",
+       "prompt": "What did Noura give the bird?",
+       "options": [
+        "water and seeds",
+        "milk and bread",
+        "a book"
+       ],
+       "answer": "water and seeds",
+       "type": "vocab"
+      },
+      {
+       "id": "enread-l3-2-q4",
+       "prompt": "How did Noura feel at the end?",
+       "options": [
+        "happy and proud",
+        "sad",
+        "angry"
+       ],
+       "answer": "happy and proud",
+       "type": "sequence"
+      }
+     ],
+     "wordCount": 31,
+     "targetPhonics": "long vowels and blends"
+    },
+    {
+     "id": "enread-l3-3",
+     "title": "The School Garden",
+     "sentences": [
+      "Our school has a garden.",
+      "We plant tomatoes and flowers.",
+      "Every day we water the plants.",
+      "The sun helps them grow.",
+      "Soon we will eat red tomatoes."
+     ],
+     "questions": [
+      {
+       "id": "enread-l3-3-q1",
+       "prompt": "Where is the garden?",
+       "options": [
+        "at school",
+        "at home",
+        "in the market"
+       ],
+       "answer": "at school",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l3-3-q2",
+       "prompt": "What do we plant?",
+       "options": [
+        "tomatoes and flowers",
+        "mangoes",
+        "wheat"
+       ],
+       "answer": "tomatoes and flowers",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l3-3-q3",
+       "prompt": "What helps the plants grow?",
+       "options": [
+        "the sun and water",
+        "the moon",
+        "the wind only"
+       ],
+       "answer": "the sun and water",
+       "type": "vocab"
+      }
+     ],
+     "wordCount": 27,
+     "targetPhonics": "long vowels and blends"
+    },
+    {
+     "id": "enread-l3-4",
+     "title": "The Little Train",
+     "sentences": [
+      "The train goes from Khartoum to Atbara.",
+      "Khalid sits near the window.",
+      "He sees fields and palm trees.",
+      "The train stops at a small station.",
+      "Khalid waves to the people."
+     ],
+     "questions": [
+      {
+       "id": "enread-l3-4-q1",
+       "prompt": "Where does the train go?",
+       "options": [
+        "to Atbara",
+        "to the sea",
+        "to school"
+       ],
+       "answer": "to Atbara",
+       "type": "literal"
+      },
+      {
+       "id": "enread-l3-4-q2",
+       "prompt": "Where does Khalid sit?",
+       "options": [
+        "near the window",
+        "on the roof",
+        "in the front"
+       ],
+       "answer": "near the window",
+       "type": "inference"
+      },
+      {
+       "id": "enread-l3-4-q3",
+       "prompt": "What does Khalid see?",
+       "options": [
+        "fields and palm trees",
+        "mountains",
+        "the sea"
+       ],
+       "answer": "fields and palm trees",
+       "type": "vocab"
+      },
+      {
+       "id": "enread-l3-4-q4",
+       "prompt": "What does Khalid do at the station?",
+       "options": [
+        "waves to the people",
+        "sleeps",
+        "eats"
+       ],
+       "answer": "waves to the people",
+       "type": "sequence"
+      }
+     ],
+     "wordCount": 30,
+     "targetPhonics": "long vowels and blends"
+    },
+    {
+     "id": "enread-l3-5",
+     "title": "The Brave Farmer",
+     "sentences": [
+      "Ahmad the farmer woke up before sunrise.",
+      "He watered his field and fed his animals.",
+      "One day, dark clouds came and heavy rain fell.",
+      "Ahmad protected his young plants with straw.",
+      "When the sun returned, his field was green and safe."
+     ],
+     "wordCount": 41,
+     "targetPhonics": "long vowels and blends",
+     "questions": [
+      {
+       "id": "enread-l3-5-q1",
+       "type": "literal",
+       "prompt": "When did Ahmad wake up?",
+       "options": [
+        "before sunrise",
+        "at noon",
+        "at night"
+       ],
+       "answer": "before sunrise"
+      },
+      {
+       "id": "enread-l3-5-q2",
+       "type": "sequence",
+       "prompt": "What did Ahmad do when rain fell?",
+       "options": [
+        "protected his plants",
+        "slept",
+        "went home"
+       ],
+       "answer": "protected his plants"
+      },
+      {
+       "id": "enread-l3-5-q3",
+       "type": "vocab",
+       "prompt": "What did he use to protect the plants?",
+       "options": [
+        "straw",
+        "stones",
+        "cloth"
+       ],
+       "answer": "straw"
+      },
+      {
+       "id": "enread-l3-5-q4",
+       "type": "inference",
+       "prompt": "Why is Ahmad brave?",
+       "options": [
+        "He worked hard to save his field",
+        "He is tall",
+        "He has animals"
+       ],
+       "answer": "He worked hard to save his field"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-6",
+     "title": "A Letter to My Friend",
+     "sentences": [
+      "Sara wrote a letter to her friend Huda.",
+      "She told her about her new school.",
+      "She drew a small flower on the letter.",
+      "Huda read the letter and smiled.",
+      "She wrote back the next day."
+     ],
+     "wordCount": 35,
+     "targetPhonics": "digraphs and past tense",
+     "questions": [
+      {
+       "id": "enread-l3-6-q1",
+       "type": "literal",
+       "prompt": "Who wrote the letter?",
+       "options": [
+        "Sara",
+        "Huda",
+        "the teacher"
+       ],
+       "answer": "Sara"
+      },
+      {
+       "id": "enread-l3-6-q2",
+       "type": "literal",
+       "prompt": "What did Sara draw on the letter?",
+       "options": [
+        "a small flower",
+        "a house",
+        "a cat"
+       ],
+       "answer": "a small flower"
+      },
+      {
+       "id": "enread-l3-6-q3",
+       "type": "sequence",
+       "prompt": "What did Huda do after reading?",
+       "options": [
+        "wrote back",
+        "slept",
+        "played"
+       ],
+       "answer": "wrote back"
+      },
+      {
+       "id": "enread-l3-6-q4",
+       "type": "inference",
+       "prompt": "How did Huda feel?",
+       "options": [
+        "happy",
+        "sad",
+        "tired"
+       ],
+       "answer": "happy"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-7",
+     "title": "The Desert",
+     "sentences": [
+      "The desert is hot and dry.",
+      "Camels walk on the soft sand.",
+      "They can live without water for many days.",
+      "At night, the desert is cold and quiet.",
+      "Stars shine brightly above the dunes."
+     ],
+     "wordCount": 34,
+     "targetPhonics": "r-controlled vowels",
+     "questions": [
+      {
+       "id": "enread-l3-7-q1",
+       "type": "literal",
+       "prompt": "How is the desert in the day?",
+       "options": [
+        "hot and dry",
+        "cold and wet",
+        "green"
+       ],
+       "answer": "hot and dry"
+      },
+      {
+       "id": "enread-l3-7-q2",
+       "type": "vocab",
+       "prompt": "What are dunes?",
+       "options": [
+        "hills of sand",
+        "rivers",
+        "trees"
+       ],
+       "answer": "hills of sand"
+      },
+      {
+       "id": "enread-l3-7-q3",
+       "type": "inference",
+       "prompt": "Why are camels good in the desert?",
+       "options": [
+        "They can live without water",
+        "They run fast",
+        "They are big"
+       ],
+       "answer": "They can live without water"
+      },
+      {
+       "id": "enread-l3-7-q4",
+       "type": "literal",
+       "prompt": "What shines at night?",
+       "options": [
+        "stars",
+        "the sun",
+        "lamps"
+       ],
+       "answer": "stars"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-8",
+     "title": "Saving Water",
+     "sentences": [
+      "Water is a gift from Allah.",
+      "We use water to drink and to wash.",
+      "We must not waste water.",
+      "Turn off the tap when you brush your teeth.",
+      "Every drop of water is precious."
+     ],
+     "wordCount": 34,
+     "targetPhonics": "long vowels",
+     "questions": [
+      {
+       "id": "enread-l3-8-q1",
+       "type": "literal",
+       "prompt": "What must we not do?",
+       "options": [
+        "waste water",
+        "drink water",
+        "wash"
+       ],
+       "answer": "waste water"
+      },
+      {
+       "id": "enread-l3-8-q2",
+       "type": "vocab",
+       "prompt": "Which word means very valuable?",
+       "options": [
+        "precious",
+        "cold",
+        "clean"
+       ],
+       "answer": "precious"
+      },
+      {
+       "id": "enread-l3-8-q3",
+       "type": "inference",
+       "prompt": "Why should we turn off the tap?",
+       "options": [
+        "To save water",
+        "To make noise",
+        "To play"
+       ],
+       "answer": "To save water"
+      },
+      {
+       "id": "enread-l3-8-q4",
+       "type": "literal",
+       "prompt": "What do we use water for?",
+       "options": [
+        "drinking and washing",
+        "playing only",
+        "cooking only"
+       ],
+       "answer": "drinking and washing"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-9",
+     "title": "The Football Match",
+     "sentences": [
+      "Our school team played a big match on Friday.",
+      "Many students came to watch and cheer.",
+      "Khalid scored the first goal.",
+      "The other team scored too, so the match was hard.",
+      "In the last minute, Sami scored and we won."
+     ],
+     "wordCount": 40,
+     "targetPhonics": "blends and past tense",
+     "questions": [
+      {
+       "id": "enread-l3-9-q1",
+       "type": "literal",
+       "prompt": "When was the match?",
+       "options": [
+        "on Friday",
+        "on Monday",
+        "on Sunday"
+       ],
+       "answer": "on Friday"
+      },
+      {
+       "id": "enread-l3-9-q2",
+       "type": "sequence",
+       "prompt": "Who scored the last goal?",
+       "options": [
+        "Sami",
+        "Khalid",
+        "the teacher"
+       ],
+       "answer": "Sami"
+      },
+      {
+       "id": "enread-l3-9-q3",
+       "type": "inference",
+       "prompt": "Why was the match hard?",
+       "options": [
+        "Both teams scored",
+        "It rained",
+        "It was night"
+       ],
+       "answer": "Both teams scored"
+      },
+      {
+       "id": "enread-l3-9-q4",
+       "type": "vocab",
+       "prompt": "What does cheer mean?",
+       "options": [
+        "shout happily to support",
+        "sleep",
+        "run away"
+       ],
+       "answer": "shout happily to support"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-10",
+     "title": "A Day at the Market",
+     "sentences": [
+      "On Saturday, we went to the big market.",
+      "The market was full of colors and smells.",
+      "Mother bought mangoes, dates, and cloth.",
+      "I helped her carry the heavy basket.",
+      "We drank cold juice and went home happy."
+     ],
+     "wordCount": 37,
+     "targetPhonics": "digraphs and blends",
+     "questions": [
+      {
+       "id": "enread-l3-10-q1",
+       "type": "literal",
+       "prompt": "When did they go to the market?",
+       "options": [
+        "on Saturday",
+        "on Friday",
+        "on Monday"
+       ],
+       "answer": "on Saturday"
+      },
+      {
+       "id": "enread-l3-10-q2",
+       "type": "literal",
+       "prompt": "What did mother buy?",
+       "options": [
+        "mangoes, dates, and cloth",
+        "books",
+        "toys"
+       ],
+       "answer": "mangoes, dates, and cloth"
+      },
+      {
+       "id": "enread-l3-10-q3",
+       "type": "vocab",
+       "prompt": "What did the boy carry?",
+       "options": [
+        "the heavy basket",
+        "a bag of books",
+        "a chair"
+       ],
+       "answer": "the heavy basket"
+      },
+      {
+       "id": "enread-l3-10-q4",
+       "type": "inference",
+       "prompt": "How did they feel at the end?",
+       "options": [
+        "happy",
+        "tired and sad",
+        "angry"
+       ],
+       "answer": "happy"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-11",
+     "title": "The Old Tree",
+     "sentences": [
+      "An old tree stands near our house.",
+      "Its branches give us cool shade.",
+      "Birds build their nests in it.",
+      "Grandfather planted it when he was young.",
+      "We protect the tree and water it every week."
+     ],
+     "wordCount": 35,
+     "targetPhonics": "long vowels ee, ai",
+     "questions": [
+      {
+       "id": "enread-l3-11-q1",
+       "type": "literal",
+       "prompt": "Who planted the tree?",
+       "options": [
+        "grandfather",
+        "father",
+        "the boy"
+       ],
+       "answer": "grandfather"
+      },
+      {
+       "id": "enread-l3-11-q2",
+       "type": "vocab",
+       "prompt": "What do the branches give?",
+       "options": [
+        "cool shade",
+        "fruit only",
+        "flowers"
+       ],
+       "answer": "cool shade"
+      },
+      {
+       "id": "enread-l3-11-q3",
+       "type": "inference",
+       "prompt": "Why do we water the tree?",
+       "options": [
+        "To protect it and help it live",
+        "To make it fall",
+        "To play"
+       ],
+       "answer": "To protect it and help it live"
+      },
+      {
+       "id": "enread-l3-11-q4",
+       "type": "literal",
+       "prompt": "What do birds build in the tree?",
+       "options": [
+        "nests",
+        "houses",
+        "boats"
+       ],
+       "answer": "nests"
+      }
+     ]
+    },
+    {
+     "id": "enread-l3-12",
+     "title": "My Dream Job",
+     "sentences": [
+      "When I grow up, I want to be a doctor.",
+      "Doctors help sick people feel better.",
+      "I study science and read many books.",
+      "I help my friends when they are ill.",
+      "One day, I will work in a big hospital."
+     ],
+     "wordCount": 40,
+     "targetPhonics": "long vowels and blends",
+     "questions": [
+      {
+       "id": "enread-l3-12-q1",
+       "type": "literal",
+       "prompt": "What does the child want to be?",
+       "options": [
+        "a doctor",
+        "a teacher",
+        "a farmer"
+       ],
+       "answer": "a doctor"
+      },
+      {
+       "id": "enread-l3-12-q2",
+       "type": "literal",
+       "prompt": "What does the child study?",
+       "options": [
+        "science",
+        "music",
+        "sports"
+       ],
+       "answer": "science"
+      },
+      {
+       "id": "enread-l3-12-q3",
+       "type": "inference",
+       "prompt": "Why does the child help ill friends?",
+       "options": [
+        "To practice being kind like a doctor",
+        "To play",
+        "To get gifts"
+       ],
+       "answer": "To practice being kind like a doctor"
+      },
+      {
+       "id": "enread-l3-12-q4",
+       "type": "vocab",
+       "prompt": "Where will the child work one day?",
+       "options": [
+        "a big hospital",
+        "a school",
+        "a farm"
+       ],
+       "answer": "a big hospital"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
