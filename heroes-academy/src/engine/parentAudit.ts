@@ -414,7 +414,8 @@ export function progressByDate(
 // ---------------------------------------------------------------------------
 
 export const PIN_MAX_FAILURES = 5;
-export const PIN_LOCK_MS = 5 * 60 * 1000;
+// Director decision (SECURITY_PARENT_01 §6.1): 60s lockout after 5 failures.
+export const PIN_LOCK_MS = 60 * 1000;
 
 export interface PinGuardState { failures: number; lockedUntil: number }
 export interface PinGuardOutcome { state: PinGuardState; ok: boolean; locked: boolean; retryAfterSec: number }

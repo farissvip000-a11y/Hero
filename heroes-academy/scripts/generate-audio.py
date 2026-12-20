@@ -42,6 +42,9 @@ def collect_clips():
     clips = []
 
     def add(key, lang, text, extra_texts=None, synth_text=None):
+        # Quran guard: refuse TTS synthesis of Quran-tagged clips (Fariss 19:27)
+        from quran_guard import quran_guard_refuse
+        quran_guard_refuse(key=key, text=synth_text or text)
         clips.append({"key": key, "lang": lang, "text": text,
                       "extra_texts": extra_texts or [], "synth_text": synth_text})
 

@@ -15,7 +15,9 @@ import {
   type SkillEvidence,
 } from '../engine/mastery';
 import { isLegacyRecord, migrateMasteryRecord } from '../engine/migrate';
-import { parseBackup, restoreBackupData, serializeBackup, type BackupData } from '../engine/backup';
+import { type BackupData } from '../engine/backup';
+import { CHILD_DATA_KEYS as CHILD_DATA_REGISTRY } from '../engine/childData';
+import { exportChildBackup, importChildBackup, wipeChildData } from './childDataStore';
 import type { PlacementResult } from '../engine/placement';
 import { normalizeSessionSettings, type SessionSettings } from '../engine/sessionPacing';
 import {
@@ -278,9 +280,12 @@ function makeSalt(): string {
 
 export async function hasParentPin(): Promise<boolean> { return (await AsyncStorage.getItem('parentPin')) !== null; }
 
-export async function setParentPin(pin: string): Promise<void> {
+/** Exactly 4 digits, enforced in the storage layer (SECURITY_PARENT_01 §7.2). */
+export async function setParentPin(pin: string): Promise<boolean> {
+  if (!/^\d{4}$/.test(pin)) return false;
   await AsyncStorage.setItem('parentPin', makePinRecord(pin, makeSalt()));
   await writeJson('pinGuard', { failures: 0, lockedUntil: 0 });
+  return true;
 }
 
 export async function checkParentPin(pin: string): Promise<boolean> {
@@ -293,7 +298,7 @@ export async function checkParentPin(pin: string): Promise<boolean> {
 
 export interface PinGuardResult { ok: boolean; locked: boolean; retryAfterSec: number; }
 
-/** PIN check with brute-force protection: 5 failures lock entry for 5 minutes (pure logic in parentAudit). */
+/** PIN check with brute-force protection: 5 failures lock entry for 60 seconds (director decision). */
 export async function checkParentPinGuarded(pin: string): Promise<PinGuardResult> {
   const guard = await readJson<PinGuardState>('pinGuard', { failures: 0, lockedUntil: 0 });
   const now = Date.now();
@@ -315,7 +320,7 @@ const PLACEMENT_DOMAINS = ['arabic', 'math', 'english'] as const;
 export async function exportBackup(): Promise<string> {
   const placements: Record<string, string | null> = {};
   for (const d of PLACEMENT_DOMAINS) placements[d] = await getPlacement(d);
-  const data: BackupData = {
+  const core: Omit<BackupData, 'extra'> = {
     profile: await getProfile(),
     rewards: await getRewards(),
     mastery: await getAllMastery(),
@@ -325,28 +330,28 @@ export async function exportBackup(): Promise<string> {
     grantedAchievements: await getGrantedAchievements(),
     sessionSettings: await getSessionSettings(),
   };
-  return serializeBackup(data);
+  // v3: registry extras (Recovery, expression writings, fluency, …)
+  return exportChildBackup(core);
 }
 
-/** Validates app/version/checksum first; corrupt backups change nothing. */
+/** Validates app/version/checksum + M4 sanitization first; corrupt backups change nothing. */
 export async function importBackup(json: string): Promise<{ ok: boolean; error?: string }> {
-  const parsed = parseBackup(json);
-  if (parsed.ok === false) return { ok: false, error: parsed.error };
-  const restored = restoreBackupData(parsed.data);
-  if (restored.profile) await writeJson('profile', restored.profile);
-  await writeJson('rewards', restored.rewards);
-  await writeJson('mastery', restored.mastery);
-  if (restored.settings) await writeJson('settings', { ...DEFAULT_SETTINGS, ...(restored.settings as Partial<AppSettings>) });
-  await writeJson('attemptLog', restored.attemptLog);
-  await writeJson('grantedAchievements', restored.grantedAchievements);
-  if (restored.sessionSettings) await writeJson('sessionSettings', normalizeSessionSettings(restored.sessionSettings as Partial<SessionSettings>));
-  for (const d of PLACEMENT_DOMAINS) {
-    const placed = restored.placements?.[d];
-    if (placed) await AsyncStorage.setItem(`placement:${d}`, placed);
-    else await AsyncStorage.removeItem(`placement:${d}`);
-  }
-  await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
-  return { ok: true };
+  const outcome = await importChildBackup(json, async (restored) => {
+    if (restored.profile) await writeJson('profile', restored.profile);
+    await writeJson('rewards', restored.rewards);
+    await writeJson('mastery', restored.mastery);
+    if (restored.settings) await writeJson('settings', { ...DEFAULT_SETTINGS, ...(restored.settings as Partial<AppSettings>) });
+    await writeJson('attemptLog', restored.attemptLog);
+    await writeJson('grantedAchievements', restored.grantedAchievements);
+    if (restored.sessionSettings) await writeJson('sessionSettings', normalizeSessionSettings(restored.sessionSettings as Partial<SessionSettings>));
+    for (const d of PLACEMENT_DOMAINS) {
+      const placed = restored.placements?.[d];
+      if (placed) await AsyncStorage.setItem(`placement:${d}`, placed);
+      else await AsyncStorage.removeItem(`placement:${d}`);
+    }
+    await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
+  });
+  return outcome.ok ? { ok: true } : { ok: false, error: outcome.error };
 }
 
 // ---------------------------------------------------------------------------
@@ -370,11 +375,40 @@ export async function getPlacementResult(domain: 'arabic' | 'math' | 'english'):
   return readJson<PlacementResult | null>(`placementResult:${domain}`, null);
 }
 
-/** Clears progress data; keeps the parent PIN, profile, and accessibility settings. */
-export async function resetAllProgress(): Promise<void> {
-  await AsyncStorage.multiRemove([
-    'mastery', 'rewards', 'totalSeconds', 'pinGuard', 'attemptLog', 'grantedAchievements',
-    'placement:arabic', 'placement:math', 'placement:english',
-    'placementResult:arabic', 'placementResult:math', 'placementResult:english',
-  ]);
+/**
+ * Every child-data key (SECURITY_PARENT_01 §1.1/§7.4 + Role 14 audit
+ * M3). Derived from the unified CHILD_DATA_KEYS registry in
+ * src/engine/childData.ts — the single source of truth for wipe,
+ * export and import dispositions. Kept as a string list for existing
+ * callers; new code should use the registry / childDataStore.
+ */
+export const CHILD_DATA_KEYS: string[] = [
+  ...CHILD_DATA_REGISTRY.filter(
+    (s) => !s.prefix && !['storageVersion', 'parentPin', 'pinGuard', 'settings', 'sessionSettings', 'parentPreview'].includes(s.key),
+  ).map((s) => s.key),
+  'placement:arabic', 'placement:math', 'placement:english',
+  'placementResult:arabic', 'placementResult:math', 'placementResult:english',
+];
+
+export const CHILD_DATA_KEY_PREFIXES: string[] = CHILD_DATA_REGISTRY.filter((s) => s.prefix).map((s) => s.key);
+
+/**
+ * Clears all child progress (registry-complete: fluency, deferred
+ * tests, expression-* writings, Recovery store, field sessions);
+ * keeps the parent PIN + guard, accessibility settings and
+ * audio-review verdicts. `keepProfile` preserves the child profile
+ * shell when the parent asks.
+ */
+export async function resetAllProgress(opts: { keepProfile?: boolean } = {}): Promise<void> {
+  await wipeChildData('progress', opts.keepProfile ? ['profile'] : []);
+}
+
+/**
+ * Forgot-PIN recovery (director decision): wipes the PIN, the guard, and
+ * ALL child data including audio-review verdicts. The parent UI offers
+ * an export first and requires the strong «مسح» confirmation; the wipe
+ * itself is the deterrent.
+ */
+export async function wipeForPinReset(): Promise<void> {
+  await wipeChildData('all');
 }

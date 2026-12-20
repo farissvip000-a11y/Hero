@@ -117,6 +117,7 @@ export const getPlacement = storage.getPlacement;
 export const savePlacementResult = storage.savePlacementResult;
 export const getPlacementResult = storage.getPlacementResult;
 export const resetAllProgress = storage.resetAllProgress;
+export const wipeForPinReset = storage.wipeForPinReset;
 export const getAllMastery = storage.getAllMastery;
 export const getDueReviews = storage.getDueReviews;
 export const getWeakSkills = storage.getWeakSkills;

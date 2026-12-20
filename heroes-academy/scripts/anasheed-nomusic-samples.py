@@ -109,6 +109,9 @@ def process_verse(x):
 # ---------------------------------------------------------------- TTS chunks
 SEM = asyncio.Semaphore(2)
 async def synth_chunk(text, voice, pitch_hz):
+    # Quran guard: refuse TTS synthesis of Quranic text (Fariss 19:27)
+    from quran_guard import quran_guard_refuse
+    quran_guard_refuse(text=text)
     import edge_tts
     pitch = f"{pitch_hz:+d}Hz"
     h = hashlib.sha1(f"{voice}|{RATE}|{pitch}|{text}".encode("utf-8")).hexdigest()

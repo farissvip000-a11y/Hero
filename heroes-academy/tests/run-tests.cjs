@@ -260,7 +260,7 @@ eq(canonicalStringify(parsedBackup.data), canonicalStringify(backupData), 'round
 eq(parseBackup(backupJson.replace('"xp": 120', '"xp": 121')).ok, false, 'tampered data rejected');
 eq(parseBackup(backupJson.replace('heroes-academy', 'other-app')).ok, false, 'wrong app rejected');
 eq(parseBackup('{not json').ok, false, 'invalid JSON rejected');
-eq(parseBackup(backupJson.replace('"version": 2', '"version": 99')).ok, false, 'unsupported version rejected');
+eq(parseBackup(backupJson.replace('"version": 3', '"version": 99')).ok, false, 'unsupported version rejected');
 
 // ---- migration v1 -> v2 ----
 const legacyMastered = { attempts: 10, correct: 9, streak: 3, lastDay: '2026-01-05', sessions: 3, nextReview: '2026-01-19' };
@@ -858,10 +858,12 @@ for (let i = 0; i < PIN_MAX_FAILURES - 1; i++) {
 }
 const locking = nextPinGuardState(guard, false, t0);
 eq(locking.locked, true, 'fifth failure locks');
-eq(locking.retryAfterSec, PIN_LOCK_MS / 1000, 'lock lasts 5 minutes');
-const duringLock = nextPinGuardState(locking.state, true, t0 + 60000);
+eq(locking.retryAfterSec, PIN_LOCK_MS / 1000, 'lock lasts 60 seconds (director decision)');
+const duringLock = nextPinGuardState(locking.state, true, t0 + 30000);
 eq(duringLock.ok, false, 'correct PIN refused during lockout');
-eq(duringLock.retryAfterSec, 240, 'retryAfter counts down');
+eq(duringLock.retryAfterSec, 30, 'retryAfter counts down');
+const atBoundary = nextPinGuardState(locking.state, true, t0 + PIN_LOCK_MS);
+eq(atBoundary.ok, true, 'PIN free once the 60s lockout has elapsed');
 const afterLock = nextPinGuardState(locking.state, true, t0 + PIN_LOCK_MS + 1);
 eq(afterLock.ok, true, 'PIN works after lockout expires');
 eq(afterLock.state.failures, 0, 'success resets failures');
@@ -1158,6 +1160,405 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(ladder.nextRung(partial).id, 'add-carry', 'ladder: placement-proven rungs skipped');
   eq(currPath.arabicUnits.length, 5, 'curr: path arabic units');
   eq(currPath.mathUnits.length, 6, 'curr: path math units');
+}
+
+// ---- recovery mastery (PRODUCT_SPEC_01 + MEASUREMENT_01) ----
+{
+  const rp = require('/tmp/ha-test/recoveryProgress.js');
+  const bank = [];
+  const tags = ['ba-recognize', 'ba-position', 'ba-harakat', 'ba-word'];
+  for (let i = 1; i <= 30; i++) bank.push({ id: 'q' + String(i).padStart(2, '0'), skillTag: tags[i % 4] });
+  const ans = (items, correctCount, latencyMs = 2000) =>
+    items.map((it, i) => ({ itemId: it.id, skillTag: it.skillTag, chosenId: i < correctCount ? 'o1' : 'o2', correct: i < correctCount, latencyMs }));
+  const D1 = new Date('2026-12-20T10:00:00+02:00');
+  const D1late = new Date('2026-12-20T23:30:00+02:00');
+  const D2 = new Date('2026-12-21T09:00:00+02:00');
+  let store = rp.emptyStore();
+  // item selection: disjoint + tag-balanced
+  const aItems = rp.selectTestItems(bank, 10, { seed: 7 });
+  eq(aItems.length, 10, 'recovery: test A draws 10 items');
+  const bItems = rp.selectTestItems(bank, 10, { excludeIds: aItems.map((i) => i.id), seed: 8 });
+  ok(!bItems.some((b) => aItems.some((a) => a.id === b.id)), 'recovery: A/B item sets disjoint');
+  ok(new Set(aItems.map((i) => i.skillTag)).size >= 3, 'recovery: test A spans >=3 sub-skill tags');
+  // local calendar: Khartoum date, next-day rule
+  eq(rp.localDateString(D1), '2026-12-20', 'recovery: local date Africa/Khartoum');
+  eq(rp.addDaysToLocalDate('2026-12-31', 1), '2027-01-01', 'recovery: addDays crosses year');
+  // Test A pass -> test-a-passed, B locked same day
+  let out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'test-a', answers: ans(aItems, 9), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 }, 3);
+  eq(out.passed, true, 'recovery: 9/10 passes test A');
+  eq(out.state.status, 'test-a-passed', 'recovery: status test-a-passed');
+  eq(out.masteredNow, false, 'recovery: one pass never masters');
+  eq(rp.isTestBUnlocked(out.state, D1late), false, 'recovery: test B locked same local day');
+  eq(rp.isTestBUnlocked(out.state, D2), true, 'recovery: test B unlocks next local day');
+  eq(store.rewards.stars, 1, 'recovery: test A pass earns 1 star');
+  // Test B pass next day -> mastered + reward stars + review +1d
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'test-b', answers: ans(bItems, 10), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D2 }, 3);
+  eq(out.masteredNow, true, 'recovery: A+B >=9/10 masters');
+  eq(out.state.status, 'mastered', 'recovery: status mastered');
+  eq(out.state.nextReviewAt, '2026-12-22', 'recovery: first review +1d');
+  eq(store.rewards.stars, 4, 'recovery: mastery adds lesson reward stars (1+3)');
+  ok(out.record.elapsedHoursFromPairA > 20, 'recovery: elapsed hours A->B recorded');
+  eq(rp.isReviewDue(out.state, new Date('2026-12-22T08:00:00+02:00')), true, 'recovery: review due on its date');
+  eq(rp.effectiveStatus(out.state, new Date('2026-12-22T08:00:00+02:00')), 'review-due', 'recovery: effective status review-due');
+  // review ladder 1/3/7/14/30 then stable
+  const rev = (n) => rp.selectTestItems(bank, 5, { seed: 50 + n });
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(1), 4), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2026-12-22T10:00:00+02:00') }, 3);
+  eq(out.passed, true, 'recovery: review 4/5 passes');
+  eq(out.state.nextReviewAt, '2026-12-25', 'recovery: review pass -> +3d');
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(2), 5), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2026-12-25T10:00:00+02:00') }, 3);
+  eq(out.state.nextReviewAt, '2027-01-01', 'recovery: review pass -> +7d');
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(3), 5), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2027-01-01T10:00:00+02:00') }, 3);
+  eq(out.state.nextReviewAt, '2027-01-15', 'recovery: review pass -> +14d');
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(4), 5), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2027-01-15T10:00:00+02:00') }, 3);
+  eq(out.state.nextReviewAt, '2027-02-14', 'recovery: review pass -> +30d');
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(5), 5), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2027-02-14T10:00:00+02:00') }, 3);
+  eq(out.stableNow, true, 'recovery: passing 30d review -> stable');
+  eq(out.state.status, 'stable', 'recovery: status stable');
+  // post-stability failure drops to 7d; second consecutive -> 1d + parent alert
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(6), 2), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2027-03-16T10:00:00+02:00') }, 3);
+  eq(out.state.intervalIndex, 2, 'recovery: stable failure drops interval to 7d');
+  eq(out.state.nextReviewAt, '2027-03-23', 'recovery: stable failure next review +7d');
+  eq(rp.needsParentSupport(out.state), false, 'recovery: one stable failure is not yet parent alert');
+  out = rp.recordTest(store, { skillId: 'ar-letter-ba', kind: 'review', answers: ans(rev(7), 1), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: new Date('2027-03-23T10:00:00+02:00') }, 3);
+  eq(out.state.intervalIndex, 0, 'recovery: second consecutive failure -> 1d');
+  eq(rp.needsParentSupport(out.state), true, 'recovery: second consecutive failure raises parent alert');
+  // stars never deducted through failures
+  ok(store.rewards.stars >= 4, 'recovery: stars never deducted by failures');
+  // hero pieces: mastery evidence only
+  eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[0]), true, 'recovery: cape unlocks at first mastery');
+  eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[1]), true, 'recovery: letters shield unlocks at ba mastery');
+  eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[2]), false, 'recovery: numbers shield locked without math mastery');
+  eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[3]), true, 'recovery: star hat unlocks at first stable');
+  // Test A failure -> remediation, no instant retest state
+  let store2 = rp.emptyStore();
+  const fItems = rp.selectTestItems(bank, 10, { seed: 3 });
+  let out2 = rp.recordTest(store2, { skillId: 'ma-count-1-10', kind: 'test-a', answers: ans(fItems, 5), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 }, 3);
+  eq(out2.passed, false, 'recovery: 5/10 fails test A');
+  eq(out2.state.status, 'learning', 'recovery: A failure returns to learning');
+  eq(out2.state.remediationCount, 1, 'recovery: remediation counted');
+  ok(out2.record.missedTags.length > 0, 'recovery: missed tags recorded for remediation');
+  const plan = rp.buildRemediation(
+    [{ id: 'p1', skillTag: 'count-quantity', workedExampleStep: 't1' }, { id: 'p2', skillTag: 'sequence', workedExampleStep: 't2' }, { id: 'p3', skillTag: 'compare', workedExampleStep: 't3' }, { id: 'p4', skillTag: 'count-quantity', workedExampleStep: 't1' }],
+    ['count-quantity'],
+  );
+  deepEq(plan.teachStepIds, ['t1'], 'recovery: remediation teach step from missed tag');
+  eq(plan.practiceIds.length, 3, 'recovery: remediation has 3 focused activities');
+  eq(plan.practiceIds[0], 'p1', 'recovery: remediation practice starts with missed tag');
+  // Test B failure discards the pair
+  let store3 = rp.emptyStore();
+  const a3 = rp.selectTestItems(bank, 10, { seed: 11 });
+  rp.recordTest(store3, { skillId: 'ar-letter-ba', kind: 'test-a', answers: ans(a3, 10), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 }, 3);
+  const b3 = rp.selectTestItems(bank, 10, { excludeIds: a3.map((i) => i.id), seed: 12 });
+  const out3 = rp.recordTest(store3, { skillId: 'ar-letter-ba', kind: 'test-b', answers: ans(b3, 6), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D2 }, 3);
+  eq(out3.passed, false, 'recovery: 6/10 fails test B');
+  eq(out3.state.testA, null, 'recovery: B failure discards the pair (A not carried)');
+  eq(out3.state.status, 'learning', 'recovery: B failure returns to learning');
+  // fastTap: >=3 sub-800ms answers = unreliable, neither pass nor fail
+  let store4 = rp.emptyStore();
+  const a4 = rp.selectTestItems(bank, 10, { seed: 21 });
+  const fastAns = a4.map((it, i) => ({ itemId: it.id, skillTag: it.skillTag, chosenId: 'o1', correct: true, latencyMs: i < 3 ? 300 : 2000 }));
+  const out4 = rp.recordTest(store4, { skillId: 'ar-letter-ba', kind: 'test-a', answers: fastAns, passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 }, 3);
+  eq(out4.unreliable, true, 'recovery: 3 fast taps = unreliable attempt');
+  eq(out4.passed, false, 'recovery: unreliable never passes');
+  eq(out4.state.status, 'not-started', 'recovery: unreliable leaves state untouched');
+  eq(out4.state.consecutiveFails, 0, 'recovery: unreliable excluded from consecutive fails');
+  eq(store4.testRecords.length, 1, 'recovery: unreliable attempt still recorded');
+  eq(store4.testRecords[0].fastTapCount, 3, 'recovery: fastTapCount recorded');
+  // placement routing: >=5/6 shortened, else full; skill state untouched
+  const plStore = rp.emptyStore();
+  const plAns = (n) => Array.from({ length: 6 }, (_, i) => ({ itemId: `pl${i}`, skillTag: 't', chosenId: 'o1', correct: i < n, latencyMs: 1500 }));
+  rp.recordPlacement(plStore, { skillId: 'ar-letter-ba', answers: plAns(5), bankVersion: 1, audioMode: 'visual-fallback', appVersion: 't', now: new Date(D1) });
+  eq(plStore.placementRoutes['ar-letter-ba'], 'shortened', 'placement: 5/6 routes shortened');
+  eq(rp.getSkillState(plStore, 'ar-letter-ba').status, 'not-started', 'placement: routing leaves skill not-started');
+  rp.recordPlacement(plStore, { skillId: 'ma-count-1-10', answers: plAns(3), bankVersion: 1, audioMode: 'visual-fallback', appVersion: 't', now: new Date(D1) });
+  eq(plStore.placementRoutes['ma-count-1-10'], 'full', 'placement: 3/6 routes full');
+  // placement never seeds mastery
+  const before = JSON.stringify(store4.skillStates);
+  rp.recordPlacement(store4, { skillId: 'ar-letter-ba', answers: ans(a4.slice(0, 6), 6), bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 });
+  eq(JSON.stringify(store4.skillStates), before, 'recovery: placement does not touch skill states');
+  eq(store4.testRecords[store4.testRecords.length - 1].kind, 'placement', 'recovery: placement recorded as placement kind');
+  // itemResponses cap with declared eviction; testRecords permanent
+  let store5 = rp.emptyStore();
+  for (let t = 0; t < 220; t++) {
+    rp.recordTest(store5, { skillId: 's', kind: 'test-a', answers: ans(aItems, 0), passScore: 9, bankVersion: 1, audioMode: 'visual-fallback', appVersion: '0.1.0', now: D1 }, 3);
+  }
+  eq(store5.testRecords.length, 220, 'recovery: testRecords never capped');
+  eq(store5.itemResponses.length, 2000, 'recovery: itemResponses capped at 2000');
+  eq(store5.evictedCount, 200, 'recovery: eviction counter declared (2200-2000)');
+  // Quran audio gate (Fariss 19:27)
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'tts', hasReciterMeta: false, clipApproved: true }), false, 'quran: TTS clip never plays for Quran');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'human', hasReciterMeta: false, clipApproved: true }), false, 'quran: non-reciter human clip never plays for Quran');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: false, clipApproved: true }), false, 'quran: reciter clip needs attribution metadata');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: false }), false, 'quran: reciter clip still needs human approval');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: true }), true, 'quran: approved official reciter clip plays');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'general', audioSource: 'human', hasReciterMeta: false, clipApproved: true }), true, 'audio: approved general clip plays');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'general', audioSource: 'human', hasReciterMeta: false, clipApproved: false }), false, 'audio: unapproved clip never plays');
+  // Eastern numerals for math display
+  eq(rp.toEasternDigits('9 من 10'), '٩ من ١٠', 'recovery: Eastern Arabic numerals');
+  // availability honesty
+  const avail0 = rp.lessonAvailability(['k1', 'k2'], () => false);
+  eq(avail0.content, 'audio-pending', 'recovery: 0 approved -> audio-pending');
+  eq(rp.lessonAvailability(['k1'], () => true).content, 'bundled', 'recovery: approved -> bundled');
+}
+
+// ---- recovery games (GAMES_SPECS_01) ----
+{
+  const rg = require('/tmp/ha-test/recoveryGames.js');
+  // round shapes + no-audio completion + unique itemKeys
+  for (let lvl = 1; lvl <= 5; lvl++) {
+    const lr = rg.buildLetterRound(lvl, 100 + lvl);
+    eq(lr.length, 6, `games: letter round L${lvl} has 6 items`);
+    ok(lr.every((i) => i.visualPrompt.length > 0), `games: letter L${lvl} every item solvable without audio`);
+    eq(new Set(lr.map((i) => i.itemKey)).size, 6, `games: letter L${lvl} no repeated itemKey`);
+    ok(lr.every((i) => i.options.length >= 2 && i.options.length <= 3), `games: letter L${lvl} <=3 options`);
+    ok(lr.every((i) => i.options.some((o) => o.id === i.correctId)), `games: letter L${lvl} correct option present`);
+    const cr = rg.buildCountRound(lvl, 200 + lvl);
+    eq(cr.length, 5, `games: count round L${lvl} has 5 wagons`);
+    ok(cr.every((i) => i.visualPrompt.length > 0), `games: count L${lvl} every item solvable without audio`);
+    eq(new Set(cr.map((i) => i.itemKey)).size, 5, `games: count L${lvl} no repeated itemKey`);
+    ok(cr.every((i) => i.options.some((o) => o.id === i.correctId)), `games: count L${lvl} correct option present`);
+  }
+  // position balance <=40% any slot over 200 simulated rounds
+  const letterRounds = [];
+  const countRounds = [];
+  for (let r = 0; r < 200; r++) {
+    letterRounds.push(rg.buildLetterRound(1 + (r % 5), 1000 + r * 37));
+    countRounds.push(rg.buildCountRound(1 + (r % 5), 5000 + r * 53));
+  }
+  ok(rg.positionBalance(letterRounds).maxShare <= 0.4, `games: letter position balance <=40% (got ${rg.positionBalance(letterRounds).maxShare})`);
+  ok(rg.positionBalance(countRounds).maxShare <= 0.4, `games: count position balance <=40% (got ${rg.positionBalance(countRounds).maxShare})`);
+  // random player: same-day anti-farming caps star-eligible rounds at 3
+  // (items repeat >3x stop counting). Literal 0 stars over 200 rounds is
+  // mathematically unattainable with 3 options (P(>=4/6 | p=1/3) ~ 9.9%
+  // per eligible round); the honest CI bound is <=1 star / 200 rounds.
+  const simL = rg.simulateRandomPlayer((seed) => rg.buildLetterRound(3, seed), 200, 42);
+  ok(simL.stars <= 1, `games: random player earns <=1 letter star per 200 same-day rounds (got ${simL.stars})`);
+  const simC = rg.simulateRandomPlayer((seed) => rg.buildCountRound(1, seed), 200, 43);
+  ok(simC.stars <= 1, `games: random player earns <=1 count star per 200 same-day rounds (got ${simC.stars})`);
+  // star rule: >=4/6 first-touch independent
+  const mkEv = (n, total) => Array.from({ length: total }, (_, i) => ({ itemKey: 'k' + i, skillTag: 'x', firstTapCorrect: i < n, retries: 0, hintTier: 0, errorType: null, source: 'new', latencyBucket: 'normal' }));
+  eq(rg.roundStar(mkEv(4, 6)).star, true, 'games: 4/6 independent earns star');
+  eq(rg.roundStar(mkEv(3, 6)).star, false, 'games: 3/6 independent earns no star');
+  eq(rg.roundStar(mkEv(4, 5)).star, true, 'games: 4/5 independent earns star');
+  eq(rg.roundStar(mkEv(6, 6), { k0: 4, k1: 4, k2: 4 }).star, false, 'games: items repeated >3x/day stop counting toward star');
+  // ladder rules
+  eq(rg.nextLadderLevel(2, [true, true]), 3, 'games: two independent -> level up');
+  eq(rg.nextLadderLevel(3, [false, false]), 2, 'games: two first-touch failures -> level down');
+  eq(rg.nextLadderLevel(5, [true, true]), 5, 'games: ladder capped at 5');
+  eq(rg.nextLadderLevel(1, [false, false]), 1, 'games: ladder floored at 1');
+  eq(rg.nextLadderLevel(2, [true, false]), 2, 'games: mixed results keep level');
+  // evidence: first touch only counts without hint
+  const item = rg.buildLetterRound(5, 9)[0];
+  eq(rg.scoreItem(item, item.correctId, 0, 0, 1500).firstTapCorrect, true, 'games: clean first tap is independent');
+  eq(rg.scoreItem(item, item.correctId, 1, 1, 1500).firstTapCorrect, false, 'games: hinted correct is not independent');
+  const wrong = item.options.find((o) => o.id !== item.correctId);
+  eq(rg.scoreItem(item, wrong.id, 0, 0, 1500).errorType, 'similar-shape', 'games: ba-family error classified similar-shape');
+  // hero path stones: due first, then weak, then new
+  const stones = rg.pickReviewStones([
+    { skillId: 'ar-letter-ba', game: 'letter', level: 2, reviewDue: false, weak: true, started: true },
+    { skillId: 'ma-count-1-10', game: 'count', level: 1, reviewDue: true, weak: false, started: true },
+  ]);
+  eq(stones.length, 6, 'games: hero path has 6 stones');
+  eq(stones[0].source, 'due', 'games: due review stone first');
+  eq(stones[1].source, 'weak', 'games: weak skill stone second');
+  const stoneItem = rg.buildStoneItem(stones[0], 77);
+  ok(stoneItem.visualPrompt.length > 0, 'games: stone item solvable without audio');
+}
+
+// ---- parent session / PIN (SECURITY_PARENT_01 H2-H4) ----
+{
+  const ps = require('/tmp/ha-test/parentSession.js');
+  eq(ps.isValidPinFormat('1234'), true, 'pin: exactly 4 digits valid');
+  eq(ps.isValidPinFormat('123'), false, 'pin: 3 digits invalid');
+  eq(ps.isValidPinFormat('12345'), false, 'pin: 5 digits invalid');
+  eq(ps.isValidPinFormat('12a4'), false, 'pin: non-digit invalid');
+  eq(ps.sanitizePinInput('12a345'), '1234', 'pin: input sanitized to 4 digits');
+  eq(ps.validatePinSetup('1234', '1234'), null, 'pin: matching setup ok');
+  eq(ps.validatePinSetup('1234', '1235'), 'mismatch', 'pin: confirm mismatch rejected');
+  eq(ps.validatePinSetup('123', '123'), 'format', 'pin: short setup rejected');
+  // lockout: 5 failures -> 60s
+  let g = { failures: 0, lockedUntil: 0 };
+  for (let i = 0; i < 4; i++) g = ps.nextPinGuardState(g, false, 1000).state;
+  eq(g.lockedUntil, 0, 'pin: 4 failures do not lock yet');
+  const locked = ps.nextPinGuardState(g, false, 1000);
+  eq(locked.locked, true, 'pin: 5th failure locks');
+  eq(locked.retryAfterSec, 60, 'pin: lockout is 60 seconds');
+  eq(ps.nextPinGuardState(locked.state, true, 2000).ok, false, 'pin: correct PIN refused while locked');
+  eq(ps.nextPinGuardState(locked.state, true, 1000 + 61000).ok, true, 'pin: correct PIN accepted after lockout');
+  eq(ps.lockoutCountdownSec(61000, 1000), 60, 'pin: countdown math');
+  // relock rules
+  const sess = ps.unlockSession(10000);
+  eq(ps.relockReason(sess, { appState: 'background', nowMs: 11000 }), 'background', 'session: background relocks');
+  eq(ps.relockReason(sess, { appState: 'inactive', nowMs: 11000 }), 'background', 'session: inactive relocks');
+  eq(ps.relockReason(sess, { appState: 'active', nowMs: 10000 + 119000 }), null, 'session: 119s idle still unlocked');
+  eq(ps.relockReason(sess, { appState: 'active', nowMs: 10000 + 120000 }), 'idle', 'session: 120s idle relocks');
+  const touched = ps.touchSession(sess, 10000 + 119000);
+  eq(ps.relockReason(touched, { appState: 'active', nowMs: 10000 + 119000 + 60000 }), null, 'session: activity resets idle clock');
+  eq(ps.relockReason(sess, { appState: 'active', nowMs: 11000, leftArea: true }), 'left-parent-area', 'session: leaving parent area relocks');
+  eq(ps.relockReason(ps.lockedSession(), { appState: 'background', nowMs: 0 }), null, 'session: locked session stays locked');
+  eq(ps.subtoolNeedsReauth(sess, 10000 + 5 * 60 * 1000 + 1), true, 'session: sub-tool reauth after 5 min');
+  eq(ps.subtoolNeedsReauth(sess, 10000 + 60000), false, 'session: fresh unlock needs no reauth');
+  eq(ps.isWipeConfirmText('مسح'), true, 'pin: wipe confirm word accepted');
+  eq(ps.isWipeConfirmText(' مسح '), true, 'pin: wipe confirm trims spaces');
+  eq(ps.isWipeConfirmText('امسح'), false, 'pin: wrong wipe word rejected');
+}
+
+// ---- CHILD_DATA_KEYS registry + backup v3 / M4 sanitization (Role 3, audit M3/M4) ----
+{
+  const cd = require('/tmp/ha-test/childData.js');
+  const bk = require('/tmp/ha-test/backup.js');
+  const fs = require('fs'); const path = require('path');
+
+  // Registry covers the M3-missed keys explicitly.
+  for (const k of ['round2.fluencyRecords', 'round2.delayedReading', 'r2.gameDelayedTests',
+    'ha.audioReview.v1', 'ha.fieldTest.v1', 'recoveryProgressV1', 'owned', 'curriculumDoneLessons']) {
+    ok(cd.specForKey(k), `registry: ${k} registered`);
+  }
+  ok(cd.specForKey('expression-ar-u1-l1'), 'registry: expression-* prefix registered');
+  ok(cd.specForKey('placement:arabic'), 'registry: placement: prefix registered');
+  eq(cd.specForKey('parentPin').exportInBackup, false, 'registry: PIN never exported');
+  eq(cd.specForKey('storageVersion').wipeOnFullWipe, false, 'registry: storageVersion survives full wipe');
+
+  // Wipe planning: progress keeps PIN/verdicts/settings; all removes them.
+  const deviceKeys = ['profile', 'mastery', 'parentPin', 'pinGuard', 'settings', 'sessionSettings',
+    'ha.audioReview.v1', 'ha.fieldTest.v1', 'expression-ar-u1-l1', 'round2.fluencyRecords',
+    'recoveryProgressV1', 'recoveryCacheV1', 'storageVersion', 'unknownFutureKey'];
+  const progWipe = cd.selectWipeKeys(deviceKeys, 'progress');
+  for (const k of ['mastery', 'expression-ar-u1-l1', 'round2.fluencyRecords', 'recoveryProgressV1', 'ha.fieldTest.v1', 'profile']) {
+    ok(progWipe.includes(k), `wipe(progress) removes ${k}`);
+  }
+  for (const k of ['parentPin', 'pinGuard', 'settings', 'sessionSettings', 'ha.audioReview.v1', 'storageVersion', 'unknownFutureKey']) {
+    ok(!progWipe.includes(k), `wipe(progress) keeps ${k}`);
+  }
+  const allWipe = cd.selectWipeKeys(deviceKeys, 'all');
+  for (const k of ['parentPin', 'pinGuard', 'settings', 'ha.audioReview.v1', 'profile']) {
+    ok(allWipe.includes(k), `wipe(all) removes ${k}`);
+  }
+  ok(!allWipe.includes('storageVersion') && !allWipe.includes('unknownFutureKey'), 'wipe(all) keeps system + unregistered keys');
+  deepEq(cd.unregisteredKeys(deviceKeys), ['unknownFutureKey'], 'registry: unregistered keys reported');
+
+  // Source-scan guard: every AsyncStorage key literal in src/app is registered.
+  const root = path.join(__dirname, '..');
+  const found = new Set();
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (/\.(ts|tsx)$/.test(e.name)) {
+      const src = fs.readFileSync(p, 'utf8');
+      for (const m of src.matchAll(/(?:getItem|setItem|removeItem|readJson<[^>]*>|writeJson)\(\s*['"`]([A-Za-z0-9_.:-]+)/g)) found.add(m[1]);
+      for (const m of src.matchAll(/(?:_KEY|KEY)\s*=\s*'([A-Za-z0-9_.:-]+)'/g)) found.add(m[1]);
+      for (const m of src.matchAll(/`((?:expression-|placement:|placementResult:))/g)) found.add(m[1]);
+    } } };
+  ['src', 'app'].forEach((d) => walk(path.join(root, d)));
+  const unreg = [...found].filter((k) => !cd.specForKey(k) && !cd.specForKey(k + 'x'));
+  deepEq(unreg, [], `registry: all source storage keys registered (unregistered: ${unreg.join(',')})`);
+
+  // Backup v3: extra round-trip + v2 compat + M4 sanitization.
+  const v3data = { ...backupData, extra: { 'expression-ar-u1-l1': 'كتبت قصة جميلة', recoveryProgressV1: { testRecords: [] }, owned: ['cape'] } };
+  const v3json = bk.serializeBackup(v3data, '2026-01-01T00:00:00.000Z');
+  ok(v3json.includes('"version": 3'), 'backup v3: version 3 emitted');
+  const v3parsed = bk.parseBackup(v3json);
+  eq(v3parsed.ok, true, 'backup v3: parses');
+  eq(v3parsed.data.extra['expression-ar-u1-l1'], 'كتبت قصة جميلة', 'backup v3: expression writing round-trips');
+  eq(bk.parseBackup(v3json.replace('"version": 3', '"version": 2')).ok, true, 'backup v2 file still accepted');
+  const restored3 = bk.restoreBackupData(v3parsed.data);
+  deepEq(restored3.extra.owned, ['cape'], 'backup v3: extra restored');
+
+  // M4: oversized file rejected before parse.
+  eq(bk.parseBackup('x'.repeat(cd.MAX_BACKUP_CHARS + 1)).ok, false, 'M4: oversized backup rejected');
+  // M4: hostile values clamped/dropped, clean values untouched.
+  const hostile = bk.sanitizeBackupData({
+    profile: { name: 'x'.repeat(500), age: 9, grade: '4', avatar: '🦸', evil: 'y' },
+    rewards: { xp: -50, coins: 1e12, stars: 'many' },
+    mastery: { '__proto__': { polluted: true }, addition: { attempts: 5, correct: 5 } },
+    settings: { textScale: 99, reduceMotion: 'yes', soundOn: true },
+    placements: { arabic: 'ok', hacker: 'x', math: 42 },
+    attemptLog: [{ skillId: 'a' }, 'junk', 7],
+    grantedAchievements: ['a', 'a', 5, 'b'],
+    extra: { parentPin: 'v2:leak', 'expression-ar-u1-l1': 'z'.repeat(9000), recoveryProgressV1: { ok: 1 }, 'unknownKey': 1 },
+  });
+  eq(hostile.data.rewards.xp, 0, 'M4: negative xp clamped to 0');
+  eq(hostile.data.rewards.coins, 10000000, 'M4: huge coins clamped');
+  eq(hostile.data.settings.textScale, 1.6, 'M4: textScale clamped');
+  ok(!Object.prototype.hasOwnProperty.call(hostile.data.mastery, '__proto__'), 'M4: __proto__ mastery key dropped');
+  eq({}.polluted, undefined, 'M4: no prototype pollution');
+  deepEq(Object.keys(hostile.data.placements), ['arabic'], 'M4: unknown placement domains dropped');
+  eq(hostile.data.attemptLog.length, 1, 'M4: malformed attempt entries dropped');
+  deepEq(hostile.data.grantedAchievements, ['a', 'b'], 'M4: achievements deduped/filtered');
+  ok(!('parentPin' in hostile.data.extra), 'M4: security key refused in extra');
+  ok(!('unknownKey' in hostile.data.extra), 'M4: unregistered extra key refused');
+  eq(hostile.data.extra['expression-ar-u1-l1'].length, cd.MAX_EXPRESSION_CHARS, 'M4: expression writing capped');
+  ok(hostile.dropped > 0, 'M4: dropped entries counted');
+}
+
+// ---- Recovery 0.1 content contract (Role 5 data; full gate = scripts/validate-recovery.py) ----
+{
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const clipsTs = fs.readFileSync(path.join(root, 'src/audio/clips.ts'), 'utf8');
+  const clipKeys = new Set([...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]));
+  const skillIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'src/content/skills.json'), 'utf8')).map((s) => s.id));
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/index.json'), 'utf8'));
+  eq(index.lessons.length, 2, 'recovery content: 2 foundation lessons indexed');
+  for (const id of index.lessons) {
+    const lesson = JSON.parse(fs.readFileSync(path.join(root, `src/content/recovery/lessons/${id}.json`), 'utf8'));
+    eq(lesson.id, id, `recovery content ${id}: id matches file`);
+    ok(skillIds.has(lesson.skillId), `recovery content ${id}: skillId registered`);
+    eq(lesson.steps.length, 4, `recovery content ${id}: 4 teach steps`);
+    eq(lesson.practice.length, 6, `recovery content ${id}: 6 practice items`);
+    ok(['human', 'tts', 'quran-reciter'].includes(lesson.audioSource), `recovery content ${id}: audioSource declared`);
+    const a = lesson.assessment;
+    const bank = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons', a.bankFile), 'utf8')).bank;
+    eq(lesson.bankVersion >= 1, true, `recovery content ${id}: bankVersion present`);
+    eq(a.passScore, 9, `recovery content ${id}: passScore 9`);
+    ok(bank.length >= 30, `recovery content ${id}: bank >= 30 (got ${bank.length})`);
+    const itemIds = bank.map((it) => it.id);
+    eq(new Set(itemIds).size, itemIds.length, `recovery content ${id}: itemIds unique`);
+    const choiceItems = bank.filter((it) => it.kind !== 'produce-quantity');
+    ok(choiceItems.every((it) => it.options.length === 4 && it.options.some((o) => o.id === it.correctId) && it.skillTag && !it.itemId && !it.subSkillTag),
+      `recovery content ${id}: 4 choices, correctId valid, subSkillTag present`);
+    ok(bank.filter((it) => it.kind === 'produce-quantity').every((it) => !it.options && it.target >= 1 && it.produceContract && it.produceContract.scoring === 'produced==target'),
+      `recovery content ${id}: produce items use target contract, no fake choices`);
+    eq(a.coreHints.a.length, 10, `recovery content ${id}: coreHints A = 10`);
+    eq(a.coreHints.b.length, 10, `recovery content ${id}: coreHints B = 10`);
+    ok(a.coreHints.a.every((x) => a.poolHints.a.includes(x)) && a.coreHints.b.every((x) => a.poolHints.b.includes(x)),
+      `recovery content ${id}: core within pools`);
+    const overlap = a.poolHints.a.filter((x) => a.poolHints.b.includes(x));
+    eq(overlap.length, 0, `recovery content ${id}: A/B pools disjoint`);
+    const slots = {};
+    for (const it of choiceItems) { const s = it.options.findIndex((o) => o.id === it.correctId); slots[s] = (slots[s] || 0) + 1; }
+    ok(Math.max(...Object.values(slots)) / choiceItems.length <= 0.4, `recovery content ${id}: bank answer slots balanced <=40%`);
+    const pSlots = {};
+    const pChoice = lesson.practice.filter((x) => x.options);
+    for (const it of pChoice) { const s = it.options.findIndex((o) => o.id === it.correctId); pSlots[s] = (pSlots[s] || 0) + 1; }
+    ok(Math.max(...Object.values(pSlots)) / pChoice.length <= 0.4, `recovery content ${id}: practice slots balanced <=40%`);
+    const teachText = lesson.steps.map((s) => s.titleAr + ' ' + s.bodyAr).join(' ');
+    ok(!/(?<![\u0621-\u064A\u0671])ا[\u064B-\u0652]?ل/.test(teachText), `recovery content ${id}: hamzat wasl U+0671 in teach text`);
+    const usedKeys = [];
+    for (const s of lesson.steps) { ok(s.fallbackVisual && s.fallbackVisual.kind, `recovery content ${id}: teach fallbackVisual`); usedKeys.push(...s.audioKeys); }
+    for (const p of lesson.practice) { ok(p.skillTag && p.scaffold && p.scaffold.workedExampleStep, `recovery content ${id}: practice scaffold`); if (p.audioKey) usedKeys.push(p.audioKey); }
+    ok(usedKeys.every((k) => clipKeys.has(k)), `recovery content ${id}: every audioKey exists in clips.ts`);
+    ok(usedKeys.every((k) => lesson.assets.audioKeys.includes(k)), `recovery content ${id}: audioKeys declared in assets`);
+    if (lesson.subject === 'math') {
+      const displayFields = new Set(['titleAr', 'objectiveAr', 'bodyAr', 'promptAr', 'labelAr', 'messageAr', 'wordAr', 'explanationAr']);
+      const texts = [];
+      (function walk(node) {
+        if (Array.isArray(node)) { node.forEach(walk); return; }
+        if (node && typeof node === 'object') {
+          for (const [k, v] of Object.entries(node)) {
+            if (displayFields.has(k) && typeof v === 'string') texts.push(v);
+            else if (k === 'items' && Array.isArray(v)) v.forEach((x) => { if (typeof x === 'string') texts.push(x); });
+            else walk(v);
+          }
+        }
+      })(lesson);
+      ok(texts.every((t) => !/[0-9]/.test(t)), 'recovery content ma: no Western digits in display text');
+      ok(bank.filter((it) => it.kind === 'produce-quantity').length >= 4, 'recovery content ma: produce-quantity items >= 4');
+      ok(bank.every((it) => it.explanationAr && it.explanationAr.length > 0), 'recovery content ma: explanationAr on every bank item');
+      ok(choiceItems.every((it) => it.options.every((o) => o.id === it.correctId || o.errorTag)), 'recovery content ma: errorTag on every distractor');
+    }
+  }
 }
 
 console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

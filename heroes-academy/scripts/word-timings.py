@@ -23,6 +23,9 @@ def words_of(text): return [w for w in re.split(r"\s+", plain(text)) if w]
 
 # ---------------------------------------------------------------- edge-tts boundaries
 async def synth_boundaries(text, proxy):
+    # Quran guard: refuse TTS synthesis of Quranic text (Fariss 19:27)
+    from quran_guard import quran_guard_refuse
+    quran_guard_refuse(text=text)
     import edge_tts
     c = edge_tts.Communicate(text, genaudio.AR_VOICE, rate=genaudio.AR_RATE, proxy=proxy)
     audio = bytearray(); bounds = []
