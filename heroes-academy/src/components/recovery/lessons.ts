@@ -1,0 +1,219 @@
+// Recovery lesson source: Role 5 canonical JSON (src/content/recovery).
+// Canonical fields only (ARCHITECTURE_01 §4.2): id / skillTag / bankVersion;
+// draw preference via poolHints + coreHints (§5.3 — engine draw is authority).
+import {
+  RECOVERY_LESSONS,
+  getRecoveryLesson as getRawLesson,
+  type RecoveryLesson as RawLesson,
+  type RecoveryVisual,
+} from '../../content/recovery';
+import type { BankItemLike } from '../../engine/recoveryProgress';
+
+export type { RecoveryVisual };
+
+export interface LessonOption {
+  id: string;
+  label: string; // glyph / word / numeral — always renderable
+  emoji?: string;
+  value?: number;
+  visual?: RecoveryVisual;
+}
+
+export interface LessonPracticeItem {
+  id: string;
+  kind: string;
+  promptAr: string;
+  visual?: RecoveryVisual;
+  options: LessonOption[];
+  correctId?: string;
+  pairs?: { id: string; leftLabel: string; leftEmoji?: string; rightLabel: string; rightEmoji?: string; rightVisual?: RecoveryVisual }[];
+  skillTag: string;
+  audioKey?: string;
+  audioSource?: string;
+  contentCategory?: 'general' | 'quran';
+  quranText?: string;
+  reciter?: { reciterAr: string; sourceUrl: string; terms: string };
+  scaffold: { hintVisual: string; reduceTo: number; workedExampleStep: string };
+}
+
+export interface LessonBankItem extends BankItemLike {
+  kind: string;
+  promptAr: string;
+  visual?: RecoveryVisual;
+  options: LessonOption[];
+  correctId: string;
+  target?: number;
+  trayCount?: number;
+}
+
+export interface LessonTeachStep {
+  id: string;
+  titleAr: string;
+  bodyAr: string;
+  visual: RecoveryVisual;
+  audioKeys: string[];
+  audioSource?: string;
+  contentCategory?: 'general' | 'quran';
+  quranText?: string;
+  quranRef?: string;
+  reciter?: { reciterAr: string; sourceUrl: string; terms: string };
+}
+
+export interface RecoveryLessonUI {
+  id: string;
+  subject: 'arabic' | 'math';
+  titleAr: string;
+  objectiveAr: string;
+  skillId: string;
+  sourceAr: string;
+  version: number;
+  audioSource?: string;
+  steps: LessonTeachStep[];
+  practice: LessonPracticeItem[];
+  assessment: { passScore: number; total: number; bank: LessonBankItem[]; bankVersion: number; poolHints: { a: string[]; b: string[] }; coreHints: { a: string[]; b: string[] } };
+  reward: { stars: number; messageAr: string };
+  audioKeys: string[];
+}
+
+type Loose = Record<string, unknown>;
+
+function str(v: unknown): string | undefined {
+  return typeof v === 'string' ? v : undefined;
+}
+
+function normalizeOption(raw: Loose): LessonOption {
+  const label =
+    str(raw.glyph) ?? str(raw.labelAr) ?? (typeof raw.value === 'number' ? String(raw.value) : '؟');
+  return {
+    id: str(raw.id) ?? 'o?',
+    label,
+    emoji: str(raw.emoji),
+    value: typeof raw.value === 'number' ? raw.value : undefined,
+    visual: raw.visual as RecoveryVisual | undefined,
+  };
+}
+
+function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
+  const steps = (raw.steps ?? []).map((s) => {
+    const ls = s as unknown as Loose;
+    return {
+      id: s.id,
+      titleAr: s.titleAr,
+      bodyAr: s.bodyAr,
+      visual: s.visual,
+      audioKeys: s.audioKeys ?? [],
+      audioSource: s.audioSource,
+      contentCategory: s.contentCategory,
+      quranText: s.quranText,
+      quranRef: s.quranRef,
+      reciter: s.reciter,
+    } satisfies LessonTeachStep;
+    void ls;
+  });
+  const practice: LessonPracticeItem[] = (raw.practice ?? []).map((p) => {
+    const lp = p as unknown as Loose;
+    return {
+      id: p.id,
+      kind: p.kind,
+      promptAr: p.promptAr,
+      visual: p.visual,
+      options: (p.options ?? []).map((o) => normalizeOption(o as unknown as Loose)),
+      correctId: p.correctId,
+      pairs: (p.pairs ?? []).map((pr) => {
+        const lpr = pr as unknown as Loose;
+        return {
+          id: pr.id,
+          leftLabel: str(lpr.glyph) ?? (typeof lpr.value === 'number' ? String(lpr.value) : str(lpr.labelAr) ?? '?'),
+          rightLabel: str(lpr.labelAr) ?? '',
+          rightEmoji: str(lpr.emoji),
+          rightVisual: lpr.visual as RecoveryVisual | undefined,
+        };
+      }),
+      skillTag: p.skillTag,
+      audioKey: p.audioKey,
+      audioSource: p.audioSource,
+      contentCategory: p.contentCategory,
+      quranText: p.quranText,
+      reciter: p.reciter,
+      scaffold: p.scaffold ?? { hintVisual: '', reduceTo: 2, workedExampleStep: steps[0]?.id ?? '' },
+    };
+  });
+  const bank: LessonBankItem[] = (raw.assessment?.bank ?? []).map((q) => {
+    const lq = q as unknown as Loose;
+    return {
+      id: q.id,
+      kind: q.kind,
+      promptAr: q.promptAr,
+      visual: q.visual,
+      options: (q.options ?? []).map((o) => normalizeOption(o as unknown as Loose)),
+      correctId: q.correctId ?? '',
+      target: q.target,
+      trayCount: q.trayCount,
+      skillTag: q.skillTag,
+    };
+  });
+  return {
+    id: raw.id,
+    subject: raw.subject,
+    titleAr: raw.titleAr,
+    objectiveAr: raw.objectiveAr,
+    skillId: raw.skillId,
+    sourceAr: raw.sourceAr,
+    version: raw.version,
+    audioSource: raw.audioSource,
+    steps,
+    practice,
+    assessment: {
+      passScore: raw.assessment?.passScore ?? 9,
+      total: raw.assessment?.total ?? 10,
+      bank,
+      bankVersion: raw.bankVersion,
+      poolHints: raw.assessment.poolHints,
+      coreHints: raw.assessment.coreHints,
+    },
+    reward: raw.reward ?? { stars: 3, messageAr: 'أحسنت يا بطل!' },
+    audioKeys: raw.assets?.audioKeys ?? [],
+  };
+}
+
+const LESSONS: RecoveryLessonUI[] = RECOVERY_LESSONS.map(normalizeLesson);
+
+export function getRecoveryLessons(): RecoveryLessonUI[] {
+  return LESSONS;
+}
+
+export function getRecoveryLesson(id: string): RecoveryLessonUI | undefined {
+  void getRawLesson;
+  return LESSONS.find((l) => l.id === id);
+}
+
+export function lessonsBySubject(subject: 'arabic' | 'math'): RecoveryLessonUI[] {
+  return LESSONS.filter((l) => l.subject === subject);
+}
+
+export const SUBJECT_META: Record<'arabic' | 'math', { titleAr: string; icon: string }> = {
+  arabic: { titleAr: 'العربية', icon: '🔤' },
+  math: { titleAr: 'الرياضيات', icon: '🔢' },
+};
+
+export const SKILL_STATUS_AR: Record<string, { labelAr: string; icon: string }> = {
+  'not-started': { labelAr: 'جديد', icon: '🌱' },
+  learning: { labelAr: 'يتعلم الآن', icon: '📖' },
+  practicing: { labelAr: 'يتدرب', icon: '✏️' },
+  'test-a-passed': { labelAr: 'اجتاز الاختبار الأول — اختبار الغد قادم', icon: '⭐' },
+  mastered: { labelAr: 'أُتقن ✓', icon: '🏆' },
+  'review-due': { labelAr: 'مراجعة مستحقة اليوم', icon: '🔁' },
+  stable: { labelAr: 'إتقان ثابت', icon: '💎' },
+};
+
+
+/**
+ * Exposure-aware draw preference (ARCHITECTURE_01 §5.3): hints order the
+ * draw (core → pool → rest) by folding non-hinted ids into the "seen" set;
+ * selectTestItems keeps tag balance + exclusions. Engine draw is authority.
+ */
+export function hintSeenIds(lesson: RecoveryLessonUI, side: 'a' | 'b', seen: string[]): string[] {
+  const preferred = new Set<string>([...lesson.assessment.coreHints[side], ...lesson.assessment.poolHints[side]]);
+  const folded = lesson.assessment.bank.map((b) => b.id).filter((id) => !preferred.has(id));
+  return [...seen, ...folded];
+}

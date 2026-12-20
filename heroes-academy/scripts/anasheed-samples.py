@@ -24,6 +24,9 @@ PLAIN = str.maketrans("", "", "ًٌٍَُِّْٰٕٓٔ")
 def plain(t): return t.translate(PLAIN)
 
 async def synth(text, voice, rate, pitch, out_mp3):
+    # Quran guard: refuse TTS synthesis of Quranic text (Fariss 19:27)
+    from quran_guard import quran_guard_refuse
+    quran_guard_refuse(text=text)
     import edge_tts
     if out_mp3.exists() and out_mp3.stat().st_size > 0: return
     for attempt in range(3):

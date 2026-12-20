@@ -1,7 +1,7 @@
 {
  "version": 1,
  "note": "Human listening-review status per clip. All clips start as 'pending'; no human review has been performed yet. Allowed: pending | approved | needs-fix | replaced-pending-review. Automated QA (audio-qa.py) never changes a status except preserving it; replace-clip.py sets 'replaced-pending-review'.",
- "updatedAt": "2026-12-19T06:07:19+00:00",
+ "updatedAt": "2026-12-20T18:30:14+00:00",
  "statuses": {
   "ar_assess_static_1": "pending",
   "ar_assess_static_2": "pending",
