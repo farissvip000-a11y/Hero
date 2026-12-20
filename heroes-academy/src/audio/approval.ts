@@ -3,9 +3,18 @@
 // its review-status becomes 'approved' (and poem timings are re-aligned
 // for real), and every gate below opens for that key with no code change.
 
-import { CLIPS } from './clips';
+// Cycle 2: key-existence list only (45KB) instead of clips.ts (286KB
+// of asset requires) so the clip map stays in the lazy speak chunk.
+// Regenerate with scripts/build-clips-keys.py after clips.ts changes.
+import CLIP_KEYS from './clips-keys.json';
 import { getClipReviewStatus } from './reviewStatus';
-import TIMINGS from './timings.json';
+
+const CLIP_KEY_SET = new Set(CLIP_KEYS as string[]);
+// Cycle 2: gate fields only (33KB) instead of full timings.json (439KB) —
+// this module rides in the initial bundle via speak.ts. Full word
+// timings load lazily in SyncReader. Regenerate with
+// scripts/build-gate-meta.py whenever timings.json changes.
+import TIMINGS from './timings-gate.json';
 import {
   clipUsability,
   isClipBlocked,
@@ -19,7 +28,7 @@ const TIMING_MAP = TIMINGS as unknown as Record<string, TimingGateMeta>;
 export type { ClipUsability };
 
 export function getClipUsability(key: string): ClipUsability {
-  return clipUsability(key, !!CLIPS[key], getClipReviewStatus(key), TIMING_MAP[key]);
+  return clipUsability(key, CLIP_KEY_SET.has(key), getClipReviewStatus(key), TIMING_MAP[key]);
 }
 
 /** True when the clip must never play (audio speaks different words). */

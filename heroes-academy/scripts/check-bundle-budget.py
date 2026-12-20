@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Bundle/precache budget guard (Cycle 1 performance fix).
+"""Bundle/precache budget guard (Cycle 1 + Cycle 2 performance).
 
 Fails (exit 1) if a web build regresses to the heavy first load that made
 the app look hung on Fariss's phone:
-  - entry JS raw size          <= 4.5 MiB
+  - initial JS (entry + initial chunks in APP_SHELL) raw <= 4.5 MiB
+  - initial JS gzip            <= INITIAL_JS_GZIP_MAX (tightened per cycle)
   - SW precache (APP_SHELL)    <= 5 MiB total
+  - route chunks exist on disk and stay OUT of the precache
   - audio warmed on install    == 0 clips (no .ogg in any precache list,
                                    no ASSET_URLS bulk warm-up in sw.js)
   - loading splash present in index.html (id="ha-loading")
@@ -24,6 +26,10 @@ from pathlib import Path
 
 MIB = 1024 * 1024
 ENTRY_JS_MAX = 4.5 * MIB
+# Cycle 2: initial-JS gzip ceiling (entry + initial chunks). Cycle 1
+# measured 751,328 gzip for the single entry; deputy target is 250,000.
+# Tightened after each measured cycle — never loosened to pass.
+INITIAL_JS_GZIP_MAX = 665_000  # Cycle 2 measured 655,919 (entry+initial chunks); tightened from 800,000
 PRECACHE_MAX = 5 * MIB
 BASE = "/Hero"
 
@@ -62,14 +68,30 @@ def main() -> int:
     shell = shell_urls(sw)
 
     entries = [u for u in shell if u.endswith(".js")]
-    check(len(entries) == 1, f"exactly one entry JS in precache ({entries})")
-    entry_bytes = disk_size(docs, entries[0]) if entries else 0
+    check(len(entries) >= 1, f"initial JS in precache ({entries})")
+    entry_bytes = sum(disk_size(docs, u) for u in entries)
     entry_gz = 0
-    if entries:
-        rel = entries[0].replace(BASE, "").lstrip("/")
-        entry_gz = len(gzip.compress((docs / rel).read_bytes(), 9))
+    for u in entries:
+        rel = u.replace(BASE, "").lstrip("/")
+        entry_gz += len(gzip.compress((docs / rel).read_bytes(), 9))
     check(entry_bytes <= ENTRY_JS_MAX,
-          f"entry JS {entry_bytes} bytes ({entry_bytes / MIB:.2f} MiB raw, {entry_gz} gzip) <= 4.5 MiB")
+          f"initial JS {entry_bytes} bytes ({entry_bytes / MIB:.2f} MiB raw) <= 4.5 MiB")
+    check(entry_gz <= INITIAL_JS_GZIP_MAX,
+          f"initial JS gzip {entry_gz} <= {INITIAL_JS_GZIP_MAX} (deputy target 250000)")
+
+    # Cycle 2 (A1): route chunks must exist and stay out of the precache.
+    m = re.search(r"const ROUTE_CHUNKS = \[(.*?)\];", sw, re.S)
+    route_chunks = [BASE + x for x in re.findall(r"""BASE \+ ['"]([^'"]*)['"]""", m.group(1))] if m else []
+    check(m is not None, "ROUTE_CHUNKS declared in sw.js")
+    missing = [u for u in route_chunks if not (docs / u.replace(BASE, "").lstrip("/")).is_file()]
+    check(not missing, f"all {len(route_chunks)} route chunks on disk (missing: {missing[:3]})")
+    leaked = [u for u in route_chunks if u in shell]
+    check(not leaked, f"route chunks not precached (leaked: {leaked[:3]})")
+    route_gz = 0
+    for u in route_chunks:
+        rel = u.replace(BASE, "").lstrip("/")
+        route_gz += len(gzip.compress((docs / rel).read_bytes(), 9))
+    print(f"  [info] route chunks: {len(route_chunks)} files, {route_gz} gzip total (runtime-cached)")
 
     precache_bytes = sum(disk_size(docs, u) for u in shell)
     check(precache_bytes <= PRECACHE_MAX,
@@ -82,6 +104,9 @@ def main() -> int:
 
     html = (docs / "index.html").read_text(encoding="utf-8") if (docs / "index.html").is_file() else ""
     check("ha-loading" in html and "جاري التحميل" in html, "Arabic loading splash in index.html")
+    check("Content-Security-Policy" in html, "CSP meta in index.html (M8)")
+    for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS"):
+        check(needle in sw, f"SW cache-management API: {needle} (M9)")
 
     oggs_on_disk = list(docs.rglob("*.ogg"))
     print(f"  [info] .ogg clips on server (runtime-cached, not precached): {len(oggs_on_disk)}")

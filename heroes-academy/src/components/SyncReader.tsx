@@ -3,16 +3,38 @@ import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-n
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
 import { useSettings } from './hooks';
-import { CLIPS } from '../audio/clips';
 import { isBlockedClip, AUDIO_PENDING_NOTICE_AR } from '../audio/approval';
-import TIMINGS from '../audio/timings.json';
 import {
   findActiveWord, lineRange, wordReplayPosition, splitDisplayWords,
   type ClipTimings,
 } from '../engine/wordSync';
 
 export interface SyncLine { text: string; clipKey: string; }
-const TIMING_MAP = TIMINGS as unknown as Record<string, ClipTimings>;
+// Cycle 2: full word timings (439KB) load lazily via dynamic import so
+// they stay out of the initial JS bundle; until they arrive, lines
+// highlight whole (never a wrong word) and audio still plays.
+let TIMING_MAP: Record<string, ClipTimings> = {};
+let timingsPromise: Promise<void> | null = null;
+function loadTimings(): Promise<void> {
+  if (!timingsPromise) {
+    timingsPromise = import('../audio/timings.json').then((m) => {
+      TIMING_MAP = (m as { default: unknown }).default as Record<string, ClipTimings>;
+    }).catch(() => { timingsPromise = null; });
+  }
+  return timingsPromise;
+}
+// Cycle 2: the clip asset map also loads lazily (same async chunk as
+// the speak module) so it stays out of the initial bundle.
+let CLIPS_MAP: Record<string, number> = {};
+let clipsPromise: Promise<void> | null = null;
+function loadClips(): Promise<void> {
+  if (!clipsPromise) {
+    clipsPromise = import('../audio/clips').then((m) => {
+      CLIPS_MAP = m.CLIPS;
+    }).catch(() => { clipsPromise = null; });
+  }
+  return clipsPromise;
+}
 const SPEEDS = [0.8, 0.9, 1.0, 1.1];
 const FONT_SIZES = [28, 32, 36];
 /** expo-audio reports currentTime/duration in ms on web, seconds on native. */
@@ -40,6 +62,8 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
   const stateRef = useRef({ lineIdx: 0, mode: 'follow' as 'follow' | 'myself', pauseVerses: true, speed: 1.0 });
   stateRef.current = { lineIdx, mode, pauseVerses, speed: SPEEDS[speedIdx] };
 
+  const [, setTimingsReady] = useState(0);
+  useEffect(() => { void Promise.all([loadTimings(), loadClips()]).then(() => setTimingsReady((n) => n + 1)); }, []);
   const timingsFor = useCallback((i: number): ClipTimings | undefined => TIMING_MAP[lines[i]?.clipKey], [lines]);
   /** Word timings are trusted only when the clip is approved (all words aligned, confident). */
   const approvedFor = useCallback((i: number): ClipTimings | undefined => {
@@ -82,8 +106,12 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
       setLineIdx(i); setActiveWord(-1); setPlaying(false);
       return;
     }
-    const src = key ? CLIPS[key] : undefined;
-    if (!src) return;
+    const src = key ? CLIPS_MAP[key] : undefined;
+    if (!src) {
+      // Clip map still loading (lazy chunk): load, then retry this line.
+      if (key) void loadClips().then(() => loadLineRef.current(i, seekMs, autoplay));
+      return;
+    }
     playerRef.current?.remove();
     finishedLine.current = -1;
     const p = createAudioPlayer(src, 60);
@@ -150,11 +178,11 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
     <View style={s.wrap}>
       {titleAr ? <Text style={[s.title, { fontSize: 20 }]}>{titleAr}</Text> : null}
       <View style={s.controls}>
-        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.bigBtn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.bigBtnDisabled : null]} onPress={togglePlay}>
+        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.bigBtn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.bigBtnDisabled : null]} onPress={togglePlay}>
           <Text style={s.bigBtnText}>{lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
         </Pressable>
-        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" style={s.btn} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
-        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" style={s.btn} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
+        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.btn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.btnDisabled : null]} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
+        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.btn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.btnDisabled : null]} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
         <Pressable accessibilityLabel="سرعة القراءة" accessibilityRole="button" style={s.btn} onPress={cycleSpeed}><Text style={s.btnText}>{SPEEDS[speedIdx]}×</Text></Pressable>
       </View>
       <View style={s.controls}>
@@ -199,6 +227,7 @@ const s = StyleSheet.create({
   bigBtn: { minHeight: MIN_TOUCH + 8, minWidth: 130, backgroundColor: colors.violet, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   bigBtnText: { color: '#fff', fontWeight: '800', fontSize: 18 },
   bigBtnDisabled: { backgroundColor: colors.muted, opacity: 0.75 },
+  btnDisabled: { opacity: 0.5, borderColor: colors.muted },
   btn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
   btnText: { fontWeight: '700', color: colors.text, fontSize: 15 },
   chip: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },

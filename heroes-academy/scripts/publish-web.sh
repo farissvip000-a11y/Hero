@@ -18,7 +18,13 @@ DOCS_DIR="${HA_DOCS_DIR:-$(cd .. && pwd)/docs}"
 BASE="/Hero"
 
 echo "==> تصدير نسخة الويب (expo export)"
-npx expo export --platform web
+# Cycle 2 (A2): SDK 52 experimental tree-shaking, env-flagged.
+# HA_TREESHAKE=0 disables it (rollback) without code changes.
+if [ "${HA_TREESHAKE:-1}" = "1" ]; then
+  EXPO_UNSTABLE_TREE_SHAKING=1 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 npx expo export --platform web
+else
+  npx expo export --platform web
+fi
 
 echo "==> نسخ ملفات dist إلى docs/"
 mkdir -p "$DOCS_DIR"
@@ -45,7 +51,13 @@ done
 # اكتشاف مسار حزمة JS وإصدار ذاكرة التخزين المؤقت من بصمتها
 JS_BUNDLE="$(find "$DOCS_DIR/_expo" -name 'entry-*.js' | head -1 | sed "s#^$DOCS_DIR##")"
 if [ -z "$JS_BUNDLE" ]; then echo "لم يتم العثور على حزمة JS" >&2; exit 1; fi
-CACHE_VERSION="$(basename "$JS_BUNDLE" .js | sed 's/^entry-//')"
+# Cycle 2 (A1): async routes emit extra chunks next to the entry. The
+# shell precaches only the scripts index.html loads initially; route
+# chunks are runtime-cached on first navigation (and can be prefetched
+# per lesson via the SW PREFETCH_URLS message). Cache version hashes
+# entry+chunk names so any chunk change busts the shell cache.
+CHUNK_LIST="$(cd "$DOCS_DIR" && find _expo/static/js/web -name '*.js' | sort | tr '\n' ' ')"
+CACHE_VERSION="$(basename "$JS_BUNDLE" .js | sed 's/^entry-//')-$(printf '%s' "$CHUNK_LIST" | python3 -c 'import sys,hashlib; print(hashlib.sha256(sys.stdin.read().encode()).hexdigest()[:8])')"
 echo "==> حزمة JS: $BASE$JS_BUNDLE (cache: heroes-academy-$CACHE_VERSION)"
 
 echo "==> توليد manifest.webmanifest"
@@ -70,7 +82,7 @@ cat > "$DOCS_DIR/manifest.webmanifest" <<EOF
 EOF
 
 echo "==> توليد sw.js (Service Worker)"
-BASE="$BASE" JS_BUNDLE="$JS_BUNDLE" CACHE_VERSION="$CACHE_VERSION" DOCS_DIR="$DOCS_DIR" python3 <<'PYEOF'
+BASE="$BASE" JS_BUNDLE="$JS_BUNDLE" CACHE_VERSION="$CACHE_VERSION" CHUNK_LIST="$CHUNK_LIST" DOCS_DIR="$DOCS_DIR" python3 <<'PYEOF'
 import json, os
 from pathlib import Path
 
@@ -85,6 +97,23 @@ docs = Path(os.environ["DOCS_DIR"])
 # looked hung on slow mobile data.
 ogg_count = sum(1 for p in docs.rglob("*.ogg") if p.is_file())
 
+# Initial scripts = every local .js referenced by index.html (entry +
+# any shared/home chunks the first paint needs). Everything else under
+# _expo/static/js/web is a route chunk: runtime-cached, not precached.
+import re as _re
+_html = (docs / "index.html").read_text(encoding="utf-8")
+_initial = []
+for _src in _re.findall(r'src="([^"]+\.js)"', _html):
+    _rel = _src.replace(base, "", 1) if _src.startswith(base) else _src
+    if _rel.startswith("/") and _rel not in _initial:
+        _initial.append(_rel)
+if js_bundle not in _initial:
+    _initial.append(js_bundle)
+_all_chunks = ["/" + c for c in os.environ.get("CHUNK_LIST", "").split() if c]
+_route_chunks = [c for c in _all_chunks if c not in _initial]
+_shell_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _initial)
+_route_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _route_chunks)
+
 sw = f"""// أكاديمية الأبطال — Service Worker (Cycle 1 performance fix).
 // Shell-only precache on install (HTML/JS/manifest/icons). Audio clips
 // ({ogg_count} .ogg files on the server) are cached at runtime on first
@@ -98,12 +127,19 @@ const AUDIO_CACHE = 'heroes-academy-audio-v1';
 const APP_SHELL = [
   BASE + '/',
   BASE + '/index.html',
-  BASE + {json.dumps(js_bundle)},
+{_shell_js}
   BASE + '/manifest.webmanifest',
   BASE + '/favicon.ico',
   BASE + '/icons/icon-192.png',
   BASE + '/icons/icon-512.png',
   BASE + '/icons/icon-maskable-512.png',
+];
+// Route chunks (async routes): NOT precached — runtime-cached on first
+// navigation into CACHE, or prefetched per lesson via PREFETCH_URLS.
+// A route never visited online is unavailable offline until downloaded;
+// the app shell itself always loads offline.
+const ROUTE_CHUNKS = [
+{_route_js}
 ];
 
 self.addEventListener('install', (event) => {{
@@ -124,6 +160,10 @@ self.addEventListener('activate', (event) => {{
   }})());
 }});
 
+function reply(event, payload) {{
+  if (event.ports && event.ports[0]) event.ports[0].postMessage(payload);
+}}
+
 self.addEventListener('message', (event) => {{
   const data = event.data || {{}};
   if (data.type === 'SKIP_WAITING') self.skipWaiting();
@@ -135,9 +175,56 @@ self.addEventListener('message', (event) => {{
       const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && u.includes('/assets/'));
       await Promise.allSettled(urls.map(async (u) => {{
         if (await c.match(u, {{ ignoreVary: true }})) return;
-        const res = await fetch(u);
-        if (res && res.status === 200) await c.put(u, res);
+        // audioResponse handles the .b64 decode fallback and caches.
+        await audioResponse(new Request(u));
       }}));
+    }})());
+  }}
+  // M9: prefetch route/content chunk URLs (per-lesson offline packs).
+  // Same-origin app paths only, hard cap 64. Replies {{cached: n}}.
+  if (data.type === 'PREFETCH_URLS' && Array.isArray(data.urls)) {{
+    event.waitUntil((async () => {{
+      const c = await caches.open(CACHE);
+      const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && u.startsWith(BASE + '/'));
+      let cached = 0;
+      await Promise.allSettled(urls.map(async (u) => {{
+        if (await c.match(u, {{ ignoreVary: true }})) {{ cached += 1; return; }}
+        const res = await fetch(u);
+        if (res && res.status === 200) {{ await c.put(u, res); cached += 1; }}
+      }}));
+      reply(event, {{ cached }});
+    }})());
+  }}
+  // M9: audio-cache size accounting for the parent dashboard.
+  // Replies {{entries, bytes}} measured from stored response bodies.
+  if (data.type === 'AUDIO_CACHE_STATS') {{
+    event.waitUntil((async () => {{
+      const c = await caches.open(AUDIO_CACHE);
+      const keys = await c.keys();
+      let bytes = 0;
+      for (const k of keys) {{
+        const res = await c.match(k, {{ ignoreVary: true }});
+        if (res) bytes += (await res.clone().blob()).size;
+      }}
+      reply(event, {{ entries: keys.length, bytes }});
+    }})());
+  }}
+  // M9: delete specific cached clips (per-lesson cleanup).
+  if (data.type === 'DELETE_AUDIO_URLS' && Array.isArray(data.urls)) {{
+    event.waitUntil((async () => {{
+      const c = await caches.open(AUDIO_CACHE);
+      let deleted = 0;
+      for (const u of data.urls.slice(0, 512)) {{
+        if (typeof u === 'string' && await c.delete(u, {{ ignoreVary: true }})) deleted += 1;
+      }}
+      reply(event, {{ deleted }});
+    }})());
+  }}
+  // M9: clear the whole audio cache (parent "free space" action).
+  if (data.type === 'CLEAR_AUDIO_CACHE') {{
+    event.waitUntil((async () => {{
+      const cleared = await caches.delete(AUDIO_CACHE);
+      reply(event, {{ cleared }});
     }})());
   }}
 }});
@@ -160,8 +247,17 @@ async function audioResponse(req) {{
   const c = await caches.open(AUDIO_CACHE);
   let res = await c.match(req.url, {{ ignoreVary: true }});
   if (!res) {{
-    const full = await fetch(req.url);
-    if (!full || full.status !== 200) return full;
+    let full = await fetch(req.url);
+    if (!full || full.status !== 200) {{
+      // Binary-safe publish route: clips shipped as base64 text
+      // (<url>.b64) decode here and cache as the real .ogg.
+      const b64res = await fetch(req.url + '.b64');
+      if (!b64res || b64res.status !== 200) return full;
+      const bin = atob((await b64res.text()).replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      full = new Response(bytes, {{ status: 200, headers: {{ 'Content-Type': 'audio/ogg' }} }});
+    }}
     await c.put(req.url, full.clone());
     res = full;
   }}
@@ -243,7 +339,7 @@ self.addEventListener('fetch', (event) => {{
 }});
 """
 (docs / "sw.js").write_text(sw, encoding="utf-8")
-print(f"sw.js: cache={cache} shell=8 precached_audio=0 ogg_on_server={ogg_count}")
+print(f"sw.js: cache={cache} shell={7 + len(_initial)} initial_js={len(_initial)} route_chunks={len(_route_chunks)} precached_audio=0 ogg_on_server={ogg_count}")
 PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
@@ -252,7 +348,19 @@ for f in "$DOCS_DIR/index.html" "$DOCS_DIR/404.html"; do
 import sys
 path, base = sys.argv[1], sys.argv[2]
 html = open(path, encoding='utf-8').read()
+# M8: Content-Security-Policy (meta-delivered; GitHub Pages cannot set
+# headers). 'unsafe-inline' is required by the inline splash/SW-register
+# scripts and RN Web's injected styles; everything else is same-origin.
+# frame-ancestors is ignored in meta CSP and therefore omitted.
+csp = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    "media-src 'self' blob: data:; font-src 'self' data:; "
+    "connect-src 'self'; worker-src 'self'; manifest-src 'self'; "
+    "object-src 'none'; base-uri 'self'; form-action 'self'"
+)
 inject = (
+    f'<meta http-equiv="Content-Security-Policy" content="{csp}" />'
     f'<link rel="manifest" href="{base}/manifest.webmanifest" />'
     f'<meta name="theme-color" content="#8B5CF6" />'
     f'<link rel="icon" type="image/png" sizes="192x192" href="{base}/icons/icon-192.png" />'
@@ -310,6 +418,11 @@ oggs = list(docs.rglob("*.ogg"))
 assert oggs, "no .ogg assets in docs"
 html = (docs / "index.html").read_text(encoding="utf-8")
 assert "ha-loading" in html and "جاري التحميل" in html, "loading splash missing"
+assert "Content-Security-Policy" in html, "CSP meta missing (M8)"
+for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS", "ROUTE_CHUNKS"):
+    assert needle in sw, f"SW M9/chunk API missing: {needle}"
+for chunk in [c for c in sw.split("const ROUTE_CHUNKS = [")[1].split("];")[0].split("'") if c.startswith("/_expo/")]:
+    assert (docs / chunk.lstrip("/")).is_file(), f"route chunk missing on disk: {chunk}"
 print(f"PWA OK: icons=3 (incl. maskable), ogg assets={len(oggs)} (runtime-cached, not precached), sw.js={len(sw)} bytes")
 PYEOF
 

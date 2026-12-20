@@ -4,7 +4,7 @@ import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
-import { isBlockedClip } from './approval';
+import { isBlockedClip, canUseInLesson } from './approval';
 
 // أولوية الصوت: مقطع مسجّل (assets/audio) ثم نطق الجهاز احتياطيًا فقط عند غياب المقطع.
 // لتسجيلات بشرية حقيقية لاحقًا: استبدل ملفات .ogg بنفس المفاتيح (انظر AUDIO.md).
@@ -66,7 +66,7 @@ export function hasClip(key: string): boolean {
 // Fallback logging
 // ---------------------------------------------------------------------------
 
-export type AudioFallbackReason = 'missing-clip' | 'playback-failed' | 'no-text-match' | 'blocked-text-mismatch';
+export type AudioFallbackReason = 'missing-clip' | 'playback-failed' | 'no-text-match' | 'blocked-text-mismatch' | 'lesson-tts-blocked';
 
 export interface AudioFallbackEvent {
   /** Epoch milliseconds. */
@@ -202,6 +202,61 @@ export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' 
   void playClip(key).then((ok) => { if (!ok) tts(fallbackText, lang); });
 }
 
+// ---------------------------------------------------------------------------
+// Lesson speech (M10 — no device-TTS substitution for lesson content)
+// ---------------------------------------------------------------------------
+// Published-lesson content speaks ONLY through recorded clips that pass
+// the lifecycle gate (engine/audioGate.ts):
+//   - 'approved-only' (Recovery Build lessons): approved clips only.
+//   - 'legacy-trial' (pre-MAX curriculum lessons during migration):
+//     pending clips may play, but a missing/blocked clip stays SILENT —
+//     device TTS never substitutes for lesson words, letters, dictation
+//     or reading texts (a wrong synthetic pronunciation teaches wrong).
+// Boundary: non-lesson UI prompts (success/gentle feedback phrases and
+// legacy practice surfaces not yet migrated) keep the logged TTS
+// fallback in speakArabic/speakEnglish/speakByKey above until their
+// migration; every fallback is recorded in the fallback log.
+
+export type LessonAudioMode = 'approved-only' | 'legacy-trial';
+export type LessonSpeakResult = 'played' | 'gate-blocked' | 'no-clip';
+
+/** Play a lesson clip if the lifecycle gate allows it. Never uses TTS. */
+export async function playLessonClip(key: string, mode: LessonAudioMode): Promise<LessonSpeakResult> {
+  const resolved = resolveKey(key);
+  if (!canUseInLesson(resolved, mode)) {
+    recordFallback({
+      reason: 'lesson-tts-blocked',
+      key,
+      resolvedKey: resolved !== key ? resolved : undefined,
+      text: getClipText(resolved),
+      lang: langOfKey(resolved),
+    });
+    return 'gate-blocked';
+  }
+  const ok = await playClip(key);
+  return ok ? 'played' : 'no-clip';
+}
+
+/** True when a recorded clip exists for this exact spoken text. */
+export function hasClipForText(text: string, lang: 'ar' | 'en' = 'ar'): boolean {
+  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+  return !!key && hasClip(key);
+}
+
+/** Speak lesson text via its recorded clip only. Never uses TTS. */
+export async function speakLessonText(
+  text: string,
+  lang: 'ar' | 'en' = 'ar',
+  mode: LessonAudioMode = 'legacy-trial',
+): Promise<LessonSpeakResult> {
+  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+  if (!key) {
+    recordFallback({ reason: 'lesson-tts-blocked', text, lang });
+    return 'no-clip';
+  }
+  return playLessonClip(key, mode);
+}
+
 export function speakArabic(text: string): void {
   const key = TEXT_TO_KEY.ar[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'ar');
@@ -322,9 +377,68 @@ export function prefetchLessonAudio(texts: (string | undefined)[], lang: 'ar' | 
  * unmetered connection (strict). Never warms the full audio library.
  */
 export function scheduleWarmCoreAudio(): void {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+  if (Platform.OS !== 'web' || typeof globalThis === 'undefined') return;
   const run = () => void prefetchClips(CORE_KEYS, true);
-  const w = window as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void };
+  const w = globalThis as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void };
   if (typeof w.requestIdleCallback === 'function') w.requestIdleCallback(run, { timeout: 8000 });
   else setTimeout(run, 4000);
+}
+
+// ---------------------------------------------------------------------------
+// Service-worker audio-cache management (M9 — parent dashboard support)
+// ---------------------------------------------------------------------------
+// The SW owns the stable 'heroes-academy-audio-v1' runtime cache. These
+// helpers ask it (MessageChannel request/response) for size accounting
+// and per-lesson deletion so the parent dashboard can show how much
+// space downloaded clips use and free it per lesson. Web-only; on
+// native they resolve null/0 (clips ship inside the APK).
+
+export interface AudioCacheStats {
+  entries: number;
+  /** Sum of cached response body sizes in bytes (measured in the SW). */
+  bytes: number;
+}
+
+function swRequest<T>(type: string, payload: Record<string, unknown> = {}): Promise<T | null> {
+  if (Platform.OS !== 'web' || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
+    return Promise.resolve(null);
+  }
+  return navigator.serviceWorker.ready.then((reg) => new Promise<T | null>((resolve) => {
+    const target = reg.active ?? navigator.serviceWorker.controller;
+    if (!target) { resolve(null); return; }
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(null), 5000);
+    channel.port1.onmessage = (ev) => { clearTimeout(timer); resolve((ev.data ?? null) as T | null); };
+    target.postMessage({ type, ...payload }, [channel.port2]);
+  })).catch(() => null);
+}
+
+/** Cached-clip count + total bytes, or null when no SW controls the page. */
+export function getAudioCacheStats(): Promise<AudioCacheStats | null> {
+  return swRequest<AudioCacheStats>('AUDIO_CACHE_STATS');
+}
+
+/** Delete the cached clips for the given keys (per-lesson cleanup). */
+export async function deleteCachedClips(keys: string[]): Promise<number> {
+  const urls = keys.map((k) => clipUri(k)).filter((u): u is string => !!u);
+  if (!urls.length) return 0;
+  const res = await swRequest<{ deleted: number }>('DELETE_AUDIO_URLS', { urls });
+  urls.forEach((u) => prefetched.delete(u));
+  return res?.deleted ?? 0;
+}
+
+/** Delete every cached clip (parent "free space" action). */
+export async function clearAudioCache(): Promise<boolean> {
+  const res = await swRequest<{ cleared: boolean }>('CLEAR_AUDIO_CACHE');
+  if (res?.cleared) prefetched.clear();
+  return !!res?.cleared;
+}
+
+/**
+ * Ask the SW to runtime-cache route/content chunk URLs ahead of use
+ * (per-lesson offline packs). Bounded by the SW (≤64 URLs per message).
+ */
+export async function prefetchChunkUrls(urls: string[]): Promise<number> {
+  const res = await swRequest<{ cached: number }>('PREFETCH_URLS', { urls });
+  return res?.cached ?? 0;
 }
