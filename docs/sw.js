@@ -108,8 +108,8 @@ self.addEventListener('message', (event) => {
       const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && u.includes('/assets/'));
       await Promise.allSettled(urls.map(async (u) => {
         if (await c.match(u, { ignoreVary: true })) return;
-        const res = await fetch(u);
-        if (res && res.status === 200) await c.put(u, res);
+        // audioResponse handles the .b64 decode fallback and caches.
+        await audioResponse(new Request(u));
       }));
     })());
   }
@@ -180,8 +180,17 @@ async function audioResponse(req) {
   const c = await caches.open(AUDIO_CACHE);
   let res = await c.match(req.url, { ignoreVary: true });
   if (!res) {
-    const full = await fetch(req.url);
-    if (!full || full.status !== 200) return full;
+    let full = await fetch(req.url);
+    if (!full || full.status !== 200) {
+      // Binary-safe publish route: clips shipped as base64 text
+      // (<url>.b64) decode here and cache as the real .ogg.
+      const b64res = await fetch(req.url + '.b64');
+      if (!b64res || b64res.status !== 200) return full;
+      const bin = atob((await b64res.text()).replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      full = new Response(bytes, { status: 200, headers: { 'Content-Type': 'audio/ogg' } });
+    }
     await c.put(req.url, full.clone());
     res = full;
   }
