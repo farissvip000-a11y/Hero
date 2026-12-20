@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { colors, spacing } from '../theme/colors';
 import { ScreenHeader, ChoiceButton, HintBox, ProgressDots, ConfirmExit, PrimaryButton, Card, BidiText } from './ui';
 import { useTextScale, useSpeak } from './hooks';
-import { prefetchLessonAudio } from '../audio/speak';
 import {
   createLessonProgress, currentStage, recordStageResult, canAdvance, advanceLesson, testPassed, resetStage, STAGE_LABELS_AR,
   recordAttempt, recordIndependentTest, computeReward, grantReward, XP, recordActivityType, type LessonProgress,
@@ -81,7 +80,7 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
   useEffect(() => {
     if (!speak.soundOn) return;
     const texts = [...guided, ...semi, ...independent, ...test].map((i) => i.audioText);
-    prefetchLessonAudio(texts);
+    void import('../audio/speak').then((m) => m.prefetchLessonAudio(texts)).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const exit = () => { setConfirmExit(false); (onExit ?? (() => router.back()))(); };
@@ -104,7 +103,7 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
           {item.visual ? <Text style={{ fontSize: 24 * scale, textAlign: 'center' }}>{item.visual}</Text> : null}
           <BidiText style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{item.promptAr}</BidiText>
           {item.audioText && stage !== 'test' && (
-            <PrimaryButton label="🔊 اسمع" color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakEnglish(item.audioText as string) : speak.speakArabic(item.audioText as string))} />
+            <PrimaryButton label="🔊 اسمع" color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakLessonEnglish(item.audioText as string) : speak.speakLessonArabic(item.audioText as string))} />
           )}
           <View style={s.row}>
             {item.options.map((o) => (

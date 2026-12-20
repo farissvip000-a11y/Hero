@@ -1,6 +1,24 @@
 import { useEffect, useState } from 'react';
 import { getSettings, saveSettings, getSessionSettings, saveSessionSettings, isParentPreview, DEFAULT_SESSION_SETTINGS, type Settings, type SessionSettings } from './engineAdapter';
-import { speakArabic as rawAr, speakEnglish as rawEn, speakLetter as rawLetter, successFeedback as rawSuccess, gentleFeedback as rawGentle } from '../audio/speak';
+import type { LessonAudioMode } from '../audio/speak';
+
+// Cycle 2: the speak module (clip map + expo-audio/speech) loads lazily
+// so it stays out of the initial JS bundle. First speak call pays one
+// chunk fetch (runtime-cached by the SW afterwards); _layout preloads
+// it at idle so taps stay instant in practice.
+type SpeakModule = typeof import('../audio/speak');
+let speakMod: SpeakModule | null = null;
+let speakPromise: Promise<SpeakModule> | null = null;
+export function loadSpeak(): Promise<SpeakModule> {
+  if (!speakPromise) {
+    speakPromise = import('../audio/speak').then((m) => { speakMod = m; return m; });
+  }
+  return speakPromise;
+}
+function withSpeak(fn: (m: SpeakModule) => void): void {
+  if (speakMod) fn(speakMod);
+  else void loadSpeak().then(fn).catch(() => undefined);
+}
 
 let cache: Settings = { textScale: 1, reduceMotion: false, soundOn: true };
 let loaded = false;
@@ -55,10 +73,13 @@ export function useSpeak() {
   const { soundOn } = useSettings();
   return {
     soundOn,
-    speakArabic: (t: string) => { if (soundOn) rawAr(t); },
-    speakEnglish: (t: string) => { if (soundOn) rawEn(t); },
-    speakLetter: (n: string, w: string) => { if (soundOn) rawLetter(n, w); },
-    successFeedback: () => { if (soundOn) rawSuccess(); },
-    gentleFeedback: () => { if (soundOn) rawGentle(); },
+    speakArabic: (t: string) => { if (soundOn) withSpeak((m) => m.speakArabic(t)); },
+    speakEnglish: (t: string) => { if (soundOn) withSpeak((m) => m.speakEnglish(t)); },
+    // Lesson content: recorded clips only, never device TTS (M10).
+    speakLessonArabic: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'ar', mode); }); },
+    speakLessonEnglish: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'en', mode); }); },
+    speakLetter: (n: string, w: string) => { if (soundOn) withSpeak((m) => m.speakLetter(n, w)); },
+    successFeedback: () => { if (soundOn) withSpeak((m) => m.successFeedback()); },
+    gentleFeedback: () => { if (soundOn) withSpeak((m) => m.gentleFeedback()); },
   };
 }

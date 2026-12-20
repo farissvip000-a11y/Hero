@@ -3,17 +3,19 @@ import { View, Text, Pressable, ScrollView, StyleSheet, TextInput } from 'react-
 import { useLocalSearchParams, router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { content } from '../../src/content';
+import { curriculumContent } from '../../src/content/curriculumContent';
 import { colors, radii, spacing, MIN_TOUCH, WORLD_THEMES } from '../../src/theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card } from '../../src/components/ui';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
 import { recordAttempt, computeReward, grantReward, getAllMastery, getMasteryState, type MasteryStateName } from '../../src/components/engineAdapter';
 import SyncReader, { type SyncLine } from '../../src/components/SyncReader';
+import { AUDIO_PENDING_NOTICE_AR, isBlockedClip } from '../../src/audio/approval';
 import { lessonGate } from '../../src/engine/mathLadder';
 import { markLessonDone } from './index';
 import Celebration from '../../src/components/Celebration';
 
-const ar = content.curriculumArabic as any;
-const ma = content.curriculumMath as any;
+const ar = curriculumContent.curriculumArabic as any;
+const ma = curriculumContent.curriculumMath as any;
 
 function findArabicLesson(id: string) {
   for (const u of ar.units) { const l = u.lessons.find((x: any) => x.id === id); if (l) return { unit: u, lesson: l }; }
@@ -92,6 +94,8 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   const [setIdx, setSetIdx] = useState(0);
   const [masteryMsg, setMasteryMsg] = useState<string | null>(null);
   const [dictPicked, setDictPicked] = useState<string | null>(null);
+  const [dictClipMissing, setDictClipMissing] = useState(false);
+  useEffect(() => { let live = true; void import('../../src/audio/speak').then((sp) => { if (live) setDictClipMissing(!sp.hasClipForText(lesson.dictation.audioText)); }).catch(() => undefined); return () => { live = false; }; }, [lesson.dictation.audioText]);
   const [expression, setExpression] = useState('');
   const [savedExpr, setSavedExpr] = useState(false);
 
@@ -137,6 +141,11 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
           <Text key={i} style={{ fontSize: 15 * scale, color: colors.text }}>• {o}</Text>
         ))}
         <Text style={{ fontSize: 13 * scale, color: colors.muted }}>الدرس من ١٥ إلى ٢٥ دقيقة: استماع، قراءة متزامنة، مفردات، تدريب، ثم اختبار إتقان.</Text>
+        {lines.some((l) => isBlockedClip(l.clipKey)) ? (
+          <Text style={{ fontSize: 13 * scale, color: colors.muted, fontWeight: '700' }}>
+            🔇 {AUDIO_PENDING_NOTICE_AR} — أهداف الاستماع تُستكمل عند اعتماد الصوت؛ اليوم نقرأ ونتدرب بالصور والكلمات.
+          </Text>
+        ) : null}
       </Card>
       {masteryMsg ? <Card><Text style={{ fontSize: 15 * scale, color: colors.text, fontWeight: '700' }}>💪 {masteryMsg}</Text></Card> : null}
       <View style={s.row}>
@@ -150,7 +159,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>📝 مفردات الدرس</Text>
         {lesson.vocab.map((v: any) => (
-          <Pressable key={v.word} accessibilityLabel={`كلمة ${v.word}`} accessibilityRole="button" style={s.vocabRow} onPress={() => speak.speakArabic(v.word)}>
+          <Pressable key={v.word} accessibilityLabel={`كلمة ${v.word}`} accessibilityRole="button" style={s.vocabRow} onPress={() => speak.speakLessonArabic(v.word)}>
             <Text style={{ fontSize: 18 }}>🔊</Text>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.text }}>{v.word}: <Text style={{ fontWeight: '500' }}>{v.meaningAr}</Text></Text>
@@ -181,7 +190,8 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>✍️ إملاء الدرس</Text>
         <Text style={{ fontSize: 15 * scale, color: colors.muted }}>استمع إلى الجملة ثم اختر كتابتها الصحيحة.</Text>
-        <PrimaryButton label="🔊 اسمع الجملة" onPress={() => speak.speakArabic(lesson.dictation.audioText)} />
+        <PrimaryButton label="🔊 اسمع الجملة" onPress={() => speak.speakLessonArabic(lesson.dictation.audioText)} />
+        {dictClipMissing ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
         {dictOptions.map((o: string) => (
           <ChoiceButton key={o} label={o} state={dictPicked === o ? (o === lesson.dictation.sentence ? 'correct' : 'wrong') : dictPicked && o === lesson.dictation.sentence ? 'correct' : 'idle'} onPress={() => answerDict(o)} />
         ))}

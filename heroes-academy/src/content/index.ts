@@ -18,12 +18,9 @@ import englishWriting from './english-writing.json';
 import arabicFluency from './arabic-fluency.json';
 import englishDialogues from './english-dialogues.json';
 import englishProduction from './english-production.json';
-import curriculumArabic from './curriculum-arabic.json';
-import curriculumMath from './curriculum-math.json';
 import curriculum from './curriculum.json';
-import weeklyPlan from './weekly-plan.json';
 
-export const content = { arabicLetters, englishLetters, mathExercises, stories, harakat, arabicWords, englishTopics, skills, arabicPhonics, similarLetters, dictation, wordProblems, englishPhonics, englishReading, englishWriting, arabicFluency, englishDialogues, englishProduction, curriculumArabic, curriculumMath, curriculum, weeklyPlan };
+export const content = { arabicLetters, englishLetters, mathExercises, stories, harakat, arabicWords, englishTopics, skills, arabicPhonics, similarLetters, dictation, wordProblems, englishPhonics, englishReading, englishWriting, arabicFluency, englishDialogues, englishProduction, curriculum };
 
 export const worlds: World[] = [
   { id: 'curriculum', route: '/curriculum', emoji: '📚', title: 'منهج الصف الرابع', desc: 'وحدات الكتاب: عربي ورياضيات' },

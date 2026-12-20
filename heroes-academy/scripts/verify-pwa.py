@@ -77,6 +77,17 @@ def main() -> int:
     check(not ogg_in_shell, f"zero .ogg in APP_SHELL precache (found {len(ogg_in_shell)})")
     check("AUDIO_CACHE" in sw and "audioResponse" in sw, "runtime audio cache (CacheFirst on first play, Range-aware)")
     check("PREFETCH_AUDIO" in sw, "bounded lesson-prefetch message handler present")
+    # Cycle 2: route chunks runtime-cached, CSP, M9 cache-management API
+    m = re.search(r"const ROUTE_CHUNKS = \[(.*?)\];", sw, re.S)
+    route_chunks = [BASE + x for x in re.findall(r"""BASE \+ ['"]([^'"]*)['"]""", m.group(1))] if m else []
+    check(m is not None, "ROUTE_CHUNKS declared (async-route chunks runtime-cached)")
+    for u in route_chunks:
+        rel = u.replace(BASE, "").lstrip("/")
+        check((DOCS / rel).is_file(), f"route chunk on disk: {u}")
+        check(u not in shell, f"route chunk not precached: {u}")
+    check("startsWith(BASE + '/_expo/')" in sw, "SW runtime-caches _expo chunks cache-first (offline after first visit)")
+    for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS"):
+        check(needle in sw, f"SW cache-management API: {needle} (M9)")
     shell_bytes = 0
     for u in shell:
         rel = u.replace(BASE, "").lstrip("/") or "index.html"
@@ -90,6 +101,8 @@ def main() -> int:
     index_html = (DOCS / "index.html").read_text(encoding="utf-8")
     check("ha-loading" in index_html and "جاري التحميل" in index_html, "Arabic loading splash in index.html")
     check("ha-loading-retry" in index_html and "15000" in index_html, "15s boot-failure retry fallback in index.html")
+    check("Content-Security-Policy" in index_html, "CSP meta in index.html (M8)")
+    check("script-src 'self' 'unsafe-inline'" in index_html and "object-src 'none'" in index_html, "CSP restricts scripts to self+inline splash, objects none")
 
     # update safety: SW manages Cache Storage only
     check("caches.delete" in sw and "heroes-academy-" in sw, "SW deletes only old heroes-academy-* caches")
@@ -120,6 +133,9 @@ def main() -> int:
         js_url = next(u for u in shell if u.endswith(".js"))
         js = fetch(js_url.replace(BASE, ""))
         check(len(js) > 100_000, f"JS bundle served ({len(js)} bytes)")
+        if route_chunks:
+            rc = fetch(route_chunks[0].replace(BASE, ""))
+            check(len(rc) > 0, f"route chunk served ({route_chunks[0]}, {len(rc)} bytes)")
         sample_ogg = oggs[len(oggs) // 2]
         ogg = fetch(sample_ogg.replace(BASE, ""))
         check(len(ogg) > 1000, f"sample audio served ({sample_ogg}, {len(ogg)} bytes)")
