@@ -1,22 +1,1163 @@
 const assert = require('assert');
-const { updateMastery, isMastered, nextReviewDays, levelForXp, XP } = require('/tmp/ha-test/mastery.js');
+let passed = 0;
+function eq(actual, expected, msg) { assert.strictEqual(actual, expected, msg); passed++; }
+function ok(cond, msg) { assert.ok(cond, msg); passed++; }
+function deepEq(actual, expected, msg) { assert.deepStrictEqual(actual, expected, msg); passed++; }
+
+const mastery = require('/tmp/ha-test/mastery.js');
+const { updateMastery, isMastered, nextReviewDays, levelForXp, XP, emptyEvidence, applyAttempt, applyIndependentTest, getMasteryState, meetsTempMastery } = mastery;
 const { makeChoices } = require('/tmp/ha-test/quiz.js');
-// mastery: 8 attempts, 2 sessions, >=80% => mastered
+const { getHint, rewardFactorForHints, MAX_HINT_BEFORE_REVEAL } = require('/tmp/ha-test/hints.js');
+const { createLessonProgress, canAdvance, advanceLesson, recordStageResult, lessonComplete, currentStage } = require('/tmp/ha-test/lessonFlow.js');
+const { evaluatePlacement } = require('/tmp/ha-test/placement.js');
+const { generateMathExercise, verifyMathExercise, classifyMathError, MATH_SKILLS } = require('/tmp/ha-test/mathGen.js');
+const { splitSyllables, checkDictation, analyzeReadingAttempt } = require('/tmp/ha-test/arabic.js');
+const { diagnoseSkill, lessonRouteForSkill } = require('/tmp/ha-test/diagnostics.js');
+const { sha256Hex } = require('/tmp/ha-test/sha256.js');
+const { serializeBackup, parseBackup, canonicalStringify } = require('/tmp/ha-test/backup.js');
+const { migrateMasteryV1toV2, migrateMasteryRecord, isLegacyRecord } = require('/tmp/ha-test/migrate.js');
+const { computeReward, ACHIEVEMENTS, ACHIEVEMENTS_V2, SHOP_ITEMS } = require('/tmp/ha-test/rewards.js');
+
+// ---- legacy mastery API (must keep working) ----
 let m = { score: 0, streak: 0, attempts: 0, sessions: 2 };
 for (let i = 0; i < 8; i++) m = updateMastery(m, i !== 3);
-assert.strictEqual(m.attempts, 8);
-assert.ok(Math.abs(m.score - 0.875) < 1e-9, 'score 87.5%');
-assert.strictEqual(isMastered(m), true, 'mastered after 8 attempts 2 sessions 87.5%');
+eq(m.attempts, 8);
+ok(Math.abs(m.score - 0.875) < 1e-9, 'score 87.5%');
+eq(isMastered(m), true, 'mastered after 8 attempts 2 sessions 87.5%');
 let m1 = { score: 0, streak: 0, attempts: 0, sessions: 1 };
 for (let i = 0; i < 8; i++) m1 = updateMastery(m1, true);
-assert.strictEqual(isMastered(m1), false, 'one session is not mastery');
-assert.strictEqual(nextReviewDays(m, false), 1, 'wrong answer reviews tomorrow');
-assert.strictEqual(levelForXp(0), 'مبتدئ');
-assert.strictEqual(levelForXp(1000), 'أسطورة الأكاديمية');
-assert.strictEqual(XP.lesson, 10);
-// quiz choices contain correct exactly once
-const pool = ['a','b','c','d','e'].map((id) => ({ id, label: id }));
+eq(isMastered(m1), false, 'one session is not mastery');
+eq(nextReviewDays(m, false), 1, 'wrong answer reviews tomorrow');
+eq(levelForXp(0), 'مبتدئ');
+eq(levelForXp(1000), 'أسطورة الأكاديمية');
+eq(XP.lesson, 10);
+const pool = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, label: id }));
 const choices = makeChoices(pool[0], pool, 4, 3);
-assert.strictEqual(choices.length, 4);
-assert.strictEqual(choices.filter((c) => c.id === 'a').length, 1);
-console.log('ENGINE TESTS OK');
+eq(choices.length, 4);
+eq(choices.filter((c) => c.id === 'a').length, 1);
+
+// ---- mastery v2 states & retention ladder ----
+const D = (s) => new Date(s);
+let ev = emptyEvidence();
+eq(getMasteryState(ev), 'not-started');
+for (let i = 0; i < 4; i++) ev = applyAttempt(ev, { correct: true, now: D('2026-01-01T10:00:00Z') });
+eq(getMasteryState(ev, D('2026-01-01T12:00:00Z')), 'learning', '4 attempts one day = learning');
+for (let i = 0; i < 4; i++) ev = applyAttempt(ev, { correct: true, now: D('2026-01-02T10:00:00Z') });
+eq(ev.independentAttempts, 8);
+eq(ev.sessions, 2);
+ok(meetsTempMastery(ev), 'temp criteria met');
+eq(getMasteryState(ev, D('2026-01-02T12:00:00Z')), 'temp-mastered');
+eq(ev.retention.nextDueAt, '2026-01-03T10:00:00.000Z', 'first retention check +1d');
+eq(getMasteryState(ev, D('2026-01-03T11:00:00Z')), 'needs-review', 'overdue retention = needs-review');
+ev = applyAttempt(ev, { correct: true, now: D('2026-01-03T11:00:00Z') });
+eq(ev.retention.stage, 1, 'passing due check advances to stage 1');
+eq(ev.retention.nextDueAt, '2026-01-10T11:00:00.000Z', 'stage 1 check +7d');
+eq(getMasteryState(ev, D('2026-01-05T10:00:00Z')), 'temp-mastered', 'stage 1 is not stable yet');
+ev = applyAttempt(ev, { correct: true, now: D('2026-01-10T12:00:00Z') });
+eq(ev.retention.stage, 2, 'second pass advances to stage 2');
+eq(ev.retention.nextDueAt, '2026-02-09T12:00:00.000Z', 'stage 2 check +30d');
+eq(getMasteryState(ev, D('2026-01-15T10:00:00Z')), 'stable-mastered', 'stage>=2 passed >=7d after temp = stable');
+// retention failure resets the ladder
+let evFail = emptyEvidence();
+for (let i = 0; i < 4; i++) evFail = applyAttempt(evFail, { correct: true, now: D('2026-01-01T10:00:00Z') });
+for (let i = 0; i < 4; i++) evFail = applyAttempt(evFail, { correct: true, now: D('2026-01-02T10:00:00Z') });
+evFail = applyAttempt(evFail, { correct: true, now: D('2026-01-03T11:00:00Z') }); // stage 1
+evFail = applyAttempt(evFail, { correct: false, now: D('2026-01-10T12:00:00Z') }); // fail due check
+eq(evFail.retention.stage, 0, 'failed retention resets stage to 0');
+eq(evFail.retention.nextDueAt, '2026-01-11T12:00:00.000Z', 'after failure next check +1d');
+eq(getMasteryState(evFail, D('2026-01-12T10:00:00Z')), 'needs-review', 'overdue after failure');
+// hinted attempts never build independent mastery
+let evHint = emptyEvidence();
+for (let i = 0; i < 4; i++) evHint = applyAttempt(evHint, { correct: true, hintLevel: 2, now: D('2026-01-01T10:00:00Z') });
+for (let i = 0; i < 4; i++) evHint = applyAttempt(evHint, { correct: true, hintLevel: 2, now: D('2026-01-02T10:00:00Z') });
+eq(evHint.independentAttempts, 0);
+eq(evHint.hintedCorrect, 8);
+eq(evHint.hintsUsed, 8);
+eq(evHint.maxHintLevel, 2);
+eq(getMasteryState(evHint, D('2026-01-02T12:00:00Z')), 'learning', 'hinted success is not mastery');
+// recent accuracy drop -> needs-review
+let evDrop = emptyEvidence();
+for (let i = 0; i < 5; i++) evDrop = applyAttempt(evDrop, { correct: i === 0, now: D('2026-01-01T10:00:00Z') });
+eq(getMasteryState(evDrop, D('2026-01-01T12:00:00Z')), 'needs-review', 'recent accuracy <60% over >=5 attempts');
+// independent test recording
+let evTest = applyIndependentTest(emptyEvidence(), 9, 10, D('2026-01-01T10:00:00Z'));
+eq(evTest.independentAttempts, 10);
+eq(evTest.lastIndependentTest.score, 9);
+eq(evTest.lastIndependentTest.total, 10);
+// error types counted
+let evErr = applyAttempt(emptyEvidence(), { correct: false, errorType: 'carry-borrow', now: D('2026-01-01T10:00:00Z') });
+eq(evErr.errorCounts['carry-borrow'], 1);
+
+// ---- hint ladder ----
+for (let lvl = 1; lvl <= MAX_HINT_BEFORE_REVEAL; lvl++) eq(getHint(lvl, { skillId: 'x' }).revealAnswer, false, `level ${lvl} must not reveal`);
+const reveal = getHint(5, { skillId: 'x', correctAnswer: 'ب' });
+eq(reveal.revealAnswer, true, 'level 5 reveals');
+ok(reveal.text.includes('ب'), 'reveal text contains the answer');
+eq(getHint(3, { skillId: 'x', similarExample: 'مثال مشابه' }).text, 'مثال مشابه');
+ok(getHint(1, { skillId: 'x' }).text.length > 0, 'fallback hint text exists');
+eq(rewardFactorForHints(0, true), 1);
+eq(rewardFactorForHints(0, false), 0.6);
+eq(rewardFactorForHints(1, true), 0.85);
+eq(rewardFactorForHints(4, true), 0.3);
+
+// ---- lesson flow gating ----
+let lp = createLessonProgress();
+eq(currentStage(lp), 'concept');
+eq(canAdvance(lp), true, 'concept always advances');
+lp = advanceLesson(lp);
+eq(currentStage(lp), 'example');
+lp = advanceLesson(lp);
+eq(currentStage(lp), 'guided');
+eq(canAdvance(lp), false, 'guided needs attempts');
+lp = recordStageResult(recordStageResult(recordStageResult(lp, true), true), false);
+eq(canAdvance(lp), true, 'guided 2/3 >= 60% advances');
+lp = advanceLesson(lp);
+eq(currentStage(lp), 'semi');
+lp = recordStageResult(recordStageResult(recordStageResult(lp, true), true), true);
+lp = advanceLesson(lp);
+eq(currentStage(lp), 'independent');
+lp = recordStageResult(recordStageResult(recordStageResult(recordStageResult(lp, true), true), true), false);
+eq(canAdvance(lp), false, 'independent 3/4 = 75% does not advance');
+lp = recordStageResult(lp, true);
+eq(canAdvance(lp), true, 'independent 4/5 = 80% advances');
+lp = advanceLesson(lp);
+eq(currentStage(lp), 'test');
+eq(lessonComplete(lp), false);
+lp = recordStageResult(recordStageResult(recordStageResult(recordStageResult(lp, true), true), true), true);
+eq(lessonComplete(lp), true, 'test 4/4 completes the lesson');
+lp = advanceLesson(advanceLesson(lp));
+eq(currentStage(lp), 'done');
+eq(canAdvance(lp), false);
+
+// ---- placement ----
+const placement = evaluatePlacement('math', [
+  { skillId: 's1', correct: true }, { skillId: 's1', correct: true }, { skillId: 's1', correct: true }, { skillId: 's1', correct: false },
+  { skillId: 's2', correct: true }, { skillId: 's2', correct: true }, { skillId: 's2', correct: false }, { skillId: 's2', correct: false },
+  { skillId: 's3', correct: true }, { skillId: 's3', correct: true }, { skillId: 's3', correct: true }, { skillId: 's3', correct: true },
+], ['s1', 's2', 's3']);
+deepEq(placement.masteredSkillIds, ['s1', 's3']);
+eq(placement.startSkillId, 's2', 'starts at first unpassed skill');
+const allPassed = evaluatePlacement('arabic', [
+  { skillId: 's1', correct: true }, { skillId: 's1', correct: true }, { skillId: 's1', correct: true },
+], ['s1']);
+eq(allPassed.startSkillId, null);
+const tooFew = evaluatePlacement('english', [{ skillId: 's1', correct: true }, { skillId: 's1', correct: true }], ['s1']);
+eq(tooFew.perSkill[0].passed, false, 'fewer than 3 answers cannot pass');
+eq(tooFew.startSkillId, 's1');
+
+// ---- math generator: every skill x difficulty x seeds 1..50 ----
+let mathCases = 0;
+for (const skill of MATH_SKILLS) {
+  for (const diff of [1, 2, 3]) {
+    for (let seed = 1; seed <= 50; seed++) {
+      const ex = generateMathExercise(skill, diff, seed);
+      ok(verifyMathExercise(ex), `verify ${skill} d${diff} seed ${seed}: ${ex.prompt} ans=${ex.answer} opts=${ex.options}`);
+      eq(ex.options.length, 4);
+      eq(new Set(ex.options).size, 4, 'options unique');
+      ok(ex.options.includes(ex.answer), 'answer in options');
+      ok(Number.isInteger(ex.answer) && ex.answer >= 0, 'answer is a non-negative integer');
+      mathCases++;
+    }
+  }
+}
+// word problems must not name the operation in the prompt
+for (let seed = 1; seed <= 30; seed++) {
+  const ex = generateMathExercise('word-problems', 2, seed);
+  ok(!/اجمع|اطرح|اضرب|اقسم|جمع|طرح|ضرب|قسمة/.test(ex.prompt), `word prompt names no operation: ${ex.prompt}`);
+  eq(ex.steps.length, 4, 'word problems carry the 4-step scaffold');
+}
+// error classification (handcrafted exercises)
+const subEx = { id: 't', skill: 'subtraction', type: 'subtract', prompt: '52 - 28', answer: 24, options: [24, 80, 34, 42], stage: 'pictorial', meta: { a: 52, b: 28, op: '-' } };
+eq(classifyMathError(subEx, 80), 'operation-confusion', 'a+b instead of a-b');
+eq(classifyMathError(subEx, 34), 'carry-borrow', 'answer+10 borrow slip');
+eq(classifyMathError(subEx, 36), 'carry-borrow', 'per-digit subtraction without borrow');
+eq(classifyMathError(subEx, 42), 'place-value', 'digit swap');
+const addEx = { id: 't', skill: 'addition', type: 'add', prompt: '47 + 38', answer: 85, options: [85, 75, 9, 58], stage: 'pictorial', meta: { a: 47, b: 38, op: '+' } };
+eq(classifyMathError(addEx, 75), 'carry-borrow', 'forgot the carried ten');
+eq(classifyMathError(addEx, 9), 'operation-confusion', 'a-b instead of a+b');
+eq(classifyMathError(addEx, 58), 'place-value', 'digit swap in addition');
+const mulEx = { id: 't', skill: 'multiplication', type: 'multiply', prompt: '6 × 7', answer: 42, options: [42, 48, 13, 36], stage: 'pictorial', meta: { a: 6, b: 7, op: '*' } };
+eq(classifyMathError(mulEx, 48), 'tables', 'neighboring table fact');
+eq(classifyMathError(mulEx, 13), 'operation-confusion', 'a+b instead of a×b');
+const wordEx = { id: 't', skill: 'word-problems', type: 'word-sub', prompt: '...', answer: 7, options: [7, 17, 8, 5], stage: 'pictorial', meta: { a: 12, b: 5, op: '-' } };
+eq(classifyMathError(wordEx, 17), 'word-problem', 'wrong operation in a word problem');
+eq(classifyMathError(wordEx, 8), 'counting', 'off by one in a word problem');
+const countEx = { id: 't', skill: 'numbers-0-20', type: 'count', prompt: '...', answer: 7, options: [7, 8, 12, 5], stage: 'concrete', meta: { a: 7, op: 'count' } };
+eq(classifyMathError(countEx, 8), 'counting');
+eq(classifyMathError(countEx, 12), 'number-sense');
+eq(classifyMathError(countEx, 7), 'unknown', 'correct choice is not an error');
+
+// ---- Arabic engine ----
+deepEq(splitSyllables('كِتَاب'), ['كِ', 'تَاب']);
+deepEq(splitSyllables('مَدْرَسَة'), ['مَدْ', 'رَ', 'سَة']);
+deepEq(splitSyllables('بَابٌ'), ['بَا', 'بٌ']);
+deepEq(splitSyllables('مُدَرِّس'), ['مُ', 'دَرْ', 'رِس']);
+deepEq(splitSyllables('شَمْس'), ['شَمْس']);
+deepEq(splitSyllables('قَمَر'), ['قَ', 'مَر']);
+eq(checkDictation('كتاب', 'كتاب').correct, true);
+eq(checkDictation('كِتَاب', 'كتاب').correct, true, 'diacritics ignored');
+const omission = checkDictation('كتاب', 'كتب');
+eq(omission.correct, false);
+eq(omission.errors[0].type, 'omission');
+eq(omission.errors[0].expected, 'ا');
+const addition = checkDictation('كتاب', 'كتااب');
+eq(addition.errors[0].type, 'addition');
+eq(addition.errors[0].got, 'ا');
+const substitution = checkDictation('قلم', 'كلم');
+eq(substitution.errors[0].type, 'substitution');
+eq(substitution.errors[0].expected, 'ق');
+eq(substitution.errors[0].got, 'ك');
+const order = checkDictation('كتاب', 'كتبا');
+eq(order.errors[0].type, 'order', 'adjacent swap is an order error');
+eq(checkDictation('كتاب', 'كتب').corrected, 'كتاب');
+eq(analyzeReadingAttempt('باب', 'تاب'), 'similar-shape');
+eq(analyzeReadingAttempt('سيف', 'صيف'), 'similar-sound');
+eq(analyzeReadingAttempt('باب', 'ماب'), 'other');
+eq(analyzeReadingAttempt('باب', 'باب'), 'other');
+
+// ---- diagnostics ----
+const soundEv = { ...emptyEvidence(), attempts: 6, correct: 3, independentAttempts: 6, independentCorrect: 3, sessions: 2, lastDay: '2026-01-02', history: [{ day: '2026-01-02', attempts: 6, correct: 3 }], errorCounts: { sound: 3 } };
+ok(diagnoseSkill('arabic-letters', soundEv).some((d) => d.code === 'letter-not-sound'), 'sound errors -> letter-not-sound');
+let memEv = emptyEvidence();
+for (let i = 0; i < 6; i++) memEv = applyAttempt(memEv, { correct: true, hintLevel: 1, now: D('2026-01-01T10:00:00Z') });
+for (let i = 0; i < 6; i++) memEv = applyAttempt(memEv, { correct: i < 2, now: D('2026-01-02T10:00:00Z') });
+ok(diagnoseSkill('reading', memEv).some((d) => d.code === 'memorized-only'), 'hinted success + independent struggle -> memorized-only');
+const borrowEv = { ...emptyEvidence(), attempts: 8, correct: 4, independentAttempts: 8, independentCorrect: 4, sessions: 2, history: [{ day: '2026-01-02', attempts: 8, correct: 4 }], errorCounts: { 'carry-borrow': 3 } };
+const borrowDiag = diagnoseSkill('subtraction', borrowEv).find((d) => d.code === 'borrow-carry');
+ok(borrowDiag, 'carry-borrow errors -> borrow-carry');
+eq(borrowDiag.recommendation.prerequisiteSkillId, 'place-value');
+eq(borrowDiag.recommendation.lessonRoute, '/math');
+const fallbackEv = { ...emptyEvidence(), attempts: 3, correct: 2, independentAttempts: 3, independentCorrect: 2, sessions: 1, history: [{ day: '2026-01-01', attempts: 3, correct: 2 }] };
+deepEq(diagnoseSkill('addition', fallbackEv).map((d) => d.code), ['needs-practice']);
+eq(diagnoseSkill('addition', emptyEvidence())[0].code, 'not-started');
+eq(lessonRouteForSkill('word-problems'), '/math');
+eq(lessonRouteForSkill('arabic-letters'), '/arabic');
+eq(lessonRouteForSkill('en-letters'), '/english');
+for (const d of [...diagnoseSkill('arabic-letters', soundEv), ...diagnoseSkill('subtraction', borrowEv), ...diagnoseSkill('reading', memEv), ...diagnoseSkill('addition', fallbackEv)]) {
+  const text = `${d.messageAr} ${d.recommendation.causeAr} ${d.recommendation.homeActivityAr}`;
+  ok(!text.includes('فاشل') && !text.includes('ضعيف'), `gentle wording in ${d.code}`);
+  ok(d.recommendation.durationMin > 0 && d.recommendation.homeActivityAr.length > 0, `complete recommendation in ${d.code}`);
+}
+
+// ---- sha256 ----
+eq(sha256Hex('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+eq(sha256Hex(''), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+eq(sha256Hex('بطل'), sha256Hex('بطل'), 'deterministic for Arabic input');
+eq(sha256Hex('بطل').length, 64);
+
+// ---- backup round-trip ----
+const backupData = {
+  profile: { name: 'بطل', age: '9', grade: '4', avatar: '🦸' },
+  rewards: { xp: 120, coins: 12, stars: 3 },
+  mastery: { addition: { attempts: 10, correct: 9 } },
+  settings: { textScale: 1.2, reduceMotion: false, soundOn: true },
+  placements: { arabic: 'arabic-letters', math: null, english: null },
+};
+const backupJson = serializeBackup(backupData, '2026-01-01T00:00:00.000Z');
+const parsedBackup = parseBackup(backupJson);
+eq(parsedBackup.ok, true, 'valid backup parses');
+eq(canonicalStringify(parsedBackup.data), canonicalStringify(backupData), 'round-trip preserves data');
+eq(parseBackup(backupJson.replace('"xp": 120', '"xp": 121')).ok, false, 'tampered data rejected');
+eq(parseBackup(backupJson.replace('heroes-academy', 'other-app')).ok, false, 'wrong app rejected');
+eq(parseBackup('{not json').ok, false, 'invalid JSON rejected');
+eq(parseBackup(backupJson.replace('"version": 2', '"version": 99')).ok, false, 'unsupported version rejected');
+
+// ---- migration v1 -> v2 ----
+const legacyMastered = { attempts: 10, correct: 9, streak: 3, lastDay: '2026-01-05', sessions: 3, nextReview: '2026-01-19' };
+ok(isLegacyRecord(legacyMastered));
+const migrated = migrateMasteryV1toV2(legacyMastered);
+eq(migrated.attempts, 10, 'no data loss: attempts');
+eq(migrated.correct, 9, 'no data loss: correct');
+eq(migrated.streak, 3, 'no data loss: streak');
+eq(migrated.sessions, 3, 'no data loss: sessions');
+eq(migrated.lastDay, '2026-01-05', 'no data loss: lastDay');
+eq(migrated.nextReview, '2026-01-19', 'no data loss: nextReview');
+eq(getMasteryState(migrated, D('2026-01-06T10:00:00Z')), 'temp-mastered', 'v1-mastered becomes temp-mastered');
+ok(migrated.retention.nextDueAt.startsWith('2026-01-19'), 'retention check at old review date');
+const legacyLearning = migrateMasteryV1toV2({ attempts: 3, correct: 1, streak: 0, lastDay: '2026-01-05', sessions: 1, nextReview: '2026-01-06' });
+eq(legacyLearning.retention.nextDueAt, null);
+eq(getMasteryState(legacyLearning, D('2026-01-05T12:00:00Z')), 'learning');
+eq(migrateMasteryRecord(migrated).attempts, 10, 'v2 record passes through migration');
+eq(migrateMasteryRecord(null).attempts, 0, 'garbage becomes empty evidence');
+
+// ---- rewards ----
+// Round 2 fairness: rewards split into participation XP (floor 50% of
+// base, never reduced by hints) + mastery XP (hint-scaled, bonus-bearing).
+deepEq(computeReward({ base: 20, independent: true, hintLevel: 0 }), { xp: 20, coins: 2, stars: 1, participationXp: 10, masteryXp: 10 });
+deepEq(computeReward({ base: 20, independent: true, hintLevel: 4 }), { xp: 13, coins: 1, stars: 0, participationXp: 10, masteryXp: 3 });
+eq(computeReward({ base: 20, independent: true, hintLevel: 0, retentionPass: true }).xp, 25, '+50% retention on mastery XP');
+eq(computeReward({ base: 20, independent: true, hintLevel: 0, retentionPass: true, improvedWeak: true }).xp, 29, '+25% weak improvement stacks on mastery XP');
+eq(computeReward({ base: 10, independent: true, hintLevel: 0 }).stars, 0, 'no star for small tasks');
+ok(ACHIEVEMENTS.length >= 6 && SHOP_ITEMS.length >= 5, 'legacy reward exports intact');
+const zeroStats = { xp: 0, masteredCount: 0, stableCount: 0, lettersMastered: 0, unseenWordsRead: 0, storiesUnderstood: 0, additionMastered: false, tablesMastered: 0, reviewsCompleted: 0, weakImproved: 0 };
+ok(ACHIEVEMENTS_V2.every((a) => !a.test(zeroStats)), 'no v2 achievement at zero stats');
+const maxStats = { xp: 500, masteredCount: 20, stableCount: 6, lettersMastered: 28, unseenWordsRead: 30, storiesUnderstood: 6, additionMastered: true, tablesMastered: 4, reviewsCompleted: 9, weakImproved: 2 };
+ok(ACHIEVEMENTS_V2.every((a) => a.test(maxStats)), 'all v2 achievements reachable');
+ok(ACHIEVEMENTS_V2.length >= 10, 'at least 10 goal achievements');
+
+// ===========================================================================
+// ROUND2 LEARNING: fluency, deep math, English completion
+// ===========================================================================
+const { computeFluency, makeFluencyRecord, summarizeFluency, fluencyMasteryGate, buildUnseenDecodeSet, isDecodableFromTaught, scheduleDelayedReading, isDelayedDue } = require('/tmp/ha-test/fluency.js');
+const { MATH_COVERAGE, generateDeepMathExercise, verifyDeepMathExercise, classifyDeepMathError, prerequisiteForError, deepMasteryEvidence } = require('/tmp/ha-test/mathDeep.js');
+const { computeEnglishFluency, checkSentenceBuild, sentenceBuildFeedback, checkIndependentSentence } = require('/tmp/ha-test/englishFluency.js');
+const fs2 = require('fs');
+const readContent = (n) => JSON.parse(fs2.readFileSync(`src/content/${n}`, 'utf8'));
+
+// ---- fluency math ----
+const baseObs = { language: 'arabic', level: 1, textId: 'af-l1-1', totalWords: 40, correctWords: 36, errors: { omission: 1, substitution: 1, misread: 2, selfCorrected: 1 }, seconds: 60, comprehensionCorrect: 3, comprehensionTotal: 3, mode: 'independent', observedBy: 'parent' };
+const fr = computeFluency(baseObs);
+eq(fr.valid, true, 'consistent observation is valid');
+eq(fr.wcpm, 36, 'WCPM = correct words per minute');
+ok(Math.abs(fr.accuracy - 0.9) < 1e-9, 'accuracy separate from speed');
+eq(fr.comprehension, 1, 'comprehension separate');
+eq(fr.method, 'human-observed', 'never labeled automated');
+eq(computeFluency({ ...baseObs, seconds: 120 }).wcpm, 18, 'WCPM halves when time doubles');
+eq(computeFluency({ ...baseObs, seconds: 0 }).valid, false, 'zero seconds invalid');
+eq(computeFluency({ ...baseObs, correctWords: 41 }).valid, false, 'correct > total invalid');
+// omitted/substituted/misread words can never count as correct
+eq(computeFluency({ ...baseObs, correctWords: 40 }).valid, false, 'omitted/wrong words counted correct = invalid');
+eq(computeFluency({ ...baseObs, correctWords: 37 }).valid, false, 'correct exceeds total-omissions-substitutions-misread');
+eq(computeFluency({ ...baseObs, errors: { omission: 0, substitution: 0, misread: 0, selfCorrected: 4 }, correctWords: 40 }).valid, true, 'self-corrections may count as correct');
+eq(computeFluency({ ...baseObs, comprehensionCorrect: 4 }).valid, false, 'comprehension overflow invalid');
+eq(computeFluency({ ...baseObs, errors: { omission: -1, substitution: 0, misread: 0, selfCorrected: 0 } }).valid, false, 'negative errors invalid');
+
+// ---- fluency summary + mastery gate ----
+const rec = (at, correct, secs, comp, mode = 'independent') => makeFluencyRecord({ ...baseObs, correctWords: correct, seconds: secs, comprehensionCorrect: comp, at, mode, errors: { omission: 0, substitution: 0, misread: 40 - correct, selfCorrected: 0 } });
+const hist = [rec('2026-01-01T10:00:00Z', 30, 60, 2), rec('2026-01-03T10:00:00Z', 34, 60, 3), rec('2026-01-05T10:00:00Z', 38, 60, 3), rec('2026-01-07T10:00:00Z', 39, 60, 3)];
+const summ = summarizeFluency(hist);
+eq(summ.length, 1, 'one language+level summary');
+eq(summ[0].count, 4);
+eq(summ[0].latest.result.wcpm, 39, 'latest is most recent');
+eq(summ[0].best.result.wcpm, 39, 'best is fastest valid');
+eq(summ[0].trend, 'improving', 'last half faster than first half');
+eq(summarizeFluency([...hist].reverse())[0].trend, 'improving', 'trend independent of input order');
+eq(summarizeFluency([rec('2026-01-01T10:00:00Z', 39, 60, 3), rec('2026-01-02T10:00:00Z', 30, 60, 3)])[0].trend, 'declining');
+eq(summarizeFluency([rec('2026-01-01T10:00:00Z', 38, 60, 3, 'listening')]).length, 0, 'listening excluded from reading summary');
+// mastery gate: speed alone never masters
+eq(fluencyMasteryGate([rec('2026-01-01T10:00:00Z', 40, 20, 1), rec('2026-01-02T10:00:00Z', 40, 20, 1)]).mastered, false, 'fast but weak comprehension is not mastery');
+eq(fluencyMasteryGate([rec('2026-01-01T10:00:00Z', 38, 60, 3)]).mastered, false, 'one day is not mastery');
+eq(fluencyMasteryGate([rec('2026-01-01T10:00:00Z', 38, 60, 3), rec('2026-01-01T18:00:00Z', 39, 60, 3)]).mastered, false, 'same day twice is not mastery');
+eq(fluencyMasteryGate([rec('2026-01-01T10:00:00Z', 38, 60, 3), rec('2026-01-03T10:00:00Z', 37, 60, 3)]).mastered, true, 'accuracy+comprehension on 2 days masters');
+eq(fluencyMasteryGate([rec('2026-01-01T10:00:00Z', 38, 60, 3, 'assisted'), rec('2026-01-03T10:00:00Z', 38, 60, 3, 'assisted')]).mastered, false, 'assisted reading is not independent mastery');
+
+// ---- unseen-word decoding ----
+const taught = ['بَ', 'مَ', 'تَ', 'نُ', 'رِ', 'سَ'];
+const known = ['باب', 'بيت', 'قلم', 'بَمَ'];
+const unseenSet = buildUnseenDecodeSet(taught, known, 42, 12);
+eq(unseenSet.length, 12, 'decode set size');
+ok(unseenSet.every((u) => !known.includes(u.word)), 'unseen words absent from known words');
+ok(unseenSet.every((u) => isDecodableFromTaught(u.syllables, taught)), 'only taught syllables used');
+ok(unseenSet.every((u) => u.word === u.syllables.join('')), 'word equals its syllables');
+eq(new Set(unseenSet.map((u) => u.word)).size, 12, 'decode words unique');
+deepEq(buildUnseenDecodeSet(taught, known, 42, 12), unseenSet, 'decode generation is seeded/deterministic');
+eq(isDecodableFromTaught(['بَ', 'خَ'], taught), false, 'untaught syllable rejected');
+
+// ---- delayed reading scheduling ----
+const sched = scheduleDelayedReading('arabic-reading', '2026-01-01T10:00:00.000Z');
+eq(sched.due7d, '2026-01-08T10:00:00.000Z', '+7d due date');
+eq(sched.due30d, '2026-01-31T10:00:00.000Z', '+30d due date');
+eq(isDelayedDue({ skillId: 'x', stage: 7, dueAt: sched.due7d }, '2026-01-07T10:00:00Z'), false, 'not due before date');
+eq(isDelayedDue({ skillId: 'x', stage: 7, dueAt: sched.due7d }, '2026-01-08T10:00:00Z'), true, 'due on date');
+eq(isDelayedDue({ skillId: 'x', stage: 7, dueAt: sched.due7d, completedAt: '2026-01-08T12:00:00Z' }, '2026-01-09T10:00:00Z'), false, 'completed test is not due');
+
+// ---- Arabic fluency content ----
+const aflu = readContent('arabic-fluency.json');
+const arabicWordSet = new Set(readContent('arabic-words.json').map((w) => w.word));
+eq(aflu.levels.length, 3);
+for (const lv of aflu.levels) {
+  eq(lv.texts.length, 6, `fluency level ${lv.level} has 6 texts`);
+  for (const t of lv.texts) {
+    eq(t.unseen, true);
+    eq(t.questions.length, 3, `${t.id} has 3 comprehension questions`);
+    ok(t.wordCount > 0 && t.targetSounds.length >= 1, `${t.id} metadata present`);
+    for (const nw of t.newWords) { ok(!arabicWordSet.has(nw), `${t.id} newWord ${nw} unseen`); }
+    for (const q of t.questions) ok(q.options.includes(q.answer), `${q.id} answer in options`);
+  }
+}
+const stories2 = readContent('stories.json');
+for (const s of stories2.filter((x) => x.level <= 2)) {
+  ok(s.sentencesDiacritized.every((sent) => sent.split(' ').every((w) => /[\u064b-\u0652\u0670]/.test(w))), `${s.id} beginner story fully diacritized`);
+}
+
+// ---- deep math: coverage matrix ----
+const subIds = new Set(MATH_COVERAGE.map((s) => s.id));
+for (const domain of ['numbers', 'place-value', 'addition', 'subtraction', 'multiplication', 'division', 'fractions', 'measurement', 'time', 'geometry', 'money']) {
+  ok(MATH_COVERAGE.some((s) => s.domain === domain), `coverage includes ${domain}`);
+}
+for (const s of MATH_COVERAGE) {
+  ok(s.exerciseTypes.length >= 1, `${s.id} has exercise types`);
+  for (const p of s.prerequisites) ok(subIds.has(p), `${s.id} prerequisite ${p} exists`);
+}
+// prerequisite graph is acyclic
+{
+  const state = new Map();
+  const visit = (id) => {
+    if (state.get(id) === 'done') return true;
+    if (state.get(id) === 'open') return false;
+    state.set(id, 'open');
+    const node = MATH_COVERAGE.find((s) => s.id === id);
+    for (const p of node.prerequisites) if (!visit(p)) return false;
+    state.set(id, 'done');
+    return true;
+  };
+  ok(MATH_COVERAGE.every((s) => visit(s.id)), 'prerequisite chain is acyclic');
+}
+
+// ---- deep math: generation + verification across seeds/difficulties ----
+let deepCases = 0;
+for (const s of MATH_COVERAGE) {
+  const typesSeen = new Set();
+  for (let seed = 1; seed <= 30; seed++) {
+    for (const diff of [1, 2, 3]) {
+      const ex = generateDeepMathExercise(s.id, diff, seed);
+      ok(verifyDeepMathExercise(ex), `deep verify ${s.id} seed=${seed} diff=${diff} type=${ex.type}`);
+      eq(ex.subskillId, s.id);
+      ok(ex.options.includes(ex.answer), 'answer present in options');
+      eq(new Set(ex.options).size, ex.options.length, 'options unique');
+      typesSeen.add(ex.type);
+      deepCases++;
+    }
+  }
+  ok(typesSeen.size >= 1, `${s.id} generates exercises`);
+}
+// every declared type is reachable somewhere in its subskills
+for (const s of MATH_COVERAGE) {
+  const seen = new Set();
+  for (let seed = 1; seed <= 200 && seen.size < s.exerciseTypes.length; seed++) seen.add(generateDeepMathExercise(s.id, 2, seed).type);
+  for (const t of s.exerciseTypes) ok(seen.has(t), `${s.id} can generate type ${t}`);
+}
+// boundaries: zero counting, carry, borrow, remainder 0
+{
+  let sawZero = false; let sawCarry = false; let sawBorrow = false; let sawRem0 = false; let sawRem = false;
+  for (let seed = 1; seed <= 400; seed++) {
+    const c = generateDeepMathExercise('numbers-count', 1, seed);
+    if (c.meta.kind === 'count' && c.answer === 0) sawZero = true;
+    const a = generateDeepMathExercise('addition-carry', 2, seed);
+    if (a.meta.kind === 'add' && (a.meta.a % 10) + (a.meta.b % 10) >= 10) sawCarry = true;
+    const b = generateDeepMathExercise('subtraction-borrow', 2, seed);
+    if (b.meta.kind === 'sub' && (b.meta.a % 10) < (b.meta.b % 10)) sawBorrow = true;
+    const d = generateDeepMathExercise('division-remainder', 2, seed);
+    if (d.meta.kind === 'div-remainder' && d.answer === 0) sawRem0 = true;
+    if (d.meta.kind === 'div-remainder' && d.answer > 0) sawRem = true;
+  }
+  ok(sawZero, 'zero-count boundary generated');
+  ok(sawCarry, 'carry boundary generated');
+  ok(sawBorrow, 'borrow boundary generated');
+  ok(sawRem0 && sawRem, 'remainder zero and non-zero generated');
+}
+
+// ---- deep math: error classification separation ----
+{
+  const mk = (sub, kind, meta, answer, type = 'direct', extra = {}) => ({ id: 't', subskillId: sub, type, difficulty: 2, promptAr: '', answer, options: [answer], stepsAr: [], meta: { kind, ...meta }, ...extra });
+  // arithmetic slip: correct setup, off by one
+  eq(classifyDeepMathError(mk('addition-basic', 'add', { a: 7, b: 5 }, 12), 13), 'arithmetic', 'off-by-one = arithmetic');
+  // operation choice: subtracted instead of adding
+  eq(classifyDeepMathError(mk('addition-basic', 'add', { a: 7, b: 5 }, 12), 2), 'operation-choice', 'a-b for a+b = operation-choice');
+  eq(classifyDeepMathError(mk('subtraction-basic', 'sub', { a: 9, b: 4 }, 5), 13), 'operation-choice', 'a+b for a-b = operation-choice');
+  eq(classifyDeepMathError(mk('multiplication-tables', 'mul', { a: 3, b: 4 }, 12), 7), 'operation-choice', 'a+b for axb = operation-choice');
+  // comprehension: quotient instead of remainder; stopped after step 1
+  eq(classifyDeepMathError(mk('division-remainder', 'div-remainder', { n: 17, d: 5, q: 3 }, 2), 3), 'comprehension', 'quotient for remainder = comprehension');
+  eq(classifyDeepMathError(mk('word-problems-deep', 'multi-step', { a: 5, b: 3, c: 2, mid: 8 }, 6, 'multi-step'), 8), 'comprehension', 'stopped after step 1 = comprehension');
+  // place-value: no-carry, no-borrow, digit swap, tens/ones reversal
+  eq(classifyDeepMathError(mk('addition-carry', 'add', { a: 27, b: 15 }, 42), 32), 'place-value', 'no-carry = place-value');
+  eq(classifyDeepMathError(mk('subtraction-borrow', 'sub', { a: 52, b: 27 }, 25), 35), 'place-value', 'no-borrow = place-value');
+  eq(classifyDeepMathError(mk('place-value-tens', 'place-value', { tens: 4, ones: 7 }, 47, 'representation-conversion'), 74), 'place-value', 'tens/ones reversal = place-value');
+  eq(classifyDeepMathError(mk('place-value-hundreds', 'digit-value', { n: 345, place: 10 }, 40), 4), 'place-value', 'digit instead of value = place-value');
+  // representation: miscounted picture / misread clock
+  eq(classifyDeepMathError(mk('numbers-count', 'count', { n: 7 }, 7, 'representation-conversion'), 9), 'representation', 'miscount = representation');
+  eq(classifyDeepMathError(mk('time-clock', 'clock-read', { hour: 5, half: 0 }, 5, 'time'), 12), 'representation', 'clock hand swap = representation');
+  // choose-reason: right number, wrong reason = operation-choice
+  const reasonEx = mk('addition-carry', 'choose-reason', { op: 'add', a: 4, b: 3 }, 7, 'choose-reason', { correctReason: 'لأننا نجمع كميتين معًا لنحصل على المجموع' });
+  eq(classifyDeepMathError(reasonEx, 7, 'لأننا نأخذ جزءًا من الكمية فيقلّ الباقي'), 'operation-choice', 'wrong reason = operation-choice');
+  // prerequisite routing
+  eq(prerequisiteForError('addition-carry', 'place-value'), 'place-value-tens');
+  eq(prerequisiteForError('multiplication-tables', 'operation-choice'), 'multiplication-meaning');
+  ok(subIds.has(prerequisiteForError('division-remainder', 'comprehension')), 'prerequisite exists for comprehension');
+}
+// deep mastery evidence: varied types + transfer + delayed
+{
+  const one = deepMasteryEvidence([{ subskillId: 'addition-carry', type: 'direct', correct: true }, { subskillId: 'addition-carry', type: 'direct', correct: true }, { subskillId: 'addition-carry', type: 'direct', correct: true }]);
+  eq(one.mastered, false, 'one similar set never masters');
+  const varied = deepMasteryEvidence([
+    { subskillId: 'addition-carry', type: 'direct', correct: true },
+    { subskillId: 'addition-carry', type: 'multi-step', correct: true },
+    { subskillId: 'addition-carry', type: 'transfer', correct: true },
+  ]);
+  eq(varied.mastered, false, 'no delayed success = not mastered');
+  eq(varied.hasTransfer, true);
+  const full = deepMasteryEvidence([
+    { subskillId: 'addition-carry', type: 'direct', correct: true },
+    { subskillId: 'addition-carry', type: 'multi-step', correct: true },
+    { subskillId: 'addition-carry', type: 'transfer', correct: true },
+    { subskillId: 'addition-carry', type: 'direct', correct: true, daysSinceFirstPass: 7 },
+  ]);
+  eq(full.mastered, true, '3 types + transfer + delayed masters');
+  eq(full.distinctTypes, 3);
+  const hinted = deepMasteryEvidence([
+    { subskillId: 'addition-carry', type: 'direct', correct: true, independent: false },
+    { subskillId: 'addition-carry', type: 'multi-step', correct: true, independent: false },
+    { subskillId: 'addition-carry', type: 'transfer', correct: true, independent: false },
+    { subskillId: 'addition-carry', type: 'direct', correct: true, independent: false, daysSinceFirstPass: 9 },
+  ]);
+  eq(hinted.mastered, false, 'non-independent attempts do not build deep mastery');
+}
+
+// ---- English completion ----
+const eread = readContent('english-reading.json');
+let ereadCount = 0; const ereadTypes = new Set();
+for (const lv of eread.levels) {
+  eq(lv.texts.length, 12, `english reading level ${lv.level} has 12 texts`);
+  for (const t of lv.texts) {
+    ereadCount++;
+    eq(t.wordCount, t.sentences.join(' ').split(/\s+/).length, `${t.id} wordCount accurate`);
+    ok(!!t.targetPhonics, `${t.id} targetPhonics present`);
+    for (const q of t.questions) { ereadTypes.add(q.type); ok(q.options.includes(q.answer), `${q.id} answer in options`); }
+  }
+}
+eq(ereadCount, 36, '36 English reading texts');
+deepEq([...ereadTypes].sort(), ['inference', 'literal', 'sequence', 'vocab'], 'varied comprehension types');
+const edial = readContent('english-dialogues.json');
+eq(edial.dialogues.length, 18, '18 choose-the-reply dialogues');
+ok(edial.listening.length >= 18, 'listening items present');
+for (const d of edial.dialogues) ok(d.options.includes(d.answer), `${d.id} reply in options`);
+for (const it of edial.listening) { ok(it.options.includes(it.answer) && it.audioText.length > 0, `${it.id} listening valid`); }
+const eprod = readContent('english-production.json');
+eq(eprod.sentenceBuilding.length, 18, '18 sentence-building items');
+eq(eprod.writingPrompts.length, 12, '12 writing prompts');
+for (const b of eprod.sentenceBuilding) {
+  ok(checkSentenceBuild(b.words, b.target), `${b.id} solution builds target`);
+  ok(!checkSentenceBuild(b.scrambled, b.target), `${b.id} scrambled order is not the solution`);
+}
+for (const ds of eprod.decodingSets) {
+  const taughtSet = new Set(ds.taughtGraphemes);
+  for (const w of ds.words) {
+    eq(w.isSightWord, false, `${ds.id}/${w.word} is decodable, not sight`);
+    ok(w.graphemes.every((g) => taughtSet.has(g)), `${ds.id}/${w.word} uses only taught graphemes`);
+  }
+}
+ok(eprod.sightWords.every((w) => w.isSightWord === true), 'sight words flagged separate from decodable');
+ok(eprod.reviewSets.length >= 3, 'cumulative review sets present');
+
+// ---- English fluency + sentence builder ----
+eq(computeEnglishFluency({ level: 1, textId: 'enread-l1-1', totalWords: 30, correctWords: 27, errors: { omission: 1, substitution: 1, misread: 1, selfCorrected: 0 }, seconds: 60, comprehensionCorrect: 3, comprehensionTotal: 3, mode: 'independent', observedBy: 'parent' }).wcpm, 27, 'English WCPM reuses fluency engine');
+eq(checkSentenceBuild(['the', 'cat', 'is', 'black'], 'The cat is black.'), true, 'case/punctuation tolerant');
+eq(checkSentenceBuild('The cat is black', 'The cat is black.'), true, 'string input accepted');
+eq(checkSentenceBuild(['cat', 'The', 'is', 'black'], 'The cat is black.'), false, 'wrong order rejected');
+eq(checkSentenceBuild(['The', 'cat', 'is'], 'The cat is black.'), false, 'missing word rejected');
+deepEq(sentenceBuildFeedback(['The', 'dog', 'is', 'black'], 'The cat is black.').correctPositions, [true, false, true, true], 'per-position feedback');
+eq(checkIndependentSentence('I read a book at school.', ['school', 'teacher', 'book', 'read', 'friends', 'happy', 'class'], ['i', 'a', 'at']).ok, true, 'independent sentence from word bank');
+eq(checkIndependentSentence('I fly to the moon.', ['school', 'book', 'read'], ['i', 'to', 'the']).ok, false, 'words outside bank rejected');
+eq(checkIndependentSentence('Book.', ['book'], []).ok, false, 'too-short sentence rejected');
+
+console.log(`ROUND2 LEARNING OK — ${deepCases} deep math cases verified`);
+
+// =====================================================================
+// ROUND2 AUDIT — zero-start scenarios, game transfer, parent audit,
+// motivation fairness (appended section; round-1 tests above unchanged
+// except the reward-split expectations updated for the fairness change)
+// =====================================================================
+const placement2 = require('/tmp/ha-test/placement.js');
+const { evaluatePlacementWithRetry, detectDistractionSignals, PLACEMENT_FAST_RESPONSE_MS } = placement2;
+const scenarios = require('/tmp/ha-test/scenarios.js');
+const { runScenario, runAllScenarios, buildScenarioEvidence, placementAnswersFor, nextLearningStep, prerequisitesMastered, SKILL_ORDERS, PLACEMENT_BANDS } = scenarios;
+const pacing = require('/tmp/ha-test/sessionPacing.js');
+const { normalizeSessionSettings, shouldSuggestBreak, minutesUntilBreak, breakDueAt, breakMessageAr, DEFAULT_SESSION_SETTINGS } = pacing;
+const transfer = require('/tmp/ha-test/gameTransfer.js');
+const { GAME_SKILLS, GAME_IDS, buildTransferTest, scoreTransfer, scoreTransferSet, scheduleGameDelayedTest, distractorBalanceCheck, antiFarmingCheck, simulateRandomClicking, gameContributionLog, GAME_MIN_INDEPENDENT_CORRECT } = transfer;
+const parentAudit = require('/tmp/ha-test/parentAudit.js');
+const { domainSummary, skillConfidence, plainErrorExplanation, explainedErrorTypes, weeklyPlan, applyPlanEdit, progressByDate, verifyPinRecord, makePinRecord, legacyHashPin, nextPinGuardState, PIN_MAX_FAILURES, PIN_LOCK_MS, AUDIT_SKILL_CATALOG } = parentAudit;
+const rewards2 = require('/tmp/ha-test/rewards.js');
+const { weeklySelfImprovement, weeklyRecordsFromEvidence, preserveRewardsAfterAbsence, newlyEarnedAchievements, repeatDiminishingFactor, weakSkillReturnBonus, PARTICIPATION_FLOOR_FACTOR } = rewards2;
+const backup2 = require('/tmp/ha-test/backup.js');
+const { restoreBackupData } = backup2;
+
+// ---- 1) zero-start scenarios: all four profiles pass end to end ----
+const scenarioResults = runAllScenarios();
+eq(scenarioResults.length, 4, 'four zero-start scenarios');
+for (const r of scenarioResults) {
+  eq(r.checks.correctStart, true, `${r.profileId}: correct starting skill`);
+  eq(r.checks.noJumps, true, `${r.profileId}: no learning jumps`);
+  eq(r.checks.noDeadEnd, true, `${r.profileId}: no dead end`);
+  eq(r.checks.retryOffered, true, `${r.profileId}: retry offered on distraction`);
+  eq(r.checks.lessonCompletable, true, `${r.profileId}: first lesson completable`);
+  eq(r.passed, true, `${r.profileId}: scenario passed`);
+  for (const d of Object.values(r.domains)) {
+    ok(d.startSkillId !== null, `${r.profileId}/${d.domain}: a next step exists`);
+    ok(d.nextAfterLessonSkillId !== null, `${r.profileId}/${d.domain}: next step after first lesson`);
+    eq(d.placement.outcome, 'placed', `${r.profileId}/${d.domain}: calm placement is placed`);
+  }
+}
+eq(runScenario('no-letters').domains.arabic.startSkillId, 'ar-letter-names', 'no-letters starts at letter names');
+eq(runScenario('some-letters-no-blend').domains.arabic.startSkillId, 'ar-blending', 'no-blend starts at blending');
+eq(runScenario('counts-cant-add').domains.math.startSkillId, 'math-add-concrete', 'counts-cant-add starts at concrete addition');
+eq(runScenario('english-letters-cant-read').domains.english.startSkillId, 'en-short-vowels', 'english letters starts at short vowels before CVC');
+eq(runScenario('english-letters-cant-read').domains.english.placementStartSkillId, 'en-cvc', 'english placement band start is CVC');
+// no-jump invariant checked directly against prerequisites
+for (const r of scenarioResults) {
+  const evMap = buildScenarioEvidence(r.profileId);
+  ok(prerequisitesMastered(evMap, r.domains[r.focusDomain].startSkillId), `${r.profileId}: start prerequisites mastered`);
+  eq(nextLearningStep(evMap, r.focusDomain), r.domains[r.focusDomain].startSkillId, `${r.profileId}: nextLearningStep agrees`);
+}
+// scenario evidence shapes
+const blendEv = buildScenarioEvidence('some-letters-no-blend');
+ok(blendEv['ar-blending'].errorCounts.blending >= 2, 'blending profile carries blending errors');
+eq(blendEv['ar-letter-names'].independentAttempts, 8, 'known skill has 8 independent attempts');
+const zeroEv = buildScenarioEvidence('no-letters');
+eq(Object.keys(zeroEv).length, 0, 'no-letters profile starts with empty evidence');
+eq(nextLearningStep(zeroEv, 'math'), 'math-counting', 'empty evidence starts math at counting');
+// catalog mirrors: 48 skills across domains
+eq(SKILL_ORDERS.arabic.length + SKILL_ORDERS.math.length + SKILL_ORDERS.english.length, 56, '56 catalog skills');
+eq(AUDIT_SKILL_CATALOG.length, 56, 'audit catalog has 56 skills');
+
+// ---- placement with retry: distraction vs consistent failure ----
+const distractedAnswers = placementAnswersFor('some-letters-no-blend', 'arabic', { distracted: true });
+const distractedResult = evaluatePlacementWithRetry('arabic', distractedAnswers, PLACEMENT_BANDS.arabic);
+eq(distractedResult.outcome, 'retry-recommended', 'distraction pattern -> retry, not fail');
+ok(distractedResult.retrySkillIds.includes('ar-blending'), 'blending is the retry skill');
+ok(distractedResult.distractionSignals.length >= 1, 'distraction signal recorded');
+const calmResult = evaluatePlacementWithRetry('arabic', placementAnswersFor('some-letters-no-blend', 'arabic'), PLACEMENT_BANDS.arabic);
+eq(calmResult.outcome, 'placed', 'calm consistent answers -> placed');
+eq(calmResult.startSkillId, 'ar-blending', 'calm start is blending');
+eq(calmResult.perSkill.find((p) => p.skillId === 'ar-blending').evidence, 'failed', 'consistent fails = failed evidence');
+// a single failure never infers unknown
+const singleFail = evaluatePlacementWithRetry('math', [
+  { skillId: 's1', correct: false, responseMs: 3000 },
+  { skillId: 's1', correct: true, responseMs: 3000 },
+  { skillId: 's2', correct: true, responseMs: 3000 },
+], ['s1', 's2']);
+eq(singleFail.perSkill.find((p) => p.skillId === 's1').evidence, 'insufficient', 'one fail is insufficient evidence, not unknown');
+eq(singleFail.outcome, 'insufficient-evidence', 'thin evidence outcome');
+// two consistent fails in the same band do count as failed
+const twoFails = evaluatePlacementWithRetry('math', [
+  { skillId: 's1', correct: false, responseMs: 3000 },
+  { skillId: 's1', correct: false, responseMs: 3000 },
+  { skillId: 's1', correct: true, responseMs: 3000 },
+  { skillId: 's2', correct: true, responseMs: 3000 },
+  { skillId: 's2', correct: true, responseMs: 3000 },
+  { skillId: 's2', correct: true, responseMs: 3000 },
+], ['s1', 's2']);
+eq(twoFails.perSkill.find((p) => p.skillId === 's1').evidence, 'failed', 'two consistent fails = failed');
+eq(twoFails.startSkillId, 's1', 'starts at the consistently failed skill');
+// fast-wrong-after-correct signal in isolation
+const signals = detectDistractionSignals([
+  { skillId: 's1', correct: true, responseMs: 3000 },
+  { skillId: 's1', correct: false, responseMs: 200 },
+  { skillId: 's1', correct: true, responseMs: 3000 },
+  { skillId: 's1', correct: false, responseMs: 150 },
+]);
+ok(signals.signals.includes('fast-wrong-after-correct'), 'fast wrongs after corrects detected');
+ok(PLACEMENT_FAST_RESPONSE_MS === 800, 'fast threshold is 800ms');
+// calm wrong answers are not distraction
+const calmSignals = detectDistractionSignals([
+  { skillId: 's1', correct: false, responseMs: 4000 },
+  { skillId: 's1', correct: false, responseMs: 5000 },
+  { skillId: 's1', correct: false, responseMs: 4500 },
+]);
+eq(calmSignals.signals.length, 0, 'slow consistent wrongs are not distraction');
+
+// ---- session pacing ----
+eq(DEFAULT_SESSION_SETTINGS.breakAfterMinutes, 12, 'default break after 12 minutes');
+eq(normalizeSessionSettings({ breakAfterMinutes: 2 }).breakAfterMinutes, 5, 'break minutes clamp to 5');
+eq(normalizeSessionSettings({ breakAfterMinutes: 99 }).breakAfterMinutes, 30, 'break minutes clamp to 30');
+eq(normalizeSessionSettings(null).breakEnabled, true, 'breaks enabled by default');
+eq(shouldSuggestBreak('2026-01-01T10:00:00Z', '2026-01-01T10:11:00Z', DEFAULT_SESSION_SETTINGS), false, 'no break at 11 minutes');
+eq(shouldSuggestBreak('2026-01-01T10:00:00Z', '2026-01-01T10:12:00Z', DEFAULT_SESSION_SETTINGS), true, 'break suggested at 12 minutes');
+eq(shouldSuggestBreak('2026-01-01T10:00:00Z', '2026-01-01T11:00:00Z', { breakAfterMinutes: 12, breakEnabled: false }), false, 'disabled breaks never suggest');
+eq(minutesUntilBreak('2026-01-01T10:00:00Z', '2026-01-01T10:05:00Z', DEFAULT_SESSION_SETTINGS), 7, 'minutes until break');
+eq(breakDueAt('2026-01-01T10:00:00Z', DEFAULT_SESSION_SETTINGS), '2026-01-01T10:12:00.000Z', 'break due timestamp');
+ok(breakMessageAr().bodyAr.length > 10, 'break message has Arabic body');
+eq(shouldSuggestBreak('not-a-date', '2026-01-01T10:00:00Z', DEFAULT_SESSION_SETTINGS), false, 'invalid start never suggests break');
+
+// ---- 2) games transfer ----
+eq(GAME_IDS.length, 7, 'seven games registered');
+for (const gameId of GAME_IDS) {
+  const binding = GAME_SKILLS[gameId];
+  ok(binding.skillIds.length >= 1, `${gameId}: bound to measurable skills`);
+  ok(binding.skillIds.includes(binding.transferSkillId), `${gameId}: transfer skill is a trained skill`);
+  for (const seed of [1, 2, 3]) {
+    const t = buildTransferTest(gameId, seed);
+    eq(t.pre.length, 8, `${gameId} seed${seed}: pre set size`);
+    eq(t.post.length, 8, `${gameId} seed${seed}: post set size`);
+    eq(t.delayed.length, 8, `${gameId} seed${seed}: delayed set size`);
+    const preKeys = new Set(t.pre.map((i) => i.itemKey));
+    const postKeys = new Set(t.post.map((i) => i.itemKey));
+    const delayedKeys = new Set(t.delayed.map((i) => i.itemKey));
+    eq(preKeys.size, 8, `${gameId} seed${seed}: pre items unique`);
+    ok(t.post.every((i) => !preKeys.has(i.itemKey)), `${gameId} seed${seed}: post items differ from pre`);
+    ok(t.delayed.every((i) => !preKeys.has(i.itemKey) && !postKeys.has(i.itemKey)), `${gameId} seed${seed}: delayed items differ from both`);
+    ok(t.pre.every((i) => i.skillId === t.skillId || binding.skillIds.includes(i.skillId)), `${gameId} seed${seed}: items measure bound skills`);
+    for (const set of [t.pre, t.post, t.delayed]) {
+      const balance = distractorBalanceCheck(set);
+      eq(balance.ok, true, `${gameId} seed${seed} ${set[0].phase}: distractors balanced (${balance.issues.join(',')})`);
+      ok(set.every((i) => i.options[i.correctIndex] === i.answer), `${gameId} seed${seed}: correctIndex points at answer`);
+      ok(set.every((i) => new Set(i.options).size === i.options.length), `${gameId} seed${seed}: options unique`);
+    }
+    // deterministic per seed
+    deepEq(buildTransferTest(gameId, seed).pre.map((i) => i.itemKey), t.pre.map((i) => i.itemKey), `${gameId} seed${seed}: deterministic`);
+  }
+}
+// transfer scoring counts independent correct, not points
+const lt = buildTransferTest('letter-hunter', 5);
+const allRight = (set) => set.map((i) => i.answer);
+const allWrong = (set) => set.map((i) => i.options.find((o) => o !== i.answer));
+const preScore = scoreTransferSet(lt.pre, allWrong(lt.pre));
+const postScore = scoreTransferSet(lt.post, allRight(lt.post));
+const delayedScore = scoreTransferSet(lt.delayed, allRight(lt.delayed).map((a, i) => (i < 6 ? a : lt.delayed[i].options.find((o) => o !== a))));
+const gain = scoreTransfer(preScore, postScore, delayedScore);
+eq(gain.gain, 1, 'transfer gain from 0% to 100%');
+eq(gain.independentGainCount, 8, 'gain counted in independent correct answers');
+eq(gain.improved, true, 'improvement detected');
+eq(gain.retained, true, 'delayed retention above pre');
+const hintedScore = scoreTransferSet(lt.post, allRight(lt.post), lt.post.map(() => true));
+eq(hintedScore.independentCorrect, 0, 'hinted answers are not independent');
+eq(hintedScore.hintedCorrect, 8, 'hinted correct counted separately');
+// delayed scheduling +7d
+const schedAudit = scheduleGameDelayedTest('shop', '2026-01-01T10:00:00.000Z');
+eq(schedAudit.dueAt, '2026-01-08T10:00:00.000Z', 'delayed test due +7 days');
+eq(schedAudit.delayDays, 7, 'delay is 7 days');
+// rigged sets fail balance
+const rigged = lt.pre.map((i) => ({ ...i, options: [i.answer, ...i.options.filter((o) => o !== i.answer)], correctIndex: 0 }));
+eq(distractorBalanceCheck(rigged).ok, false, 'answer-always-first set fails balance');
+const dupOptions = lt.pre.map((i, idx) => (idx === 0 ? { ...i, options: [i.answer, i.answer, 'x', 'y'] } : i));
+eq(distractorBalanceCheck(dupOptions).duplicateOptions, true, 'duplicate options detected');
+const repeated = [...lt.pre, lt.pre[0]];
+eq(distractorBalanceCheck(repeated).repeatedQuestions, true, 'repeated question detected');
+// anti-farming: random clicking earns no mastery XP, genuine rounds do
+const genuineRounds = GAME_IDS.map((gameId) => ({ gameId, independentCorrect: 6, attempts: 8 }));
+const farm = antiFarmingCheck(genuineRounds);
+eq(farm.ok, true, `anti-farming passes genuine rounds (${farm.issues.join(',')})`);
+ok(farm.masteryRewardXp > 0, 'genuine rounds earn mastery XP');
+eq(farm.randomClickMasteryXp, 0, 'random clicking earns zero mastery XP');
+ok(farm.randomClickTotalXp < farm.genuineTotalXp, 'random clicking earns less than genuine play');
+const clickSim = simulateRandomClicking(100, 4, 42);
+ok(clickSim.independentCorrect < 40, 'random clicking stays near chance (25%)');
+ok(clickSim.independentCorrect >= 10, 'random clicking simulation is realistic');
+eq(GAME_MIN_INDEPENDENT_CORRECT, 3, 'mastery gate is 3 independent correct');
+// reward claimed without evidence is flagged
+const cheat = antiFarmingCheck([{ gameId: 'shop', independentCorrect: 0, attempts: 8, rewardXp: 100 }]);
+eq(cheat.ok, false, 'reward without independent evidence flagged');
+// contribution log aggregates learning, not play counts
+const contrib = gameContributionLog([
+  { gameId: 'letter-hunter', independentCorrect: 5, attempts: 8, preAccuracy: 0.25, postAccuracy: 0.75, delayedAccuracy: 0.625 },
+  { gameId: 'letter-hunter', independentCorrect: 6, attempts: 8, preAccuracy: 0.5, postAccuracy: 0.75 },
+  { gameId: 'shop', independentCorrect: 2, attempts: 8, preAccuracy: 0.5, postAccuracy: 0.5 },
+]);
+const lh = contrib.find((c) => c.gameId === 'letter-hunter');
+eq(lh.rounds, 2, 'contribution counts rounds');
+eq(lh.totalIndependentCorrect, 11, 'contribution sums independent correct');
+ok(Math.abs(lh.independentGain - 0.375) < 1e-9, 'contribution gain averaged');
+eq(lh.delayedRetention, 0.625, 'contribution delayed retention');
+eq(contrib.find((c) => c.gameId === 'maze').rounds, 0, 'unplayed game has zero rounds');
+
+// ---- 3) parent audit ----
+const auditNow = D('2026-01-10T10:00:00Z');
+const parentMastery = buildScenarioEvidence('some-letters-no-blend', auditNow);
+const summary = domainSummary(parentMastery, D('2026-01-09T12:00:00Z'));
+eq(summary.arabic.counts.mastered, 11, 'arabic mastered count from scenario');
+const dueSummary = domainSummary(parentMastery, auditNow);
+ok(dueSummary.arabic.needsReview.length >= 11, 'mastered skills move to needs-review when retention falls due');
+ok(summary.arabic.learning.includes('ar-blending') || summary.arabic.needsReview.includes('ar-blending'), 'blending is learning or needs-review');
+eq(summary.arabic.counts.total, 22, 'arabic catalog total');
+eq(summary.math.counts.notStarted, 21, 'untouched math is not-started');
+ok(summary.arabic.summaryAr.includes('العربية'), 'domain summary speaks Arabic');
+// confidence: no percent on thin data
+const thinEv = applyAttempt(emptyEvidence(), { correct: true, now: auditNow });
+const thinConf = skillConfidence(thinEv);
+eq(thinConf.showPercent, false, 'thin data hides percent');
+eq(thinConf.percent, null, 'thin data percent is null');
+eq(thinConf.level, 'insufficient', 'thin data level insufficient');
+eq(thinConf.attempts, 1, 'confidence reports attempts');
+ok(thinConf.sampleSizeAr.includes('1'), 'sample size shown in Arabic label');
+let richEv = emptyEvidence();
+for (let i = 0; i < 8; i++) richEv = applyAttempt(richEv, { correct: i !== 2, now: D('2026-01-08T10:00:00Z') });
+for (let i = 0; i < 8; i++) richEv = applyAttempt(richEv, { correct: true, now: D('2026-01-09T10:00:00Z') });
+const richConf = skillConfidence(richEv);
+eq(richConf.showPercent, true, 'rich data shows percent');
+eq(richConf.level, 'high', 'rich multi-day data is high confidence');
+eq(richConf.percent, 94, 'percent is independent accuracy');
+// boundary: 5 attempts but only 2 independent -> still hidden
+let boundaryEv = emptyEvidence();
+for (let i = 0; i < 3; i++) boundaryEv = applyAttempt(boundaryEv, { correct: true, hintLevel: 1, now: auditNow });
+for (let i = 0; i < 2; i++) boundaryEv = applyAttempt(boundaryEv, { correct: true, now: auditNow });
+eq(skillConfidence(boundaryEv).showPercent, false, 'independent<3 hides percent even with 5 attempts');
+// every engine error type has a plain explanation
+for (const t of ['number-sense', 'place-value', 'carry-borrow', 'tables', 'operation-confusion', 'word-problem', 'counting', 'unknown', 'sound', 'letter-sound', 'blending', 'blend', 'similar-shape', 'similar-sound', 'similar-letters', 'omission', 'addition', 'substitution', 'order', 'other']) {
+  ok(plainErrorExplanation(t).length > 15, `plain explanation for ${t}`);
+}
+for (const t of ['en-letter-sound', 'en-blending', 'en-sight-word', 'en-vocab', 'en-spelling', 'en-listening', 'en-comprehension']) {
+  ok(plainErrorExplanation(t).length > 15, `plain English-error explanation for ${t}`);
+}
+ok(explainedErrorTypes().length >= 25, 'at least 25 explained error types');
+ok(plainErrorExplanation('some-new-error').length > 10, 'unknown error types get a gentle fallback');
+// weekly plan: 7 editable entries derived from weak/due skills
+const plan = weeklyPlan(parentMastery, auditNow);
+eq(plan.length, 7, 'weekly plan has 7 entries');
+ok(plan.every((e) => e.skillId && e.activityAr.length > 5 && e.reasonAr.length > 5), 'plan entries complete');
+ok(plan.every((e) => e.minutes >= 3 && e.minutes <= 20), 'plan minutes within bounds');
+ok(plan.some((e) => e.skillId === 'ar-blending'), 'plan targets the weak blending skill');
+eq(plan[0].day, '2026-01-10', 'plan starts today');
+eq(plan[6].day, '2026-01-16', 'plan covers 7 days');
+const editedPlan = applyPlanEdit(plan, 0, { minutes: 99, activityAr: 'نشاط من اختيار ولي الأمر' });
+eq(editedPlan[0].minutes, 20, 'plan edit clamps minutes');
+eq(editedPlan[0].activityAr, 'نشاط من اختيار ولي الأمر', 'plan edit applies');
+eq(plan[0].minutes === 99, false, 'plan edit does not mutate the original');
+const emptyPlan = weeklyPlan({}, auditNow);
+eq(emptyPlan.length, 7, 'plan exists even from zero');
+ok(emptyPlan.some((e) => e.skillId === 'ar-letter-names'), 'zero-start plan begins at foundations');
+// progress by date from attempt log and from aggregated evidence
+const attemptLog = [
+  { at: '2026-01-09T09:00:00.000Z', skillId: 'ar-blending', correct: true, independent: true },
+  { at: '2026-01-09T09:05:00.000Z', skillId: 'ar-blending', correct: false, independent: true, errorType: 'blending' },
+  { at: '2026-01-10T09:00:00.000Z', skillId: 'math-counting', correct: true, independent: false, hintLevel: 1 },
+];
+const byDate = progressByDate(attemptLog, 3, auditNow);
+eq(byDate.length, 3, 'progressByDate returns requested span');
+eq(byDate[2].day, '2026-01-10', 'last bucket is today');
+eq(byDate[1].attempts, 2, 'log bucketed by day');
+eq(byDate[1].independentCorrect, 1, 'independent correct bucketed');
+eq(byDate[2].independentAttempts, 0, 'hinted attempt is not independent');
+eq(byDate[0].attempts, 0, 'empty days zero-filled');
+eq(byDate[0].accuracy, null, 'empty day accuracy is null, not 0%');
+const byEvidence = progressByDate(parentMastery, 14, auditNow);
+ok(byEvidence.reduce((s, d) => s + d.attempts, 0) > 0, 'evidence history buckets into trend');
+// backup restore onto a second (fresh) profile + corrupt rejection
+const profileA = {
+  profile: { name: 'بطل', age: '9', grade: '4', avatar: '🦸' },
+  rewards: { xp: 250, coins: 25, stars: 4 },
+  mastery: { 'ar-blending': parentMastery['ar-blending'], 'ar-letter-names': parentMastery['ar-letter-names'] },
+  settings: { textScale: 1.1, reduceMotion: false, soundOn: true },
+  placements: { arabic: 'ar-blending', math: null, english: null },
+  attemptLog,
+  grantedAchievements: ['letters-set', 'letters-set', 'weak-improved'],
+  sessionSettings: { breakAfterMinutes: 15, breakEnabled: true },
+};
+const exported = serializeBackup(profileA, '2026-01-10T10:00:00.000Z');
+const parsedExport = parseBackup(exported);
+eq(parsedExport.ok, true, 'second-profile backup parses');
+const profileB = restoreBackupData(parsedExport.data);
+eq(canonicalStringify(profileB.mastery), canonicalStringify(profileA.mastery), 'restored mastery equals profile A');
+deepEq(profileB.rewards, profileA.rewards, 'restored rewards equal profile A');
+deepEq(profileB.grantedAchievements, ['letters-set', 'weak-improved'], 'restored achievements deduplicated');
+eq(profileB.attemptLog.length, 3, 'attempt log restored');
+eq(profileB.placements.arabic, 'ar-blending', 'placement restored');
+const corruptExport = exported.replace('"xp": 250', '"xp": 999');
+eq(parseBackup(corruptExport).ok, false, 'corrupt backup rejected before restore');
+eq(profileB.rewards.xp, 250, 'profile B unchanged by corrupt file');
+// legacy round-1 backup (no round-2 fields) still restores
+const legacyRestored = restoreBackupData(backupData);
+eq(legacyRestored.attemptLog.length, 0, 'legacy backup restores with empty log');
+eq(legacyRestored.mastery.addition.attempts, 10, 'legacy mastery migrated on restore');
+// PIN: lockout timing + legacy upgrade
+let guard = { failures: 0, lockedUntil: 0 };
+const t0 = 1000000;
+for (let i = 0; i < PIN_MAX_FAILURES - 1; i++) {
+  const out = nextPinGuardState(guard, false, t0);
+  guard = out.state;
+  eq(out.locked, false, `failure ${i + 1} does not lock yet`);
+}
+const locking = nextPinGuardState(guard, false, t0);
+eq(locking.locked, true, 'fifth failure locks');
+eq(locking.retryAfterSec, PIN_LOCK_MS / 1000, 'lock lasts 5 minutes');
+const duringLock = nextPinGuardState(locking.state, true, t0 + 60000);
+eq(duringLock.ok, false, 'correct PIN refused during lockout');
+eq(duringLock.retryAfterSec, 240, 'retryAfter counts down');
+const afterLock = nextPinGuardState(locking.state, true, t0 + PIN_LOCK_MS + 1);
+eq(afterLock.ok, true, 'PIN works after lockout expires');
+eq(afterLock.state.failures, 0, 'success resets failures');
+const v2Record = makePinRecord('1234', 'testsalt');
+eq(verifyPinRecord(v2Record, '1234').ok, true, 'v2 PIN verifies');
+eq(verifyPinRecord(v2Record, '9999').ok, false, 'wrong v2 PIN rejected');
+eq(verifyPinRecord(v2Record, '1234').needsUpgrade, false, 'v2 needs no upgrade');
+const legacyRecord = legacyHashPin('1234');
+const legacyCheck = verifyPinRecord(legacyRecord, '1234');
+eq(legacyCheck.ok, true, 'legacy PIN verifies');
+eq(legacyCheck.needsUpgrade, true, 'legacy PIN flagged for upgrade');
+eq(verifyPinRecord(makePinRecord('1234', 'newsalt'), '1234').ok, true, 'upgraded record verifies');
+eq(verifyPinRecord(null, '1234').ok, false, 'no PIN stored -> not ok');
+
+// ---- 4) motivation fairness ----
+// hints never reduce below the participation floor
+for (const base of [6, 10, 12, 20, 30]) {
+  for (let hint = 0; hint <= 4; hint++) {
+    const r = computeReward({ base, independent: hint === 0, hintLevel: hint });
+    eq(r.participationXp, Math.round(base * PARTICIPATION_FLOOR_FACTOR), `base${base} hint${hint}: participation floor paid`);
+    ok(r.xp >= r.participationXp, `base${base} hint${hint}: total >= participation floor`);
+    eq(r.xp, r.participationXp + r.masteryXp, `base${base} hint${hint}: split sums to total`);
+  }
+}
+eq(computeReward({ base: 20, independent: true, hintLevel: 0 }).stars, 1, 'star still gated on independence');
+eq(computeReward({ base: 20, independent: false, hintLevel: 0 }).stars, 0, 'guided work earns no star');
+// struggling-then-improving earns >= steady over the same mastery gain
+let steadyXp = 0;
+for (let i = 0; i < 10; i++) steadyXp += computeReward({ base: 10, independent: true, hintLevel: 0 }).xp;
+let strugglingXp = 0;
+for (let i = 0; i < 5; i++) strugglingXp += computeReward({ base: 10, independent: false, hintLevel: 2 }).xp;
+for (let i = 0; i < 5; i++) strugglingXp += computeReward({ base: 10, independent: true, hintLevel: 0, improvedWeak: true, weakReturn: true }).xp;
+ok(strugglingXp >= steadyXp, `struggling-then-improving (${strugglingXp}) >= steady (${steadyXp})`);
+ok(weakSkillReturnBonus({ wasWeak: true, daysAway: 10, independentCorrect: true }) > weakSkillReturnBonus({ wasWeak: true, daysAway: 1 }), 'longer absence return earns more');
+eq(weakSkillReturnBonus({ wasWeak: false, daysAway: 30 }), 0, 'no weak-return bonus for strong skills');
+// absence never decays rewards
+deepEq(preserveRewardsAfterAbsence({ xp: 500, coins: 40, stars: 7 }, 30), { xp: 500, coins: 40, stars: 7 }, '30-day absence keeps rewards');
+deepEq(preserveRewardsAfterAbsence({ xp: 500, coins: 40, stars: 7 }, 365), { xp: 500, coins: 40, stars: 7 }, 'year absence keeps rewards');
+// deterministic recomputation (reset/reload exploit)
+deepEq(
+  computeReward({ base: 12, independent: true, hintLevel: 1, sameDayRepeats: 2 }),
+  computeReward({ base: 12, independent: true, hintLevel: 1, sameDayRepeats: 2 }),
+  'recomputing rewards from same evidence is deterministic',
+);
+// repeat farming diminishes
+eq(repeatDiminishingFactor(0), 1, 'first repeats full');
+ok(repeatDiminishingFactor(3) < 1, 'diminishing after free repeats');
+ok(repeatDiminishingFactor(10) < repeatDiminishingFactor(3), 'diminishing keeps shrinking');
+const fresh = computeReward({ base: 20, independent: true, hintLevel: 0, sameDayRepeats: 0 });
+const farmed = computeReward({ base: 20, independent: true, hintLevel: 0, sameDayRepeats: 5 });
+ok(farmed.xp < fresh.xp, 'farming same item yields less XP');
+eq(farmed.masteryXp, 0, 'repeated item stops earning mastery XP');
+ok(farmed.participationXp < fresh.participationXp, 'participation XP diminished by repeats');
+let farmTotal = 0;
+for (let i = 0; i < 10; i++) farmTotal += computeReward({ base: 20, independent: true, hintLevel: 0, sameDayRepeats: i }).xp;
+ok(farmTotal < 10 * fresh.xp, 'ten farms earn less than ten fresh rewards');
+// achievement anti-farm: granted once, never re-earned
+const earnedOnce = newlyEarnedAchievements(maxStats, []);
+ok(earnedOnce.length > 0, 'achievements earned at max stats');
+eq(newlyEarnedAchievements(maxStats, earnedOnce.map((a) => a.id)).length, 0, 'already-granted achievements never re-earn');
+eq(newlyEarnedAchievements(zeroStats, []).length, 0, 'no achievements at zero stats');
+// weekly self-improvement compares only with own past
+const weekly = weeklySelfImprovement([
+  { day: '2026-01-02', independentCorrect: 4, independentAttempts: 10 },
+  { day: '2026-01-03', independentCorrect: 5, independentAttempts: 10 },
+  { day: '2026-01-09', independentCorrect: 8, independentAttempts: 10 },
+  { day: '2026-01-10', independentCorrect: 9, independentAttempts: 10 },
+], auditNow);
+eq(weekly.thisWeek.independentCorrect, 17, 'this week counted');
+eq(weekly.previousWeek.independentCorrect, 9, 'previous week counted');
+eq(weekly.improved, true, 'self-improvement detected');
+ok(!weekly.messageAr.includes('أفضل من زملائك') && !weekly.messageAr.includes('الآخرين'), 'no peer comparison in message');
+const weeklyFlat = weeklySelfImprovement([], auditNow);
+eq(weeklyFlat.improved, false, 'no data -> not improved');
+ok(weeklyFlat.messageAr.includes('محفوظ'), 'absence message reassures progress is kept');
+const fromEvidence = weeklyRecordsFromEvidence(parentMastery);
+ok(fromEvidence.length > 0, 'weekly records derived from evidence history');
+ok(fromEvidence.every((r) => r.independentAttempts >= r.independentCorrect), 'weekly records sane');
+
+
+// ---- engagement pacing: variety + first win (owner directive) ----
+const { recommendNextActivityType, firstWinPlan, ALL_ACTIVITY_TYPES } = pacing;
+eq(ALL_ACTIVITY_TYPES.length, 5, 'five activity types');
+// never same type twice when an alternative is due
+for (const last of ALL_ACTIVITY_TYPES) {
+  const rec = recommendNextActivityType([{ type: last, atISO: '2026-01-10T10:00:00Z' }], ALL_ACTIVITY_TYPES);
+  ok(rec !== last, `after ${last} a different type is recommended`);
+}
+// after 2 same-type activities a different type is forced even if only it is due
+eq(recommendNextActivityType([
+  { type: 'lesson', atISO: '2026-01-10T10:00:00Z' },
+  { type: 'lesson', atISO: '2026-01-10T10:10:00Z' },
+], ['lesson']), 'game', 'two lessons force a game interleave');
+eq(recommendNextActivityType([
+  { type: 'game', atISO: '2026-01-10T10:00:00Z' },
+  { type: 'game', atISO: '2026-01-10T10:10:00Z' },
+], ['game']), 'story', 'two games force a story interleave');
+// due reviews are prioritized...
+eq(recommendNextActivityType([{ type: 'game', atISO: '2026-01-10T10:00:00Z' }], ['review', 'lesson', 'game']), 'review', 'due review prioritized after a game');
+// ...but a game/story is interleaved right after a lesson, then review follows
+const afterLesson = recommendNextActivityType([{ type: 'lesson', atISO: '2026-01-10T10:00:00Z' }], ['review', 'game', 'lesson']);
+eq(afterLesson, 'game', 'game interleaved after a lesson before the review');
+eq(recommendNextActivityType([
+  { type: 'lesson', atISO: '2026-01-10T10:00:00Z' },
+  { type: afterLesson, atISO: '2026-01-10T10:10:00Z' },
+], ['review', 'game', 'lesson']), 'review', 'review follows the interleave');
+// single due type may repeat once, never three times in the simulated session below
+eq(recommendNextActivityType([{ type: 'story', atISO: '2026-01-10T10:00:00Z' }], ['story']), 'story', 'only due type may repeat once');
+// simulated 20-activity sessions: alternation invariants hold throughout
+function simulateSession(dueForStep) {
+  const history = [];
+  const recs = [];
+  for (let step = 0; step < 20; step++) {
+    const due = dueForStep(step, history);
+    const rec = recommendNextActivityType(history, due);
+    const last = history[history.length - 1]?.type;
+    const prev = history[history.length - 2]?.type;
+    const alternativeDue = due.some((t) => t !== last);
+    if (last && alternativeDue) ok(rec !== last, `step ${step}: no consecutive repeat when alternative due`);
+    if (last && prev === last) ok(rec !== last, `step ${step}: no third same-type in a row`);
+    ok(ALL_ACTIVITY_TYPES.includes(rec), `step ${step}: recommendation is a valid type`);
+    recs.push(rec);
+    history.push({ type: rec, atISO: `2026-01-10T10:${String(step).padStart(2, '0')}:00Z` });
+  }
+  return recs;
+}
+const varied = simulateSession(() => ALL_ACTIVITY_TYPES);
+ok(new Set(varied).size >= 4, 'varied session uses at least 4 activity types');
+for (let i = 2; i < varied.length; i++) ok(!(varied[i] === varied[i - 1] && varied[i] === varied[i - 2]), `no 3-in-a-row at ${i}`);
+const reviewHeavy = simulateSession((step) => (step % 3 === 0 ? ['review', 'lesson', 'game'] : ALL_ACTIVITY_TYPES));
+ok(reviewHeavy.filter((t) => t === 'review').length >= 3, 'due reviews actually get scheduled');
+const lessonOnly = simulateSession(() => ['lesson']);
+ok(lessonOnly.includes('game'), 'lesson-only due list still interleaves play');
+for (let i = 2; i < lessonOnly.length; i++) ok(!(lessonOnly[i] === 'lesson' && lessonOnly[i - 1] === 'lesson' && lessonOnly[i - 2] === 'lesson'), `lesson-only: no 3 lessons in a row at ${i}`);
+// first win: reachable in <=2 taps, inside 60 seconds, for every profile
+for (const profileId of ['no-letters', 'some-letters-no-blend', 'counts-cant-add', 'english-letters-cant-read']) {
+  const plan = firstWinPlan(profileId);
+  ok(plan.tapsFromHome <= 2, `${profileId}: first win within 2 taps`);
+  eq(plan.stepsAr.length, plan.tapsFromHome, `${profileId}: one step per tap`);
+  ok(plan.firstSuccessWithinSeconds <= 60, `${profileId}: first win inside 60 seconds`);
+  eq(plan.activityType, 'game', `${profileId}: first win is a game`);
+  eq(plan.noTimer, true, `${profileId}: no timer pressure`);
+  ok(plan.choicesCount <= 3, `${profileId}: few choices for an easy first win`);
+  ok(plan.route.startsWith('/games/'), `${profileId}: route goes straight to the game`);
+}
+eq(firstWinPlan('no-letters').skillId, 'ar-letter-names', 'zero-start first win targets letter names');
+eq(firstWinPlan({ startSkillId: 'math-add-concrete' }).gameId, 'number-train', 'generic math profile gets number train');
+ok(firstWinPlan({ startSkillId: 'en-cvc' }).tapsFromHome <= 2, 'generic english profile first win within 2 taps');
+eq(firstWinPlan().skillId, 'ar-letter-names', 'default first win is the zero-start path');
+
+// ---- word sync engine (karaoke timings) ----
+const wordSync = require('/tmp/ha-test/wordSync.js');
+const audioGate = require('/tmp/ha-test/audioGate.js');
+{
+  const est = { reviewStatus: 'needs_review', alignmentMethod: 'estimated-proportional', textVersion: 2 };
+  eq(audioGate.clipUsability('poem_ar-u1-l1_v1', true, 'pending', est), 'blocked-text-mismatch', 'gate: poem clip with pre-restoration audio blocked');
+  eq(audioGate.clipUsability('poem_ar-u1-l1_v1', true, 'approved', { reviewStatus: 'approved', alignmentMethod: 'forced', textVersion: 2 }), 'approved', 'gate: re-recorded approved poem clip opens');
+  eq(audioGate.clipUsability('ar_sound_02', true, 'pending'), 'pending', 'gate: unreviewed clip stays pending');
+  eq(audioGate.clipUsability('ar_sound_02', false, 'pending'), 'missing', 'gate: absent clip is missing');
+  ok(!audioGate.lessonAudioAllowed('pending', 'approved-only'), 'gate: pending unusable in approved-only lessons');
+  ok(audioGate.lessonAudioAllowed('pending', 'legacy-trial'), 'gate: pending playable on legacy trial surfaces');
+  ok(!audioGate.lessonAudioAllowed('blocked-text-mismatch', 'legacy-trial'), 'gate: blocked never plays anywhere');
+  eq(audioGate.charterState('replaced-pending-review'), 're-recorded', 'gate: charter state mapping');
+}
+{
+  const words = [
+    { wordId: 'w0', text: 'أنا', startMs: 100, endMs: 400, confidence: 0.97, lineIndex: 0, wordIndex: 0, alignmentStatus: 'approved' },
+    { wordId: 'w1', text: 'أحب', startMs: 450, endMs: 800, confidence: 0.95, lineIndex: 0, wordIndex: 1, alignmentStatus: 'approved' },
+    { wordId: 'w2', text: 'وطني', startMs: 900, endMs: 1400, confidence: 0.96, lineIndex: 1, wordIndex: 0, alignmentStatus: 'approved' },
+    { wordId: 'w3', text: 'أحب', startMs: 1500, endMs: 1800, confidence: 0.94, lineIndex: 1, wordIndex: 1, alignmentStatus: 'approved' },
+  ];
+  eq(wordSync.findActiveWord(words, 0), -1, 'sync: before first word = -1');
+  eq(wordSync.findActiveWord(words, 100), 0, 'sync: at word start');
+  eq(wordSync.findActiveWord(words, 399), 0, 'sync: inside word');
+  eq(wordSync.findActiveWord(words, 420), -1, 'sync: silence gap = -1');
+  eq(wordSync.findActiveWord(words, 450), 1, 'sync: second word');
+  eq(wordSync.findActiveWord(words, 1600), 3, 'sync: repeated word is distinct element');
+  eq(wordSync.findActiveWord(words, 5000), -1, 'sync: after end = -1');
+  eq(wordSync.findActiveLine(words, 950), 1, 'sync: active line');
+  eq(wordSync.findActiveLine(words, 50), -1, 'sync: no line before start');
+  const r = wordSync.lineRange(words, 1);
+  eq(r.startMs, 900, 'sync: line range start'); eq(r.endMs, 1800, 'sync: line range end');
+  eq(wordSync.wordReplayPosition(words[1]), 330, 'sync: replay pre-roll 120ms');
+  eq(wordSync.wordReplayPosition(words[0]), 0, 'sync: replay clamps at 0');
+  // fake-clock highlight walk: position advances, active word follows monotonically
+  let last = -1; let monotone = true;
+  for (let pos = 0; pos <= 2000; pos += 37) {
+    const aw = wordSync.findActiveWord(words, pos);
+    if (aw !== -1 && aw < last) monotone = false;
+    if (aw !== -1) last = aw;
+  }
+  ok(monotone, 'sync: fake-clock highlight never goes backwards');
+  const good = wordSync.validateTimings({ audioId: 'x', textVersion: 1, durationMs: 2000, alignmentMethod: 'forced', alignmentVersion: 'v1', reviewStatus: 'approved', words }, ['أنا', 'أحب', 'وطني', 'أحب']);
+  ok(good.ok && good.coverage === 1, 'sync: valid timings pass validation');
+  const bad = wordSync.validateTimings({ audioId: 'x', textVersion: 1, durationMs: 1000, alignmentMethod: 'forced', alignmentVersion: 'v1', reviewStatus: 'approved', words }, ['أنا', 'أحب', 'وطني', 'أحب']);
+  ok(!bad.ok, 'sync: beyond-duration timings rejected');
+  const mismatch = wordSync.validateTimings({ audioId: 'x', textVersion: 1, durationMs: 2000, alignmentMethod: 'forced', alignmentVersion: 'v1', reviewStatus: 'approved', words }, ['أنا', 'أكره', 'وطني', 'أحب']);
+  ok(!mismatch.ok, 'sync: text mismatch rejected');
+}
+
+// ---- curriculum coverage (Sudanese grade 4) ----
+{
+  const fs = require('fs');
+  const currAr = JSON.parse(fs.readFileSync('src/content/curriculum-arabic.json', 'utf8'));
+  const currMa = JSON.parse(fs.readFileSync('src/content/curriculum-math.json', 'utf8'));
+  const currPath = JSON.parse(fs.readFileSync('src/content/curriculum.json', 'utf8'));
+  const timings = JSON.parse(fs.readFileSync('src/audio/timings.json', 'utf8'));
+  eq(currAr.units.length, 5, 'curr: 5 arabic units');
+  eq(currAr.units.map((u) => u.title).join('|'), 'قيم وآداب|البيئة|عظماء من بلادي|من قصص الحيوان|موضوعات متنوعة', 'curr: arabic unit order matches textbook');
+  eq(currMa.units.length, 6, 'curr: 6 math units');
+  eq(currMa.units.map((u) => u.title).join('|'), 'مجموعة الأعداد الكلية|العمليات على الأعداد الكلية|القياس|الكسور العادية|النسبة|الهندسة', 'curr: math unit order matches textbook');
+  let poemClips = 0; let timedPoemClips = 0;
+  for (const u of currAr.units) {
+    eq(u.lessons.length, 5, `curr: ${u.id} has 5 lessons`);
+    for (const l of u.lessons) {
+      ok(l.vocab.length >= 5, `curr: ${l.id} vocab >= 5`);
+      ok(l.objectivesAr.length >= 2 && l.objectivesAr.length <= 4, `curr: ${l.id} objectives 2-4`);
+      eq(l.practiceSets.length, 4, `curr: ${l.id} 4 practice sets`);
+      for (const s of l.practiceSets) eq(s.questions.length, 4, `curr: ${s.id} 4 questions`);
+      eq(l.masteryTest.questions.length, 10, `curr: ${l.id} mastery test 10`);
+      const pids = new Set(l.practiceSets.flatMap((s) => s.questions.map((q) => q.id)));
+      ok(l.masteryTest.questions.every((q) => !pids.has(q.id)), `curr: ${l.id} mastery questions are new (disjoint)`);
+      eq(l.questions.length, 4, `curr: ${l.id} 4 questions`);
+      ok(!!l.dictation.sentence, `curr: ${l.id} dictation present`);
+      if (l.kind === 'poem') {
+        ok(l.verses.length >= 4, `curr: ${l.id} verses >= 4`);
+        l.verses.forEach((v, i) => {
+          poemClips += 1;
+          const key = `poem_${l.id}_v${i + 1}`;
+          const t = timings[key];
+          if (t) {
+            timedPoemClips += 1;
+            const expected = v.plain.split(/\s+/).filter(Boolean);
+            const vres = wordSync.validateTimings(t, expected);
+            ok(vres.ok, `curr: poem timings valid ${key}: ${vres.problems.join(';')}`);
+            ok(vres.coverage >= 0.98, `curr: poem timing coverage >= 98% ${key}`);
+          }
+        });
+      } else {
+        l.sentencesPlain.forEach((sen, i) => {
+          const key = `curr_${l.id}_s${i + 1}`;
+          const t = timings[key];
+          if (t) {
+            const vres = wordSync.validateTimings(t, sen.split(/\s+/).filter(Boolean));
+            ok(vres.ok, `curr: reading timings valid ${key}: ${vres.problems.join(';')}`);
+          }
+        });
+      }
+    }
+  }
+  // Book texts restored verbatim from arb4.pdf (MAX Cycle 001): 67 verses.
+  // 28 verses have recorded clips+timings; 39 verses await book-text audio
+  // (Fariss voice gate). Restore strict timed===total when all 67 exist.
+  eq(poemClips, 67, 'curr: 67 poem verses in book texts');
+  eq(timedPoemClips, 28, 'curr: 28 recorded poem clips timed (39 verses pending audio)');
+  ok(timedPoemClips <= poemClips, 'curr: timed poem clips never exceed verses');
+  eq(currAr.grammar.length, 9, 'curr: 9 grammar topics');
+  for (const g of currAr.grammar) eq(g.drills.length, 8, `curr: ${g.id} 8 drills`);
+  let maLessons = 0;
+  for (const u of currMa.units) for (const l of u.lessons) {
+    maLessons += 1;
+    eq(l.practiceSets.length, 4, `curr: ${l.id} 4 practice sets`);
+    for (const s of l.practiceSets) eq(s.exercises.length, 4, `curr: ${s.id} 4 exercises`);
+    ok(l.masteryTest.exercises.length >= 10, `curr: ${l.id} mastery >= 10`);
+    const items = [...l.practiceSets.flatMap((s) => s.exercises), ...l.masteryTest.exercises];
+    ok(new Set(items.map((e) => e.prompt)).size >= 26, `curr: ${l.id} >= 26 unique prompts`);
+    ok(!!l.methodAr && !!l.visualAr && !!l.workedExample, `curr: ${l.id} book method + visual + worked example`);
+    for (const e of items) ok(e.options.includes(e.answer), `curr: ${e.id} answer in options`);
+  }
+  eq(maLessons, 40, 'curr: 40 math lessons');
+  // math ladder: order, prerequisite links, gating
+  const ladder = require('/tmp/ha-test/mathLadder.js');
+  const rungIds = ladder.MATH_LADDER.map((r) => r.id);
+  eq(rungIds[0], 'count-20', 'ladder: starts with counting');
+  ok(rungIds.indexOf('add-10') < rungIds.indexOf('add-carry'), 'ladder: 1+1 before carry addition');
+  ok(rungIds.indexOf('place-value') < rungIds.indexOf('large-numbers'), 'ladder: place value before large numbers');
+  ok(rungIds.indexOf('tables') < rungIds.indexOf('mul-multi'), 'ladder: tables before multi-digit multiplication');
+  ok(rungIds.indexOf('division') < rungIds.indexOf('fractions'), 'ladder: division before fractions');
+  const idSet = new Set(rungIds);
+  for (const r of ladder.MATH_LADDER) for (const p of r.prereqRungs) ok(idSet.has(p), `ladder: ${r.id} prereq ${p} exists`);
+  for (const u of currMa.units) for (const l of u.lessons) {
+    ok(ladder.MATH_LADDER.some((r) => r.curriculumLessonIds.includes(l.id)), `ladder: ${l.id} mapped to a rung`);
+  }
+  const none = {};
+  eq(ladder.nextRung(none).id, 'count-20', 'ladder: zero-start begins at counting');
+  const gate0 = ladder.lessonGate('m2-1', none);
+  ok(!gate0.allowed && gate0.missingRungs.length > 0, 'ladder: multiplication gated for zero-start');
+  eq(gate0.missingRungs[0].id, 'count-20', 'ladder: first missing rung is counting');
+  const allProven = {};
+  for (const r of ladder.MATH_LADDER) for (const s of r.skillIds) allProven[s] = 'stable-mastered';
+  ok(ladder.lessonGate('m2-1', allProven).allowed, 'ladder: all proven -> lesson allowed');
+  eq(ladder.nextRung(allProven), null, 'ladder: all proven -> no next rung');
+  const partial = { 'math-counting': 'temp-mastered', 'math-quantity-match': 'temp-mastered', 'math-add-concrete': 'temp-mastered' };
+  eq(ladder.nextRung(partial).id, 'add-carry', 'ladder: placement-proven rungs skipped');
+  eq(currPath.arabicUnits.length, 5, 'curr: path arabic units');
+  eq(currPath.mathUnits.length, 6, 'curr: path math units');
+}
+
+console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

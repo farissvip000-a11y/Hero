@@ -1,8 +1,10 @@
-import { Vibration } from 'react-native';
+import { Platform, Vibration } from 'react-native';
+import { Asset } from 'expo-asset';
 import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
+import { isBlockedClip } from './approval';
 
 // أولوية الصوت: مقطع مسجّل (assets/audio) ثم نطق الجهاز احتياطيًا فقط عند غياب المقطع.
 // لتسجيلات بشرية حقيقية لاحقًا: استبدل ملفات .ogg بنفس المفاتيح (انظر AUDIO.md).
@@ -64,7 +66,7 @@ export function hasClip(key: string): boolean {
 // Fallback logging
 // ---------------------------------------------------------------------------
 
-export type AudioFallbackReason = 'missing-clip' | 'playback-failed' | 'no-text-match';
+export type AudioFallbackReason = 'missing-clip' | 'playback-failed' | 'no-text-match' | 'blocked-text-mismatch';
 
 export interface AudioFallbackEvent {
   /** Epoch milliseconds. */
@@ -140,6 +142,18 @@ void loadAudioFallbackLog();
 /** Play a recorded clip by key. Returns false when no clip exists or playback fails. */
 export async function playClip(key: string): Promise<boolean> {
   const resolved = resolveKey(key);
+  // Lifecycle gate: a blocked clip's audio speaks different words than the
+  // lesson shows — it must never reach the child (see engine/audioGate.ts).
+  if (isBlockedClip(resolved)) {
+    recordFallback({
+      reason: 'blocked-text-mismatch',
+      key,
+      resolvedKey: resolved !== key ? resolved : undefined,
+      text: getClipText(resolved),
+      lang: langOfKey(resolved),
+    });
+    return false;
+  }
   const source = CLIPS[resolved];
   if (!source) {
     recordFallback({
@@ -182,6 +196,9 @@ function tts(text: string, lang: 'ar' | 'en'): void {
 
 /** Play the recorded clip for `key`; fall back to device TTS of `fallbackText` only if missing. */
 export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' = 'ar'): void {
+  // Blocked clips get NO device-TTS substitution (charter: recorded,
+  // human-approved audio only for these lessons).
+  if (isBlockedClip(resolveKey(key))) { void playClip(key); return; }
   void playClip(key).then((ok) => { if (!ok) tts(fallbackText, lang); });
 }
 
@@ -214,4 +231,100 @@ export function successFeedback(): void {
 
 export function gentleFeedback(): void {
   speakByKey('ar_phrase_gentle', 'محاولة جميلة، جرّب مرة أخرى', 'ar');
+}
+
+// ---------------------------------------------------------------------------
+// Lazy audio prefetch (Cycle 1 performance fix)
+// ---------------------------------------------------------------------------
+// The service worker no longer warms all 2255 clips on install (that made
+// first load ~14MB and the app looked hung on slow mobile data). Clips are
+// cached by the SW on first play. On top of that we prefetch only:
+//   - the current lesson's clips when the lesson opens (small, bounded), and
+//   - a tiny core set (feedback/welcome phrases) at idle time, only on an
+//     unmetered/fast connection when the browser exposes one.
+// Bulk warming of the full library stays OFF by default.
+
+const PREFETCH_MAX_CLIPS = 48; // hard cap per lesson prefetch
+const CORE_KEYS = [
+  'ar_phrase_success',
+  'ar_phrase_gentle',
+  'ar_phrase_welcome',
+  'ar_phrase_encourage',
+  'ar_phrase_celebrate',
+];
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+function connectionAllowsPrefetch(strict: boolean): boolean {
+  if (Platform.OS !== 'web' || typeof navigator === 'undefined') return false;
+  if (navigator.onLine === false) return false;
+  const conn = (navigator as { connection?: NetworkInformationLike }).connection;
+  if (!conn) return !strict; // unknown connection: lesson prefetch yes, idle warming no
+  if (conn.saveData) return false;
+  const t = conn.effectiveType;
+  if (t === 'slow-2g' || t === '2g') return false;
+  if (strict && t !== '4g') return false;
+  return true;
+}
+
+function clipUri(key: string): string | undefined {
+  const source = CLIPS[resolveKey(key)];
+  if (source == null) return undefined;
+  try {
+    return Asset.fromModule(source).uri || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const prefetched = new Set<string>();
+
+/** Fetch clip files so the SW runtime cache stores them for offline play. */
+export async function prefetchClips(keys: string[], strictConnection = false): Promise<number> {
+  if (!connectionAllowsPrefetch(strictConnection)) return 0;
+  const uris: string[] = [];
+  for (const key of keys) {
+    const uri = clipUri(key);
+    if (uri && !prefetched.has(uri)) uris.push(uri);
+    if (uris.length >= PREFETCH_MAX_CLIPS) break;
+  }
+  let done = 0;
+  for (let i = 0; i < uris.length; i += 4) {
+    const batch = uris.slice(i, i + 4);
+    const results = await Promise.allSettled(batch.map((u) => fetch(u)));
+    results.forEach((r, j) => {
+      if (r.status === 'fulfilled' && r.value.ok) {
+        prefetched.add(batch[j]);
+        done += 1;
+      }
+    });
+  }
+  return done;
+}
+
+/** Prefetch the recorded clips for a lesson's spoken texts (bounded). */
+export function prefetchLessonAudio(texts: (string | undefined)[], lang: 'ar' | 'en' = 'ar'): void {
+  const keys: string[] = [];
+  for (const text of texts) {
+    if (!text) continue;
+    const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+    if (key) keys.push(key);
+  }
+  if (keys.length) void prefetchClips(keys);
+}
+
+/**
+ * Deferred core warming: after the app is interactive and the browser is
+ * idle, fetch only the tiny core phrase set — and only on a fast,
+ * unmetered connection (strict). Never warms the full audio library.
+ */
+export function scheduleWarmCoreAudio(): void {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+  const run = () => void prefetchClips(CORE_KEYS, true);
+  const w = window as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void };
+  if (typeof w.requestIdleCallback === 'function') w.requestIdleCallback(run, { timeout: 8000 });
+  else setTimeout(run, 4000);
 }

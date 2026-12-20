@@ -17801,2241 +17801,2551 @@
  },
  "poem_ar-u1-l1_v1": {
   "audioId": "poem_ar-u1-l1_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4119,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l1_v1-w0",
-    "text": "يا",
+    "text": "في",
     "startMs": 40,
-    "endMs": 160,
-    "confidence": 1.0,
+    "endMs": 330,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w1",
-    "text": "رب",
-    "startMs": 260,
-    "endMs": 440,
-    "confidence": 0.827,
+    "text": "مسائي",
+    "startMs": 370,
+    "endMs": 1110,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w2",
-    "text": "يا",
-    "startMs": 600,
-    "endMs": 720,
-    "confidence": 1.0,
+    "text": "في",
+    "startMs": 1150,
+    "endMs": 1440,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w3",
-    "text": "نور",
-    "startMs": 780,
-    "endMs": 980,
-    "confidence": 0.602,
+    "text": "صباحي",
+    "startMs": 1480,
+    "endMs": 2220,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w4",
-    "text": "الدروب",
-    "startMs": 1100,
-    "endMs": 1480,
-    "confidence": 0.599,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "في",
+    "startMs": 2260,
+    "endMs": 2550,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w5",
-    "text": "اهد",
-    "startMs": 1680,
-    "endMs": 1760,
-    "confidence": 0.635,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "غدوي",
+    "startMs": 2590,
+    "endMs": 3180,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v1-w6",
-    "text": "قلبي",
-    "startMs": 1960,
-    "endMs": 2280,
-    "confidence": 0.806,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u1-l1_v1-w7",
-    "text": "للصواب",
-    "startMs": 2380,
+    "text": "ورواحي",
+    "startMs": 3220,
     "endMs": 4100,
-    "confidence": 0.871,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l1_v2": {
   "audioId": "poem_ar-u1-l1_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4056,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l1_v2-w0",
-    "text": "في",
+    "text": "أنت",
     "startMs": 0,
-    "endMs": 120,
-    "confidence": 0.576,
+    "endMs": 310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v2-w1",
-    "text": "صباحي",
-    "startMs": 120,
-    "endMs": 740,
-    "confidence": 0.553,
+    "text": "نوري",
+    "startMs": 350,
+    "endMs": 770,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v2-w2",
-    "text": "ومسائي",
-    "startMs": 740,
-    "endMs": 1460,
-    "confidence": 0.903,
+    "text": "وسلاحي",
+    "startMs": 810,
+    "endMs": 1430,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v2-w3",
-    "text": "أنت",
-    "startMs": 1460,
-    "endMs": 1840,
-    "confidence": 0.413,
-    "lineIndex": 0,
-    "wordIndex": 3,
-    "alignmentStatus": "needs_review"
+    "text": "ومعيني",
+    "startMs": 1470,
+    "endMs": 2090,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v2-w4",
-    "text": "عوني",
-    "startMs": 1840,
-    "endMs": 2260,
-    "confidence": 0.676,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "في",
+    "startMs": 2130,
+    "endMs": 2340,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v2-w5",
-    "text": "في",
-    "startMs": 2260,
-    "endMs": 2360,
-    "confidence": 0.949,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u1-l1_v2-w6",
-    "text": "الصعاب",
-    "startMs": 2360,
+    "text": "كفاحي",
+    "startMs": 2380,
     "endMs": 2900,
-    "confidence": 0.671,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l1_v3": {
   "audioId": "poem_ar-u1-l1_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 3999,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l1_v3-w0",
-    "text": "علم",
+    "text": "فاهدني",
     "startMs": 240,
-    "endMs": 380,
-    "confidence": 0.845,
+    "endMs": 1600,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v3-w1",
-    "text": "القلب",
-    "startMs": 500,
-    "endMs": 820,
-    "confidence": 0.914,
+    "text": "يا",
+    "startMs": 1640,
+    "endMs": 2090,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v3-w2",
-    "text": "الرضا",
-    "startMs": 980,
-    "endMs": 1180,
-    "confidence": 0.561,
+    "text": "ذا",
+    "startMs": 2130,
+    "endMs": 2580,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v3-w3",
-    "text": "واملأ",
-    "startMs": 1400,
-    "endMs": 1740,
-    "confidence": 0.878,
+    "text": "الجلال",
+    "startMs": 2620,
+    "endMs": 3980,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u1-l1_v3-w4",
-    "text": "الدرب",
-    "startMs": 1880,
-    "endMs": 2180,
-    "confidence": 0.893,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u1-l1_v3-w5",
-    "text": "بالخير",
-    "startMs": 2340,
-    "endMs": 3980,
-    "confidence": 0.887,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l1_v4": {
   "audioId": "poem_ar-u1-l1_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4215,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l1_v4-w0",
-    "text": "واجعل",
+    "text": "لك",
     "startMs": 40,
-    "endMs": 420,
-    "confidence": 0.828,
+    "endMs": 380,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v4-w1",
-    "text": "العلم",
-    "startMs": 560,
-    "endMs": 800,
-    "confidence": 0.791,
+    "text": "يا",
+    "startMs": 420,
+    "endMs": 760,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v4-w2",
-    "text": "سبيلي",
-    "startMs": 960,
-    "endMs": 1400,
-    "confidence": 0.859,
+    "text": "رب",
+    "startMs": 800,
+    "endMs": 1140,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v4-w3",
-    "text": "لأكون",
-    "startMs": 1560,
-    "endMs": 2040,
-    "confidence": 0.743,
+    "text": "صلاتي",
+    "startMs": 1180,
+    "endMs": 2030,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v4-w4",
-    "text": "نورا",
-    "startMs": 2220,
+    "text": "لك",
+    "startMs": 2070,
     "endMs": 2420,
-    "confidence": 0.932,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l1_v4-w5",
-    "text": "للغير",
-    "startMs": 2600,
+    "text": "تقديسي",
+    "startMs": 2460,
+    "endMs": 3480,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l1_v4-w6",
+    "text": "وحبي",
+    "startMs": 3520,
     "endMs": 4200,
-    "confidence": 0.947,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l5_v1": {
   "audioId": "poem_ar-u1-l5_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4132,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l5_v1-w0",
-    "text": "قالت",
+    "text": "ربة",
     "startMs": 60,
-    "endMs": 280,
-    "confidence": 0.356,
+    "endMs": 390,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w1",
-    "text": "الأم",
-    "startMs": 420,
-    "endMs": 660,
-    "confidence": 0.669,
+    "text": "البيت",
+    "startMs": 430,
+    "endMs": 990,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w2",
-    "text": "لابنتها",
-    "startMs": 800,
-    "endMs": 1320,
-    "confidence": 0.855,
+    "text": "وأم",
+    "startMs": 1030,
+    "endMs": 1360,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w3",
-    "text": "كوني",
-    "startMs": 1560,
-    "endMs": 1820,
-    "confidence": 0.914,
+    "text": "الولد",
+    "startMs": 1400,
+    "endMs": 1960,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w4",
-    "text": "نورا",
-    "startMs": 1940,
-    "endMs": 2160,
-    "confidence": 0.944,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "أنت",
+    "startMs": 2000,
+    "endMs": 2330,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w5",
-    "text": "في",
-    "startMs": 2420,
-    "endMs": 2480,
-    "confidence": 0.854,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "للأوطان",
+    "startMs": 2370,
+    "endMs": 3150,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v1-w6",
-    "text": "الديار",
-    "startMs": 2560,
+    "text": "أصفى",
+    "startMs": 3190,
+    "endMs": 3640,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v1-w7",
+    "text": "مورد",
+    "startMs": 3680,
     "endMs": 4120,
-    "confidence": 0.945,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l5_v2": {
   "audioId": "poem_ar-u1-l5_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4455,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l5_v2-w0",
-    "text": "احفظي",
+    "text": "فإلى",
     "startMs": 120,
-    "endMs": 460,
-    "confidence": 0.805,
+    "endMs": 520,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v2-w1",
-    "text": "العلم",
-    "startMs": 600,
-    "endMs": 860,
-    "confidence": 0.793,
+    "text": "الأخلاق",
+    "startMs": 560,
+    "endMs": 1250,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v2-w2",
-    "text": "بقلبك",
-    "startMs": 1000,
-    "endMs": 1560,
-    "confidence": 0.968,
+    "text": "سيري",
+    "startMs": 1290,
+    "endMs": 1680,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v2-w3",
-    "text": "يرفع",
-    "startMs": 1740,
-    "endMs": 1980,
-    "confidence": 0.982,
+    "text": "تسعدي",
+    "startMs": 1720,
+    "endMs": 2220,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v2-w4",
-    "text": "الإنسان",
+    "text": "يا",
     "startMs": 2260,
-    "endMs": 2700,
-    "confidence": 0.752,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "endMs": 2460,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v2-w5",
-    "text": "للعلا",
-    "startMs": 2840,
+    "text": "ابنة",
+    "startMs": 2500,
+    "endMs": 2890,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v2-w6",
+    "text": "اليوم",
+    "startMs": 2930,
+    "endMs": 3430,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v2-w7",
+    "text": "ويا",
+    "startMs": 3470,
+    "endMs": 3770,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v2-w8",
+    "text": "أم",
+    "startMs": 3810,
+    "endMs": 4000,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v2-w9",
+    "text": "الغد",
+    "startMs": 4040,
     "endMs": 4440,
-    "confidence": 0.927,
-    "lineIndex": 0,
+    "confidence": 0,
+    "lineIndex": 1,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l5_v3": {
   "audioId": "poem_ar-u1-l5_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4121,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l5_v3-w0",
-    "text": "وكوني",
+    "text": "ليكن",
     "startMs": 20,
-    "endMs": 440,
-    "confidence": 0.955,
+    "endMs": 370,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w1",
-    "text": "للخير",
-    "startMs": 560,
-    "endMs": 980,
-    "confidence": 0.823,
+    "text": "طفلك",
+    "startMs": 410,
+    "endMs": 770,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w2",
-    "text": "بابا",
-    "startMs": 1140,
-    "endMs": 1340,
-    "confidence": 0.804,
+    "text": "في",
+    "startMs": 810,
+    "endMs": 990,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w3",
-    "text": "تسعدي",
-    "startMs": 1620,
-    "endMs": 2100,
-    "confidence": 0.84,
+    "text": "هذا",
+    "startMs": 1030,
+    "endMs": 1290,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w4",
-    "text": "في",
-    "startMs": 2180,
-    "endMs": 2260,
-    "confidence": 0.904,
+    "text": "الزمان",
+    "startMs": 1330,
+    "endMs": 1860,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w5",
-    "text": "كل",
-    "startMs": 2440,
-    "endMs": 2580,
-    "confidence": 0.952,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "مغرما",
+    "startMs": 1900,
+    "endMs": 2350,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v3-w6",
-    "text": "دار",
-    "startMs": 2720,
+    "text": "بالعلم",
+    "startMs": 2390,
+    "endMs": 2920,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v3-w7",
+    "text": "شهما",
+    "startMs": 2960,
+    "endMs": 3310,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v3-w8",
+    "text": "ذا",
+    "startMs": 3350,
+    "endMs": 3530,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v3-w9",
+    "text": "افتتان",
+    "startMs": 3570,
     "endMs": 4100,
-    "confidence": 0.937,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u1-l5_v4": {
   "audioId": "poem_ar-u1-l5_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4550,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u1-l5_v4-w0",
-    "text": "إنما",
+    "text": "يفعل",
     "startMs": 0,
-    "endMs": 320,
-    "confidence": 0.551,
+    "endMs": 290,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v4-w1",
-    "text": "الأم",
-    "startMs": 320,
-    "endMs": 640,
-    "confidence": 0.849,
+    "text": "الخير",
+    "startMs": 330,
+    "endMs": 690,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v4-w2",
-    "text": "مدرسة",
-    "startMs": 640,
-    "endMs": 1380,
-    "confidence": 0.973,
+    "text": "ويأبى",
+    "startMs": 730,
+    "endMs": 1090,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v4-w3",
-    "text": "تخرج",
-    "startMs": 1380,
-    "endMs": 2060,
-    "confidence": 0.978,
+    "text": "أن",
+    "startMs": 1130,
+    "endMs": 1270,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v4-w4",
-    "text": "الأجيال",
-    "startMs": 2060,
-    "endMs": 2680,
-    "confidence": 0.978,
+    "text": "يهان",
+    "startMs": 1310,
+    "endMs": 1600,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u1-l5_v4-w5",
-    "text": "كبارا",
-    "startMs": 2680,
+    "text": "يا",
+    "startMs": 1640,
+    "endMs": 1780,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v4-w6",
+    "text": "ابنة",
+    "startMs": 1820,
+    "endMs": 2110,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v4-w7",
+    "text": "اليوم",
+    "startMs": 2150,
+    "endMs": 2510,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v4-w8",
+    "text": "ويا",
+    "startMs": 2550,
+    "endMs": 2770,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v4-w9",
+    "text": "أم",
+    "startMs": 2810,
+    "endMs": 2950,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u1-l5_v4-w10",
+    "text": "الغد",
+    "startMs": 2990,
     "endMs": 3280,
-    "confidence": 0.965,
-    "lineIndex": 0,
+    "confidence": 0,
+    "lineIndex": 1,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l2_v1": {
   "audioId": "poem_ar-u2-l2_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4839,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l2_v1-w0",
     "text": "رعد",
     "startMs": 80,
-    "endMs": 340,
-    "confidence": 0.855,
+    "endMs": 560,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w1",
     "text": "وبرق",
-    "startMs": 540,
-    "endMs": 940,
-    "confidence": 0.949,
+    "startMs": 600,
+    "endMs": 1240,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w2",
-    "text": "في",
-    "startMs": 1160,
-    "endMs": 1220,
-    "confidence": 0.769,
+    "text": "قد",
+    "startMs": 1280,
+    "endMs": 1610,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w3",
-    "text": "السما",
-    "startMs": 1340,
-    "endMs": 1560,
-    "confidence": 0.887,
+    "text": "ظهر",
+    "startMs": 1650,
+    "endMs": 2130,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w4",
-    "text": "والغيم",
-    "startMs": 1780,
-    "endMs": 2240,
-    "confidence": 0.839,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "والريح",
+    "startMs": 2170,
+    "endMs": 3130,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w5",
-    "text": "يمشي",
-    "startMs": 2440,
-    "endMs": 2820,
-    "confidence": 0.896,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "تعبث",
+    "startMs": 3170,
+    "endMs": 3820,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v1-w6",
-    "text": "مبتسما",
-    "startMs": 2940,
+    "text": "بالشجر",
+    "startMs": 3860,
     "endMs": 4820,
-    "confidence": 0.96,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l2_v2": {
   "audioId": "poem_ar-u2-l2_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4170,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l2_v2-w0",
-    "text": "نزل",
+    "text": "والطير",
     "startMs": 40,
-    "endMs": 320,
-    "confidence": 0.777,
+    "endMs": 850,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v2-w1",
-    "text": "المطر",
-    "startMs": 460,
-    "endMs": 820,
-    "confidence": 0.785,
+    "text": "راجعة",
+    "startMs": 890,
+    "endMs": 1570,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v2-w2",
-    "text": "فرحا",
-    "startMs": 1020,
-    "endMs": 1340,
-    "confidence": 0.796,
+    "text": "إلى",
+    "startMs": 1610,
+    "endMs": 2010,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v2-w3",
-    "text": "يسقي",
-    "startMs": 1580,
-    "endMs": 1920,
-    "confidence": 0.825,
-    "lineIndex": 0,
-    "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "text": "أعشاشها",
+    "startMs": 2050,
+    "endMs": 3000,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v2-w4",
-    "text": "الأرض",
-    "startMs": 2040,
-    "endMs": 2340,
-    "confidence": 0.589,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "خوف",
+    "startMs": 3040,
+    "endMs": 3440,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v2-w5",
-    "text": "والزهرا",
-    "startMs": 2500,
+    "text": "المطر",
+    "startMs": 3480,
     "endMs": 4160,
-    "confidence": 0.875,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l2_v3": {
   "audioId": "poem_ar-u2-l2_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4774,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l2_v3-w0",
-    "text": "عادت",
+    "text": "نزلت",
     "startMs": 280,
-    "endMs": 420,
-    "confidence": 0.855,
+    "endMs": 890,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v3-w1",
-    "text": "الطيور",
-    "startMs": 540,
-    "endMs": 940,
-    "confidence": 0.764,
+    "text": "على",
+    "startMs": 930,
+    "endMs": 1390,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v3-w2",
-    "text": "تغني",
-    "startMs": 1120,
-    "endMs": 1540,
-    "confidence": 0.831,
+    "text": "أثوابنا",
+    "startMs": 1430,
+    "endMs": 2500,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v3-w3",
-    "text": "والشجر",
-    "startMs": 1660,
-    "endMs": 2200,
-    "confidence": 0.733,
-    "lineIndex": 0,
-    "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "text": "قطرات",
+    "startMs": 2540,
+    "endMs": 3300,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v3-w4",
-    "text": "يرقص",
-    "startMs": 2400,
-    "endMs": 2820,
-    "confidence": 0.894,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "ماء",
+    "startMs": 3340,
+    "endMs": 3800,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v3-w5",
-    "text": "خضرا",
-    "startMs": 3020,
+    "text": "كالدرر",
+    "startMs": 3840,
     "endMs": 4760,
-    "confidence": 0.923,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l2_v4": {
   "audioId": "poem_ar-u2-l2_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4362,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l2_v4-w0",
-    "text": "شكرا",
+    "text": "وانصب",
     "startMs": 40,
-    "endMs": 300,
-    "confidence": 0.934,
+    "endMs": 730,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w1",
-    "text": "لله",
-    "startMs": 500,
-    "endMs": 820,
-    "confidence": 0.973,
+    "text": "سيل",
+    "startMs": 770,
+    "endMs": 1190,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w2",
-    "text": "على",
-    "startMs": 1120,
-    "endMs": 1240,
-    "confidence": 1.0,
+    "text": "قد",
+    "startMs": 1230,
+    "endMs": 1510,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w3",
-    "text": "الغيث",
-    "startMs": 1240,
-    "endMs": 1540,
-    "confidence": 0.803,
+    "text": "جرى",
+    "startMs": 1550,
+    "endMs": 1960,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w4",
-    "text": "يحيي",
-    "startMs": 1700,
-    "endMs": 2020,
-    "confidence": 0.951,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "في",
+    "startMs": 2000,
+    "endMs": 2280,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w5",
     "text": "الأرض",
-    "startMs": 2120,
-    "endMs": 2420,
-    "confidence": 0.648,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "startMs": 2320,
+    "endMs": 3010,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l2_v4-w6",
-    "text": "والبشرا",
-    "startMs": 2600,
+    "text": "ماء",
+    "startMs": 3050,
+    "endMs": 3470,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l2_v4-w7",
+    "text": "كالنهر",
+    "startMs": 3510,
     "endMs": 4340,
-    "confidence": 0.937,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l4_v1": {
   "audioId": "poem_ar-u2-l4_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4608,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l4_v1-w0",
-    "text": "كانت",
+    "text": "وتينة",
     "startMs": 0,
-    "endMs": 400,
-    "confidence": 0.791,
+    "endMs": 370,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w1",
-    "text": "تينة",
-    "startMs": 400,
-    "endMs": 760,
-    "confidence": 0.829,
+    "text": "غضة",
+    "startMs": 410,
+    "endMs": 630,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w2",
-    "text": "في",
-    "startMs": 760,
-    "endMs": 1040,
-    "confidence": 0.858,
+    "text": "الأفنان",
+    "startMs": 670,
+    "endMs": 1180,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w3",
-    "text": "البستان",
-    "startMs": 1040,
-    "endMs": 1600,
-    "confidence": 0.965,
+    "text": "باسقة",
+    "startMs": 1220,
+    "endMs": 1590,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w4",
-    "text": "تعطي",
-    "startMs": 1600,
-    "endMs": 2240,
-    "confidence": 0.661,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "قالت",
+    "startMs": 1630,
+    "endMs": 1920,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w5",
-    "text": "ثمرا",
-    "startMs": 2240,
-    "endMs": 2620,
-    "confidence": 0.588,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "needs_review"
+    "text": "لأترابها",
+    "startMs": 1960,
+    "endMs": 2550,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v1-w6",
-    "text": "للإنسان",
-    "startMs": 2620,
+    "text": "والصيف",
+    "startMs": 2590,
+    "endMs": 3030,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v1-w7",
+    "text": "يحتضر",
+    "startMs": 3070,
     "endMs": 3440,
-    "confidence": 0.807,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l4_v2": {
   "audioId": "poem_ar-u2-l4_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5402,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l4_v2-w0",
-    "text": "قالت:",
+    "text": "بئس",
     "startMs": 60,
-    "endMs": 400,
-    "confidence": 0.56,
+    "endMs": 360,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w1",
-    "text": "لن",
-    "startMs": 940,
-    "endMs": 1100,
-    "confidence": 0.969,
+    "text": "القضاء",
+    "startMs": 400,
+    "endMs": 990,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w2",
-    "text": "أعطي",
-    "startMs": 1320,
-    "endMs": 1540,
-    "confidence": 0.974,
+    "text": "الذي",
+    "startMs": 1030,
+    "endMs": 1420,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w3",
-    "text": "بعد",
-    "startMs": 1700,
-    "endMs": 1880,
-    "confidence": 0.648,
+    "text": "في",
+    "startMs": 1460,
+    "endMs": 1660,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w4",
-    "text": "اليوم",
-    "startMs": 2020,
-    "endMs": 2300,
-    "confidence": 0.95,
+    "text": "الأرض",
+    "startMs": 1700,
+    "endMs": 2190,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w5",
-    "text": "ثمري",
-    "startMs": 2480,
-    "endMs": 2860,
-    "confidence": 0.953,
+    "text": "أوجدني",
+    "startMs": 2230,
+    "endMs": 2820,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w6",
-    "text": "لي",
-    "startMs": 3000,
-    "endMs": 3080,
-    "confidence": 0.962,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "text": "عندي",
+    "startMs": 2860,
+    "endMs": 3250,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w7",
-    "text": "وحدي",
-    "startMs": 3260,
-    "endMs": 3580,
-    "confidence": 0.938,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "text": "الجمال",
+    "startMs": 3290,
+    "endMs": 3880,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v2-w8",
-    "text": "يكفيني",
-    "startMs": 3660,
+    "text": "وغيري",
+    "startMs": 3920,
+    "endMs": 4410,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v2-w9",
+    "text": "عنده",
+    "startMs": 4450,
+    "endMs": 4850,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v2-w10",
+    "text": "النظر",
+    "startMs": 4890,
     "endMs": 5380,
-    "confidence": 0.973,
-    "lineIndex": 0,
-    "wordIndex": 8,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l4_v3": {
   "audioId": "poem_ar-u2-l4_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5031,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l4_v3-w0",
-    "text": "فذبلت",
+    "text": "لأحبسن",
     "startMs": 20,
-    "endMs": 560,
-    "confidence": 0.589,
+    "endMs": 720,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v3-w1",
-    "text": "أوراقها",
-    "startMs": 660,
-    "endMs": 1180,
-    "confidence": 0.637,
+    "text": "على",
+    "startMs": 760,
+    "endMs": 1100,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v3-w2",
-    "text": "حزنا",
-    "startMs": 1420,
-    "endMs": 1680,
-    "confidence": 0.952,
+    "text": "نفسي",
+    "startMs": 1140,
+    "endMs": 1610,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v3-w3",
-    "text": "وجف",
-    "startMs": 2080,
-    "endMs": 2440,
-    "confidence": 0.994,
+    "text": "عوارفها",
+    "startMs": 1650,
+    "endMs": 2460,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v3-w4",
-    "text": "العود",
-    "startMs": 2620,
-    "endMs": 2920,
-    "confidence": 0.758,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "فلا",
+    "startMs": 2500,
+    "endMs": 2850,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v3-w5",
-    "text": "والأغصان",
-    "startMs": 3140,
+    "text": "يبين",
+    "startMs": 2890,
+    "endMs": 3350,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v3-w6",
+    "text": "لها",
+    "startMs": 3390,
+    "endMs": 3740,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v3-w7",
+    "text": "في",
+    "startMs": 3780,
+    "endMs": 4010,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v3-w8",
+    "text": "غيرها",
+    "startMs": 4050,
+    "endMs": 4630,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v3-w9",
+    "text": "أثر",
+    "startMs": 4670,
     "endMs": 5020,
-    "confidence": 0.819,
-    "lineIndex": 0,
+    "confidence": 0,
+    "lineIndex": 1,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u2-l4_v4": {
   "audioId": "poem_ar-u2-l4_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5031,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u2-l4_v4-w0",
-    "text": "فالعطاء",
+    "text": "كم",
     "startMs": 0,
-    "endMs": 540,
-    "confidence": 0.762,
+    "endMs": 150,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v4-w1",
-    "text": "حياة",
-    "startMs": 540,
-    "endMs": 1120,
-    "confidence": 0.833,
+    "text": "ذا",
+    "startMs": 190,
+    "endMs": 350,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v4-w2",
-    "text": "للقلب",
-    "startMs": 1120,
-    "endMs": 1720,
-    "confidence": 0.821,
+    "text": "أكلف",
+    "startMs": 390,
+    "endMs": 690,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v4-w3",
-    "text": "والبخل",
-    "startMs": 1720,
-    "endMs": 2540,
-    "confidence": 0.943,
+    "text": "نفسي",
+    "startMs": 730,
+    "endMs": 1040,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v4-w4",
-    "text": "موت",
-    "startMs": 2540,
-    "endMs": 2960,
-    "confidence": 0.945,
+    "text": "فوق",
+    "startMs": 1080,
+    "endMs": 1310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u2-l4_v4-w5",
-    "text": "للإنسان",
-    "startMs": 2960,
-    "endMs": 3880,
-    "confidence": 0.893,
+    "text": "طاقتها",
+    "startMs": 1350,
+    "endMs": 1810,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w6",
+    "text": "وليس",
+    "startMs": 1850,
+    "endMs": 2150,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w7",
+    "text": "لي",
+    "startMs": 2190,
+    "endMs": 2340,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w8",
+    "text": "بل",
+    "startMs": 2380,
+    "endMs": 2540,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w9",
+    "text": "لغيري",
+    "startMs": 2580,
+    "endMs": 2960,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w10",
+    "text": "الفيء",
+    "startMs": 3000,
+    "endMs": 3380,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u2-l4_v4-w11",
+    "text": "والثمر",
+    "startMs": 3420,
+    "endMs": 3880,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 5,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l1_v1": {
   "audioId": "poem_ar-u5-l1_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4494,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l1_v1-w0",
-    "text": "يطلع",
+    "text": "أحببت",
     "startMs": 60,
-    "endMs": 300,
-    "confidence": 0.991,
+    "endMs": 750,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w1",
-    "text": "القمر",
-    "startMs": 540,
-    "endMs": 920,
-    "confidence": 0.944,
+    "text": "نورك",
+    "startMs": 790,
+    "endMs": 1340,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w2",
-    "text": "في",
-    "startMs": 1040,
-    "endMs": 1100,
-    "confidence": 0.978,
+    "text": "يا",
+    "startMs": 1380,
+    "endMs": 1660,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w3",
-    "text": "الليل",
-    "startMs": 1160,
-    "endMs": 1420,
-    "confidence": 0.806,
+    "text": "قمر",
+    "startMs": 1700,
+    "endMs": 2110,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w4",
-    "text": "ينشر",
-    "startMs": 1620,
-    "endMs": 2040,
-    "confidence": 0.967,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "فوق",
+    "startMs": 2150,
+    "endMs": 2570,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w5",
-    "text": "النور",
-    "startMs": 2300,
-    "endMs": 2580,
-    "confidence": 0.895,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "الربى",
+    "startMs": 2610,
+    "endMs": 3300,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w6",
-    "text": "على",
-    "startMs": 2860,
-    "endMs": 2980,
-    "confidence": 1.0,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "text": "تحت",
+    "startMs": 3340,
+    "endMs": 3750,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v1-w7",
-    "text": "الدرب",
-    "startMs": 3000,
+    "text": "الشجر",
+    "startMs": 3790,
     "endMs": 4480,
-    "confidence": 0.986,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l1_v2": {
   "audioId": "poem_ar-u5-l1_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4701,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l1_v2-w0",
-    "text": "يضيء",
+    "text": "في",
     "startMs": 40,
-    "endMs": 300,
-    "confidence": 0.902,
+    "endMs": 390,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w1",
-    "text": "الحقول",
-    "startMs": 520,
-    "endMs": 920,
-    "confidence": 0.823,
+    "text": "روضة",
+    "startMs": 430,
+    "endMs": 1120,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w2",
-    "text": "والنهرا",
-    "startMs": 1040,
-    "endMs": 1440,
-    "confidence": 0.855,
+    "text": "أو",
+    "startMs": 1160,
+    "endMs": 1500,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w3",
-    "text": "ويسعد",
-    "startMs": 1700,
-    "endMs": 2280,
-    "confidence": 0.882,
+    "text": "شاطئ",
+    "startMs": 1540,
+    "endMs": 2230,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w4",
-    "text": "قلب",
-    "startMs": 2480,
-    "endMs": 2720,
-    "confidence": 0.973,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "في",
+    "startMs": 2270,
+    "endMs": 2620,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w5",
-    "text": "كل",
-    "startMs": 2940,
-    "endMs": 3080,
-    "confidence": 0.942,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "نزهة",
+    "startMs": 2660,
+    "endMs": 3350,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v2-w6",
-    "text": "طفل",
-    "startMs": 3240,
+    "text": "أو",
+    "startMs": 3390,
+    "endMs": 3740,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l1_v2-w7",
+    "text": "في",
+    "startMs": 3780,
+    "endMs": 4120,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l1_v2-w8",
+    "text": "سفر",
+    "startMs": 4160,
     "endMs": 4680,
-    "confidence": 0.934,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l1_v3": {
   "audioId": "poem_ar-u5-l1_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4551,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l1_v3-w0",
-    "text": "يا",
+    "text": "بدر",
     "startMs": 0,
-    "endMs": 200,
-    "confidence": 0.483,
+    "endMs": 310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w1",
-    "text": "قمرا",
-    "startMs": 200,
-    "endMs": 640,
-    "confidence": 0.617,
+    "text": "تلألأ",
+    "startMs": 350,
+    "endMs": 860,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w2",
-    "text": "في",
-    "startMs": 640,
-    "endMs": 860,
-    "confidence": 0.681,
+    "text": "كالدرر",
+    "startMs": 900,
+    "endMs": 1520,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w3",
-    "text": "السما",
-    "startMs": 860,
-    "endMs": 1280,
-    "confidence": 0.772,
-    "lineIndex": 0,
-    "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "text": "وسط",
+    "startMs": 1560,
+    "endMs": 1860,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w4",
-    "text": "عاليا",
-    "startMs": 1280,
-    "endMs": 1840,
-    "confidence": 0.625,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "الدجى",
+    "startMs": 1900,
+    "endMs": 2420,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w5",
-    "text": "أنت",
-    "startMs": 1840,
-    "endMs": 2220,
-    "confidence": 0.544,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "needs_review"
+    "text": "يهدي",
+    "startMs": 2460,
+    "endMs": 2870,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v3-w6",
-    "text": "صديق",
-    "startMs": 2220,
-    "endMs": 2680,
-    "confidence": 0.938,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l1_v3-w7",
-    "text": "الساهرين",
-    "startMs": 2680,
+    "text": "البشر",
+    "startMs": 2910,
     "endMs": 3420,
-    "confidence": 0.817,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l1_v4": {
   "audioId": "poem_ar-u5-l1_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4504,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l1_v4-w0",
-    "text": "نورك",
+    "text": "في",
     "startMs": 40,
-    "endMs": 380,
-    "confidence": 0.917,
+    "endMs": 310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w1",
-    "text": "يهدي",
-    "startMs": 580,
-    "endMs": 880,
-    "confidence": 0.957,
+    "text": "النهر",
+    "startMs": 350,
+    "endMs": 1020,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w2",
-    "text": "المسافر",
-    "startMs": 1080,
-    "endMs": 1640,
-    "confidence": 0.922,
+    "text": "يرسم",
+    "startMs": 1060,
+    "endMs": 1600,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w3",
-    "text": "في",
-    "startMs": 1800,
-    "endMs": 1860,
-    "confidence": 0.941,
+    "text": "لوحة",
+    "startMs": 1640,
+    "endMs": 2170,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w4",
-    "text": "ظلمة",
-    "startMs": 2020,
-    "endMs": 2240,
-    "confidence": 0.925,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "text": "يهدي",
+    "startMs": 2210,
+    "endMs": 2750,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w5",
-    "text": "الليل",
-    "startMs": 2520,
-    "endMs": 2740,
-    "confidence": 0.919,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "text": "لنا",
+    "startMs": 2790,
+    "endMs": 3190,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l1_v4-w6",
-    "text": "الطويل",
-    "startMs": 2840,
+    "text": "أحلى",
+    "startMs": 3230,
+    "endMs": 3770,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l1_v4-w7",
+    "text": "الصور",
+    "startMs": 3810,
     "endMs": 4480,
-    "confidence": 0.973,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l3_v1": {
   "audioId": "poem_ar-u5-l3_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4430,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l3_v1-w0",
-    "text": "علم",
+    "text": "أنت",
     "startMs": 200,
-    "endMs": 340,
-    "confidence": 0.938,
+    "endMs": 440,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v1-w1",
-    "text": "بلادي",
-    "startMs": 500,
-    "endMs": 900,
-    "confidence": 0.876,
+    "text": "حر",
+    "startMs": 480,
+    "endMs": 630,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v1-w2",
-    "text": "يرفرف",
-    "startMs": 960,
-    "endMs": 1480,
-    "confidence": 0.94,
+    "text": "فامش",
+    "startMs": 670,
+    "endMs": 990,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v1-w3",
-    "text": "فوق",
-    "startMs": 1700,
-    "endMs": 1960,
-    "confidence": 0.948,
+    "text": "حرا",
+    "startMs": 1030,
+    "endMs": 1260,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v1-w4",
-    "text": "السواري",
-    "startMs": 2100,
-    "endMs": 2560,
-    "confidence": 0.865,
+    "text": "تحت",
+    "startMs": 1300,
+    "endMs": 1540,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v1-w5",
-    "text": "عاليا",
-    "startMs": 2920,
-    "endMs": 4420,
-    "confidence": 0.968,
+    "text": "خفق",
+    "startMs": 1580,
+    "endMs": 1820,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w6",
+    "text": "العلم",
+    "startMs": 1860,
+    "endMs": 2250,
+    "confidence": 0,
+    "lineIndex": 0,
+    "wordIndex": 6,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w7",
+    "text": "كالمنى",
+    "startMs": 2290,
+    "endMs": 2760,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w8",
+    "text": "أنت",
+    "startMs": 2800,
+    "endMs": 3040,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w9",
+    "text": "طليق",
+    "startMs": 3080,
+    "endMs": 3400,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w10",
+    "text": "كانبعاث",
+    "startMs": 3440,
+    "endMs": 3990,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v1-w11",
+    "text": "النغم",
+    "startMs": 4030,
+    "endMs": 4420,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l3_v2": {
   "audioId": "poem_ar-u5-l3_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4449,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l3_v2-w0",
-    "text": "ألوانه",
+    "text": "أنت",
     "startMs": 20,
-    "endMs": 500,
-    "confidence": 0.614,
+    "endMs": 270,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v2-w1",
-    "text": "تحكي",
-    "startMs": 680,
-    "endMs": 1000,
-    "confidence": 0.982,
+    "text": "حر",
+    "startMs": 310,
+    "endMs": 480,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v2-w2",
-    "text": "قصة",
-    "startMs": 1180,
-    "endMs": 1360,
-    "confidence": 0.876,
+    "text": "فامش",
+    "startMs": 520,
+    "endMs": 860,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v2-w3",
-    "text": "وطن",
-    "startMs": 1700,
-    "endMs": 2000,
-    "confidence": 0.922,
+    "text": "حرا",
+    "startMs": 900,
+    "endMs": 1160,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v2-w4",
-    "text": "عظيم",
-    "startMs": 2360,
-    "endMs": 2540,
-    "confidence": 0.964,
+    "text": "صاعدا",
+    "startMs": 1200,
+    "endMs": 1620,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v2-w5",
-    "text": "غاليا",
-    "startMs": 2740,
-    "endMs": 4440,
-    "confidence": 0.906,
+    "text": "في",
+    "startMs": 1660,
+    "endMs": 1830,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w6",
+    "text": "القمم",
+    "startMs": 1870,
+    "endMs": 2290,
+    "confidence": 0,
+    "lineIndex": 0,
+    "wordIndex": 6,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w7",
+    "text": "ناثرا",
+    "startMs": 2330,
+    "endMs": 2760,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w8",
+    "text": "قيدك",
+    "startMs": 2800,
+    "endMs": 3130,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w9",
+    "text": "أشلاء",
+    "startMs": 3170,
+    "endMs": 3600,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w10",
+    "text": "طليق",
+    "startMs": 3640,
+    "endMs": 3980,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v2-w11",
+    "text": "القدم",
+    "startMs": 4020,
+    "endMs": 4440,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l3_v3": {
   "audioId": "poem_ar-u5-l3_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4503,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l3_v3-w0",
-    "text": "أحمر",
+    "text": "أنت",
     "startMs": 20,
-    "endMs": 380,
-    "confidence": 0.607,
+    "endMs": 270,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w1",
-    "text": "يحكي",
-    "startMs": 520,
-    "endMs": 840,
-    "confidence": 0.892,
+    "text": "حر",
+    "startMs": 310,
+    "endMs": 470,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w2",
-    "text": "عن",
-    "startMs": 1120,
-    "endMs": 1240,
-    "confidence": 1.0,
+    "text": "فامش",
+    "startMs": 510,
+    "endMs": 850,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w3",
-    "text": "الشهدا",
-    "startMs": 1240,
-    "endMs": 1600,
-    "confidence": 0.837,
+    "text": "حرا",
+    "startMs": 890,
+    "endMs": 1130,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w4",
-    "text": "وأخضر",
-    "startMs": 1840,
-    "endMs": 2360,
-    "confidence": 0.701,
+    "text": "تحت",
+    "startMs": 1170,
+    "endMs": 1420,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w5",
-    "text": "عن",
-    "startMs": 2700,
-    "endMs": 2820,
-    "confidence": 1.0,
+    "text": "خفق",
+    "startMs": 1460,
+    "endMs": 1710,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v3-w6",
-    "text": "الحقول",
-    "startMs": 2840,
-    "endMs": 4480,
-    "confidence": 0.944,
+    "text": "العلم",
+    "startMs": 1750,
+    "endMs": 2170,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v3-w7",
+    "text": "بالفداء",
+    "startMs": 2210,
+    "endMs": 2790,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v3-w8",
+    "text": "بالدماء",
+    "startMs": 2830,
+    "endMs": 3410,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v3-w9",
+    "text": "بالإخاء",
+    "startMs": 3450,
+    "endMs": 4030,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v3-w10",
+    "text": "بيننا",
+    "startMs": 4070,
+    "endMs": 4480,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l3_v4": {
   "audioId": "poem_ar-u5-l3_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4678,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l3_v4-w0",
-    "text": "نحيي",
+    "text": "قد",
     "startMs": 40,
-    "endMs": 420,
-    "confidence": 0.777,
+    "endMs": 190,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w1",
-    "text": "العلم",
-    "startMs": 660,
-    "endMs": 980,
-    "confidence": 0.797,
+    "text": "صمدنا",
+    "startMs": 230,
+    "endMs": 600,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w2",
-    "text": "بفخر",
-    "startMs": 1140,
-    "endMs": 1560,
-    "confidence": 0.773,
+    "text": "في",
+    "startMs": 640,
+    "endMs": 790,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w3",
-    "text": "في",
-    "startMs": 1820,
-    "endMs": 1880,
-    "confidence": 0.937,
+    "text": "النضال",
+    "startMs": 830,
+    "endMs": 1270,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w4",
-    "text": "المدرسة",
-    "startMs": 1960,
-    "endMs": 2360,
-    "confidence": 0.991,
+    "text": "ننشد",
+    "startMs": 1310,
+    "endMs": 1610,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w5",
-    "text": "كل",
-    "startMs": 2760,
-    "endMs": 2900,
-    "confidence": 0.973,
+    "text": "استقلالنا",
+    "startMs": 1650,
+    "endMs": 2310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 5,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l3_v4-w6",
-    "text": "صباح",
-    "startMs": 3060,
+    "text": "أقبل",
+    "startMs": 2350,
+    "endMs": 2650,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 0,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v4-w7",
+    "text": "الصبح",
+    "startMs": 2690,
+    "endMs": 3060,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 1,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v4-w8",
+    "text": "المفدى",
+    "startMs": 3100,
+    "endMs": 3540,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 2,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v4-w9",
+    "text": "بالحياة",
+    "startMs": 3580,
+    "endMs": 4100,
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 3,
+    "alignmentStatus": "estimated"
+   },
+   {
+    "wordId": "poem_ar-u5-l3_v4-w10",
+    "text": "وبالمنى",
+    "startMs": 4140,
     "endMs": 4660,
-    "confidence": 0.956,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
+    "confidence": 0,
+    "lineIndex": 1,
+    "wordIndex": 4,
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l5_v1": {
   "audioId": "poem_ar-u5-l5_v1",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5313,
-  "alignmentMethod": "whisper-word-timestamps",
-  "alignmentVersion": "faster-whisper-small-int8",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
   "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l5_v1-w0",
     "text": "بلادي",
     "startMs": 0,
-    "endMs": 440,
-    "confidence": 0.632,
+    "endMs": 1190,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v1-w1",
     "text": "بلادي",
-    "startMs": 440,
-    "endMs": 960,
-    "confidence": 0.95,
+    "startMs": 1230,
+    "endMs": 2420,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v1-w2",
-    "text": "يا",
-    "startMs": 960,
-    "endMs": 1160,
-    "confidence": 0.596,
+    "text": "فداك",
+    "startMs": 2460,
+    "endMs": 3410,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "needs_review"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v1-w3",
-    "text": "أغلى",
-    "startMs": 1160,
-    "endMs": 1460,
-    "confidence": 0.644,
+    "text": "دمي",
+    "startMs": 3450,
+    "endMs": 4160,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v1-w4",
-    "text": "بلاد",
-    "startMs": 1460,
-    "endMs": 1880,
-    "confidence": 0.668,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v1-w5",
-    "text": "فداك",
-    "startMs": 1880,
-    "endMs": 2380,
-    "confidence": 0.38,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "needs_review"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v1-w6",
-    "text": "حياتي",
-    "startMs": 2380,
-    "endMs": 3000,
-    "confidence": 0.775,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v1-w7",
-    "text": "وروحي",
-    "startMs": 3000,
-    "endMs": 3580,
-    "confidence": 0.951,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v1-w8",
-    "text": "وقلبي",
-    "startMs": 3580,
-    "endMs": 4160,
-    "confidence": 0.832,
-    "lineIndex": 0,
-    "wordIndex": 8,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l5_v2": {
   "audioId": "poem_ar-u5-l5_v2",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5809,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l5_v2-w0",
-    "text": "نيلك",
+    "text": "وهبت",
     "startMs": 60,
-    "endMs": 400,
-    "confidence": 0.8,
+    "endMs": 1310,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v2-w1",
-    "text": "يجري",
-    "startMs": 560,
-    "endMs": 940,
-    "confidence": 0.812,
+    "text": "حياتي",
+    "startMs": 1350,
+    "endMs": 2910,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v2-w2",
-    "text": "بالخير",
-    "startMs": 1040,
-    "endMs": 1480,
-    "confidence": 0.825,
+    "text": "فدى",
+    "startMs": 2950,
+    "endMs": 3890,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v2-w3",
-    "text": "دوما",
-    "startMs": 1620,
-    "endMs": 1860,
-    "confidence": 0.888,
+    "text": "فاسلمي",
+    "startMs": 3930,
+    "endMs": 5800,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v2-w4",
-    "text": "وأرضك",
-    "startMs": 2160,
-    "endMs": 2640,
-    "confidence": 0.713,
-    "lineIndex": 0,
-    "wordIndex": 4,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v2-w5",
-    "text": "تعطي",
-    "startMs": 2960,
-    "endMs": 3280,
-    "confidence": 0.834,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v2-w6",
-    "text": "القمح",
-    "startMs": 3460,
-    "endMs": 3820,
-    "confidence": 0.905,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v2-w7",
-    "text": "والذهبا",
-    "startMs": 4059,
-    "endMs": 5800,
-    "confidence": 0.851,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l5_v3": {
   "audioId": "poem_ar-u5-l5_v3",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 5235,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l5_v3-w0",
-    "text": "سأبنيك",
+    "text": "غرامك",
     "startMs": 60,
-    "endMs": 620,
-    "confidence": 0.766,
+    "endMs": 1450,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v3-w1",
-    "text": "بالعلم",
-    "startMs": 760,
-    "endMs": 1160,
-    "confidence": 0.78,
+    "text": "أول",
+    "startMs": 1490,
+    "endMs": 2320,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v3-w2",
-    "text": "يا",
-    "startMs": 1340,
-    "endMs": 1460,
-    "confidence": 1.0,
+    "text": "ما",
+    "startMs": 2360,
+    "endMs": 2920,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v3-w3",
-    "text": "وطني",
-    "startMs": 1540,
-    "endMs": 1960,
-    "confidence": 0.87,
+    "text": "في",
+    "startMs": 2960,
+    "endMs": 3510,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v3-w4",
-    "text": "وأرفع",
-    "startMs": 2140,
-    "endMs": 2480,
-    "confidence": 0.645,
+    "text": "الفؤاد",
+    "startMs": 3550,
+    "endMs": 5220,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v3-w5",
-    "text": "اسمك",
-    "startMs": 2860,
-    "endMs": 3100,
-    "confidence": 0.96,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v3-w6",
-    "text": "بين",
-    "startMs": 3340,
-    "endMs": 3540,
-    "confidence": 0.979,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v3-w7",
-    "text": "الأمم",
-    "startMs": 3680,
-    "endMs": 5220,
-    "confidence": 0.904,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  },
  "poem_ar-u5-l5_v4": {
   "audioId": "poem_ar-u5-l5_v4",
-  "textVersion": 1,
+  "textVersion": 2,
   "durationMs": 4835,
-  "alignmentMethod": "ctc-forced-alignment-onnx-mms",
-  "alignmentVersion": "ctc-forced-aligner-1.0.2",
-  "reviewStatus": "approved",
+  "alignmentMethod": "estimated-proportional",
+  "alignmentVersion": "poem-timing-repair-2026-12-20",
+  "reviewStatus": "needs_review",
   "words": [
    {
     "wordId": "poem_ar-u5-l5_v4-w0",
-    "text": "فاسلمي",
+    "text": "ونجواك",
     "startMs": 60,
-    "endMs": 440,
-    "confidence": 0.541,
+    "endMs": 1780,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 0,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v4-w1",
-    "text": "يا",
-    "startMs": 520,
-    "endMs": 640,
-    "confidence": 1.0,
+    "text": "آخر",
+    "startMs": 1820,
+    "endMs": 2690,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 1,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v4-w2",
-    "text": "بلادي",
-    "startMs": 740,
-    "endMs": 1100,
-    "confidence": 0.909,
+    "text": "ما",
+    "startMs": 2730,
+    "endMs": 3300,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 2,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v4-w3",
-    "text": "دوما",
-    "startMs": 1200,
-    "endMs": 1420,
-    "confidence": 0.973,
+    "text": "في",
+    "startMs": 3340,
+    "endMs": 3920,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 3,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    },
    {
     "wordId": "poem_ar-u5-l5_v4-w4",
-    "text": "حرة",
-    "startMs": 1680,
-    "endMs": 1840,
-    "confidence": 0.94,
+    "text": "فمي",
+    "startMs": 3960,
+    "endMs": 4820,
+    "confidence": 0,
     "lineIndex": 0,
     "wordIndex": 4,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v4-w5",
-    "text": "عزيزة",
-    "startMs": 2360,
-    "endMs": 2560,
-    "confidence": 0.975,
-    "lineIndex": 0,
-    "wordIndex": 5,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v4-w6",
-    "text": "على",
-    "startMs": 3100,
-    "endMs": 3220,
-    "confidence": 1.0,
-    "lineIndex": 0,
-    "wordIndex": 6,
-    "alignmentStatus": "approved"
-   },
-   {
-    "wordId": "poem_ar-u5-l5_v4-w7",
-    "text": "القمم",
-    "startMs": 3220,
-    "endMs": 4820,
-    "confidence": 0.916,
-    "lineIndex": 0,
-    "wordIndex": 7,
-    "alignmentStatus": "approved"
+    "alignmentStatus": "estimated"
    }
   ]
  }

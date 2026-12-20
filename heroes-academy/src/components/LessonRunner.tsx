@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { colors, spacing } from '../theme/colors';
 import { ScreenHeader, ChoiceButton, HintBox, ProgressDots, ConfirmExit, PrimaryButton, Card, BidiText } from './ui';
 import { useTextScale, useSpeak } from './hooks';
+import { prefetchLessonAudio } from '../audio/speak';
 import {
   createLessonProgress, currentStage, recordStageResult, canAdvance, advanceLesson, testPassed, resetStage, STAGE_LABELS_AR,
   recordAttempt, recordIndependentTest, computeReward, grantReward, XP, recordActivityType, type LessonProgress,
@@ -75,6 +76,14 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
     setLp(resetStage(lp, 'test')); setItemIdx(0); resetItemState();
   }
   useEffect(() => { void recordActivityType('lesson'); }, []);
+  // Prefetch only this lesson's clips (bounded) so first plays are instant
+  // and the lesson keeps working offline after this visit.
+  useEffect(() => {
+    if (!speak.soundOn) return;
+    const texts = [...guided, ...semi, ...independent, ...test].map((i) => i.audioText);
+    prefetchLessonAudio(texts);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const exit = () => { setConfirmExit(false); (onExit ?? (() => router.back()))(); };
   const hintLocked = stage === 'independent' && failsOnItem < 2 && !picked;
   const showHint = stage === 'guided' || stage === 'semi' || stage === 'independent';
