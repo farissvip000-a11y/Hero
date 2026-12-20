@@ -4,6 +4,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
 import { useSettings } from './hooks';
 import { CLIPS } from '../audio/clips';
+import { isBlockedClip, AUDIO_PENDING_NOTICE_AR } from '../audio/approval';
 import TIMINGS from '../audio/timings.json';
 import {
   findActiveWord, lineRange, wordReplayPosition, splitDisplayWords,
@@ -74,6 +75,13 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
 
   const loadLine = useCallback((i: number, seekMs = 0, autoplay = true) => {
     const key = lines[i]?.clipKey;
+    // Lifecycle gate: blocked audio (speaks different words than shown)
+    // never plays; the line stays readable with a clear notice.
+    if (key && isBlockedClip(key)) {
+      playerRef.current?.remove(); playerRef.current = null;
+      setLineIdx(i); setActiveWord(-1); setPlaying(false);
+      return;
+    }
     const src = key ? CLIPS[key] : undefined;
     if (!src) return;
     playerRef.current?.remove();
@@ -142,8 +150,8 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
     <View style={s.wrap}>
       {titleAr ? <Text style={[s.title, { fontSize: 20 }]}>{titleAr}</Text> : null}
       <View style={s.controls}>
-        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" style={s.bigBtn} onPress={togglePlay}>
-          <Text style={s.bigBtnText}>{playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
+        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.bigBtn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.bigBtnDisabled : null]} onPress={togglePlay}>
+          <Text style={s.bigBtnText}>{lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
         </Pressable>
         <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" style={s.btn} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
         <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" style={s.btn} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
@@ -178,6 +186,7 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
           );
         })}
       </ScrollView>
+      {lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? <Text style={s.note}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
       {!soundOn ? <Text style={s.note}>الصوت مغلق من الإعدادات — فعّله لتسمع القصيدة.</Text> : null}
     </View>
   );
@@ -189,6 +198,7 @@ const s = StyleSheet.create({
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   bigBtn: { minHeight: MIN_TOUCH + 8, minWidth: 130, backgroundColor: colors.violet, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   bigBtnText: { color: '#fff', fontWeight: '800', fontSize: 18 },
+  bigBtnDisabled: { backgroundColor: colors.muted, opacity: 0.75 },
   btn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
   btnText: { fontWeight: '700', color: colors.text, fontSize: 15 },
   chip: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },

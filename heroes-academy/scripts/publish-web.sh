@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # نشر نسخة الويب PWA محليًا إلى ../docs (GitHub Pages) — دون أي git push.
-# Round 2 (prompt 6): PWA icons (192/512/maskable), versioned service worker
-# that precaches the app shell + icons and warms the full asset cache
-# (JS/CSS/fonts/images AND all .ogg audio) so the installed PWA works fully
-# offline. Updates never touch localStorage/AsyncStorage/IndexedDB, so child
+# PWA icons (192/512/maskable) + versioned service worker.
+# Cycle 1 performance fix: the SW precaches ONLY the app shell (HTML/JS/
+# manifest/icons). Audio clips are runtime-cached on first play into a
+# stable audio cache (offline after first play / lesson prefetch) — the
+# old bulk warm-up of all 2255 clips made first load ~14MB and the app
+# looked hung on slow mobile data. A lightweight Arabic loading screen
+# with a 15s retry fallback is injected into the shell HTML.
+# Updates never touch localStorage/AsyncStorage/IndexedDB, so child
 # progress survives app updates (the SW only manages Cache Storage).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 APP_DIR="$(pwd)"
-DOCS_DIR="$(cd .. && pwd)/docs"
+# HA_DOCS_DIR override lets verification builds write to a scratch folder
+# without touching the live ../docs (used by Cycle 1 performance work).
+DOCS_DIR="${HA_DOCS_DIR:-$(cd .. && pwd)/docs}"
 BASE="/Hero"
 
 echo "==> تصدير نسخة الويب (expo export)"
@@ -73,24 +79,22 @@ js_bundle = os.environ["JS_BUNDLE"]
 cache = "heroes-academy-" + os.environ["CACHE_VERSION"]
 docs = Path(os.environ["DOCS_DIR"])
 
-# Full asset list (audio, images, fonts, JS/CSS) for offline warm-up.
-asset_urls = []
-for sub in ("assets", "_expo", "icons"):
-    root = docs / sub
-    if root.is_dir():
-        for p in sorted(root.rglob("*")):
-            if p.is_file():
-                asset_urls.append(base + "/" + p.relative_to(docs).as_posix())
-ogg_count = sum(1 for u in asset_urls if u.endswith(".ogg"))
+# Cycle 1 performance fix: precache ONLY the app shell. Audio clips are
+# runtime-cached on first play (separate stable cache), never warmed on
+# install — warming all 2255 clips made first load ~14MB and the app
+# looked hung on slow mobile data.
+ogg_count = sum(1 for p in docs.rglob("*.ogg") if p.is_file())
 
-sw = f"""// أكاديمية الأبطال — Service Worker (round 2).
-// Offline-first: app shell precached on install; every asset (incl. all
-// {ogg_count} .ogg audio clips) warmed into the same versioned cache, then
-// served cache-first. Updates replace Cache Storage only — localStorage /
-// AsyncStorage / IndexedDB (child progress, PIN, settings) are never touched,
-// so progress survives PWA updates.
+sw = f"""// أكاديمية الأبطال — Service Worker (Cycle 1 performance fix).
+// Shell-only precache on install (HTML/JS/manifest/icons). Audio clips
+// ({ogg_count} .ogg files on the server) are cached at runtime on first
+// play into a stable audio cache that survives app updates, so a clip
+// works offline after it has been played (or lesson-prefetched) once.
+// Updates replace the shell cache only — localStorage / AsyncStorage /
+// IndexedDB (child progress, PIN, settings) are never touched.
 const BASE = {json.dumps(base)};
 const CACHE = {json.dumps(cache)};
+const AUDIO_CACHE = 'heroes-academy-audio-v1';
 const APP_SHELL = [
   BASE + '/',
   BASE + '/index.html',
@@ -101,17 +105,11 @@ const APP_SHELL = [
   BASE + '/icons/icon-512.png',
   BASE + '/icons/icon-maskable-512.png',
 ];
-const ASSET_URLS = {json.dumps(asset_urls)};
 
 self.addEventListener('install', (event) => {{
   event.waitUntil((async () => {{
     const c = await caches.open(CACHE);
     await c.addAll(APP_SHELL);
-    // Warm the full asset cache (audio included) in chunks; a single failed
-    // asset must not abort the install — it will be cached on first use.
-    for (let i = 0; i < ASSET_URLS.length; i += 50) {{
-      await Promise.allSettled(ASSET_URLS.slice(i, i + 50).map((u) => c.add(u)));
-    }}
     await self.skipWaiting();
   }})());
 }});
@@ -120,29 +118,71 @@ self.addEventListener('activate', (event) => {{
   event.waitUntil((async () => {{
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((k) => k.startsWith('heroes-academy-') && k !== CACHE)
+      .filter((k) => k.startsWith('heroes-academy-') && k !== CACHE && k !== AUDIO_CACHE)
       .map((k) => caches.delete(k)));
     await self.clients.claim();
   }})());
 }});
 
 self.addEventListener('message', (event) => {{
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  const data = event.data || {{}};
+  if (data.type === 'SKIP_WAITING') self.skipWaiting();
+  // Bounded lesson prefetch: the page may ask to cache a small set of
+  // clip URLs (current lesson). Hard cap: 64 URLs per message.
+  if (data.type === 'PREFETCH_AUDIO' && Array.isArray(data.urls)) {{
+    event.waitUntil((async () => {{
+      const c = await caches.open(AUDIO_CACHE);
+      const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && u.includes('/assets/'));
+      await Promise.allSettled(urls.map(async (u) => {{
+        if (await c.match(u, {{ ignoreVary: true }})) return;
+        const res = await fetch(u);
+        if (res && res.status === 200) await c.put(u, res);
+      }}));
+    }})());
+  }}
 }});
 
-const ASSET_RE = /\\.(?:ogg|mp3|m4a|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf|css|js|json)$/i;
+const AUDIO_RE = /\\.(?:ogg|mp3|m4a|wav)$/i;
+const ASSET_RE = /\\.(?:png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf|css|js|json)$/i;
 
-async function cacheFirst(req) {{
-  const cached = await caches.match(req, {{ ignoreVary: true }});
+async function cacheFirst(req, cacheName) {{
+  const c = await caches.open(cacheName);
+  const cached = await c.match(req, {{ ignoreVary: true }});
   if (cached) return cached;
   const res = await fetch(req);
-  // Cache only full 200 responses (never 206 range fragments).
-  if (res && res.status === 200) {{
-    const copy = res.clone();
-    const c = await caches.open(CACHE);
-    await c.put(req, copy);
-  }}
+  if (res && res.status === 200) await c.put(req, res.clone());
   return res;
+}}
+
+// Audio with Range support: media elements send Range requests. Serve
+// slices from the cached full file; fetch+cache the full file on miss.
+async function audioResponse(req) {{
+  const c = await caches.open(AUDIO_CACHE);
+  let res = await c.match(req.url, {{ ignoreVary: true }});
+  if (!res) {{
+    const full = await fetch(req.url);
+    if (!full || full.status !== 200) return full;
+    await c.put(req.url, full.clone());
+    res = full;
+  }}
+  const range = req.headers.get('range');
+  if (!range) return res;
+  const buf = await res.arrayBuffer();
+  const m = /bytes=(\\d+)-(\\d*)/.exec(range);
+  if (!m) return new Response(buf, {{ status: 200, headers: res.headers }});
+  const start = parseInt(m[1], 10);
+  const end = m[2] ? Math.min(parseInt(m[2], 10), buf.byteLength - 1) : buf.byteLength - 1;
+  if (start > end) return new Response(null, {{ status: 416, headers: {{ 'Content-Range': 'bytes */' + buf.byteLength }} }});
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {{
+    status: 206,
+    headers: {{
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.byteLength,
+      'Accept-Ranges': 'bytes',
+      'Content-Type': res.headers.get('Content-Type') || 'audio/ogg',
+      'Content-Length': String(slice.byteLength),
+    }},
+  }});
 }}
 
 async function staleWhileRevalidate(req) {{
@@ -184,12 +224,18 @@ self.addEventListener('fetch', (event) => {{
     return;
   }}
 
-  // App assets (JS/CSS/fonts/images/audio): cache-first, runtime-cached.
+  // Audio: runtime CacheFirst on first play (never precached/warmed).
+  if (AUDIO_RE.test(url.pathname)) {{
+    event.respondWith(audioResponse(req));
+    return;
+  }}
+
+  // Other app assets (JS/CSS/fonts/images): cache-first, runtime-cached.
   if (url.pathname.startsWith(BASE + '/assets/') ||
       url.pathname.startsWith(BASE + '/_expo/') ||
       url.pathname.startsWith(BASE + '/icons/') ||
       ASSET_RE.test(url.pathname)) {{
-    event.respondWith(cacheFirst(req).catch(() => caches.match(req, {{ ignoreVary: true }})));
+    event.respondWith(cacheFirst(req, CACHE).catch(() => caches.match(req, {{ ignoreVary: true }})));
     return;
   }}
 
@@ -197,7 +243,7 @@ self.addEventListener('fetch', (event) => {{
 }});
 """
 (docs / "sw.js").write_text(sw, encoding="utf-8")
-print(f"sw.js: cache={cache} shell=8 assets={len(asset_urls)} ogg={ogg_count}")
+print(f"sw.js: cache={cache} shell=8 precached_audio=0 ogg_on_server={ogg_count}")
 PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
@@ -215,7 +261,33 @@ inject = (
 )
 if 'manifest.webmanifest' not in html:
     html = html.replace('</head>', inject + '</head>', 1)
-    open(path, 'w', encoding='utf-8').write(html)
+
+# Cycle 1: immediate lightweight loading screen (inline CSS, no external
+# assets) so a slow first load never looks like a hang, plus an Arabic
+# retry fallback if the JS bundle has not booted within 15 seconds.
+if 'ha-loading' not in html:
+    splash = (
+        '<style>#ha-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFF7E6;color:#4C1D95;font-family:system-ui,sans-serif;text-align:center;padding:24px;z-index:9999}'
+        '#ha-loading .ha-star{font-size:64px;animation:ha-pulse 1.2s ease-in-out infinite}'
+        '@keyframes ha-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}'
+        '#ha-loading .ha-title{font-size:26px;font-weight:800}'
+        '#ha-loading .ha-msg{font-size:18px;color:#6D28D9}'
+        '#ha-loading button{font-size:18px;font-weight:700;padding:12px 28px;border:0;border-radius:999px;background:#8B5CF6;color:#fff}</style>'
+        '<div id="ha-loading" dir="rtl" lang="ar"><div class="ha-star">⭐</div>'
+        '<div class="ha-title">أكاديمية الأبطال</div>'
+        '<div class="ha-msg" id="ha-loading-msg">جاري التحميل… استعد يا بطل 🦸</div>'
+        '<div id="ha-loading-retry" style="display:none"><div class="ha-msg">يبدو أن التحميل بطيء. تأكد من الإنترنت ثم حاول مرة أخرى.</div>'
+        '<p><button onclick="location.reload()">حاول مرة أخرى</button></p></div></div>'
+        '<noscript><div dir="rtl" lang="ar" style="text-align:center;padding:24px">هذا التطبيق يحتاج تفعيل JavaScript ليعمل.</div></noscript>'
+        '<script>(function(){var splash=document.getElementById("ha-loading");var root=document.getElementById("root");'
+        'function done(){if(splash&&root&&root.children.length>0){splash.remove();return true}return false}'
+        'var obs=new MutationObserver(function(){if(done())obs.disconnect()});'
+        'if(root)obs.observe(root,{childList:true});'
+        'var iv=setInterval(function(){if(done()){clearInterval(iv);obs.disconnect()}},300);'
+        'setTimeout(function(){if(!done()){var r=document.getElementById("ha-loading-retry");var m=document.getElementById("ha-loading-msg");if(r)r.style.display="block";if(m)m.textContent="ما زال التحميل جاريًا…"}},15000);})()</script>'
+    )
+    html = html.replace('</body>', splash + '</body>', 1)
+open(path, 'w', encoding='utf-8').write(html)
 print('injected:', path)
 PYEOF
 done
@@ -229,11 +301,16 @@ manifest = json.loads((docs / "manifest.webmanifest").read_text(encoding="utf-8"
 assert len(manifest["icons"]) == 3, manifest["icons"]
 assert any(i["purpose"] == "maskable" for i in manifest["icons"])
 sw = (docs / "sw.js").read_text(encoding="utf-8")
-for needle in ("heroes-academy-", "cacheFirst", "navigate", "ASSET_URLS", "localStorage"):
+for needle in ("heroes-academy-", "cacheFirst", "navigate", "AUDIO_CACHE", "audioResponse", "localStorage"):
     assert needle in sw, needle
+assert "ASSET_URLS" not in sw, "bulk asset warming must stay removed (Cycle 1)"
+shell_block = sw.split("const APP_SHELL = [")[1].split("];")[0]
+assert ".ogg" not in shell_block, "audio must not be precached"
 oggs = list(docs.rglob("*.ogg"))
 assert oggs, "no .ogg assets in docs"
-print(f"PWA OK: icons=3 (incl. maskable), ogg assets={len(oggs)}, sw.js={len(sw)} bytes")
+html = (docs / "index.html").read_text(encoding="utf-8")
+assert "ha-loading" in html and "جاري التحميل" in html, "loading splash missing"
+print(f"PWA OK: icons=3 (incl. maskable), ogg assets={len(oggs)} (runtime-cached, not precached), sw.js={len(sw)} bytes")
 PYEOF
 
 echo "==> تم. الملفات في $DOCS_DIR (لم يتم تنفيذ git push)"

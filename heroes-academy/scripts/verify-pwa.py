@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""PWA verification (Round 4, prompt 3/9): manifest, service worker
-precache completeness, offline simulation, update safety.
+"""PWA verification: manifest, shell-only precache, lazy audio caching,
+loading splash, offline simulation, update safety.
 
 Run after scripts/publish-web.sh:
-  python3 scripts/verify-pwa.py
-Checks ../docs (the GitHub Pages output):
+  python3 scripts/verify-pwa.py            (checks ../docs)
+  HA_DOCS_DIR=/tmp/ha-docs python3 scripts/verify-pwa.py   (scratch build)
+Checks:
   1. manifest.webmanifest: name/lang/dir/display + icons 192/512/maskable
      whose PNG pixel sizes match their declared sizes.
-  2. sw.js precache completeness: every file under docs/assets,
-     docs/_expo and docs/icons appears in ASSET_URLS, and APP_SHELL
-     entries exist on disk.
-  3. Offline simulation: serve docs/ over local HTTP, fetch the shell,
-     JS bundle and a sample .ogg; then simulate network-off by proving
-     each fetched URL is in the SW cache lists (cache-first would serve
-     it without network).
-  4. Update-without-data-loss: sw.js must only delete old
-     heroes-academy-* Cache Storage entries and must never touch
-     localStorage/IndexedDB (child progress lives there).
+  2. sw.js precaches ONLY the app shell (Cycle 1): APP_SHELL entries exist
+     on disk, no .ogg in any precache list, no ASSET_URLS bulk warm-up;
+     audio is runtime-cached (AUDIO_CACHE + audioResponse with Range).
+  3. index.html carries the Arabic loading splash (ha-loading) with the
+     15s retry fallback, so a slow load never looks like a hang.
+  4. Offline simulation: serve the build over local HTTP, fetch the shell,
+     JS bundle and a sample .ogg; shell+JS must be precache-covered, and
+     the sample .ogg must be covered by the SW runtime audio rule
+     (cached on first play, then served offline).
+  5. Update-without-data-loss: sw.js must only delete old
+     heroes-academy-* Cache Storage entries (never the audio cache) and
+     must never touch localStorage/IndexedDB (child progress lives there).
 Exit 0 = all checks pass.
 """
 import json
+import os
 import re
 import struct
 import subprocess
@@ -29,7 +33,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT.parent / "docs"
+DOCS = Path(os.environ.get("HA_DOCS_DIR") or ROOT.parent / "docs")
 BASE = "/Hero"
 failures: list[str] = []
 
@@ -67,25 +71,29 @@ def main() -> int:
     sw = (DOCS / "sw.js").read_text(encoding="utf-8")
     shell_block = re.search(r"const APP_SHELL = \[(.*?)\];", sw, re.S).group(1)
     shell = [BASE + suffix for suffix in re.findall(r"""BASE \+ ['"]([^'"]*)['"]""", shell_block)]
-    assets = json.loads(re.search(r"const ASSET_URLS = (\[.*?\]);", sw, re.S).group(1))
-    asset_set = set(assets) | set(shell)
-    on_disk = []
-    for sub in ("assets", "_expo", "icons"):
-        root = DOCS / sub
-        if root.is_dir():
-            on_disk += [BASE + "/" + p.relative_to(DOCS).as_posix() for p in root.rglob("*") if p.is_file()]
-    missing = [u for u in on_disk if u not in asset_set]
-    check(not missing, f"precache completeness: {len(on_disk)} disk assets, {len(missing)} missing from SW lists")
-    for u in missing[:5]:
-        print(f"    missing: {u}")
-    oggs = [u for u in assets if u.endswith(".ogg")]
-    check(len(oggs) > 0, f"audio precached for offline use ({len(oggs)} .ogg in ASSET_URLS)")
+    # Cycle 1: shell-only precache; audio must NOT be precached or warmed.
+    check("ASSET_URLS" not in sw, "no ASSET_URLS bulk warm-up (audio not warmed on install)")
+    ogg_in_shell = [u for u in shell if u.endswith(".ogg")]
+    check(not ogg_in_shell, f"zero .ogg in APP_SHELL precache (found {len(ogg_in_shell)})")
+    check("AUDIO_CACHE" in sw and "audioResponse" in sw, "runtime audio cache (CacheFirst on first play, Range-aware)")
+    check("PREFETCH_AUDIO" in sw, "bounded lesson-prefetch message handler present")
+    shell_bytes = 0
     for u in shell:
         rel = u.replace(BASE, "").lstrip("/") or "index.html"
-        check((DOCS / rel).is_file(), f"APP_SHELL entry on disk: {u}")
+        p = DOCS / rel
+        check(p.is_file(), f"APP_SHELL entry on disk: {u}")
+        if p.is_file():
+            shell_bytes += p.stat().st_size
+    check(shell_bytes <= 5 * 1024 * 1024, f"precache total {shell_bytes} bytes <= 5 MiB")
+    oggs = [BASE + "/" + p.relative_to(DOCS).as_posix() for p in sorted(DOCS.rglob("*.ogg"))]
+    check(len(oggs) > 0, f"audio clips present on server for runtime caching ({len(oggs)} .ogg)")
+    index_html = (DOCS / "index.html").read_text(encoding="utf-8")
+    check("ha-loading" in index_html and "جاري التحميل" in index_html, "Arabic loading splash in index.html")
+    check("ha-loading-retry" in index_html and "15000" in index_html, "15s boot-failure retry fallback in index.html")
 
     # update safety: SW manages Cache Storage only
     check("caches.delete" in sw and "heroes-academy-" in sw, "SW deletes only old heroes-academy-* caches")
+    check("k !== AUDIO_CACHE" in sw, "SW update preserves the audio cache (played clips stay offline)")
     check("localStorage.clear" not in sw and "indexedDB.deleteDatabase" not in sw and "localStorage.removeItem" not in sw,
           "SW never clears localStorage/IndexedDB (progress survives updates)")
     check("skipWaiting" in sw and "clients.claim" in sw, "SW update lifecycle (skipWaiting + claim)")
@@ -115,9 +123,13 @@ def main() -> int:
         sample_ogg = oggs[len(oggs) // 2]
         ogg = fetch(sample_ogg.replace(BASE, ""))
         check(len(ogg) > 1000, f"sample audio served ({sample_ogg}, {len(ogg)} bytes)")
-        # network-off: everything fetched must be answerable from the SW cache lists
-        for u in (BASE + "/index.html", js_url, sample_ogg):
-            check(u in asset_set, f"offline cache covers {u}")
+        # network-off: shell + JS must be precache-covered; audio is covered
+        # by the runtime rule (cached on first play, then served offline).
+        for u in (BASE + "/index.html", js_url):
+            check(u in shell, f"precache covers {u}")
+        check(sample_ogg not in shell and "AUDIO_RE" in sw,
+              f"audio runtime rule covers {sample_ogg} (not precached)")
+        check(b"ha-loading" in shell_html, "served index.html carries the loading splash")
         check("cacheFirst" in sw and "navigate" in sw, "SW serves assets cache-first with navigation fallback")
     finally:
         server.terminate()
