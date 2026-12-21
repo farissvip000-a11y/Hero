@@ -94,8 +94,11 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
     }
     const src = key ? CLIPS_MAP[key] : undefined;
     if (!src) {
-      // Clip map still loading (lazy chunk): load, then retry this line.
-      if (key) void loadClips().then(() => loadLineRef.current(i, seekMs, autoplay));
+      // Missing clip (e.g. poem verses v5–v12 not yet recorded): treat
+      // exactly like blocked — readable line + «قيد التسجيل» state.
+      // Never an enabled-but-silent button (anasheed audit 2026-12-21).
+      playerRef.current?.remove(); playerRef.current = null;
+      setLineIdx(i); setActiveWord(-1); setPlaying(false);
       return;
     }
     playerRef.current?.remove();
@@ -160,15 +163,17 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
   }
 
   const fontSize = FONT_SIZES[fontIdx];
+  const currentKey = lines[lineIdx]?.clipKey;
+  const currentUnavailable = !currentKey || isBlockedClip(currentKey) || !CLIPS_MAP[currentKey];
   return (
     <View style={s.wrap}>
       {titleAr ? <Text style={[s.title, { fontSize: 20 }]}>{titleAr}</Text> : null}
       <View style={s.controls}>
-        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.bigBtn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.bigBtnDisabled : null]} onPress={togglePlay}>
-          <Text style={s.bigBtnText}>{lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
+        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.bigBtn, currentUnavailable ? s.bigBtnDisabled : null]} onPress={togglePlay}>
+          <Text style={s.bigBtnText}>{currentUnavailable ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
         </Pressable>
-        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.btn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.btnDisabled : null]} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
-        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" disabled={!!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey))} accessibilityState={{ disabled: !!(lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey)) }} style={[s.btn, lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? s.btnDisabled : null]} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
+        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.btn, currentUnavailable ? s.btnDisabled : null]} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
+        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.btn, currentUnavailable ? s.btnDisabled : null]} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
         <Pressable accessibilityLabel="سرعة القراءة" accessibilityRole="button" style={s.btn} onPress={cycleSpeed}><Text style={s.btnText}>{SPEEDS[speedIdx]}×</Text></Pressable>
       </View>
       <View style={s.controls}>
@@ -200,7 +205,7 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
           );
         })}
       </ScrollView>
-      {lines[lineIdx] && isBlockedClip(lines[lineIdx].clipKey) ? <Text style={s.note}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
+      {currentUnavailable ? <Text style={s.note}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
       {!soundOn ? <Text style={s.note}>الصوت مغلق من الإعدادات — فعّله لتسمع القصيدة.</Text> : null}
     </View>
   );
@@ -214,9 +219,9 @@ const s = StyleSheet.create({
   bigBtnText: { color: '#fff', fontWeight: '800', fontSize: 18 },
   bigBtnDisabled: { backgroundColor: colors.muted, opacity: 0.75 },
   btnDisabled: { opacity: 0.5, borderColor: colors.muted },
-  btn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
+  btn: { minHeight: MIN_TOUCH, minWidth: 96, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
   btnText: { fontWeight: '700', color: colors.text, fontSize: 15 },
-  chip: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  chip: { minHeight: MIN_TOUCH, minWidth: 64, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   chipOn: { backgroundColor: '#CCFBF1', borderColor: '#0F766E' },
   chipText: { fontWeight: '700', color: colors.text, fontSize: 14 },
   scroll: { flex: 1, backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.md },

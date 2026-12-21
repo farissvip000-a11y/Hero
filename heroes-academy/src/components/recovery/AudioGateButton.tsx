@@ -37,6 +37,32 @@ export interface AudioGateInput {
   quranRef?: string;
 }
 
+const LETTER_CHARS = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
+const HARAKA_MARKS: Record<string, string> = { fatha: 'َ', damma: 'ُ', kasra: 'ِ', sukun: 'ْ', shadda: 'ّ', maddAlif: 'ا', maddWaw: 'و', maddYa: 'ي' };
+const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+
+/**
+ * Visible per-clip label (button audit 2026-12-21 §3.2): identical «اسمع»
+ * buttons under several ayahs/harakat left a weak reader unable to map
+ * button→item. The label now names the item: «اسمع الآية ١», «اسمع بَ».
+ */
+export function clipButtonLabelAr(key: string): string {
+  const q = key.match(/^quran_(\d+)_(\d+)$/);
+  if (q) return `اسمع الآية ${toArabicDigits(Number(q[2]))}`;
+  if (key === 'quran_basmala') return 'اسمع البسملة';
+  const h = key.match(/^ar_haraka_(\d+)_(\w+)$/);
+  if (h) {
+    const letter = LETTER_CHARS[Number(h[1]) - 1] ?? '';
+    const mark = HARAKA_MARKS[h[2]] ?? '';
+    if (letter && mark) return `اسمع ${letter}${mark}`;
+  }
+  const nm = key.match(/^ar_name_(\d+)$/);
+  if (nm) return `اسمع اسم ${LETTER_CHARS[Number(nm[1]) - 1] ?? 'الحرف'}`;
+  const sd = key.match(/^ar_sound_(\d+)$/);
+  if (sd) return `اسمع صوت ${LETTER_CHARS[Number(sd[1]) - 1] ?? 'الحرف'}`;
+  return 'اسمع';
+}
+
 export function isQuranStep(input: AudioGateInput): boolean {
   return input.contentCategory === 'quran' || input.audioSource === 'quran-reciter';
 }
@@ -143,7 +169,7 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
             }}
           >
             <Text style={{ fontSize: 19 * scale, fontWeight: '800', color: '#fff' }}>
-              {playingKey === key ? '🔊…' : '🔊 اسمع'}
+              {playingKey === key ? '🔊…' : `🔊 ${clipButtonLabelAr(key)}`}
             </Text>
           </Pressable>
         ))}
@@ -257,7 +283,7 @@ const s = StyleSheet.create({
   playBtn: {
     // Design v3 lesson speaker target: 68px phone / 80px tablet (CHECKS_V3 §2).
     minHeight: touchV3.speaker,
-    minWidth: 140,
+    minWidth: 160,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.button,

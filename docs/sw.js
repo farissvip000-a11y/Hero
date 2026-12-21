@@ -1,17 +1,17 @@
 // أكاديمية الأبطال — Service Worker (Cycle 1 performance fix).
 // Shell-only precache on install (HTML/JS/manifest/icons). Audio clips
-// (2255 .ogg files on the server) are cached at runtime on first
+// (3684 .ogg files on the server) are cached at runtime on first
 // play into a stable audio cache that survives app updates, so a clip
 // works offline after it has been played (or lesson-prefetched) once.
 // Updates replace the shell cache only — localStorage / AsyncStorage /
 // IndexedDB (child progress, PIN, settings) are never touched.
 const BASE = "/Hero";
-const CACHE = "heroes-academy-4042827e7ba2675beeae55a24d9b518a-cfa1ad0f";
+const CACHE = "heroes-academy-acda3621be87fc86a9a2f16fd9f3c20c-ae5724ca";
 const AUDIO_CACHE = 'heroes-academy-audio-v1';
 const APP_SHELL = [
   BASE + '/',
   BASE + '/index.html',
-  BASE + "/_expo/static/js/web/entry-4042827e7ba2675beeae55a24d9b518a.js",
+  BASE + "/_expo/static/js/web/entry-acda3621be87fc86a9a2f16fd9f3c20c.js",
   BASE + '/manifest.webmanifest',
   BASE + '/favicon.ico',
   BASE + '/icons/icon-192.png',
@@ -23,60 +23,96 @@ const APP_SHELL = [
 // A route never visited online is unavailable offline until downloaded;
 // the app shell itself always loads offline.
 const ROUTE_CHUNKS = [
-  BASE + "/_expo/static/js/web/[id]-3fd73c85bfdc580a6c97727a9967ebe4.js",
-  BASE + "/_expo/static/js/web/[id]-c6fcfbe64722b0deaa3fcf6f6a290013.js",
-  BASE + "/_expo/static/js/web/[id]-f0507ee603cd32b008fc3cb9ee7320ec.js",
-  BASE + "/_expo/static/js/web/[lessonId]-1ec846721e5cf4613f95a3c8fc2e845f.js",
-  BASE + "/_expo/static/js/web/[subject]-3bd17159f5bd8d463ab2e06caa1cecdc.js",
-  BASE + "/_expo/static/js/web/[subject]-785d56d22d83c6cf6b24122e875c4651.js",
-  BASE + "/_expo/static/js/web/_layout-3c77cdbcd4524745e40746bae19775e9.js",
-  BASE + "/_expo/static/js/web/assessment-fb67518c9cffdb4413e21bf5589caaed.js",
+  BASE + "/_expo/static/js/web/[id]-5a512c375aadc1a429cd4daf1e8bcbe1.js",
+  BASE + "/_expo/static/js/web/[id]-c4578d7075910b71ce574f9c97a684fa.js",
+  BASE + "/_expo/static/js/web/[id]-e1eff8947ae71210c2eb9f36a8455db4.js",
+  BASE + "/_expo/static/js/web/[lessonId]-9ce60e769a1e622730c4c794aaf8d3c4.js",
+  BASE + "/_expo/static/js/web/[subject]-0e1fdb8985d606eda0ef02120d900ae6.js",
+  BASE + "/_expo/static/js/web/[subject]-51d1eb0c8a639baa0d698ffc00755cf8.js",
+  BASE + "/_expo/static/js/web/_layout-5becdaaefc0ad9f00c6eca4bb2ccde0f.js",
+  BASE + "/_expo/static/js/web/assessment-e851f5993d3506ff7c120803375f987f.js",
   BASE + "/_expo/static/js/web/clips-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/connection-633a2cb04d914650fb2b204b81587b04.js",
-  BASE + "/_expo/static/js/web/count-89ba09413a46e66e559683f05ff371ad.js",
-  BASE + "/_expo/static/js/web/curriculum-arabic-57b1f18806dd7a613ca780931acf096e.js",
-  BASE + "/_expo/static/js/web/daily-8cb4dc3a4fe696b85557bb825cf8899f.js",
-  BASE + "/_expo/static/js/web/dialogues-1e7d6cdb70fd1c9e818d1ef463e86269.js",
-  BASE + "/_expo/static/js/web/dictation-d7bd342d7e331fcbad62f6988fcee844.js",
-  BASE + "/_expo/static/js/web/fluency-8cbcf22a79dd7175ca59828b5d63cd79.js",
-  BASE + "/_expo/static/js/web/harakat-bbb8b9fa8a6bca4efa9764e88d4e0127.js",
-  BASE + "/_expo/static/js/web/home-96476f0168046ca907c6431b580cbc8e.js",
-  BASE + "/_expo/static/js/web/index-1d6a5d118f95a8a8aa5a99d515902b5b.js",
-  BASE + "/_expo/static/js/web/index-2b7cd4bd766d2f9ad6808f1b0dd69f24.js",
-  BASE + "/_expo/static/js/web/index-3c45a252bb658f5370490fd3d528032e.js",
-  BASE + "/_expo/static/js/web/index-6a6c7533886e931bbb90890c3a3606dc.js",
-  BASE + "/_expo/static/js/web/index-a24f9c62235eaf8e0cd0cd3a2a188c7a.js",
-  BASE + "/_expo/static/js/web/index-b89bb90b4f2823c9f9a1d43deceb60f7.js",
+  BASE + "/_expo/static/js/web/connection-8bb26bad2ca41195df93f54e83e399e8.js",
+  BASE + "/_expo/static/js/web/count-fc8d9a5ccbc5f2a70f016d8af5126fe3.js",
+  BASE + "/_expo/static/js/web/curriculum-arabic-abc2c63ab6a865bebc6d130bc5589ae9.js",
+  BASE + "/_expo/static/js/web/daily-5930d595e258caf9f0e685255284ebd3.js",
+  BASE + "/_expo/static/js/web/dialogues-9741679f68dbb480fbc1a86752a91013.js",
+  BASE + "/_expo/static/js/web/dictation-ce314e316a75e0e2a298176c1710ad92.js",
+  BASE + "/_expo/static/js/web/fluency-27617b9e7f47664256eae17dd22bc7eb.js",
+  BASE + "/_expo/static/js/web/harakat-239ea028e51fca97c7f05c3f43eb012f.js",
+  BASE + "/_expo/static/js/web/home-b447572f508e4bc7316cd587bce6fee6.js",
+  BASE + "/_expo/static/js/web/index-455b922fa36ba29953ab595b5bc88879.js",
+  BASE + "/_expo/static/js/web/index-50f6e20e33ae17eedbaccddc7a6b5682.js",
+  BASE + "/_expo/static/js/web/index-5d262067609613140244e8349a1ce197.js",
+  BASE + "/_expo/static/js/web/index-7851e3e37d03d578d9fbfbd6d13c4013.js",
+  BASE + "/_expo/static/js/web/index-b7e7a8216a123aa7efeddc13c96e353e.js",
   BASE + "/_expo/static/js/web/index-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/letter-d29857c91a9b05d8d33cfa7681cbda49.js",
-  BASE + "/_expo/static/js/web/letter-hunter-5e4cb86c9cff12c5f79429ed62e2a556.js",
+  BASE + "/_expo/static/js/web/index-eb9182d8ab6ff84922e00cced5713bad.js",
+  BASE + "/_expo/static/js/web/letter-e380643d653ef43e642bb83654e0a040.js",
+  BASE + "/_expo/static/js/web/letter-hunter-5bd85fe92f0bae7c1f296204785adb4f.js",
   BASE + "/_expo/static/js/web/loader-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/maze-f54229a0aba4e52b02556bef16359d73.js",
-  BASE + "/_expo/static/js/web/memory-919c3eab5ba5b52296cc18234429853d.js",
-  BASE + "/_expo/static/js/web/number-train-1dd1c0917e3f4613b34598c5bdc7bf39.js",
-  BASE + "/_expo/static/js/web/parent-981edd97c3009d00601bf8160370782c.js",
-  BASE + "/_expo/static/js/web/parent-audio-review-c767d26908da58b5de39e98e543ebfab.js",
-  BASE + "/_expo/static/js/web/parent-field-test-97692f1caf725ff12251de358e74bc48.js",
-  BASE + "/_expo/static/js/web/parent-studio-approvals-9cef6cd35562bc767999938eaba05ddd.js",
-  BASE + "/_expo/static/js/web/parent-studio-f325a52eec7426d779f77a6a1cbc2208.js",
-  BASE + "/_expo/static/js/web/parent-studio-record-590dbde7e22f63ac7f04165b0f5766cf.js",
-  BASE + "/_expo/static/js/web/parent-studio-timing-90e89bbf3c7603b6231a075d7744cc84.js",
-  BASE + "/_expo/static/js/web/path-9d3eeebe0db0312c16e4566179e13d2d.js",
-  BASE + "/_expo/static/js/web/phonics-34b831a2c283cde8824609216e8ddec4.js",
-  BASE + "/_expo/static/js/web/phonics-40fcefc4b612aa049f148d44771173e2.js",
-  BASE + "/_expo/static/js/web/profile-6d7469a7063148724e239f14884c2db4.js",
-  BASE + "/_expo/static/js/web/progress-de539bc094681dc9d312f8b04d559b0d.js",
-  BASE + "/_expo/static/js/web/reading-aab9c325d5720ca1d2533d2429221321.js",
-  BASE + "/_expo/static/js/web/review-55405550e9687926fc421260b940a9a5.js",
-  BASE + "/_expo/static/js/web/rewards-9a57c2cf5b28987cc960e84346e24d2c.js",
-  BASE + "/_expo/static/js/web/settings-0b2609ce7ff3568d80be3ab763ca61f5.js",
-  BASE + "/_expo/static/js/web/shop-9136c4dfa182b8df6f4e6e72e1638b62.js",
-  BASE + "/_expo/static/js/web/stories-b07a84fd0197bd7d1d8afa192d75fb6d.js",
+  BASE + "/_expo/static/js/web/maze-d44b5d0d4694cd02cfd0e2d13e0a435d.js",
+  BASE + "/_expo/static/js/web/memory-e00ced0396909d7883e0979aec433f21.js",
+  BASE + "/_expo/static/js/web/number-train-2993d166e6fa0ffd135e5de1a1327dc7.js",
+  BASE + "/_expo/static/js/web/parent-audio-review-22db11709823158d433b819e789bca01.js",
+  BASE + "/_expo/static/js/web/parent-d3c299a900811e804d1676a4e05f2e70.js",
+  BASE + "/_expo/static/js/web/parent-field-test-4e092dd3e50b21667acb713903f938ff.js",
+  BASE + "/_expo/static/js/web/parent-studio-5b2ff2bd6224332e2dfc4faac259c48f.js",
+  BASE + "/_expo/static/js/web/parent-studio-approvals-0162ff78456bf47923c50e6a4e9b8cc6.js",
+  BASE + "/_expo/static/js/web/parent-studio-record-83f4fae9f923cbe2077ca310921c90c5.js",
+  BASE + "/_expo/static/js/web/parent-studio-timing-de5b88f9be16bbcdb884e3e0d700697b.js",
+  BASE + "/_expo/static/js/web/path-0539bb78cbdc7f1cd280b73e6462f98a.js",
+  BASE + "/_expo/static/js/web/phonics-ccd21199e790eece2eb8e76d385dbcf5.js",
+  BASE + "/_expo/static/js/web/phonics-e348ebee18e1da9120e9ac6467b557a7.js",
+  BASE + "/_expo/static/js/web/profile-fe2954815571b4ad7ced3a70e94b5ddb.js",
+  BASE + "/_expo/static/js/web/progress-9bcc21d0ebade805f6dd663e0a89b119.js",
+  BASE + "/_expo/static/js/web/reading-37f3b004a936f240cb5524034ee9e853.js",
+  BASE + "/_expo/static/js/web/review-236a46fbbc930e24f3856ddcc3a7b514.js",
+  BASE + "/_expo/static/js/web/rewards-39ea634beeff6658d11d09282547efb7.js",
+  BASE + "/_expo/static/js/web/settings-a92d8932de69a24bf8881e3e8cbbb1c9.js",
+  BASE + "/_expo/static/js/web/shop-29cfd11af103647b32ae9dbaac0505ef.js",
+  BASE + "/_expo/static/js/web/stories-3137a23efb9cb994b61c8b754bad7579.js",
   BASE + "/_expo/static/js/web/timings-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/word-builder-55a0429d37fb61619e0681f110a863c5.js",
-  BASE + "/_expo/static/js/web/words-d87dc381649596468590997795cf6643.js",
-  BASE + "/_expo/static/js/web/write-20b913d1aee558761c4b7a746a8ad675.js",
-  BASE + "/_expo/static/js/web/writing-21ae9bc4d95a89e21ffd2a92bb19df7e.js",
+  BASE + "/_expo/static/js/web/word-builder-3b9d61468a6ea42455d29d79dc8e7a97.js",
+  BASE + "/_expo/static/js/web/words-7665c1972f3d275dc5271782cf70fe27.js",
+  BASE + "/_expo/static/js/web/write-e953d4cb6eaf087e5bab3cd7c526d4f8.js",
+  BASE + "/_expo/static/js/web/writing-2bb865408dc41afe204ce4195f150ad2.js",
+];
+// Core audio precached at install into AUDIO_CACHE (best-effort).
+const CORE_AUDIO = [
+  BASE + "/assets/assets/audio/ar_phrase_success.106beb082195f541a72f5807c767c115.ogg",
+  BASE + "/assets/assets/audio/ar_phrase_gentle.25fa6d3fc49efb8e545ba493bfe3c5be.ogg",
+  BASE + "/assets/assets/audio/ar_phrase_welcome.ebd0822743ee58a6a4e57a7554b18995.ogg",
+  BASE + "/assets/assets/audio/ar_phrase_encourage.c41d44d529ce217e842124c69861334b.ogg",
+  BASE + "/assets/assets/audio/ar_phrase_celebrate.47c37e52f786a6289985d87ad0ddb440.ogg",
+  BASE + "/assets/assets/audio/ar_name_01.e8d7962b89c9e27f74dc0bcdca93a9a2.ogg",
+  BASE + "/assets/assets/audio/ar_name_02.e72ef7b880ec5b0fbfd052538276b31e.ogg",
+  BASE + "/assets/assets/audio/ar_name_03.c78afd1b9b19d589a72b0c02eca80be9.ogg",
+  BASE + "/assets/assets/audio/ar_name_04.d6ff08970512922618ce5a6ebd767144.ogg",
+  BASE + "/assets/assets/audio/ar_name_05.626a3e5a7276d6e30de330ff96d4511a.ogg",
+  BASE + "/assets/assets/audio/ar_name_06.0575cc8099bd50d1a3874c16cba06fd1.ogg",
+  BASE + "/assets/assets/audio/ar_name_07.8d35d3f62bd084c5947061c63cda0c40.ogg",
+  BASE + "/assets/assets/audio/ar_name_08.bbc407bb7c6103b89911fecf0ae22d61.ogg",
+  BASE + "/assets/assets/audio/ar_name_09.f1843f6afaa7aad1f335ae59f497c3c3.ogg",
+  BASE + "/assets/assets/audio/ar_name_10.c5dfa499077b112faec67a7e15002dbc.ogg",
+  BASE + "/assets/assets/audio/ar_name_11.4085794548da4b13ece17e20f73cab8a.ogg",
+  BASE + "/assets/assets/audio/ar_name_12.1f6e0a8d9211b00430d0ec639c8ca698.ogg",
+  BASE + "/assets/assets/audio/ar_name_13.2faf0cf859d175e324bc62b2ac8376cd.ogg",
+  BASE + "/assets/assets/audio/ar_name_14.5f4ded67fcbcb40cbfe2a8898b6a9b7f.ogg",
+  BASE + "/assets/assets/audio/ar_name_15.f597bfb0c3660aba9fef75f23c7af3b6.ogg",
+  BASE + "/assets/assets/audio/ar_name_16.739656a4910a768ffc95f124d510b54f.ogg",
+  BASE + "/assets/assets/audio/ar_name_17.5deeca2fca2ccbe5fec9e3353e465e8a.ogg",
+  BASE + "/assets/assets/audio/ar_name_18.ef7d81f401132f6fc3158411ba049783.ogg",
+  BASE + "/assets/assets/audio/ar_name_19.a320499b49e392a72c2a3758b15be7e0.ogg",
+  BASE + "/assets/assets/audio/ar_name_20.c93b40d9bda7be748f040c7bf5258fca.ogg",
+  BASE + "/assets/assets/audio/ar_name_21.78680675399fca2f8ce509a39835a884.ogg",
+  BASE + "/assets/assets/audio/ar_name_22.19a6f1c53825a3559e898145728fa582.ogg",
+  BASE + "/assets/assets/audio/ar_name_23.93d2b3793f6d1a32409c1a016cd3f466.ogg",
+  BASE + "/assets/assets/audio/ar_name_24.08f382efa4022a88be592ce895a95ce9.ogg",
+  BASE + "/assets/assets/audio/ar_name_25.cf78e83e3dd77ed357071a6618cd57cc.ogg",
+  BASE + "/assets/assets/audio/ar_name_26.58460aded1d8c3a709c9528028f211fe.ogg",
+  BASE + "/assets/assets/audio/ar_name_27.976a69ea8e5201964f52cfbd83fdd62e.ogg",
+  BASE + "/assets/assets/audio/ar_name_28.0270c32c919dfc1a7847fec1c82c6986.ogg",
 ];
 
 self.addEventListener('install', (event) => {
@@ -85,6 +121,14 @@ self.addEventListener('install', (event) => {
     // cache:'reload' bypasses the HTTP cache (GitHub Pages serves
     // max-age=600) so a new shell is never precached from stale bytes.
     await c.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' })));
+    try {
+      const ac = await caches.open(AUDIO_CACHE);
+      await Promise.allSettled(CORE_AUDIO.map(async (u) => {
+        if (await ac.match(u, { ignoreVary: true })) return;
+        const r = await fetch(u);
+        if (r && r.status === 200) await ac.put(u, r);
+      }));
+    } catch (e) { /* core audio precache is best-effort */ }
     await self.skipWaiting();
   })());
 });

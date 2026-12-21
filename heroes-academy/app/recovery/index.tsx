@@ -74,7 +74,7 @@ export default function RecoveryHome() {
           <Text style={[s.hudText, { fontSize: 20 * scale }]} accessibilityLabel={`قطع البطل ${unlockedPieces} من ${HERO_PIECES.length}`}>
             🧩 {toEasternDigits(unlockedPieces)}/{toEasternDigits(HERO_PIECES.length)}
           </Text>
-          <Text style={{ fontSize: 11 * scale, color: colors.muted, fontWeight: '700' }}>تجريبي بانتظار تقييم فارس</Text>
+          <Text style={{ flex: 1, textAlign: 'center', fontSize: 11 * scale, color: colors.muted, fontWeight: '700' }}>تجريبي بانتظار تقييم فارس</Text>
           <Pressable
             focusable
             accessibilityRole="button"
@@ -312,7 +312,9 @@ const s = StyleSheet.create({
     borderTopWidth: 2,
     borderTopColor: v3.sky2,
     paddingVertical: spacing.xs,
+    paddingHorizontal: 8,
+    gap: 8,
   },
-  navItem: { flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 18 },
+  navItem: { flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: 18, marginHorizontal: 2 },
   navItemActive: { backgroundColor: '#EDE9FE' },
 });

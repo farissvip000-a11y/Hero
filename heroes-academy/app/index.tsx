@@ -21,10 +21,12 @@ export default function Welcome() {
       <View style={s.worldRow}>
         <Text style={{ fontSize: 30 }}>🔤</Text><Text style={{ fontSize: 30 }}>🔢</Text><Text style={{ fontSize: 30 }}>🌍</Text><Text style={{ fontSize: 30 }}>🎮</Text><Text style={{ fontSize: 30 }}>📖</Text>
       </View>
-      <PrimaryButton label="🔊 اسمع الترحيب" color={colors.sky} onPress={() => speak.speakArabic('أهلاً بك في أكاديمية الأبطال. كل يوم تتعلم حاجة جديدة، كل يوم بتصبح بطلاً')} />
-      <PrimaryButton label="ابدأ رحلتي 🚀" onPress={async () => { const p = await getProfile(); router.push(p ? '/home' : '/profile'); }} />
-      <PrimaryButton label="دخول ولي الأمر" color={colors.orange} onPress={() => router.push('/parent')} />
-      <PrimaryButton label="⚙️ الإعدادات" color={colors.info} onPress={() => router.push('/settings' as never)} />
+      <View style={s.btnCol}>
+        <PrimaryButton label="🔊 اسمع الترحيب" color={colors.sky} onPress={() => speak.speakArabic('أهلاً بك في أكاديمية الأبطال. كل يوم تتعلم حاجة جديدة، كل يوم بتصبح بطلاً')} />
+        <PrimaryButton label="🚀 ابدأ رحلتي" onPress={async () => { const p = await getProfile(); router.push(p ? '/home' : '/profile'); }} />
+        <PrimaryButton label="👨‍👩‍👧 دخول ولي الأمر" color={colors.orange} onPress={() => router.push('/parent')} />
+        <PrimaryButton label="⚙️ الإعدادات" color={colors.info} onPress={() => router.push('/settings' as never)} />
+      </View>
     </View>
   );
 }
@@ -32,4 +34,5 @@ const s = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: v3.sky3, alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.md },
   banner: { backgroundColor: '#FDE68A', borderRadius: 24, borderWidth: 2, borderColor: colors.gold, paddingVertical: 10, paddingHorizontal: spacing.lg, width: '100%' },
   worldRow: { flexDirection: 'row', gap: spacing.md, justifyContent: 'center' },
+  btnCol: { width: '100%', maxWidth: 420, gap: spacing.md },
 });
