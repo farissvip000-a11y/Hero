@@ -202,7 +202,7 @@
     },
     {
       "id": "p3",
-      "kind": "match-pairs",
+      "kind": "tap-target",
       "promptAr": "ٱلْمِسِ ٱلْحَرْفَ ٱلْمُمَاثِلَ.",
       "visual": {
         "kind": "big-letter",

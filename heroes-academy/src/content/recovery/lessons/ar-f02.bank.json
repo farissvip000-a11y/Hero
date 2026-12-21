@@ -1,0 +1,1054 @@
+{
+ "lessonId": "ar-f02",
+ "bankVersion": 1,
+ "bank": [
+  {
+   "id": "ar-f02-A-N1",
+   "kind": "count-select",
+   "promptAr": "نُقْطَةٌ وَاحِدَةٌ تَحْتَ ٱلْحَرْفِ. مَا هُوَ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-A-N2",
+   "kind": "count-select",
+   "promptAr": "نُقْطَتَانِ فَوْقَ ٱلْحَرْفِ. مَا هُوَ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ت",
+     "ب",
+     "ث",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-A-N3",
+   "kind": "count-select",
+   "promptAr": "ثَلَاثُ نُقَطٍ فَوْقَ ٱلْحَرْفِ. مَا هُوَ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ث",
+     "ب",
+     "ت",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-A-N4",
+   "kind": "count-select",
+   "promptAr": "أَيُّ حَرْفٍ نُقْطَتُهُ تَحْتَهُ؟",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ي",
+     "id": "o3"
+    },
+    {
+     "glyph": "ب",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-B-N1",
+   "kind": "count-select",
+   "promptAr": "أَيُّ حَرْفٍ لَهُ ثَلَاثُ نُقَطٍ؟",
+   "options": [
+    {
+     "glyph": "ث",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ب",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ث",
+     "ت",
+     "ب",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-B-N2",
+   "kind": "count-select",
+   "promptAr": "أَيُّ حَرْفٍ لَهُ نُقْطَتَانِ فَوْقَهُ؟",
+   "options": [
+    {
+     "glyph": "ث",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ب",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ت",
+     "ث",
+     "ب",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-B-N3",
+   "kind": "count-select",
+   "promptAr": "عُدَّ ٱلنُّقَطَ فَوْقَ ٱلْحَرْفِ. ثَلَاثٌ! مَا ٱلْحَرْفُ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ث",
+     "ب",
+     "ت",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-B-N4",
+   "kind": "count-select",
+   "promptAr": "عُدَّ ٱلنُّقَطَ. وَاحِدَةٌ تَحْتَ! مَا ٱلْحَرْفُ؟",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ن",
+     "id": "o3"
+    },
+    {
+     "glyph": "ب",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "نقاط",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "خلط عدد النقاط أو موضعها فوق/تحت"
+  },
+  {
+   "id": "ar-f02-A-D1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلْبَاءِ.",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-A-D2",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلتَّاءِ.",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ت",
+     "ب",
+     "ث",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-A-D3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلثَّاءِ.",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ث",
+     "ب",
+     "ت",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-A-D4",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلتَّاءِ.",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ي",
+     "id": "o3"
+    },
+    {
+     "glyph": "ت",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ت",
+     "ب",
+     "ث",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-B-D1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلثَّاءِ.",
+   "options": [
+    {
+     "glyph": "ث",
+     "id": "o1"
+    },
+    {
+     "glyph": "ب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ت",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ث",
+     "ب",
+     "ت",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-B-D2",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلْبَاءِ.",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-B-D3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلتَّاءِ.",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ت",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ت",
+     "ب",
+     "ث",
+     "ي"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-B-D4",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلْبَاءِ.",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ن",
+     "id": "o3"
+    },
+    {
+     "glyph": "ب",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "distractorNoteAr": "اختيار حرف من نفس العائلة بنقاط مختلفة"
+  },
+  {
+   "id": "ar-f02-A-P1",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَوَّلُ فِي كَلِمَةِ بَطَّةٍ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ط",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-A-P2",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَخِيرُ فِي كَلِمَةِ كِتَابٍ؟",
+   "options": [
+    {
+     "glyph": "ـت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ـب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ـث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ـن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-A-P3",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَوَّلُ فِي كَلِمَةِ ثَوْبٍ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ت",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-A-P4",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَخِيرُ فِي كَلِمَةِ بِنْتٍ؟",
+   "options": [
+    {
+     "glyph": "ـب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ـث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ـي",
+     "id": "o3"
+    },
+    {
+     "glyph": "ـت",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-B-P1",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَوَّلُ فِي كَلِمَةِ تِينٍ؟",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-B-P2",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَخِيرُ فِي كَلِمَةِ حَلِيبٍ؟",
+   "options": [
+    {
+     "glyph": "ـت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ـب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ـث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ـن",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-B-P3",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَوَّلُ فِي كَلِمَةِ ثَلْجٍ؟",
+   "options": [
+    {
+     "glyph": "ت",
+     "id": "o1"
+    },
+    {
+     "glyph": "ب",
+     "id": "o2"
+    },
+    {
+     "glyph": "ث",
+     "id": "o3"
+    },
+    {
+     "glyph": "ي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-B-P4",
+   "kind": "tap-target",
+   "promptAr": "مَا ٱلْحَرْفُ ٱلْأَوَّلُ فِي كَلِمَةِ تُفَّاحٍ؟",
+   "options": [
+    {
+     "glyph": "ب",
+     "id": "o1"
+    },
+    {
+     "glyph": "ث",
+     "id": "o2"
+    },
+    {
+     "glyph": "ن",
+     "id": "o3"
+    },
+    {
+     "glyph": "ت",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "موضع",
+   "visual": {
+    "kind": "word-letters"
+   },
+   "distractorNoteAr": "خلط أول الكلمة بآخرها أو حرف من العائلة"
+  },
+  {
+   "id": "ar-f02-A-W1",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلثَّاءِ؟",
+   "options": [
+    {
+     "labelAr": "ثَعْلَب",
+     "emoji": "🦊",
+     "imageKey": "img_fox",
+     "id": "o1"
+    },
+    {
+     "labelAr": "بَاب",
+     "emoji": "🚪",
+     "imageKey": "img_bab_door",
+     "id": "o2"
+    },
+    {
+     "labelAr": "تَمْر",
+     "emoji": "🌴",
+     "imageKey": "img_dates",
+     "id": "o3"
+    },
+    {
+     "labelAr": "قَلَم",
+     "emoji": "✏️",
+     "imageKey": "img_pen",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-A-W2",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلتَّاءِ؟",
+   "options": [
+    {
+     "labelAr": "بَيْت",
+     "emoji": "🏠",
+     "imageKey": "img_house",
+     "id": "o1"
+    },
+    {
+     "labelAr": "تِين",
+     "emoji": "🍈",
+     "imageKey": "img_fig",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ثَوْب",
+     "emoji": "👕",
+     "imageKey": "img_cloth",
+     "id": "o3"
+    },
+    {
+     "labelAr": "كِتَاب",
+     "emoji": "📕",
+     "imageKey": "img_book",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-A-W3",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلْبَاءِ؟",
+   "options": [
+    {
+     "labelAr": "تَمْر",
+     "emoji": "🌴",
+     "imageKey": "img_dates",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ثَلْج",
+     "emoji": "❄️",
+     "imageKey": "img_snow",
+     "id": "o2"
+    },
+    {
+     "labelAr": "بَطَّة",
+     "emoji": "🦆",
+     "imageKey": "img_duck",
+     "id": "o3"
+    },
+    {
+     "labelAr": "قَلَم",
+     "emoji": "✏️",
+     "imageKey": "img_pen",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-A-W4",
+   "kind": "choose-picture",
+   "promptAr": "أَكْمِلِ ٱلْكَلِمَةَ: ـمر",
+   "options": [
+    {
+     "labelAr": "بـ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ثـ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "نـ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "تـ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-B-W1",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلْبَاءِ؟",
+   "options": [
+    {
+     "labelAr": "بَاب",
+     "emoji": "🚪",
+     "imageKey": "img_bab_door",
+     "id": "o1"
+    },
+    {
+     "labelAr": "تُفَّاح",
+     "emoji": "🍎",
+     "imageKey": "img_apple",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ثَعْلَب",
+     "emoji": "🦊",
+     "imageKey": "img_fox",
+     "id": "o3"
+    },
+    {
+     "labelAr": "قَلَم",
+     "emoji": "✏️",
+     "imageKey": "img_pen",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-B-W2",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلثَّاءِ؟",
+   "options": [
+    {
+     "labelAr": "بَطَّة",
+     "emoji": "🦆",
+     "imageKey": "img_duck",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ثَوْب",
+     "emoji": "👕",
+     "imageKey": "img_cloth",
+     "id": "o2"
+    },
+    {
+     "labelAr": "تِين",
+     "emoji": "🍈",
+     "imageKey": "img_fig",
+     "id": "o3"
+    },
+    {
+     "labelAr": "كِتَاب",
+     "emoji": "📕",
+     "imageKey": "img_book",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-B-W3",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلتَّاءِ؟",
+   "options": [
+    {
+     "labelAr": "بَاب",
+     "emoji": "🚪",
+     "imageKey": "img_bab_door",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ثَلْج",
+     "emoji": "❄️",
+     "imageKey": "img_snow",
+     "id": "o2"
+    },
+    {
+     "labelAr": "تَمْر",
+     "emoji": "🌴",
+     "imageKey": "img_dates",
+     "id": "o3"
+    },
+    {
+     "labelAr": "حَلِيب",
+     "emoji": "🥛",
+     "imageKey": "img_milk",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  },
+  {
+   "id": "ar-f02-B-W4",
+   "kind": "choose-picture",
+   "promptAr": "أَكْمِلِ ٱلْكَلِمَةَ: ـعلب",
+   "options": [
+    {
+     "labelAr": "بـ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "تـ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "نـ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ثـ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "كلمة",
+   "distractorNoteAr": "كلمات تبدأ بحروف العائلة الأخرى"
+  }
+ ]
+}

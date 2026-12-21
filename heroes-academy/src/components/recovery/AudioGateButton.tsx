@@ -2,17 +2,23 @@
 //  - The speaker button exists ONLY for gate-approved clips; otherwise
 //    it is absent entirely (no disabled button to confuse the child).
 //    One lesson-start notice covers the pending state.
-//  - Quran steps (Fariss 19:27): play ONLY an approved official-reciter
-//    clip with attribution; otherwise a text-only state
+//  - Quran steps (Fariss 19:27): play ONLY an official-reciter clip
+//    with attribution that Fariss human-approved OR that carries
+//    converged machine verification (director decision under his
+//    bypass rule — trial playback labeled «تحقق آلي — قبول فارس معلّق»
+//    with reciter + source attribution). Otherwise a text-only state
 //    «التلاوة بصوت القارئ قريبًا» — never TTS, never a substitute voice.
+//  - Non-Quran clips remain approved-only: machine verification never
+//    substitutes for Fariss's listening judgment.
 //  - playClip has no TTS fallback path; Recovery code never calls TTS.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH } from '../../theme/colors';
 import { useTextScale } from '../hooks';
-import { canUseInLesson } from '../../audio/approval';
+import { canUseInLesson, isApprovedClip, isMachineVerifiedQuranClip } from '../../audio/approval';
 import {
   AUDIO_PENDING_LESSON_AR,
+  QURAN_MACHINE_VERIFIED_LABEL_AR,
   QURAN_PENDING_NOTICE_AR,
   recoveryAudioAllowed,
 } from '../../recovery/progress';
@@ -38,8 +44,22 @@ export function playableKeys(input: AudioGateInput): string[] {
       audioSource: input.audioSource as 'human' | 'tts' | 'quran-reciter' | undefined,
       hasReciterMeta: !!input.reciter,
       clipApproved: canUseInLesson(key, 'approved-only'),
+      clipMachineVerified: isMachineVerifiedQuranClip(key),
     }),
   );
+}
+
+/** True when this step plays reciter audio on machine verification alone. */
+export function stepUsesMachineVerifiedQuran(input: AudioGateInput): boolean {
+  if (!isQuranStep(input)) return false;
+  return playableKeys(input).some((key) => !isApprovedClip(key) && isMachineVerifiedQuranClip(key));
+}
+
+/** Reciter + source attribution line for Quran playback. */
+export function quranAttributionAr(reciter?: { reciterAr: string; sourceUrl: string }): string | null {
+  if (!reciter) return null;
+  const source = reciter.sourceUrl.includes('alquran.cloud') ? ' · المصدر: AlQuran Cloud (alquran.cloud)' : '';
+  return `بصوت القارئ: ${reciter.reciterAr}${source}`;
 }
 
 export function AudioGateButton({ input }: { input: AudioGateInput }) {
@@ -106,8 +126,15 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
       </View>
       {quran && input.reciter ? (
         <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>
-          بصوت القارئ: {input.reciter.reciterAr}
+          {quranAttributionAr(input.reciter)}
         </Text>
+      ) : null}
+      {quran && stepUsesMachineVerifiedQuran(input) ? (
+        <View style={s.trialChip} accessibilityLabel={QURAN_MACHINE_VERIFIED_LABEL_AR}>
+          <Text style={{ fontSize: 13 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+            🧪 {QURAN_MACHINE_VERIFIED_LABEL_AR}
+          </Text>
+        </View>
       ) : null}
       {failed && (
         <Text style={{ fontSize: 14 * scale, color: colors.muted, textAlign: 'center' }}>
@@ -161,4 +188,12 @@ const s = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   playBtnActive: { backgroundColor: colors.green },
+  trialChip: {
+    backgroundColor: colors.surfaceAlt,
+    borderWidth: 1,
+    borderColor: colors.gold,
+    borderRadius: radii.chip,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+  },
 });

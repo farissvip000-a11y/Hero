@@ -6,6 +6,8 @@ import { worlds } from '../src/content';
 import { getRewards, getProfile, addSessionSeconds, getAllMastery, getDueReviews, getPlacement, levelForXp, getActivityHistory, nextActivityType, firstWinPlan, type SkillEvidence, type ActivityType } from '../src/components/engineAdapter';
 import { getSkills, skillTitle, skillRoute, lockedBy, masteredSkillIds, type Skill } from '../src/components/contentAdapter';
 import { ScreenHeader, PrimaryButton, CountUpText } from '../src/components/ui';
+import { getRecoveryLessons } from '../src/components/recovery/lessons';
+import { getSkillState, isReviewDue, isTestBUnlocked, loadRecoveryStore } from '../src/recovery/progress';
 import Hero from '../src/components/Hero';
 import WorldArt from '../src/components/art/WorldArt';
 import { WORLD_THEMES } from '../src/theme/colors';
@@ -45,6 +47,8 @@ export default function Home() {
   const [brandNew, setBrandNew] = useState(false);
   const [sameTypeTwice, setSameTypeTwice] = useState(false);
   const [worldsOpen, setWorldsOpen] = useState(false);
+  const [todayRoute, setTodayRoute] = useState<string>('/recovery/lesson/ar-f01');
+  const [todayTitle, setTodayTitle] = useState<string>('');
   useEffect(() => {
     const start = Date.now();
     (async () => {
@@ -62,6 +66,23 @@ export default function Home() {
       const history = await getActivityHistory();
       setSuggestion(nextActivityType(history));
       setSameTypeTwice(history.length >= 2 && history[history.length - 1] === history[history.length - 2]);
+      // QA-009: today's Recovery lesson, wired straight from this home
+      // screen (same due/next logic as the Recovery home «العب الآن»).
+      const rStore = await loadRecoveryStore();
+      const rLessons = getRecoveryLessons();
+      const now = new Date();
+      const dueLesson = rLessons.find((l) => {
+        const st = getSkillState(rStore, l.skillId);
+        return isTestBUnlocked(st, now) || isReviewDue(st, now);
+      });
+      const nextLesson = rLessons.find((l) => getSkillState(rStore, l.skillId).masteredAt === null) ?? rLessons[0];
+      if (dueLesson) {
+        setTodayRoute(`/recovery/review/${dueLesson.id}`);
+        setTodayTitle(`مراجعة: ${dueLesson.titleAr}`);
+      } else if (nextLesson) {
+        setTodayRoute(`/recovery/lesson/${nextLesson.id}`);
+        setTodayTitle(nextLesson.titleAr);
+      }
     })();
     return () => { void addSessionSeconds(Math.round((Date.now() - start) / 1000)); };
   }, []);
@@ -74,6 +95,15 @@ export default function Home() {
       <Hero mood="idle" size={64} />
       <Text style={{ fontSize: 26 * scale, fontWeight: '800', color: colors.text }}>🦸 مرحبًا يا {name}!</Text>
       <Text style={{ fontSize: 16 * scale, color: colors.muted }}>✨ نقاطك: <CountUpText value={xp} style={{ fontSize: 16 * scale, color: colors.muted, fontWeight: '800' }} /> XP — مستواك: {levelForXp(xp)}</Text>
+
+      {beginner && (
+        <View style={[s.card, s.playNowCard]} accessibilityLabel={`العب الآن: ${todayTitle}`}>
+          <Text style={{ fontSize: 22 * scale, fontWeight: '900', color: colors.text }}>▶️ درس اليوم</Text>
+          {todayTitle ? <Text style={{ fontSize: 16 * scale, color: colors.muted }}>{todayTitle}</Text> : null}
+          {/* QA-009: ≤2 taps from app home — this button IS tap 1, straight into the lesson. */}
+          <PrimaryButton label="العب الآن!" color={colors.green} onPress={() => router.push(todayRoute as never)} accessibilityHint="يفتح درس اليوم مباشرة" />
+        </View>
+      )}
 
       {brandNew && (
         <View style={[s.card, s.firstWinCard]}>
@@ -160,4 +190,5 @@ const s = StyleSheet.create({
   nextCard: { flexDirection: 'column', alignItems: 'stretch', borderWidth: 3, borderColor: colors.violet, padding: spacing.xl, gap: spacing.md },
   firstWinCard: { flexDirection: 'column', alignItems: 'stretch', borderWidth: 3, borderColor: colors.success, backgroundColor: colors.correctBg },
   suggestCard: { flexDirection: 'column', alignItems: 'stretch', borderWidth: 2, borderColor: colors.orange, backgroundColor: colors.surfaceAlt },
+  playNowCard: { flexDirection: 'column', alignItems: 'stretch', borderWidth: 3, borderColor: colors.green, backgroundColor: colors.correctBg, gap: spacing.sm },
 });

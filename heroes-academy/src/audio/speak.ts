@@ -232,7 +232,7 @@ export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' 
 // recorded clips or honest silence+notice, never device TTS. Every
 // unavailable-audio event is recorded in the fallback log.
 
-export type LessonAudioMode = 'approved-only' | 'legacy-trial';
+export type LessonAudioMode = 'approved-only' | 'trial' | 'legacy-trial';
 export type LessonSpeakResult = 'played' | 'gate-blocked' | 'no-clip';
 
 /** Play a lesson clip if the lifecycle gate allows it. Never uses TTS. */

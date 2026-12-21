@@ -12,6 +12,17 @@
 //    clips are unusable there (no device-TTS substitution either).
 //  - Legacy trial surfaces keep pending clips playable EXCEPT blocked
 //    ones, until their lessons migrate to the approved-only gate.
+//  - Quran exception (director decision under Fariss's bypass rule
+//    «اتجاوزها لو اجتمعت دقتها», 2026-12-20): an official-reciter clip
+//    whose ayah match converged under machine verification (reciter
+//    source + ayah-match verification + hashes + attribution) carries
+//    review status 'machine-verified' and plays in TRIAL lessons only,
+//    labeled «تحقق آلي — قبول فارس معلّق». It is NOT 'approved': Fariss's
+//    listening acceptance remains his. Non-Quran clips can never use
+//    this path — their acceptability is decided by Fariss's ear alone.
+//  - Quran hard ban (Fariss 19:27): a quran_* clip that is neither
+//    human-approved nor machine-verified is BLOCKED everywhere — no
+//    pending/synthetic Quran audio can reach a child on any surface.
 //
 // Pure logic only (no JSON imports) so tests can cover it; the data
 // wiring lives in src/audio/approval.ts.
@@ -25,9 +36,25 @@ export type CharterAudioState =
 
 export type ClipUsability =
   | 'approved'
+  | 'machine-verified-quran'
   | 'pending'
   | 'blocked-text-mismatch'
+  | 'blocked-quran-unverified'
   | 'missing';
+
+/** Quran recitation clips are keyed quran_<surah>_<ayah>. */
+export function isQuranClipKey(key: string): boolean {
+  return key.startsWith('quran_');
+}
+
+/**
+ * True only for an official-reciter Quran clip carrying the converged
+ * machine-verification status. The status is meaningless (and ignored)
+ * on non-Quran keys by design.
+ */
+export function isMachineVerifiedQuran(key: string, reviewStatus: string | undefined): boolean {
+  return isQuranClipKey(key) && reviewStatus === 'machine-verified';
+}
 
 export interface TimingGateMeta {
   reviewStatus?: string;
@@ -78,24 +105,32 @@ export function clipUsability(
 ): ClipUsability {
   if (!hasClip) return 'missing';
   if (isTextMismatch(key, timing)) return 'blocked-text-mismatch';
-  return charterState(reviewStatus) === 'approved' ? 'approved' : 'pending';
+  if (charterState(reviewStatus) === 'approved') return 'approved';
+  if (isMachineVerifiedQuran(key, reviewStatus)) return 'machine-verified-quran';
+  // Quran hard ban: unverified recitation audio never plays anywhere.
+  if (isQuranClipKey(key)) return 'blocked-quran-unverified';
+  return 'pending';
 }
 
-/** Blocked clips never play anywhere (wrong words for the child). */
+/** Blocked clips never play anywhere (wrong or unverified words). */
 export function isClipBlocked(u: ClipUsability): boolean {
-  return u === 'blocked-text-mismatch';
+  return u === 'blocked-text-mismatch' || u === 'blocked-quran-unverified';
 }
+
+export type LessonGateMode = 'approved-only' | 'trial' | 'legacy-trial';
 
 /**
- * May this clip be used inside a published lesson?
- *  - 'approved-only' (Recovery Build lessons): approved clips only.
- *  - 'legacy-trial' (pre-MAX surfaces during the performance trial):
- *    pending clips still play, blocked/missing never do.
+ * May this clip be used inside a lesson?
+ *  - 'approved-only' (final published lessons): approved clips only.
+ *  - 'trial' (trial lessons under Fariss's bypass rule): approved clips
+ *    plus machine-verified official-reciter Quran clips (labeled
+ *    «تحقق آلي — قبول فارس معلّق» with reciter attribution). Non-Quran
+ *    pending clips stay unusable — Fariss's listening decides them.
+ *  - 'legacy-trial' (pre-MAX surfaces during migration): pending clips
+ *    still play, blocked/missing never do.
  */
-export function lessonAudioAllowed(
-  u: ClipUsability,
-  mode: 'approved-only' | 'legacy-trial',
-): boolean {
+export function lessonAudioAllowed(u: ClipUsability, mode: LessonGateMode): boolean {
   if (mode === 'approved-only') return u === 'approved';
-  return u === 'approved' || u === 'pending';
+  if (mode === 'trial') return u === 'approved' || u === 'machine-verified-quran';
+  return u === 'approved' || u === 'pending' || u === 'machine-verified-quran';
 }

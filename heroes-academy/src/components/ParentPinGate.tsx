@@ -14,7 +14,7 @@
 //  - Activity (re-audit M-C): touches inside the unlocked parent area
 //    refresh the idle clock via session.touch().
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { View, Text, TextInput, StyleSheet, ScrollView, Platform, Share } from 'react-native';
+import { View, Text, TextInput, StyleSheet, ScrollView, Platform, Share, Pressable } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
 import { ScreenHeader, PrimaryButton, Card, ChoiceButton } from './ui';
 import { useTextScale } from './hooks';
@@ -369,7 +369,12 @@ export default function ParentPinGate({
   );
 }
 
-/** 3-second press-and-hold adult barrier (H2 setup + forgot-PIN wipe). */
+/**
+ * 3-second press-and-hold adult barrier (H2 setup + forgot-PIN wipe).
+ * QA-010: the hold works with touch, mouse AND keyboard — Pressable
+ * press-in/out covers touch+mouse; a focused Space/Enter hold (web)
+ * covers keyboard-only parents. The 3s duration is unchanged.
+ */
 function LongPressBarrier({
   scale,
   onPass,
@@ -382,34 +387,84 @@ function LongPressBarrier({
   danger?: boolean;
 }) {
   const [holding, setHolding] = useState(false);
+  const [focused, setFocused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdingRef = useRef(false);
 
   function start() {
+    if (holdingRef.current) return;
+    holdingRef.current = true;
     setHolding(true);
     timer.current = setTimeout(() => {
+      holdingRef.current = false;
       setHolding(false);
       onPass();
     }, ADULT_LONG_PRESS_MS);
   }
   function cancel() {
+    holdingRef.current = false;
     setHolding(false);
     if (timer.current) clearTimeout(timer.current);
   }
 
+  // Keyboard hold (web): while the barrier is focused, holding Space or
+  // Enter runs the same 3s timer; releasing early cancels it.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !focused) return;
+    interface HoldKeyEvent {
+      key: string;
+      repeat?: boolean;
+      preventDefault: () => void;
+    }
+    interface HoldDoc {
+      addEventListener: (type: string, fn: (e: HoldKeyEvent) => void) => void;
+      removeEventListener: (type: string, fn: (e: HoldKeyEvent) => void) => void;
+    }
+    const doc = (globalThis as { document?: HoldDoc }).document;
+    if (!doc) return;
+    const isHoldKey = (e: HoldKeyEvent) => e.key === ' ' || e.key === 'Enter';
+    const down = (e: HoldKeyEvent) => {
+      if (!isHoldKey(e)) return;
+      e.preventDefault();
+      if (!e.repeat) start();
+    };
+    const up = (e: HoldKeyEvent) => {
+      if (!isHoldKey(e)) return;
+      e.preventDefault();
+      cancel();
+    };
+    doc.addEventListener('keydown', down);
+    doc.addEventListener('keyup', up);
+    return () => {
+      doc.removeEventListener('keydown', down);
+      doc.removeEventListener('keyup', up);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focused]);
+
   return (
-    <View
+    <Pressable
+      focusable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityHint="اضغط مطوّلًا ثلاث ثوانٍ للمتابعة"
-      style={[s.longPress, danger && s.longPressDanger, holding && s.longPressActive]}
-      onTouchStart={start}
-      onTouchEnd={cancel}
-      onTouchCancel={cancel}
+      accessibilityHint="اضغط مطوّلًا ثلاث ثوانٍ للمتابعة — باللمس أو الفأرة أو مفتاح المسافة"
+      accessibilityState={{ selected: holding }}
+      style={[s.longPress, danger && s.longPressDanger, holding && s.longPressActive, focused && s.longPressFocused]}
+      onPressIn={start}
+      onPressOut={cancel}
+      onFocus={() => setFocused(true)}
+      onBlur={() => {
+        setFocused(false);
+        cancel();
+      }}
     >
       <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: '#fff', textAlign: 'center' }}>
         {holding ? '⏳ استمر بالضغط…' : label}
       </Text>
-    </View>
+      <Text style={{ fontSize: 12 * scale, fontWeight: '600', color: '#EDE9FE', textAlign: 'center' }}>
+        باللمس أو الفأرة أو اضغط مطوّلًا على المسافة
+      </Text>
+    </Pressable>
   );
 }
 
@@ -438,4 +493,5 @@ const s = StyleSheet.create({
   },
   longPressDanger: { backgroundColor: colors.danger },
   longPressActive: { opacity: 0.75 },
+  longPressFocused: { borderWidth: 3, borderColor: '#FDE68A' },
 });

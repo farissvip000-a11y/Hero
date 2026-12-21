@@ -277,7 +277,9 @@ def check_error_tags(item, where):
 # ---------------- بنود وأنشطة ----------------
 ACTIVITY_KINDS = ('tap-target', 'match-pairs', 'count-select', 'choose-picture', 'order-sequence', 'produce-quantity')
 VISUAL_KINDS = ('big-letter', 'harakat-cards', 'word-picture', 'word-complete', 'word-letters', 'dot-compare',
-                'count-objects', 'ten-frame', 'numeral-groups', 'compare-groups', 'sequence', 'number-match', 'letter-compare')
+                'count-objects', 'ten-frame', 'numeral-groups', 'compare-groups', 'sequence', 'number-match', 'letter-compare',
+                # Round 2 (Islamic Unit 1): ayah list, verbatim hadith card, word meanings
+                'quran-ayahs', 'hadith-card', 'word-meanings')
 
 
 def collect_image_refs(obj, refs):
@@ -301,10 +303,10 @@ def check_options(item, where, exact_four):
             f"{where}: خيار «{o.get('id')}» بلا محتوى قابل للعرض")
 
 
-def check_produce(item, where):
+def check_produce(item, where, max_target=10):
     chk('options' not in item and 'correctId' not in item, f'{where}: بند الإنتاج بلا options/correctId (لا خيارات وهمية)')
     t = item.get('target')
-    chk(isinstance(t, int) and 1 <= t <= 10, f'{where}: target بين ١ و١٠')
+    chk(isinstance(t, int) and 1 <= t <= max_target, f'{where}: target بين ١ و{max_target} (numberRangeMax للدرس)')
     chk(isinstance(item.get('trayCount'), int) and item['trayCount'] >= (t or 0), f'{where}: trayCount ≥ target')
     c = item.get('produceContract') or {}
     for k in ('lockOnTap', 'ordinalTags', 'undoLast', 'doneDisabledUntilFirstTap'):
@@ -314,7 +316,7 @@ def check_produce(item, where):
     chk(vis.get('interactive') == 'tap-produce' and vis.get('targetCount') == t, f'{where}: visual إنتاج مطابق للهدف')
 
 
-def check_activity(item, where, teach_ids, exact_four, is_math):
+def check_activity(item, where, teach_ids, exact_four, is_math, max_target=10):
     chk(item.get('kind') in ACTIVITY_KINDS, f"{where}: kind غير معروف «{item.get('kind')}»")
     chk(isinstance(item.get('promptAr'), str) and bool(item['promptAr'].strip()), f'{where}: promptAr مطلوب')
     chk('subSkillTag' not in item and 'itemId' not in item, f'{where}: أسماء موحدة id/skillTag فقط — الحقول القديمة مرفوضة')
@@ -324,13 +326,27 @@ def check_activity(item, where, teach_ids, exact_four, is_math):
         chk(isinstance(vis, dict) and vis.get('kind') in VISUAL_KINDS, f'{where}: visual.kind غير معروف')
         if isinstance(vis, dict) and vis.get('kind') == 'ten-frame':
             chk(isinstance(vis.get('count'), int) and vis['count'] <= 10, f'{where}: إطار عشرة ≤١٠')
+        # QA-014: visual.target is rendered (lit haraka / model letter) —
+        # it must name something the renderer can actually light up.
+        if isinstance(vis, dict) and vis.get('kind') == 'harakat-cards' and 'target' in vis:
+            chk(vis.get('target') in (vis.get('harakat') or []),
+                f"{where}: harakat-cards target «{vis.get('target')}» ليس في harakat — لا يمكن إضاءته")
+        if isinstance(vis, dict) and vis.get('kind') == 'big-letter' and 'target' in vis:
+            chk(isinstance(vis.get('target'), bool), f'{where}: big-letter target يجب أن يكون true/false')
     if item.get('kind') == 'produce-quantity':
-        check_produce(item, where)
-    elif item.get('kind') == 'match-pairs' and item.get('pairs'):
-        pairs = item['pairs']
-        if chk(isinstance(pairs, list) and len(pairs) >= 2, f'{where}: match-pairs زوجان على الأقل'):
+        check_produce(item, where, max_target)
+    elif item.get('kind') == 'match-pairs':
+        # QA-012: match-pairs without ≥2 renderable pairs is a trap item
+        # (empty board, child stuck forever) — it must FAIL here, never
+        # fall through to the options check and pass silently.
+        pairs = item.get('pairs')
+        if chk(isinstance(pairs, list) and len(pairs) >= 2,
+               f'{where}: match-pairs بلا أزواج صالحة (زوجان على الأقل) — بند فخّ يحبس الطفل'):
             pids = [p.get('id') for p in pairs if isinstance(p, dict)]
-            chk(len(set(pids)) == len(pids), f'{where}: معرّفات أزواج مكررة')
+            chk(len(pids) == len(pairs) and len(set(pids)) == len(pids), f'{where}: معرّفات أزواج مفقودة/مكررة')
+            for p in pairs:
+                chk(any(k in p for k in ('glyph', 'labelAr', 'value', 'imageKey', 'emoji', 'visual')),
+                    f"{where}: زوج «{p.get('id')}» بلا محتوى قابل للعرض")
     else:
         check_options(item, where, exact_four)
     if is_math:
@@ -374,12 +390,21 @@ def check_lesson(lesson, fname):
     for k in ('id', 'subject', 'titleAr', 'objectiveAr', 'skillId', 'sourceAr', 'version', 'bankVersion', 'audioSource',
               'steps', 'practice', 'assessment', 'reward', 'feedback', 'parentTipAr', 'assets'):
         chk(k in lesson, f'{where}: الحقل المطلوب «{k}» مفقود')
-    chk(lesson.get('subject') in ('arabic', 'math', 'quran'), f'{where}: subject غير معروف')
+    chk(lesson.get('subject') in ('arabic', 'math', 'quran', 'islamic'), f'{where}: subject غير معروف')
     chk(isinstance(lesson.get('version'), int) and lesson.get('version', 0) >= 1, f'{where}: version ≥1')
     chk(isinstance(lesson.get('bankVersion'), int) and lesson.get('bankVersion', 0) >= 1, f'{where}: bankVersion إلزامي (رقم ≥1)')
     chk('pools' not in (lesson.get('assessment') or {}) and 'core' not in (lesson.get('assessment') or {}),
         f'{where}: pools/core أسماء قديمة — المجموعات تلميحات poolHints/coreHints وسحب المحرك هو السلطة')
-    chk(lesson.get('audioSource') in AUDIO_SOURCES, f'{where}: audioSource للدرس مطلوب')
+    # Round 2: a text-only lesson (e.g. hadith awaiting Fariss's recording) may
+    # declare audioSource 'none' ONLY with an honest audioNoticeAr and zero
+    # audio keys anywhere; Quran lessons can never be 'none' (reciter audio).
+    text_only = lesson.get('audioSource') == 'none'
+    if text_only:
+        chk(lesson.get('subject') != 'quran', f'{where}: درس قرآني لا يكون صوته none — قارئ رسمي فقط')
+        chk(isinstance(lesson.get('audioNoticeAr'), str) and bool(lesson['audioNoticeAr'].strip()),
+            f'{where}: درس نصي يتطلب audioNoticeAr صريحًا (إشعار صادق للطفل وولي الأمر)')
+    else:
+        chk(lesson.get('audioSource') in AUDIO_SOURCES, f'{where}: audioSource للدرس مطلوب')
     chk(lesson.get('skillId') in REGISTERED_SKILLS, f"{where}: skillId «{lesson.get('skillId')}» غير مسجل في skills.json")
     for k in ('titleAr', 'objectiveAr', 'skillId', 'sourceAr', 'parentTipAr'):
         chk(isinstance(lesson.get(k), str) and bool(lesson[k].strip()), f'{where}: «{k}» نص غير فارغ')
@@ -414,12 +439,21 @@ def check_lesson(lesson, fname):
         fbv = s.get('fallbackVisual')
         chk(isinstance(fbv, dict) and isinstance(fbv.get('kind'), str) and bool(fbv['kind'].strip()), f'{sw}: fallbackVisual مطلوب')
         keys = s.get('audioKeys')
-        if chk(isinstance(keys, list) and bool(keys), f'{sw}: audioKeys غير فارغة'):
+        if isinstance(keys, list) and bool(keys):
             for k in keys:
                 check_audio_key(k, sw); referenced_audio.add(k)
             check_audio_source(s, lesson, keys, sw)
+        else:
+            # Round 2 text-only step: allowed ONLY as an explicit, noticed
+            # state — never for Quran steps (reciter audio is mandatory there).
+            chk(not is_quran_unit(s, lesson), f'{sw}: خطوة قرآنية بلا صوت قارئ — ممنوع')
+            chk(s.get('audioStatus') == 'none', f'{sw}: خطوة بلا audioKeys تتطلب audioStatus=none صريحًا')
+            notice = s.get('audioNoticeAr') or lesson.get('audioNoticeAr')
+            chk(isinstance(notice, str) and bool(notice.strip()), f'{sw}: خطوة نصية تتطلب audioNoticeAr')
     chk(len(teach_ids) == len(steps), f'{where}: معرّفات تعليم مكررة')
 
+    max_target = lesson.get('numberRangeMax', 10)
+    chk(isinstance(max_target, int) and max_target >= 10, f'{where}: numberRangeMax رقم ≥10')
     practice = lesson.get('practice') or []
     chk(len(practice) == 6, f'{where}: التدريب 6 أنشطة — وُجد {len(practice)}')
     pids, practice_tags = [], set()
@@ -428,7 +462,7 @@ def check_lesson(lesson, fname):
         if not chk(isinstance(it, dict), f'{iw}: ليس كائنًا'): continue
         chk(isinstance(it.get('id'), str) and bool(it['id'].strip()), f'{iw}: id مطلوب')
         pids.append(it.get('id'))
-        check_activity(it, iw, teach_ids, exact_four=True, is_math=is_math)
+        check_activity(it, iw, teach_ids, exact_four=True, is_math=is_math, max_target=max_target)
         if isinstance(it.get('skillTag'), str): practice_tags.add(it['skillTag'])
         if 'audioKey' in it:
             check_audio_key(it['audioKey'], iw); referenced_audio.add(it['audioKey'])
@@ -467,7 +501,7 @@ def check_lesson(lesson, fname):
         iid = it.get('id')
         chk(isinstance(iid, str) and bool(iid.strip()), f'{iw}: id مطلوب')
         item_ids.append(iid)
-        check_activity(it, iw, set(), exact_four=True, is_math=is_math)
+        check_activity(it, iw, set(), exact_four=True, is_math=is_math, max_target=max_target)
         if lesson.get('subject') == 'arabic':
             chk(isinstance(it.get('distractorNoteAr'), str) and bool(it['distractorNoteAr'].strip()),
                 f'{iw}: distractorNoteAr مطلوب (تعليل المشتتات بخطأ شائع)')
@@ -508,6 +542,21 @@ def check_lesson(lesson, fname):
         chk(abs(ca.get(tag, 0) - cb.get(tag, 0)) <= 1, f'{where}: الوسم «{tag}» غير متوازن بين المجموعتين ({ca.get(tag, 0)}/{cb.get(tag, 0)})')
         chk(cca.get(tag, 0) >= 2 and ccb.get(tag, 0) >= 2, f'{where}: الوسم «{tag}» ناقص في أساسية أحد الاختبارين')
 
+    # Round 2 verbatim guards: hadith text is never shown without takhrij;
+    # the basmala is a separate header, never glued into ayah 1's quranText.
+    if 'hadithText' in lesson:
+        chk(isinstance(lesson.get('hadithText'), str) and bool(lesson['hadithText'].strip()),
+            f'{where}: hadithText نص حرفي غير فارغ')
+        chk(isinstance(lesson.get('takhrijAr'), str) and bool(lesson['takhrijAr'].strip()),
+            f'{where}: نص حديثي بلا تخريج معروض — التخريج إلزامي مع المتن')
+    if lesson.get('subject') == 'quran':
+        for s in steps:
+            qt = s.get('quranText') or ''
+            chk(not qt.startswith('بِسْمِ'), f'{where}: بسملة ملصقة بنص الآية — البسملة عنوان مستقل بلا صوت')
+            if s.get('basmalaAr'):
+                chk(not any('basmala' in str(k).lower() for k in (s.get('audioKeys') or [])),
+                    f'{where}: البسملة بلا مقطع صوتي حتى يقرر فارس مقطعًا مستقلًا من القارئ')
+
     r = lesson.get('reward') or {}
     chk(isinstance(r.get('stars'), int) and r.get('stars', 0) >= 1, f'{where}: reward.stars ≥1')
     chk(isinstance(r.get('messageAr'), str) and bool(r['messageAr'].strip()), f'{where}: reward.messageAr مطلوب')
@@ -515,6 +564,9 @@ def check_lesson(lesson, fname):
     declared_audio = set(assets.get('audioKeys') or [])
     for k in declared_audio: check_audio_key(k, f'{where} assets')
     chk(referenced_audio <= declared_audio, f'{where}: صوت مستخدم غير معلن: {sorted(referenced_audio - declared_audio)}')
+    if text_only:
+        chk(not referenced_audio and not declared_audio,
+            f'{where}: درس audioSource=none يحمل مفاتيح صوت — تناقض (إما نصي صريح أو صوت معلن)')
     refs: set[str] = set()
     collect_image_refs(lesson, refs)
     collect_image_refs(bank, refs)

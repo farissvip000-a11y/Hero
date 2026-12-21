@@ -1,0 +1,854 @@
+{
+ "lessonId": "is-2-3",
+ "bankVersion": 1,
+ "bank": [
+  {
+   "id": "is-2-3-A-M1",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى كَلِمَةِ «بَلَل»؟",
+   "options": [
+    {
+     "labelAr": "مَاءٌ أَوْ رُطُوبَةٌ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "تُرَابٌ جَافٌّ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "حِجَارَةٌ صَغِيرَةٌ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "زَيْتٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-A-M2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «غَشَّ»؟",
+   "options": [
+    {
+     "labelAr": "بَاعَ بِسِعْرٍ قَلِيلٍ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "خَدَعَ وَأَخْفَى ٱلْعَيْبَ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "أَعْطَى هَدِيَّةً",
+     "id": "o3"
+    },
+    {
+     "labelAr": "وَزَنَ بِٱلْمِيزَانِ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-A-M3",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى كَلِمَةِ «صُبْرَة»؟",
+   "options": [
+    {
+     "labelAr": "سَلَّةٌ فَارِغَةٌ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "كِيسُ مَاءٍ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "كَوْمَةُ طَعَامٍ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "صَحْنٌ كَبِيرٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-A-M4",
+   "kind": "tap-target",
+   "promptAr": "مَا عَكْسُ ٱلْغِشِّ؟",
+   "options": [
+    {
+     "labelAr": "ٱلْكَذِبُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ٱلْخِدَاعُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱلْإِخْفَاءُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلصِّدْقُ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-B-M1",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «أَصَابَتْهُ ٱلسَّمَاءُ»؟",
+   "options": [
+    {
+     "labelAr": "نَزَلَ عَلَيْهِ ٱلْمَطَرُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "وَقَعَ عَلَى ٱلْأَرْضِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "طَارَ فِي ٱلسَّمَاءِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "جَفَّ بِٱلشَّمْسِ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-B-M2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «فَلَيْسَ مِنِّي»؟",
+   "options": [
+    {
+     "labelAr": "لَيْسَ صَدِيقِي",
+     "id": "o1"
+    },
+    {
+     "labelAr": "لَيْسَ عَلَى هَدْيِي وَطَرِيقَتِي",
+     "id": "o2"
+    },
+    {
+     "labelAr": "لَا يَعْرِفُنِي",
+     "id": "o3"
+    },
+    {
+     "labelAr": "لَيْسَ مَعِي ٱلْآنَ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-B-M3",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى كَلِمَةِ «بَلَل»؟",
+   "options": [
+    {
+     "labelAr": "رَمْلٌ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "دَقِيقٌ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "مَاءٌ أَوْ رُطُوبَةٌ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "سُكَّرٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-B-M4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «غَشَّ»؟",
+   "options": [
+    {
+     "labelAr": "نَظَّفَ ٱلطَّعَامَ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "رَتَّبَ ٱلصُّبْرَةَ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "نَادَى ٱلنَّاسَ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "خَدَعَ وَأَخْفَى ٱلْعَيْبَ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "معنى",
+   "distractorNoteAr": "معانٍ قريبة الشكل بعيدة المعنى"
+  },
+  {
+   "id": "is-2-3-A-F1",
+   "kind": "tap-target",
+   "promptAr": "مَاذَا وَجَدَ رَسُولُ ٱللَّهِ ﷺ فِي ٱلطَّعَامِ؟",
+   "options": [
+    {
+     "labelAr": "بَلَلًا",
+     "id": "o1"
+    },
+    {
+     "labelAr": "حِجَارَةً",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ذَهَبًا",
+     "id": "o3"
+    },
+    {
+     "labelAr": "وَرَقًا",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-A-F2",
+   "kind": "tap-target",
+   "promptAr": "لِمَاذَا كَانَ ٱلطَّعَامُ مُبْتَلًّا؟",
+   "options": [
+    {
+     "labelAr": "سَكَبَ عَلَيْهِ ٱلْبَائِعُ مَاءً",
+     "id": "o1"
+    },
+    {
+     "labelAr": "أَصَابَهُ ٱلْمَطَرُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "وَضَعَهُ فِي ٱلنَّهْرِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "غَسَلَهُ بِٱلْمَاءِ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-A-F3",
+   "kind": "tap-target",
+   "promptAr": "أَيْنَ كَانَ ٱلطَّعَامُ ٱلْمُبْتَلُّ؟",
+   "options": [
+    {
+     "labelAr": "فَوْقَ ٱلطَّعَامِ ٱلْجَيِّدِ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "بِجَانِبِ ٱلصُّبْرَةِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "تَحْتَ ٱلطَّعَامِ ٱلْجَيِّدِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "فِي كِيسٍ آخَرَ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-A-F4",
+   "kind": "tap-target",
+   "promptAr": "مَاذَا قَالَ رَسُولُ ٱللَّهِ ﷺ لِلْبَائِعِ؟",
+   "options": [
+    {
+     "labelAr": "بِعْ بِسِعْرٍ أَقَلَّ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "أَخْفِهِ جَيِّدًا",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱتْرُكِ ٱلسُّوقَ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱجْعَلِ ٱلْمُبْتَلَّ فَوْقَ لِيَرَاهُ ٱلنَّاسُ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-B-F1",
+   "kind": "tap-target",
+   "promptAr": "مَنْ مَرَّ عَلَى صُبْرَةِ ٱلطَّعَامِ؟",
+   "options": [
+    {
+     "labelAr": "رَسُولُ ٱللَّهِ ﷺ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "رَجُلٌ مِنَ ٱلْأَنْصَارِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "صَاحِبُ ٱلطَّعَامِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "فَتًى صَغِيرٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-B-F2",
+   "kind": "tap-target",
+   "promptAr": "مَاذَا فَعَلَ رَسُولُ ٱللَّهِ ﷺ بِيَدِهِ؟",
+   "options": [
+    {
+     "labelAr": "رَفَعَ ٱلصُّبْرَةَ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "أَدْخَلَهَا فِي ٱلطَّعَامِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "غَسَلَ يَدَهُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "أَخَذَ ٱلطَّعَامَ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-B-F3",
+   "kind": "tap-target",
+   "promptAr": "مَاذَا قَالَ صَاحِبُ ٱلطَّعَامِ؟",
+   "options": [
+    {
+     "labelAr": "لَا أَعْرِفُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "هَذَا مَاءُ ٱلنَّهْرِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "أَصَابَتْهُ ٱلسَّمَاءُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلطَّعَامُ جَافٌّ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-B-F4",
+   "kind": "tap-target",
+   "promptAr": "لِمَاذَا يُجْعَلُ ٱلْمُبْتَلُّ فَوْقَ؟",
+   "options": [
+    {
+     "labelAr": "لِيَجِفَّ بِٱلشَّمْسِ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "لِيَبِيعَهُ أَوَّلًا",
+     "id": "o2"
+    },
+    {
+     "labelAr": "لِيُخْفِيَ ٱلْجَيِّدَ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "لِيَرَاهُ ٱلنَّاسُ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "فهم",
+   "distractorNoteAr": "أحداث لم تقع في الحديث"
+  },
+  {
+   "id": "is-2-3-A-Q1",
+   "kind": "choose-picture",
+   "promptAr": "مَاذَا يَفْعَلُ ٱلْبَائِعُ ٱلصَّادِقُ؟",
+   "options": [
+    {
+     "labelAr": "يُظْهِرُ ٱلْعَيْبَ لِلنَّاسِ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o1"
+    },
+    {
+     "labelAr": "يُخْفِي ٱلْعَيْبَ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "يَكْذِبُ عَلَى ٱلنَّاسِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "يُغَطِّي ٱلرَّدِيءَ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-A-Q2",
+   "kind": "choose-picture",
+   "promptAr": "بَاعَ وَلَدٌ لُعْبَةً مَكْسُورَةً وَقَالَ إِنَّهَا جَدِيدَةٌ. هَذَا...",
+   "options": [
+    {
+     "labelAr": "صِدْقٌ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "غِشٌّ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o2"
+    },
+    {
+     "labelAr": "كَرَمٌ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "لَعِبٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-A-Q3",
+   "kind": "choose-picture",
+   "promptAr": "إِذَا وَجَدْتَ عَيْبًا فِي شَيْءٍ سَتَبِيعُهُ، مَاذَا تَفْعَلُ؟",
+   "options": [
+    {
+     "labelAr": "أُخْفِيهِ عَنْهُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "أَقُولُ إِنَّهُ جَدِيدٌ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "أُخْبِرُ ٱلْمُشْتَرِيَ بِٱلْعَيْبِ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o3"
+    },
+    {
+     "labelAr": "أُغَطِّيهِ بِوَرَقَةٍ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-A-Q4",
+   "kind": "choose-picture",
+   "promptAr": "ٱلْمُسْلِمُ ٱلصَّادِقُ...",
+   "options": [
+    {
+     "labelAr": "يَخَافُ مِنْهُ ٱلنَّاسُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "يَبْتَعِدُ عَنْهُ ٱلنَّاسُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "لَا يُصَدِّقُهُ ٱلنَّاسُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "يَثِقُ بِهِ ٱلنَّاسُ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-B-Q1",
+   "kind": "choose-picture",
+   "promptAr": "أَعْطَيْتَ صَدِيقَكَ قَلَمًا لَا يَكْتُبُ وَقُلْتَ إِنَّهُ جَيِّدٌ. هَذَا...",
+   "options": [
+    {
+     "labelAr": "غِشٌّ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o1"
+    },
+    {
+     "labelAr": "صِدْقٌ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "مُزَاحٌ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "هَدِيَّةٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-B-Q2",
+   "kind": "choose-picture",
+   "promptAr": "مَاذَا تَفْعَلُ إِذَا ٱنْكَسَرَ شَيْءٌ عِنْدَ صَدِيقِكَ بِسَبَبِكَ؟",
+   "options": [
+    {
+     "labelAr": "أُخْفِي ٱلْكَسْرَ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "أَقُولُ ٱلْحَقِيقَةَ وَأَعْتَذِرُ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o2"
+    },
+    {
+     "labelAr": "أَقُولُ لَا أَعْرِفُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "أَهْرُبُ بِسُرْعَةٍ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-B-Q3",
+   "kind": "choose-picture",
+   "promptAr": "ٱلْبَائِعُ ٱلَّذِي يُظْهِرُ عَيْبَ سِلْعَتِهِ...",
+   "options": [
+    {
+     "labelAr": "غَشَّاشٌ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "كَذَّابٌ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "صَادِقٌ أَمِينٌ",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o3"
+    },
+    {
+     "labelAr": "مُخَادِعٌ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-B-Q4",
+   "kind": "choose-picture",
+   "promptAr": "لِمَاذَا نَقُولُ ٱلْحَقِيقَةَ دَائِمًا؟",
+   "options": [
+    {
+     "labelAr": "لِنَبِيعَ بِسِعْرٍ أَعْلَى",
+     "id": "o1"
+    },
+    {
+     "labelAr": "لِيَخَافَ مِنَّا ٱلنَّاسُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "لِنَرْبَحَ بِسُرْعَةٍ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "لِأَنَّ ٱلْمُسْلِمَ لَا يَغُشُّ أَحَدًا",
+     "emoji": "🤝",
+     "imageKey": "img_honest",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "قيمة",
+   "distractorNoteAr": "سلوك الغش مقابل الصدق"
+  },
+  {
+   "id": "is-2-3-A-T1",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: مَنْ غَشَّ فَلَيْسَ...",
+   "options": [
+    {
+     "labelAr": "مِنِّي",
+     "id": "o1"
+    },
+    {
+     "labelAr": "مَعَنَا",
+     "id": "o2"
+    },
+    {
+     "labelAr": "عَنَّا",
+     "id": "o3"
+    },
+    {
+     "labelAr": "بِنَا",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-A-T2",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: أَفَلَا جَعَلْتَهُ فَوْقَ...",
+   "options": [
+    {
+     "labelAr": "ٱلصُّبْرَةِ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ٱلطَّعَامِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱلْكِيسِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلصَّحْنِ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-A-T3",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: فَنَالَتْ أَصَابِعُهُ...",
+   "options": [
+    {
+     "labelAr": "تُرَابًا",
+     "id": "o1"
+    },
+    {
+     "labelAr": "حِجَارَةً",
+     "id": "o2"
+    },
+    {
+     "labelAr": "بَلَلًا",
+     "id": "o3"
+    },
+    {
+     "labelAr": "وَرَقًا",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-A-T4",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: مَا هَذَا يَا صَاحِبَ...",
+   "options": [
+    {
+     "labelAr": "ٱلسُّوقِ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ٱلصُّبْرَةِ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱلْمَالِ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلطَّعَامِ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-B-T1",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: كَيْ يَرَاهُ...",
+   "options": [
+    {
+     "labelAr": "ٱلنَّاسُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ٱلْبَائِعُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱلصَّبِيُّ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلْجَارُ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-B-T2",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: مَرَّ رَسُولُ ٱللَّهِ ﷺ عَلَى صُبْرَةِ...",
+   "options": [
+    {
+     "labelAr": "تَمْرٍ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "طَعَامٍ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "قَمْحٍ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "خُبْزٍ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-B-T3",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: قَالَ: أَصَابَتْهُ...",
+   "options": [
+    {
+     "labelAr": "ٱلشَّمْسُ",
+     "id": "o1"
+    },
+    {
+     "labelAr": "ٱلرِّيحُ",
+     "id": "o2"
+    },
+    {
+     "labelAr": "ٱلسَّمَاءُ",
+     "id": "o3"
+    },
+    {
+     "labelAr": "ٱلْأَرْضُ",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  },
+  {
+   "id": "is-2-3-B-T4",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلْ: مَنْ غَشَّ فَلَيْسَ...",
+   "options": [
+    {
+     "labelAr": "مَعَنَا",
+     "id": "o1"
+    },
+    {
+     "labelAr": "عَنَّا",
+     "id": "o2"
+    },
+    {
+     "labelAr": "بِنَا",
+     "id": "o3"
+    },
+    {
+     "labelAr": "مِنِّي",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "نص",
+   "distractorNoteAr": "كلمات قريبة لا توافق متن الحديث"
+  }
+ ]
+}

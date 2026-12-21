@@ -3,13 +3,14 @@
 // no correct/wrong feedback, no hints (MEASUREMENT_01 §1.1). Latency
 // per item is recorded for the fastTap quality flag.
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors, radii, spacing } from '../../theme/colors';
 import { useTextScale } from '../hooks';
 import { PrimaryButton, isolate } from '../ui';
 import { CountObjects } from './RecoveryVisual';
 import { RecoveryVisualView } from './RecoveryVisual';
 import { OptionButton } from './PracticeView';
+import { scatterRects } from '../../engine/recoveryGuards';
 import type { AnsweredItem } from '../../recovery/progress';
 import type { LessonBankItem } from './lessons';
 
@@ -121,7 +122,8 @@ export function TestRunner({
           onDone={finishProduce}
         />
       ) : item.visual ? (
-        <RecoveryVisualView visual={item.visual} resetKey={`${runKey}-${item.id}`} />
+        // QA-016: test prompts are display-only — never tappable, never hinting.
+        <RecoveryVisualView visual={item.visual} resetKey={`${runKey}-${item.id}`} interactive={false} />
       ) : null}
       <View style={{ gap: spacing.sm }}>
         {item.options.map((opt) => (
@@ -223,15 +225,16 @@ function ProduceObjects({
       return next;
     });
   }
+  const { width: screenW } = useWindowDimensions();
   if (positions && positions.length === count) {
+    // QA-013: same fixed-box scatter geometry as the option visuals.
+    const boxW = Math.min(320, Math.max(240, screenW - 96));
+    const rects = scatterRects(positions, boxW, boxW);
     return (
-      <View style={{ width: '100%', maxWidth: 360, height: 240, position: 'relative' }}>
-        {positions.map(([x, y], i) => (
-          <View
-            key={i}
-            style={{ position: 'absolute', left: `${Math.min(88, x * 100)}%`, top: `${Math.min(84, y * 100)}%` }}
-          >
-            <ProduceCell emoji={emoji} active={!!tapped[i]} onPress={() => toggle(i)} />
+      <View style={{ width: boxW, height: boxW, position: 'relative', alignSelf: 'center' }}>
+        {rects.map((r, i) => (
+          <View key={i} style={{ position: 'absolute', left: r.left, top: r.top, width: r.size, height: r.size }}>
+            <ProduceCell emoji={emoji} active={!!tapped[i]} size={r.size} onPress={() => toggle(i)} />
           </View>
         ))}
       </View>
@@ -246,16 +249,30 @@ function ProduceObjects({
   );
 }
 
-function ProduceCell({ emoji, active, onPress }: { emoji: string; active: boolean; onPress: () => void }) {
+function ProduceCell({
+  emoji,
+  active,
+  size = 56,
+  onPress,
+}: {
+  emoji: string;
+  active: boolean;
+  size?: number;
+  onPress: () => void;
+}) {
   const scale = useTextScale();
+  // Pressable (not onTouchStart): mouse and keyboard must work too (QA-010
+  // class) — a web-trial child with a mouse could never produce a count.
   return (
-    <View
+    <Pressable
+      focusable
+      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={`المس ${emoji}`}
       accessibilityState={{ selected: active }}
       style={{
-        minWidth: 56,
-        minHeight: 56,
+        width: size,
+        height: size,
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 16,
@@ -263,10 +280,10 @@ function ProduceCell({ emoji, active, onPress }: { emoji: string; active: boolea
         borderColor: active ? colors.success : colors.border,
         backgroundColor: active ? colors.correctBg : colors.card,
       }}
-      onTouchStart={onPress}
+      onPress={onPress}
     >
-      <Text style={{ fontSize: 30 * scale }}>{emoji}</Text>
-      {active ? <Text style={{ fontSize: 14 * scale, color: colors.success, fontWeight: '900' }}>✓</Text> : null}
-    </View>
+      <Text style={{ fontSize: Math.round(size * 0.55) * scale }}>{emoji}</Text>
+      {active ? <Text style={{ fontSize: 13 * scale, color: colors.success, fontWeight: '900' }}>✓</Text> : null}
+    </Pressable>
   );
 }

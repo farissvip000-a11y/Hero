@@ -26,6 +26,18 @@ export default function ParentTools() {
         </Text>
       </Pressable>
       <Pressable
+        accessibilityLabel="استوديو الصوت: تسجيل المقاطع بصوت ولي الأمر واعتمادها"
+        accessibilityHint="يفتح استوديو تسجيل الصوت المحمي بالرقم السري"
+        accessibilityRole="button"
+        style={[s.card, { borderColor: colors.orange }]}
+        onPress={() => router.push('/parent-studio')}
+      >
+        <Text style={[s.cardTitle, { fontSize: 17 * scale }]}>🎙️ استوديو الصوت</Text>
+        <Text style={[s.cardBody, { fontSize: 14 * scale }]}>
+          سجّل مقاطع النطق الـ153 بصوتك، اضبط توقيت كلمات الأناشيد، واعتمد كل مقطع بسماعك قبل أن يعمل في درس الطفل.
+        </Text>
+      </Pressable>
+      <Pressable
         accessibilityLabel="وضع التجربة الميدانية: ملاحظة طفل حقيقي أثناء التعلم"
         accessibilityHint="يفتح شاشة التجربة الميدانية الموجهة"
         accessibilityRole="button"

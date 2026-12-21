@@ -22,7 +22,7 @@ export default function RecoverySubject() {
   const { subject } = useLocalSearchParams<{ subject: string }>();
   const scale = useTextScale();
   const [store, setStore] = useState<RecoveryStore>(emptyStore());
-  const subj = subject === 'math' ? 'math' : 'arabic';
+  const subj = subject === 'math' || subject === 'quran' || subject === 'islamic' ? subject : 'arabic';
   const meta = SUBJECT_META[subj];
   const theme = WORLD_THEMES[subj];
   const lessons = lessonsBySubject(subj);

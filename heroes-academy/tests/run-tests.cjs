@@ -1289,7 +1289,11 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'tts', hasReciterMeta: false, clipApproved: true }), false, 'quran: TTS clip never plays for Quran');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'human', hasReciterMeta: false, clipApproved: true }), false, 'quran: non-reciter human clip never plays for Quran');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: false, clipApproved: true }), false, 'quran: reciter clip needs attribution metadata');
-  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: false }), false, 'quran: reciter clip still needs human approval');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: false }), false, 'quran: reciter clip needs human approval or machine verification');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: false, clipMachineVerified: true }), true, 'quran: machine-verified reciter clip plays in trial (bypass rule)');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: false, clipApproved: false, clipMachineVerified: true }), false, 'quran: machine-verified still needs reciter attribution');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'tts', hasReciterMeta: true, clipApproved: false, clipMachineVerified: true }), false, 'quran: machine verification never rescues a TTS source');
+  eq(rp.recoveryAudioAllowed({ contentCategory: 'general', audioSource: 'tts', hasReciterMeta: false, clipApproved: false, clipMachineVerified: true }), false, 'audio: machine verification never substitutes for Fariss listening on non-Quran clips');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'quran', audioSource: 'quran-reciter', hasReciterMeta: true, clipApproved: true }), true, 'quran: approved official reciter clip plays');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'general', audioSource: 'human', hasReciterMeta: false, clipApproved: true }), true, 'audio: approved general clip plays');
   eq(rp.recoveryAudioAllowed({ contentCategory: 'general', audioSource: 'human', hasReciterMeta: false, clipApproved: false }), false, 'audio: unapproved clip never plays');
@@ -1500,14 +1504,31 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   const clipKeys = new Set([...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]));
   const skillIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'src/content/skills.json'), 'utf8')).map((s) => s.id));
   const index = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/index.json'), 'utf8'));
-  eq(index.lessons.length, 2, 'recovery content: 2 foundation lessons indexed');
+  eq(index.lessons.length, 7, 'recovery content: 7 lessons indexed (2 foundation + 5 Round 2)');
+  ok(['ar-f01', 'ma-f01', 'ar-f02', 'ma-f02', 'ma-f03', 'is-1-h1', 'is-2-3'].every((id) => index.lessons.includes(id)),
+    'recovery content: Round 2 lessons present');
   for (const id of index.lessons) {
     const lesson = JSON.parse(fs.readFileSync(path.join(root, `src/content/recovery/lessons/${id}.json`), 'utf8'));
     eq(lesson.id, id, `recovery content ${id}: id matches file`);
     ok(skillIds.has(lesson.skillId), `recovery content ${id}: skillId registered`);
     eq(lesson.steps.length, 4, `recovery content ${id}: 4 teach steps`);
     eq(lesson.practice.length, 6, `recovery content ${id}: 6 practice items`);
-    ok(['human', 'tts', 'quran-reciter'].includes(lesson.audioSource), `recovery content ${id}: audioSource declared`);
+    ok(['human', 'tts', 'quran-reciter', 'none'].includes(lesson.audioSource), `recovery content ${id}: audioSource declared`);
+    if (lesson.audioSource === 'none') {
+      ok(lesson.subject !== 'quran' && lesson.audioNoticeAr && lesson.audioNoticeAr.length > 0,
+        `recovery content ${id}: text-only lesson carries honest audioNoticeAr (never Quran)`);
+      ok(lesson.steps.every((s) => s.audioStatus === 'none' && (!s.audioKeys || s.audioKeys.length === 0)),
+        `recovery content ${id}: text-only steps explicit audioStatus=none`);
+    }
+    if (lesson.subject === 'quran') {
+      ok(lesson.audioSource === 'quran-reciter', `recovery content ${id}: Quran lesson reciter-only audio`);
+      ok(lesson.steps.every((s) => s.audioSource === 'quran-reciter' && s.reciter && s.reciter.reciterAr && s.quranText && s.quranRef),
+        `recovery content ${id}: Quran steps carry reciter meta + verbatim text/ref`);
+      ok(lesson.steps.every((s) => !s.quranText.startsWith('بِسْمِ')), `recovery content ${id}: basmala never glued into ayah 1`);
+    }
+    if (lesson.hadithText) {
+      ok(lesson.takhrijAr && lesson.takhrijAr.length > 0, `recovery content ${id}: hadith text always shown with takhrij`);
+    }
     const a = lesson.assessment;
     const bank = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons', a.bankFile), 'utf8')).bank;
     eq(lesson.bankVersion >= 1, true, `recovery content ${id}: bankVersion present`);
@@ -1559,6 +1580,197 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
       ok(choiceItems.every((it) => it.options.every((o) => o.id === it.correctId || o.errorTag)), 'recovery content ma: errorTag on every distractor');
     }
   }
+}
+
+// ---- Audio Studio (Round 2): queue, takes, approval gate, timing editor, ZIP ----
+{
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const studio = require('/tmp/ha-test/audioStudio.js');
+  const timing = require('/tmp/ha-test/timingEditor.js');
+  const zip = require('/tmp/ha-test/studioZip.js');
+  const wordSync = require('/tmp/ha-test/wordSync.js');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'src/content/studio/sample-manifest.json'), 'utf8'));
+
+  // Manifest contract: 153 clips, group counts, no Quran, spot letters.
+  const mv = studio.validateStudioManifest(manifest);
+  eq(mv.ok, true, `studio manifest valid (${mv.problems.join('; ')})`);
+  eq(manifest.clips.length, 153, 'studio manifest: 153 clips');
+  eq(manifest.spotLetters.length, 12, 'studio manifest: 12 spot letters');
+  const nasheed = manifest.clips.find((c) => c.group === 'nasheed1');
+  eq(nasheed.appKey, 'poem_ar-u1-l1_v1', 'studio manifest: nasheed targets poem_ar-u1-l1_v1');
+  eq(nasheed.recordText, 'فِي مُسَائِي فِي صَبَاحِي فِي غُدُوِّي وَرَوَاحِي', 'studio manifest: nasheed text verbatim from book');
+  eq(studio.isSpotLetter(manifest, manifest.clips.find((c) => c.letter === 'ض')), true, 'studio: ض is a spot letter');
+  // Quran guard rejects a poisoned manifest.
+  const poisoned = JSON.parse(JSON.stringify(manifest));
+  poisoned.clips[0].key = 'quran_sample_1';
+  eq(studio.validateStudioManifest(poisoned).ok, false, 'studio: Quran clip in queue is rejected');
+
+  // Ordered batches: 4 harakat (21 each) + 2 madd (24) + 2 carrier (10) + nasheed.
+  const batches = studio.buildBatches(manifest);
+  eq(batches.length, 9, 'studio batches: 9 sittings');
+  deepEq(batches.map((b) => b.clips.length), [21, 21, 21, 21, 24, 24, 10, 10, 1], 'studio batches: sizes 21/24/10/1');
+  eq(batches.flatMap((b) => b.clips).length, 153, 'studio batches cover all clips');
+  eq(new Set(batches.flatMap((b) => b.clips.map((c) => c.key))).size, 153, 'studio batches: no clip twice');
+  eq(batches[0].clips[0].order, 1, 'studio batches start at order 1');
+  eq(batches[8].clips[0].key, 'sample_nasheed_ibtihalat_v1', 'studio batches end with nasheed');
+
+  // Queue progress + next unrecorded.
+  let st = {};
+  eq(studio.nextUnrecorded(manifest, st).order, 1, 'studio: next unrecorded is #1 on empty state');
+  const mkTake = (id, dur = 2000, peak = -12) => ({ id, uri: `file:///studio/${id}.m4a`, durationMs: dur, createdAt: '2026-12-20T20:00:00.000Z', peakDb: peak, likelySilent: studio.isLikelySilent(peak), sizeBytes: 16000 });
+  st = studio.addTake(st, manifest.clips[0].key, mkTake('take-1-1'));
+  eq(studio.getClipState(st, manifest.clips[0].key).reviewState, 're-recorded', 'studio: first take -> re-recorded');
+  eq(studio.nextUnrecorded(manifest, st).order, 2, 'studio: next advances past recorded clip');
+  eq(studio.nextUnrecorded(manifest, st, 153).order, 2, 'studio: next wraps to first pending');
+  const prog = studio.queueProgress(manifest, st);
+  eq(prog.recorded, 1, 'studio progress: 1 recorded');
+  eq(prog.awaitingApproval, 1, 'studio progress: 1 awaiting approval');
+
+  // Takes: re-record keeps old selection until explicitly chosen; delete reselects.
+  st = studio.addTake(st, manifest.clips[0].key, mkTake('take-2-2'));
+  eq(studio.getClipState(st, manifest.clips[0].key).selectedTakeId, 'take-1-1', 'studio: re-record keeps previous selection');
+  st = studio.selectTake(st, manifest.clips[0].key, 'take-2-2');
+  eq(studio.selectedTake(st, manifest.clips[0].key).id, 'take-2-2', 'studio: explicit select works');
+  st = studio.deleteTake(st, manifest.clips[0].key, 'take-2-2');
+  eq(studio.selectedTake(st, manifest.clips[0].key).id, 'take-1-1', 'studio: deleting selected falls back to remaining take');
+
+  // Approval gate: never without listening, never from wrong state.
+  const noListen = studio.approveClip(st, manifest.clips[0].key, { listened: false, nowIso: '2026-12-20T21:00:00.000Z' });
+  eq(noListen.ok, false, 'studio approval: refused without listening');
+  eq(studio.getClipState(noListen.state, manifest.clips[0].key).reviewState, 're-recorded', 'studio approval: state unchanged on refusal');
+  const approved = studio.approveClip(st, manifest.clips[0].key, { listened: true, nowIso: '2026-12-20T21:00:00.000Z' });
+  eq(approved.ok, true, 'studio approval: listened approval succeeds');
+  deepEq(studio.locallyApprovedAppKeys(manifest, approved.state), ['ar_sound_01'], 'studio approval: appKey listed as locally approved');
+  const again = studio.approveClip(approved.state, manifest.clips[0].key, { listened: true, nowIso: '2026-12-20T21:05:00.000Z' });
+  eq(again.ok, false, 'studio approval: double approval refused');
+  // New take after approval drops back to re-recorded (approval never carries over).
+  const retaken = studio.addTake(approved.state, manifest.clips[0].key, mkTake('take-3-3'));
+  eq(studio.getClipState(retaken, manifest.clips[0].key).reviewState, 're-recorded', 'studio: new take after approval needs fresh approval');
+  eq(studio.getClipState(retaken, manifest.clips[0].key).reviewedAt, null, 'studio: stale review stamp cleared');
+  // Redo flow.
+  const redo = studio.requestRedo(st, manifest.clips[0].key, { nowIso: '2026-12-20T21:10:00.000Z', note: 'المد قصير' });
+  eq(studio.getClipState(redo.state, manifest.clips[0].key).status, 'needs-redo', 'studio redo: status needs-redo');
+  eq(studio.getClipState(redo.state, manifest.clips[0].key).reviewState, 'needs-correction', 'studio redo: lifecycle needs-correction');
+  eq(studio.approvalQueue(manifest, redo.state).length, 0, 'studio redo: leaves approval queue');
+
+  // Recording rules: auto-stop, metering, silence.
+  eq(studio.maxDurationMs(manifest.clips[0]), 6000, 'studio: short clips auto-stop at 6s');
+  eq(studio.maxDurationMs(nasheed), 30000, 'studio: nasheed auto-stops at 30s');
+  eq(studio.shouldAutoStop(nasheed, 31000, true), false, 'studio: extended nasheed stops manually');
+  eq(studio.shouldAutoStop(manifest.clips[0], 31000, true), true, 'studio: extension never applies to short clips');
+  eq(studio.meteringLevel(-60), 0, 'studio meter: -60dB = empty');
+  eq(studio.meteringLevel(0), 1, 'studio meter: 0dB = full');
+  eq(studio.levelVerdict(-0.5), 'clipping', 'studio level: near 0dB = clipping');
+  eq(studio.levelVerdict(-40), 'quiet', 'studio level: -40dB = quiet');
+  eq(studio.isLikelySilent(-50), true, 'studio level: -50dB = likely silent');
+  eq(studio.levelVerdict(null), 'unknown', 'studio level: no metering = unknown, not a verdict');
+
+  // Storage limits: 200MB cap, warn at 80%, free-space gate.
+  eq(studio.STUDIO_CAP_BYTES, 200 * 1024 * 1024, 'studio storage: 200MB cap');
+  const bigState = { x: { ...studio.emptyClipState(), takes: [{ ...mkTake('big'), sizeBytes: 170 * 1024 * 1024 }], selectedTakeId: 'big' } };
+  eq(studio.storageStatus(bigState).level, 'warn', 'studio storage: 170MB warns');
+  const fullState = { x: { ...studio.emptyClipState(), takes: [{ ...mkTake('big'), sizeBytes: 201 * 1024 * 1024 }], selectedTakeId: 'big' } };
+  eq(studio.storageStatus(fullState).level, 'full', 'studio storage: over cap = full');
+  eq(studio.canRecord(fullState, 10 * 1024 * 1024).ok, false, 'studio storage: full studio blocks recording');
+  eq(studio.canRecord({}, 1024).ok, false, 'studio storage: <5MB free blocks recording');
+  eq(studio.canRecord({}, null).ok, true, 'studio storage: unknown free space does not block');
+  eq(studio.takeBytes({ ...mkTake('est'), sizeBytes: null, durationMs: 3000 }), 24000, 'studio storage: 3s take estimates 24KB at 64kbps');
+
+  // Export: selected takes only, sample-key filenames, lifecycle labels.
+  const exp = studio.buildStudioExport(manifest, approved.state, '2026-12-20T22:00:00.000Z');
+  eq(exp.clips.length, 1, 'studio export: only selected takes');
+  eq(exp.clips[0].file, 'sample_haraka_01_fatha.m4a', 'studio export: file named by sample key');
+  eq(exp.clips[0].lifecycle, 'approved', 'studio export: approved lifecycle travels');
+  eq(studio.buildStudioExport(manifest, st, '2026-12-20T22:00:00.000Z').clips[0].lifecycle, 're-recorded', 'studio export: unapproved stays re-recorded');
+  const marked = studio.markExported(approved.state, exp);
+  eq(studio.getClipState(marked, manifest.clips[0].key).status, 'exported', 'studio export: markExported stamps status');
+
+  // Persistence round-trip + hostile payload sanitization.
+  const roundTrip = studio.deserializeStudioState(studio.serializeStudioState(approved.state));
+  deepEq(roundTrip, approved.state, 'studio persistence: clean round-trip is identity');
+  const hostile = studio.deserializeStudioState(JSON.stringify({ version: 1, clips: { a: { status: 'hacked', takes: [{ id: 't1', uri: 'file:///x.m4a', durationMs: -5 }, { nope: 1 }], selectedTakeId: 'ghost', reviewState: 'approved-ish' }, b: 'junk' } }));
+  eq(hostile.a.status, 'recorded', 'studio persistence: bad status coerced');
+  eq(hostile.a.takes.length, 1, 'studio persistence: malformed takes dropped');
+  eq(hostile.a.selectedTakeId, 't1', 'studio persistence: ghost selection repaired');
+  eq(hostile.a.reviewState, 're-recorded', 'studio persistence: bad review state coerced to re-recorded, never approved');
+  eq('b' in hostile, false, 'studio persistence: junk clip dropped');
+
+  // Timing editor: seed labels, tap-to-set, nudge clamps, loud count failure.
+  const exact = 'فِي مُسَائِي فِي صَبَاحِي فِي غُدُوِّي وَرَوَاحِي';
+  const seed = timing.seedTimings('poem_ar-u1-l1_v1', exact, 7000);
+  eq(seed.words.length, 7, 'timing seed: 7 words from exact text');
+  eq(seed.words.every((w) => w.alignmentStatus === 'estimated'), true, 'timing seed: labeled estimated, not approved');
+  eq(seed.reviewStatus, 'needs_review', 'timing seed: needs_review');
+  const tapped = timing.tapSetWordStart(seed, 2, 2500);
+  eq(tapped.words[2].startMs, 2500, 'timing tap: word start pinned to playhead');
+  eq(tapped.words[2].alignmentStatus, 'needs_review', 'timing tap: manual edit labeled needs_review');
+  eq(tapped.words[1].endMs <= 2500, true, 'timing tap: previous word end follows, no overlap');
+  eq(timing.tapSetWordStart(seed, 99, 100), null, 'timing tap: bad index refused');
+  eq(timing.normalizePositionMs(2.16, 4.1), 2160, 'timing position: native seconds -> ms');
+  eq(timing.normalizePositionMs(2164.9, 4.1), 2165, 'timing position: web milliseconds detected via duration');
+  eq(timing.normalizePositionMs(0, 0), 0, 'timing position: zero stays zero');
+  const nudged = timing.nudgeBoundary(tapped, 2, 'start', -50);
+  eq(nudged.words[2].startMs, 2450, 'timing nudge: -50ms applied');
+  const clamped = timing.nudgeBoundary(seed, 0, 'start', -5000);
+  eq(clamped.words[0].startMs, 0, 'timing nudge: clamps at 0');
+  eq(timing.checkTimingSave(tapped, exact).ok, true, 'timing save: valid manual timing passes');
+  const short = { ...seed, words: seed.words.slice(0, 6) };
+  const shortCheck = timing.checkTimingSave(short, exact);
+  eq(shortCheck.ok, false, 'timing save: word-count mismatch refused loudly');
+  ok(shortCheck.problemsAr.length > 0, 'timing save: Arabic problem explained');
+  const noListenT = timing.approveTimings(tapped, exact, { listened: false });
+  eq(noListenT.ok, false, 'timing approval: refused without listening');
+  eq(noListenT.timings.reviewStatus, 'needs_review', 'timing approval: stays needs_review on refusal');
+  const okT = timing.approveTimings(tapped, exact, { listened: true });
+  eq(okT.ok, true, 'timing approval: listened approval succeeds');
+  eq(okT.timings.words.every((w) => w.alignmentStatus === 'approved'), true, 'timing approval: words approved only via listening');
+  eq(wordSync.validateTimings(okT.timings, wordSync.splitDisplayWords(exact)).ok, true, 'timing approval: passes wordSync validation');
+  eq(timing.buildTimingExport({ audioId: 'poem_ar-u1-l1_v1', exactText: exact, timings: short, updatedAt: '' }).ok, false, 'timing export: mismatched timing never exports');
+  ok(timing.timingEvidenceLabelAr(seed).includes('تقديري'), 'timing labels: seed called estimated in Arabic');
+  ok(timing.timingEvidenceLabelAr(okT.timings).includes('معتمد'), 'timing labels: approved labeled as Fariss-approved');
+  const ovRound = timing.deserializeTimingOverrides(timing.serializeTimingOverrides({ poem_ar_u1: { audioId: 'poem_ar_u1', exactText: exact, timings: okT.timings, updatedAt: '2026-12-20T22:00:00.000Z' } }));
+  eq(ovRound.poem_ar_u1.timings.words.length, 7, 'timing overrides: round-trip keeps words');
+
+  // ZIP writer: CRC32 vector + structure.
+  eq(zip.crc32(zip.utf8Encode('123456789')), 0xcbf43926, 'zip: CRC32 check vector');
+  const z = zip.buildZip([{ name: 'sample_haraka_01_fatha.m4a', data: zip.utf8Encode('fake-audio') }, { name: 'studio-export.json', data: zip.utf8Encode('{}') }], '2026-12-20T22:00:00.000Z');
+  eq(z[0], 0x50, 'zip: starts with PK');
+  eq(z[z.length - 22], 0x50, 'zip: EOCD signature present');
+  eq(z[z.length - 22 + 10] + (z[z.length - 22 + 11] << 8), 2, 'zip: EOCD counts 2 entries');
+  eq(Buffer.from(z).includes('sample_haraka_01_fatha.m4a'), true, 'zip: entry name stored verbatim');
+  deepEq([...zip.base64ToBytes(zip.bytesToBase64(zip.utf8Encode('أبطال')))], [...zip.utf8Encode('أبطال')], 'zip: base64 round-trip on Arabic bytes');
+
+  // Registry + platform contracts.
+  const cd = require('/tmp/ha-test/childData.js');
+  eq(cd.specForKey('ha.audioStudio.v1').category, 'parent-audit', 'registry: studio index is parent-audit');
+  eq(cd.specForKey('ha.audioStudio.v1').wipeOnProgressReset, false, 'registry: studio survives progress reset');
+  eq(cd.specForKey('ha.audioStudio.v1').wipeOnFullWipe, true, 'registry: studio erased on full wipe');
+  eq(cd.specForKey('ha.timingsOverride.v1').exportInBackup, true, 'registry: timing overrides export in backup');
+  const appJson = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
+  eq(appJson.expo.android.blockedPermissions.includes('android.permission.RECORD_AUDIO'), false, 'app.json: RECORD_AUDIO no longer blocked');
+  const audioPlugin = appJson.expo.plugins.find((p) => Array.isArray(p) && p[0] === 'expo-audio');
+  ok(typeof audioPlugin[1].microphonePermission === 'string' && audioPlugin[1].microphonePermission.length > 10, 'app.json: Arabic microphone permission text set');
+
+  // PIN gates: every studio screen + «اقرأ للطفل» stay behind ParentPinGate.
+  for (const f of ['app/parent-studio.tsx', 'app/parent-studio-record.tsx', 'app/parent-studio-approvals.tsx', 'app/parent-studio-timing.tsx']) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    ok(src.includes('ParentPinGate') && src.includes('requireFreshAuth'), `${f}: behind fresh-auth PIN gate`);
+  }
+  const readToChild = fs.readFileSync(path.join(root, 'src/components/recovery/ReadToChild.tsx'), 'utf8');
+  ok(readToChild.includes('ParentPinGate') && readToChild.includes('requireFreshAuth'), 'اقرأ للطفل remains PIN-gated with fresh auth');
+  // Child surfaces never import the studio.
+  for (const f of ['app/home.tsx', 'app/index.tsx', 'app/recovery/index.tsx']) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    eq(/parent-studio|audioStudio/.test(src), false, `${f}: child surface does not reference the studio`);
+  }
+  // Mic permission is requested only from studio code.
+  const studioSrc = ['app/parent-studio.tsx', 'app/parent-studio-record.tsx', 'src/components/studio/useStudio.ts']
+    .map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  ok(studioSrc.includes('requestRecordingPermissionsAsync'), 'studio: mic permission requested inside studio flow');
+  const speakSrc = fs.readFileSync(path.join(root, 'src/audio/speak.ts'), 'utf8');
+  eq(speakSrc.includes('requestRecordingPermissionsAsync'), false, 'studio: child playback path never requests mic');
 }
 
 // ---- SECURITY_REAUDIT_002 fixes M-A/M-B/M-C/M-D/M-J (Role 4) ----
@@ -1630,6 +1842,189 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(parentSrc.includes('ليس من مجموعة MIT'), 'M-J: card states taa clip is not part of the MIT set');
   ok(parentSrc.includes('بانتظار فارس'), 'M-J: card states taa clip is pending Fariss');
   ok(parentSrc.includes('مصدره غير موثّق'), 'M-J: card states taa source is unverified');
+}
+
+// ---- Machine-verified Quran trial playback (director decision, bypass rule) ----
+{
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const gate = require('/tmp/ha-test/audioGate.js');
+  const rp = require('/tmp/ha-test/recoveryProgress.js');
+
+  // Usability: machine-verified is Quran-only and never equals approved.
+  eq(gate.clipUsability('quran_091_001', true, 'machine-verified'), 'machine-verified-quran', 'mv-quran: verified reciter clip usability');
+  eq(gate.clipUsability('quran_091_001', true, 'approved'), 'approved', 'mv-quran: human-approved reciter clip stays approved');
+  eq(gate.clipUsability('quran_091_001', true, 'pending'), 'blocked-quran-unverified', 'mv-quran: pending recitation is blocked everywhere');
+  eq(gate.clipUsability('quran_091_001', true, 'needs-fix'), 'blocked-quran-unverified', 'mv-quran: needs-fix recitation is blocked');
+  eq(gate.clipUsability('quran_091_001', true, 'replaced-pending-review'), 'blocked-quran-unverified', 'mv-quran: replaced recitation blocked until re-verified/approved');
+  eq(gate.clipUsability('ar_sound_02', true, 'machine-verified'), 'pending', 'mv-quran: machine-verified ignored on non-Quran keys');
+  eq(gate.isMachineVerifiedQuran('ar_sound_02', 'machine-verified'), false, 'mv-quran: status meaningless off quran_ keys');
+  eq(gate.isClipBlocked('blocked-quran-unverified'), true, 'mv-quran: unverified Quran counts as blocked');
+
+  // Lesson modes: trial admits machine-verified Quran; approved-only does not.
+  eq(gate.lessonAudioAllowed('machine-verified-quran', 'trial'), true, 'mv-quran: plays in trial lessons');
+  eq(gate.lessonAudioAllowed('machine-verified-quran', 'approved-only'), false, 'mv-quran: does not pass the final approved-only gate');
+  eq(gate.lessonAudioAllowed('pending', 'trial'), false, 'mv-quran: trial mode keeps non-Quran pending unusable');
+  eq(gate.lessonAudioAllowed('blocked-quran-unverified', 'legacy-trial'), false, 'mv-quran: unverified Quran never plays on legacy surfaces');
+  eq(gate.lessonAudioAllowed('blocked-quran-unverified', 'trial'), false, 'mv-quran: unverified Quran never plays in trial lessons');
+  eq(gate.charterState('machine-verified'), 'pending', 'mv-quran: charter lifecycle never reads machine-verified as approved');
+
+  // Label constant is the exact director-decision wording.
+  eq(rp.QURAN_MACHINE_VERIFIED_LABEL_AR, 'تحقق آلي — قبول فارس معلّق', 'mv-quran: trial label wording exact');
+
+  // Test records carry the honest audioMode.
+  const bank = Array.from({ length: 30 }, (_, i) => ({ id: `mv-${i}`, skillTag: `t${i % 3}`, correctId: 'a', options: [{ id: 'a' }, { id: 'b' }] }));
+  const items = rp.selectTestItems(bank, 10, { seed: 3 });
+  const store = rp.emptyStore();
+  const out = rp.recordTest(store, { skillId: 'is-quran-ash-shams', kind: 'test-a', answers: items.map((it) => ({ itemId: it.id, chosenId: 'a', correct: true })), passScore: 9, bankVersion: 1, audioMode: 'machine-verified-audio', appVersion: '0.3.0', now: new Date('2026-12-20T22:00:00+02:00') }, 3);
+  eq(out.record.audioMode, 'machine-verified-audio', 'mv-quran: test record stores machine-verified-audio, not approved-audio');
+
+  // Data: all 15 Ash-Shams clips machine-verified, nothing else is.
+  const review = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/review-status.json'), 'utf8'));
+  const mvKeys = Object.entries(review.statuses).filter(([, v]) => v === 'machine-verified').map(([k]) => k);
+  eq(mvKeys.length, 15, 'mv-quran data: exactly 15 machine-verified clips');
+  ok(mvKeys.every((k) => k.startsWith('quran_091_')), 'mv-quran data: machine-verified only on Ash-Shams reciter clips');
+  const meta = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clip-meta.json'), 'utf8'));
+  const metaByKey = Object.fromEntries(meta.clips.map((e) => [e.key, e]));
+  for (const k of mvKeys) {
+    const e = metaByKey[k];
+    ok(e && e.reciter && e.sourceUrl && e.terms && e.machineVerified && e.sha256, `mv-quran data: ${k} carries reciter attribution + verification evidence + hash`);
+    eq(e.reviewStatus, 'machine-verified', `mv-quran data: clip-meta mirrors status for ${k}`);
+  }
+  // Basmala stays text-only: no basmala clip exists anywhere.
+  const clipsTs = fs.readFileSync(path.join(root, 'src/audio/clips.ts'), 'utf8');
+  eq(clipsTs.includes('quran_091_000'), false, 'mv-quran data: no basmala audio clip (quran_091_000 absent)');
+  eq(/"[^"]*basmala[^"]*"\s*:\s*require\(/.test(clipsTs), false, 'mv-quran data: no basmala-keyed clip');
+
+  // Lesson is-1-h1: trial label, reciter meta everywhere, basmala header only.
+  const lesson = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/is-1-h1.json'), 'utf8'));
+  eq(lesson.trialLabelAr, 'تحقق آلي — قبول فارس معلّق', 'mv-quran lesson: trial label present');
+  eq(lesson.audioSource, 'quran-reciter', 'mv-quran lesson: reciter source');
+  eq(lesson.version, 2, 'mv-quran lesson: version bumped for trial playback');
+  ok(lesson.steps.every((s) => s.audioSource === 'quran-reciter' && s.reciter && s.reciter.reciterAr.includes('العفاسي')), 'mv-quran lesson: every step carries Alafasy reciter meta');
+  ok(lesson.practice.filter((p) => p.audioKey).every((p) => p.audioSource === 'quran-reciter' && p.reciter), 'mv-quran lesson: practice audio is reciter-only with meta');
+  eq(lesson.steps.filter((s) => s.basmalaAr).length, 1, 'mv-quran lesson: basmala header on first step only');
+  ok(lesson.steps.every((s) => !(s.audioKeys || []).some((k) => k.includes('basmala') || k === 'quran_091_000')), 'mv-quran lesson: basmala has no audio key');
+  ok(lesson.parentTipAr.includes('تحقق آلي — قبول فارس معلّق'), 'mv-quran lesson: parent tip states trial status honestly');
+  eq(lesson.parentTipAr.includes('يظهر بعد اعتماد'), false, 'mv-quran lesson: stale pre-trial parent tip removed');
+  deepEq([...lesson.assets.audioKeys].sort(), [...mvKeys].sort(), 'mv-quran lesson: declared audio = the 15 verified clips');
+
+  // UI wiring: label + attribution render on the lesson screen path.
+  const gateBtn = fs.readFileSync(path.join(root, 'src/components/recovery/AudioGateButton.tsx'), 'utf8');
+  ok(gateBtn.includes('QURAN_MACHINE_VERIFIED_LABEL_AR') && gateBtn.includes('quranAttributionAr'), 'mv-quran UI: step button renders trial label + attribution');
+  ok(gateBtn.includes('clipMachineVerified'), 'mv-quran UI: playableKeys consults machine verification');
+  const lessonScreen = fs.readFileSync(path.join(root, 'app/recovery/lesson/[id].tsx'), 'utf8');
+  ok(lessonScreen.includes('trialBanner') && lessonScreen.includes('machine-verified-audio'), 'mv-quran UI: lesson screen banner + honest audioMode');
+  const conn = fs.readFileSync(path.join(root, 'app/recovery/connection.tsx'), 'utf8');
+  ok(conn.includes("canUseInLesson(key, 'trial')"), 'mv-quran UI: connection screen counts trial-playable audio');
+  const approval = fs.readFileSync(path.join(root, 'src/audio/approval.ts'), 'utf8');
+  ok(approval.includes('isMachineVerifiedQuranClip'), 'mv-quran wiring: approval module exposes machine-verified check');
+  // Regression guard (found by headless lesson check): the status
+  // whitelist in getClipReviewStatus must pass machine-verified through,
+  // or the gate silently sees 'pending' and blocks verified recitation.
+  const reviewStatusSrc = fs.readFileSync(path.join(root, 'src/audio/reviewStatus.ts'), 'utf8');
+  ok(/getClipReviewStatus[\s\S]{0,400}machine-verified/.test(reviewStatusSrc), 'mv-quran wiring: getClipReviewStatus whitelists machine-verified');
+}
+
+// ---- QA Round 2 regression (QA-012/013/014): a child must never be trapped ----
+{
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const guards = require('/tmp/ha-test/recoveryGuards.js');
+  const { practiceRenderMode, isPlayableItem, harakaTargetIndex, bigLetterIsTarget, scatterRects, countRectOverlaps } = guards;
+
+  // QA-012 unit: empty/absent pairs can never select the pairs board.
+  eq(practiceRenderMode({ kind: 'match-pairs', pairs: [], options: [{ id: 'o1' }, { id: 'o2' }], correctId: 'o2' }), 'options', 'QA-012: empty pairs falls back to options');
+  eq(practiceRenderMode({ kind: 'match-pairs', options: [{ id: 'o1' }, { id: 'o2' }], correctId: 'o1' }), 'options', 'QA-012: absent pairs falls back to options');
+  eq(practiceRenderMode({ kind: 'match-pairs', pairs: [] }), 'invalid', 'QA-012: empty pairs + no options = invalid (skipped, never shown)');
+  eq(practiceRenderMode({ kind: 'match-pairs', pairs: [{ id: 'a', glyph: 'ب' }] }), 'invalid', 'QA-012: single pair = invalid');
+  eq(practiceRenderMode({ kind: 'match-pairs', pairs: [{ id: 'a', glyph: 'ب' }, { id: 'b', glyph: 'ت' }] }), 'pairs', 'QA-012: two renderable pairs = pairs board');
+  eq(practiceRenderMode({ kind: 'tap-target', options: [{ id: 'o1' }, { id: 'o2' }], correctId: 'o9' }), 'invalid', 'QA-012: correctId outside options = invalid');
+  eq(practiceRenderMode({ kind: 'produce-quantity', target: 5 }), 'produce', 'QA-012: produce with target = playable');
+
+  // QA-012 end-to-end simulation over the real lesson data: teach (4) ->
+  // practice (6, each completable) -> Test A (10 answerable bank items).
+  const lessonsDir = path.join(root, 'src/content/recovery/lessons');
+  const index = JSON.parse(fs.readFileSync(path.join(lessonsDir, 'index.json'), 'utf8'));
+  const simulateLesson = (lid) => {
+    const lesson = JSON.parse(fs.readFileSync(path.join(lessonsDir, `${lid}.json`), 'utf8'));
+    const bank = JSON.parse(fs.readFileSync(path.join(lessonsDir, lesson.assessment.bankFile), 'utf8')).bank;
+    eq(lesson.steps.length, 4, `${lid}: 4 teach steps`);
+    eq(lesson.practice.length, 6, `${lid}: 6 practice items`);
+    let traps = 0;
+    for (const item of lesson.practice) {
+      const mode = practiceRenderMode(item);
+      if (mode === 'invalid') traps++;
+      if (mode === 'options') ok(item.options.some((o) => o.id === item.correctId), `${lid}/${item.id}: correct option reachable`);
+      if (mode === 'pairs') ok(item.pairs.length >= 2, `${lid}/${item.id}: pairs board non-empty`);
+    }
+    eq(traps, 0, `${lid}: 0 practice traps`);
+    const playableBank = bank.filter((it) => isPlayableItem(it));
+    eq(playableBank.length, bank.length, `${lid}: every bank item playable (${bank.length})`);
+    ok(playableBank.length >= 10, `${lid}: Test A can draw 10 answerable items`);
+    return { lesson, bank };
+  };
+  const ar = simulateLesson('ar-f01');
+  const ma = simulateLesson('ma-f01');
+  for (const lid of index.lessons) {
+    if (lid !== 'ar-f01' && lid !== 'ma-f01') simulateLesson(lid);
+  }
+  // The two original trap items complete via their authored options.
+  const arP3 = ar.lesson.practice.find((p) => p.id === 'p3');
+  const maP6 = ma.lesson.practice.find((p) => p.id === 'p6');
+  eq(practiceRenderMode(arP3), 'options', 'QA-012: ar-f01 p3 completes via options (was 0-cell trap)');
+  eq(practiceRenderMode(maP6), 'options', 'QA-012: ma-f01 p6 completes via options (was 0-cell trap)');
+
+  // QA-014: visual.target resolves to a lit card that matches the answer.
+  const HARAKA_MARKS = { fatha: 'َ', kasra: 'ِ', damma: 'ُ' };
+  const checkHarakaTarget = (item, label) => {
+    const idx = harakaTargetIndex(item.visual);
+    ok(idx >= 0, `QA-014: ${label} target index resolves`);
+    const form = item.visual.forms[idx];
+    ok(form.includes(HARAKA_MARKS[item.visual.target]), `QA-014: ${label} lit card carries ${item.visual.target}`);
+    const correct = item.options.find((o) => o.id === item.correctId);
+    eq(correct.glyph, form, `QA-014: ${label} lit card = correct option glyph`);
+  };
+  checkHarakaTarget(ar.lesson.practice.find((p) => p.id === 'p4'), 'ar p4');
+  for (const bid of ['ar-f01-A-H1', 'ar-f01-A-H2', 'ar-f01-A-H3', 'ar-f01-B-H1', 'ar-f01-B-H3']) {
+    checkHarakaTarget(ar.bank.find((b) => b.id === bid), bid);
+  }
+  eq(bigLetterIsTarget(arP3.visual), true, 'QA-014: ar p3 big-letter is the lit model');
+  eq(bigLetterIsTarget(ar.bank.find((b) => b.id === 'ar-f01-B-D4').visual), true, 'QA-014: B-D4 big-letter is the lit model');
+
+  // QA-013: every scattered visual renders with zero overlapping cells
+  // at every box width the UI can choose (240..320).
+  const scattered = [];
+  const walk = (o) => {
+    if (o && typeof o === 'object') {
+      if (o.kind === 'count-objects' && o.layout === 'scattered' && Array.isArray(o.positions)) scattered.push(o);
+      Object.values(o).forEach(walk);
+    }
+  };
+  for (const lid of index.lessons) {
+    const lesson = JSON.parse(fs.readFileSync(path.join(lessonsDir, `${lid}.json`), 'utf8'));
+    walk(lesson);
+    walk(JSON.parse(fs.readFileSync(path.join(lessonsDir, lesson.assessment.bankFile), 'utf8')));
+  }
+  ok(scattered.length >= 100, `QA-013: scattered visuals under test (${scattered.length})`);
+  for (const boxW of [240, 280, 320]) {
+    let overlaps = 0;
+    for (const v of scattered) overlaps += countRectOverlaps(scatterRects(v.positions, boxW, boxW));
+    eq(overlaps, 0, `QA-013: 0 overlapping scatter cells at box ${boxW}px`);
+  }
+  // F9 contract on the data itself: pairwise distance ≥0.15, x-span ≤0.85.
+  for (const v of scattered) {
+    const xs = v.positions.map((p) => p[0]);
+    ok(Math.max(...xs) - Math.min(...xs) <= 0.85, 'QA-013/F9: scattered x-span ≤0.85');
+    for (let i = 0; i < v.positions.length; i++) {
+      for (let j = i + 1; j < v.positions.length; j++) {
+        const d = Math.hypot(v.positions[i][0] - v.positions[j][0], v.positions[i][1] - v.positions[j][1]);
+        ok(d >= 0.15, 'QA-013/F9: scattered pairwise distance ≥0.15');
+      }
+    }
+  }
 }
 
 console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

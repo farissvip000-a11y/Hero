@@ -151,7 +151,8 @@ export function ChoiceButton({ label, state = 'idle', onPress, accessibilityLabe
       ]).start();
     }
   }, [state, reduceMotion, pop, wiggle]);
-  const mark = state === 'correct' ? ' ✓' : state === 'wrong' ? ' ✗' : '';
+  // QA-011: no ✗ for a child — a gentle retry mark instead (games spec).
+  const mark = state === 'correct' ? ' ✓' : state === 'wrong' ? ' ↻' : '';
   const star = state === 'correct' ? ' ⭐' : '';
   return (
     <Animated.View style={{ transform: [{ scale: Animated.multiply(press, pop) }, { translateX: wiggle }] }}>

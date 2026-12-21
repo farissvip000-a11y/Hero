@@ -34,6 +34,7 @@ export {
   lessonAvailability,
   recoveryAudioAllowed,
   QURAN_PENDING_NOTICE_AR,
+  QURAN_MACHINE_VERIFIED_LABEL_AR,
   AUDIO_PENDING_LESSON_AR,
   toEasternDigits,
   localDateString,

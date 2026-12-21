@@ -21,7 +21,7 @@ export default function PlacementScreen() {
   const { subject } = useLocalSearchParams<{ subject: string }>();
   const router = useRouter();
   const scale = useTextScale();
-  const subj = subject === 'math' ? 'math' : 'arabic';
+  const subj = subject === 'math' || subject === 'quran' || subject === 'islamic' ? subject : 'arabic';
   const lesson = useMemo(() => lessonsBySubject(subj)[0], [subj]);
   const [items, setItems] = useState<LessonBankItem[]>([]);
   const [done, setDone] = useState(false);

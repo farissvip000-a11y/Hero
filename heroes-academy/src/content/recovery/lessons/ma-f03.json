@@ -1,0 +1,571 @@
+{
+ "id": "ma-f03",
+ "subject": "math",
+ "titleAr": "أُقَارِنُ وَأُرَتِّبُ حَتَّى ٢٠",
+ "objectiveAr": "يُقَارِنُ ٱلطِّفْلُ ٱلْكَمِّيَّاتِ وَٱلْأَعْدَادَ حَتَّى ٢٠ بِأَكْثَرَ وَأَقَلَّ وَيُسَاوِي، وَيُرَتِّبُ ٱلْأَعْدَادَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+ "skillId": "ma-compare-20",
+ "sourceAr": "درجة L3 في سلم الرياضيات المصحح (MATH_LADDER_AUDIT.md): مقارنة وترتيب حتى ٢٠ — وحدة «مجموعة الأعداد الكلية» في math4.pdf؛ الأرقام المشرقية كما في الكتاب؛ محتوى أصلي",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "numberRangeMax": 20,
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "أَكْثَرُ وَأَقَلُّ",
+   "bodyAr": "ٱنْظُرْ إِلَى ٱلْمَجْمُوعَتَيْنِ. عُدَّ كُلَّ مَجْمُوعَةٍ. هُنَا ١٤ نَجْمَةً وَهُنَا ١٧ نَجْمَةً. ١٧ أَكْثَرُ مِنْ ١٤. ٱلْعَدُّ يُخْبِرُنَا دَائِمًا.",
+   "visual": {
+    "kind": "compare-groups",
+    "emoji": "⭐",
+    "groups": [
+     {
+      "objectKey": "star",
+      "count": 14,
+      "size": "big"
+     },
+     {
+      "objectKey": "star",
+      "count": 17,
+      "size": "small"
+     }
+    ]
+   },
+   "audioKeys": [
+    "ar_num_14",
+    "ar_num_17"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "count-groups"
+   }
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "يُسَاوِي: نَفْسُ ٱلْعَدَدِ",
+   "bodyAr": "هُنَا ١٢ تَمْرَةً وَهُنَا ١٢ تَمْرَةً أَيْضًا. ٱلْعَدَدَانِ مُتَسَاوِيَانِ. يُسَاوِي يَعْنِي نَفْسُ ٱلْعَدَدِ تَمَامًا.",
+   "visual": {
+    "kind": "compare-groups",
+    "emoji": "🌴",
+    "groups": [
+     {
+      "objectKey": "dates",
+      "count": 12
+     },
+     {
+      "objectKey": "dates",
+      "count": 12
+     }
+    ]
+   },
+   "audioKeys": [
+    "ar_num_12"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "count-groups"
+   }
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "أُقَارِنُ ٱلْأَرْقَامَ",
+   "bodyAr": "ٱنْظُرْ إِلَى ١٤ وَ١٩. كِلَاهُمَا عَشَرَةٌ وَاحِدَةٌ. ٱنْظُرْ إِلَى ٱلْآحَادِ: ٩ أَكْبَرُ مِنْ ٤. إِذًا ١٩ أَكْبَرُ مِنْ ١٤.",
+   "visual": {
+    "kind": "numeral-groups",
+    "numeral": 19,
+    "labelAr": "١٩",
+    "objectKey": "mango",
+    "emoji": "🥭",
+    "count": 19,
+    "layout": "row"
+   },
+   "audioKeys": [
+    "ar_num_14",
+    "ar_num_19"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "draw-link",
+    "numeral": 19,
+    "count": 19
+   }
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "أُرَتِّبُ مِنَ ٱلْأَصْغَرِ",
+   "bodyAr": "ٱنْظُرْ إِلَى ٱلْأَعْدَادِ: ١٢، ١٥، ١٨. نَبْدَأُ بِٱلْأَصْغَرِ: ١٢. ثُمَّ ١٥. ثُمَّ ٱلْأَكْبَرُ: ١٨. هَذَا هُوَ ٱلتَّرْتِيبُ.",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٢",
+     "١٥",
+     "١٨"
+    ]
+   },
+   "audioKeys": [
+    "ar_num_12",
+    "ar_num_15",
+    "ar_num_18"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "number-line"
+   }
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَكْثَرَ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 17,
+      "layout": "row",
+      "size": "small"
+     },
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 14,
+      "layout": "scattered",
+      "positions": [[0.75, 0.5], [0.33, 0.66], [0.7, 0.21], [0.32, 0.88], [0.15, 0.25], [0.2, 0.53], [0.6, 0.81], [0.88, 0.72], [0.16, 0.72], [0.45, 0.24], [0.59, 0.38], [0.37, 0.47], [0.67, 0.65], [0.29, 0.07]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 12,
+      "layout": "scattered",
+      "positions": [[0.15, 0.67], [0.7, 0.28], [0.74, 0.91], [0.47, 0.88], [0.43, 0.39], [0.08, 0.34], [0.69, 0.6], [0.27, 0.82], [0.2, 0.17], [0.34, 0.57], [0.83, 0.44], [0.8, 0.09]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 15,
+      "layout": "row",
+      "size": "small"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٧ أَكْثَرُ مِنْ غَيْرِهَا.",
+   "scaffold": {
+    "hintVisual": "count-groups",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٢ تَمْرَةً.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 11,
+      "layout": "scattered",
+      "positions": [[0.15, 0.71], [0.66, 0.59], [0.75, 0.76], [0.4, 0.08], [0.87, 0.09], [0.32, 0.25], [0.81, 0.32], [0.14, 0.24], [0.47, 0.62], [0.58, 0.85], [0.55, 0.38]]
+     },
+     "errorTag": "double-count",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 12,
+      "layout": "scattered",
+      "positions": [[0.5, 0.52], [0.44, 0.76], [0.22, 0.44], [0.88, 0.09], [0.78, 0.25], [0.25, 0.79], [0.75, 0.42], [0.81, 0.59], [0.52, 0.23], [0.36, 0.3], [0.17, 0.64], [0.75, 0.9]]
+     },
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 13,
+      "layout": "scattered",
+      "positions": [[0.75, 0.54], [0.62, 0.4], [0.23, 0.6], [0.49, 0.09], [0.48, 0.75], [0.38, 0.91], [0.72, 0.77], [0.11, 0.45], [0.44, 0.49], [0.22, 0.13], [0.16, 0.85], [0.84, 0.9], [0.87, 0.35]]
+     },
+     "errorTag": "skip-one",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 14,
+      "layout": "scattered",
+      "positions": [[0.3, 0.78], [0.17, 0.41], [0.56, 0.36], [0.75, 0.63], [0.51, 0.15], [0.85, 0.23], [0.07, 0.17], [0.75, 0.42], [0.09, 0.61], [0.5, 0.85], [0.31, 0.26], [0.56, 0.53], [0.7, 0.8], [0.36, 0.52]]
+     },
+     "errorTag": "skip-two",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مطابقة",
+   "explanationAr": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٢. هَذِهِ مَجْمُوعَةُ ١٢.",
+   "scaffold": {
+    "hintVisual": "count-group-on-tap",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَكْبَرَ.",
+   "options": [
+    {
+     "labelAr": "١٤",
+     "value": 14,
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١١",
+     "value": 11,
+     "errorTag": "comparison-direction",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٩",
+     "value": 19,
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٦",
+     "value": 16,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١٩ أَكْبَرُ.",
+   "scaffold": {
+    "hintVisual": "tens-first",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٨، ١٥، ١٢",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٥، ١٢، ١٨",
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٢، ١٨، ١٥",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢، ١٥، ١٨",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٥",
+     "١٢",
+     "١٨"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٢، ١٥، ١٨.",
+   "scaffold": {
+    "hintVisual": "number-line",
+    "reduceTo": 2,
+    "workedExampleStep": "t4",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 11,
+      "layout": "scattered",
+      "positions": [[0.71, 0.55], [0.25, 0.59], [0.15, 0.23], [0.16, 0.41], [0.52, 0.35], [0.44, 0.55], [0.65, 0.22], [0.83, 0.33], [0.43, 0.12], [0.68, 0.87], [0.37, 0.83]]
+     },
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 18,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 13,
+      "layout": "scattered",
+      "positions": [[0.15, 0.71], [0.66, 0.59], [0.75, 0.76], [0.4, 0.08], [0.87, 0.09], [0.32, 0.25], [0.81, 0.32], [0.14, 0.24], [0.47, 0.62], [0.58, 0.85], [0.55, 0.38], [0.55, 0.19], [0.35, 0.76]]
+     },
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 16,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١١ أَقَلُّ مِنْ غَيْرِهَا.",
+   "scaffold": {
+    "hintVisual": "count-groups",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "labelAr": "١٧",
+     "value": 17,
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٢",
+     "value": 12,
+     "id": "o2"
+    },
+    {
+     "labelAr": "٢٠",
+     "value": 20,
+     "errorTag": "comparison-direction",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٥",
+     "value": 15,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١٢ أَصْغَرُ.",
+   "scaffold": {
+    "hintVisual": "tens-first",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ma-f03-A-K1",
+    "ma-f03-A-K2",
+    "ma-f03-A-K3",
+    "ma-f03-A-K4",
+    "ma-f03-A-N1",
+    "ma-f03-A-N2",
+    "ma-f03-A-N3",
+    "ma-f03-A-O1",
+    "ma-f03-A-O2",
+    "ma-f03-A-O3",
+    "ma-f03-A-O4",
+    "ma-f03-A-M1",
+    "ma-f03-A-M2",
+    "ma-f03-A-PR1",
+    "ma-f03-A-PR2"
+   ],
+   "b": [
+    "ma-f03-B-K1",
+    "ma-f03-B-K2",
+    "ma-f03-B-K3",
+    "ma-f03-B-K4",
+    "ma-f03-B-N1",
+    "ma-f03-B-N2",
+    "ma-f03-B-N3",
+    "ma-f03-B-O1",
+    "ma-f03-B-O2",
+    "ma-f03-B-O3",
+    "ma-f03-B-O4",
+    "ma-f03-B-M1",
+    "ma-f03-B-M2",
+    "ma-f03-B-PR1",
+    "ma-f03-B-PR2"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ma-f03-A-K1",
+    "ma-f03-A-K2",
+    "ma-f03-A-K3",
+    "ma-f03-A-K4",
+    "ma-f03-A-O1",
+    "ma-f03-A-O2",
+    "ma-f03-A-O3",
+    "ma-f03-A-M1",
+    "ma-f03-A-M2",
+    "ma-f03-A-PR1"
+   ],
+   "b": [
+    "ma-f03-B-K1",
+    "ma-f03-B-K2",
+    "ma-f03-B-K3",
+    "ma-f03-B-K4",
+    "ma-f03-B-O1",
+    "ma-f03-B-O2",
+    "ma-f03-B-O3",
+    "ma-f03-B-M1",
+    "ma-f03-B-M2",
+    "ma-f03-B-PR1"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ma-f03.bank.json"
+ },
+ "interactionContract": {
+  "assessmentMarking": {
+   "tapToMark": true,
+   "ordinalTags": false
+  },
+  "teachPracticeOrdinalTags": true,
+  "tenFrameFill": "rtl-top-then-bottom",
+  "scatteredGeometry": {
+   "minCenterDistanceFactor": 1.2,
+   "noHorizontalTriple": true,
+   "uniformSizeExceptSizeTrap": true
+  },
+  "digitMisreadStatus": "unproven-in-eastern-font-pending-device-render"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! قَارَنْتَ بِٱلْعَدِّ.",
+   "مُمْتَازٌ! رَتَّبْتَ جَيِّدًا."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! عُدَّ كُلَّ مَجْمُوعَةٍ أَوَّلًا.",
+   "ٱنْظُرْ إِلَى ٱلْعَشَرَاتِ ثُمَّ ٱلْآحَادِ.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "قارنوا في البيت: أي صحن فيه تمر أكثر؟ عدّوا معًا للتحقق، لا بالتخمين من الحجم. رتّبوا ثلاثة أعداد من الأصغر: مثل ١٢ و١٥ و١٨. واسألوا: متى يتساوى العددان؟ دقيقتان في اليوم تكفيان.",
+ "assets": {
+  "images": [
+   "star",
+   "dates",
+   "mango",
+   "apple",
+   "pencil"
+  ],
+  "audioKeys": [
+   "ar_num_11",
+   "ar_num_12",
+   "ar_num_13",
+   "ar_num_14",
+   "ar_num_15",
+   "ar_num_16",
+   "ar_num_17",
+   "ar_num_18",
+   "ar_num_19",
+   "ar_num_20"
+  ]
+ }
+}

@@ -9,7 +9,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { colors, radii, spacing, WORLD_THEMES } from '../../../src/theme/colors';
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton, isolate } from '../../../src/components/ui';
-import { AudioGateButton, LessonAudioNotice, playableKeys } from '../../../src/components/recovery/AudioGateButton';
+import { AudioGateButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
 import { RecoveryVisualView } from '../../../src/components/recovery/RecoveryVisual';
 import { PracticeView } from '../../../src/components/recovery/PracticeView';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
@@ -52,14 +52,29 @@ export default function RecoveryLessonScreen() {
   const storeRef = useRef(store);
   storeRef.current = store;
 
-  const anyAudioPending = useMemo(() => {
-    if (!lesson) return false;
-    const stepInputs = [
+  const stepInputs = useMemo(() => {
+    if (!lesson) return [];
+    return [
       ...lesson.steps.map((s) => ({ audioKeys: s.audioKeys, audioSource: s.audioSource, contentCategory: s.contentCategory, reciter: s.reciter })),
       ...lesson.practice.map((p) => ({ audioKeys: p.audioKey ? [p.audioKey] : [], audioSource: p.audioSource, contentCategory: p.contentCategory, reciter: p.reciter })),
     ];
-    return stepInputs.some((inp) => inp.audioKeys.length > 0 && playableKeys(inp).length < inp.audioKeys.length);
   }, [lesson]);
+
+  const anyAudioPending = useMemo(
+    () => stepInputs.some((inp) => inp.audioKeys.length > 0 && playableKeys(inp).length < inp.audioKeys.length),
+    [stepInputs],
+  );
+
+  // Machine-verified reciter playback (bypass rule): the lesson runs on
+  // trial audio — labeled on screen, recorded honestly in test records.
+  const usesMachineVerifiedQuran = useMemo(
+    () => stepInputs.some((inp) => stepUsesMachineVerifiedQuran(inp)),
+    [stepInputs],
+  );
+  const lessonReciter = useMemo(
+    () => lesson?.steps.find((s) => s.reciter)?.reciter,
+    [lesson],
+  );
 
   useEffect(() => {
     if (!lesson || loadedRef.current) return;
@@ -71,7 +86,15 @@ export default function RecoveryLessonScreen() {
       const lp = s.lessonProgress[lesson.id];
       const st = getSkillState(s, lesson.skillId);
       if (lp && lp.phase !== 'done' && st.masteredAt === null) {
-        setStepIndex(lp.stepIndex);
+        // QA-012 resume guard: a stored index can never point past the
+        // current phase length (e.g. after an unplayable item was dropped).
+        const phaseLen =
+          lp.phase === 'practice'
+            ? lesson.practice.length
+            : lp.phase === 'teach'
+              ? lesson.steps.length
+              : Math.max(lp.remediationTeachIds?.length ?? 0, lp.remediationPracticeIds?.length ?? 0, 1);
+        setStepIndex(Math.min(Math.max(0, lp.stepIndex), Math.max(0, phaseLen - 1)));
         setRemedTeach(lp.remediationTeachIds ?? []);
         setRemedPractice(lp.remediationPracticeIds ?? []);
         setPhase(
@@ -145,7 +168,7 @@ export default function RecoveryLessonScreen() {
         answers,
         passScore: lesson.assessment.passScore,
         bankVersion: lesson.assessment.bankVersion,
-        audioMode: anyAudioPending ? 'visual-fallback' : 'approved-audio',
+        audioMode: anyAudioPending ? 'visual-fallback' : usesMachineVerifiedQuran ? 'machine-verified-audio' : 'approved-audio',
         appVersion: APP_VERSION,
       },
       lesson.reward.stars,
@@ -221,6 +244,18 @@ export default function RecoveryLessonScreen() {
       {(phase === 'teach' || phase === 'remediation-teach') && (teachStep || remedTeachStep) && (
         <>
           {phase === 'teach' && stepIndex === 0 && <LessonAudioNotice anyPending={anyAudioPending} />}
+          {phase === 'teach' && stepIndex === 0 && usesMachineVerifiedQuran && lesson.trialLabelAr ? (
+            <View style={s.trialBanner} accessibilityLabel={`${lesson.trialLabelAr}. ${quranAttributionAr(lessonReciter) ?? ''}`}>
+              <Text style={{ fontSize: 15 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+                🧪 {lesson.trialLabelAr}
+              </Text>
+              {lessonReciter ? (
+                <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>
+                  {quranAttributionAr(lessonReciter)}
+                </Text>
+              ) : null}
+            </View>
+          ) : null}
           {phase === 'remediation-teach' && (
             <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.sky, textAlign: 'center' }}>
               🌿 نراجع معًا خطوة مهمة ثم نتدرب قليلًا
@@ -234,6 +269,16 @@ export default function RecoveryLessonScreen() {
                 <Text accessibilityRole="header" style={{ fontSize: 24 * scale, fontWeight: '900', color: colors.text, textAlign: 'center' }}>
                   {step.titleAr}
                 </Text>
+                {step.basmalaAr ? (
+                  <Text style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+                    {step.basmalaAr}
+                  </Text>
+                ) : null}
+                {step.audioStatus === 'none' && (step.audioNoticeAr ?? lesson.audioNoticeAr) ? (
+                  <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>
+                    🔇 {step.audioNoticeAr ?? lesson.audioNoticeAr}
+                  </Text>
+                ) : null}
                 <RecoveryVisualView visual={step.visual} resetKey={`${lesson.id}-${phase}-${stepIndex}`} />
                 <Text style={{ fontSize: 19 * scale, color: colors.text, lineHeight: 30 * scale, textAlign: 'center' }}>
                   {isolate(step.bodyAr)}
@@ -244,7 +289,8 @@ export default function RecoveryLessonScreen() {
                     audioSource: step.audioSource,
                     contentCategory: step.contentCategory,
                     reciter: step.reciter,
-                    quranText: step.quranText,
+                    // quran-ayahs visual already lists the ayahs numbered — avoid showing the text twice
+                    quranText: step.visual?.kind === 'quran-ayahs' ? undefined : step.quranText,
                     quranRef: step.quranRef,
                   }}
                 />
@@ -374,6 +420,15 @@ export default function RecoveryLessonScreen() {
 }
 
 const s = StyleSheet.create({
+  trialBanner: {
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radii.card,
+    borderWidth: 2,
+    borderColor: colors.gold,
+    padding: spacing.md,
+    gap: spacing.xs,
+    alignItems: 'center',
+  },
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl },
   center: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg },

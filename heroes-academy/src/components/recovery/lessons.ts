@@ -8,6 +8,7 @@ import {
   type RecoveryVisual,
 } from '../../content/recovery';
 import type { BankItemLike } from '../../engine/recoveryProgress';
+import { hasValidPairs, isPlayableItem } from '../../engine/recoveryGuards';
 
 export type { RecoveryVisual };
 
@@ -57,11 +58,16 @@ export interface LessonTeachStep {
   quranText?: string;
   quranRef?: string;
   reciter?: { reciterAr: string; sourceUrl: string; terms: string };
+  basmalaAr?: string;
+  audioStatus?: 'none';
+  audioNoticeAr?: string;
 }
 
 export interface RecoveryLessonUI {
   id: string;
-  subject: 'arabic' | 'math';
+  subject: 'arabic' | 'math' | 'quran' | 'islamic';
+  audioNoticeAr?: string;
+  trialLabelAr?: string;
   titleAr: string;
   objectiveAr: string;
   skillId: string;
@@ -107,10 +113,20 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
       quranText: s.quranText,
       quranRef: s.quranRef,
       reciter: s.reciter,
+      basmalaAr: s.basmalaAr,
+      audioStatus: s.audioStatus,
+      audioNoticeAr: s.audioNoticeAr,
     } satisfies LessonTeachStep;
     void ls;
   });
-  const practice: LessonPracticeItem[] = (raw.practice ?? []).map((p) => {
+  // QA-012: never normalise absent pairs to [] (an empty array is truthy
+  // and rendered a 0-cell matching board that trapped the child). Pairs
+  // exist only when ≥2 renderable pairs are authored; a match-pairs item
+  // without them falls back to its authored options. Items with no
+  // completable interaction at all are dropped — skipped, never shown.
+  const practice: LessonPracticeItem[] = (raw.practice ?? [])
+    .filter((p) => isPlayableItem(p as unknown as Loose))
+    .map((p) => {
     const lp = p as unknown as Loose;
     return {
       id: p.id,
@@ -119,16 +135,18 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
       visual: p.visual,
       options: (p.options ?? []).map((o) => normalizeOption(o as unknown as Loose)),
       correctId: p.correctId,
-      pairs: (p.pairs ?? []).map((pr) => {
-        const lpr = pr as unknown as Loose;
-        return {
-          id: pr.id,
-          leftLabel: str(lpr.glyph) ?? (typeof lpr.value === 'number' ? String(lpr.value) : str(lpr.labelAr) ?? '?'),
-          rightLabel: str(lpr.labelAr) ?? '',
-          rightEmoji: str(lpr.emoji),
-          rightVisual: lpr.visual as RecoveryVisual | undefined,
-        };
-      }),
+      pairs: hasValidPairs(p.pairs)
+        ? (p.pairs ?? []).map((pr) => {
+            const lpr = pr as unknown as Loose;
+            return {
+              id: pr.id,
+              leftLabel: str(lpr.glyph) ?? (typeof lpr.value === 'number' ? String(lpr.value) : str(lpr.labelAr) ?? '?'),
+              rightLabel: str(lpr.labelAr) ?? '',
+              rightEmoji: str(lpr.emoji),
+              rightVisual: lpr.visual as RecoveryVisual | undefined,
+            };
+          })
+        : undefined,
       skillTag: p.skillTag,
       audioKey: p.audioKey,
       audioSource: p.audioSource,
@@ -138,7 +156,10 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
       scaffold: p.scaffold ?? { hintVisual: '', reduceTo: 2, workedExampleStep: steps[0]?.id ?? '' },
     };
   });
-  const bank: LessonBankItem[] = (raw.assessment?.bank ?? []).map((q) => {
+  // Same never-trap rule for the test bank: unplayable items never enter a draw.
+  const bank: LessonBankItem[] = (raw.assessment?.bank ?? [])
+    .filter((q) => isPlayableItem(q as unknown as Loose))
+    .map((q) => {
     const lq = q as unknown as Loose;
     return {
       id: q.id,
@@ -155,6 +176,8 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
   return {
     id: raw.id,
     subject: raw.subject,
+    audioNoticeAr: raw.audioNoticeAr,
+    trialLabelAr: raw.trialLabelAr,
     titleAr: raw.titleAr,
     objectiveAr: raw.objectiveAr,
     skillId: raw.skillId,
@@ -187,13 +210,15 @@ export function getRecoveryLesson(id: string): RecoveryLessonUI | undefined {
   return LESSONS.find((l) => l.id === id);
 }
 
-export function lessonsBySubject(subject: 'arabic' | 'math'): RecoveryLessonUI[] {
+export function lessonsBySubject(subject: 'arabic' | 'math' | 'quran' | 'islamic'): RecoveryLessonUI[] {
   return LESSONS.filter((l) => l.subject === subject);
 }
 
-export const SUBJECT_META: Record<'arabic' | 'math', { titleAr: string; icon: string }> = {
+export const SUBJECT_META: Record<'arabic' | 'math' | 'quran' | 'islamic', { titleAr: string; icon: string }> = {
   arabic: { titleAr: 'العربية', icon: '🔤' },
   math: { titleAr: 'الرياضيات', icon: '🔢' },
+  quran: { titleAr: 'القرآن الكريم', icon: '📖' },
+  islamic: { titleAr: 'التربية الإسلامية', icon: '🌙' },
 };
 
 export const SKILL_STATUS_AR: Record<string, { labelAr: string; icon: string }> = {

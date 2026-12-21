@@ -3,10 +3,11 @@
 // tap-to-count objects with numbers, ten-frame, sequences. Math numerals
 // render Eastern Arabic (٠١٢٣ — math4.pdf standard).
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors, radii, spacing } from '../../theme/colors';
 import { useTextScale } from '../hooks';
 import { toEasternDigits } from '../../recovery/progress';
+import { bigLetterIsTarget, harakaTargetIndex, scatterRects } from '../../engine/recoveryGuards';
 import type { RecoveryVisual } from './lessons';
 
 const HARAKA_FORMS: Record<string, string> = { fatha: 'َ', kasra: 'ِ', damma: 'ُ' };
@@ -23,12 +24,22 @@ export function RecoveryVisualView({
   const scale = useTextScale();
   if (!visual) return null;
   switch (visual.kind) {
-    case 'big-letter':
+    case 'big-letter': {
+      // QA-014: target=true marks the model letter («المس الحرف المماثل») —
+      // render it lit inside a target frame, never as a plain glyph.
+      const isTarget = bigLetterIsTarget(visual);
       return (
-        <View style={s.center} accessibilityLabel={`حرف ${visual.glyph ?? ''} كبير`}>
-          <Text style={{ fontSize: 120 * scale, fontWeight: '900', color: colors.violet, lineHeight: 140 * scale }}>
-            {visual.glyph}
-          </Text>
+        <View style={s.center} accessibilityLabel={isTarget ? `الحرف الهدف ${visual.glyph ?? ''}` : `حرف ${visual.glyph ?? ''} كبير`}>
+          <View style={isTarget ? s.bigTargetFrame : undefined}>
+            <Text style={{ fontSize: 120 * scale, fontWeight: '900', color: colors.violet, lineHeight: 140 * scale }}>
+              {visual.glyph}
+            </Text>
+          </View>
+          {isTarget && (
+            <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.violet }}>
+              ⭐ هذا هو الحرف — ابحث عن مثله
+            </Text>
+          )}
           {visual.highlight === 'dot-below' && (
             <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.orange }}>
               👇 نقطة واحدة تحت الحرف
@@ -36,9 +47,11 @@ export function RecoveryVisualView({
           )}
         </View>
       );
+    }
     case 'harakat-cards': {
       const forms = visual.forms ?? (visual.harakat ?? []).map((h) => `${visual.glyph ?? ''}${HARAKA_FORMS[h] ?? ''}`);
-      return <HarakatCards forms={forms} resetKey={resetKey} interactive={interactive} />;
+      // QA-014: the lit haraka named by visual.target must actually light up.
+      return <HarakatCards forms={forms} targetIndex={harakaTargetIndex(visual)} resetKey={resetKey} interactive={interactive} />;
     }
     case 'word-picture':
       return (
@@ -93,7 +106,7 @@ export function RecoveryVisualView({
         />
       );
     case 'ten-frame':
-      return <TenFrame emoji={visual.emoji ?? '⭐'} count={visual.count ?? 0} resetKey={resetKey} />;
+      return <TenFrame emoji={visual.emoji ?? '⭐'} count={visual.count ?? 0} resetKey={resetKey} interactive={interactive} />;
     case 'numeral-groups':
       return (
         <View style={s.center}>
@@ -157,6 +170,51 @@ export function RecoveryVisualView({
         </View>
       );
     }
+    case 'quran-ayahs': {
+      // Verbatim Tanzil ayahs, one row each; reciter audio rides the gate button.
+      const ayahs = visual.ayahs ?? [];
+      return (
+        <View style={{ gap: spacing.xs, alignItems: 'stretch' }}>
+          {ayahs.map((a) => (
+            <Text
+              key={a.n}
+              style={{ fontSize: 21 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 32 * scale }}
+            >
+              {a.text} ﴿{toEasternDigits(a.n)}﴾
+            </Text>
+          ))}
+        </View>
+      );
+    }
+    case 'hadith-card': {
+      // Verbatim hadith text with its takhrij always shown beneath it.
+      return (
+        <View style={{ gap: spacing.xs, alignItems: 'stretch' }}>
+          <Text style={{ fontSize: 20 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 31 * scale }}>
+            {visual.text ?? ''}
+          </Text>
+          {visual.takhrijAr ? (
+            <Text style={{ fontSize: 14 * scale, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>
+              {visual.takhrijAr}
+            </Text>
+          ) : null}
+        </View>
+      );
+    }
+    case 'word-meanings': {
+      const words = visual.words ?? [];
+      return (
+        <View style={{ gap: spacing.xs, alignItems: 'stretch' }}>
+          {words.map((w, i) => (
+            <Text key={i} style={{ fontSize: 19 * scale, color: colors.text, textAlign: 'center', lineHeight: 29 * scale }}>
+              <Text style={{ fontWeight: '900' }}>{w.wordAr}</Text>
+              {' : '}
+              {w.meaningAr}
+            </Text>
+          ))}
+        </View>
+      );
+    }
     default:
       return (
         <View style={s.center}>
@@ -173,7 +231,17 @@ function highlightFirst(word: string): string {
   return word;
 }
 
-function HarakatCards({ forms, resetKey, interactive }: { forms: string[]; resetKey: string; interactive: boolean }) {
+function HarakatCards({
+  forms,
+  targetIndex,
+  resetKey,
+  interactive,
+}: {
+  forms: string[];
+  targetIndex: number;
+  resetKey: string;
+  interactive: boolean;
+}) {
   const scale = useTextScale();
   const [tapped, setTapped] = useState<boolean[]>(() => forms.map(() => false));
   useEffect(() => {
@@ -182,20 +250,51 @@ function HarakatCards({ forms, resetKey, interactive }: { forms: string[]; reset
   }, [resetKey]);
   return (
     <View style={s.row}>
-      {forms.map((form, i) => (
-        <Pressable
-          key={`${resetKey}-${i}`}
-          focusable={interactive}
-          accessibilityRole="button"
-          accessibilityLabel={`المس ${form}`}
-          accessibilityState={{ selected: !!tapped[i] }}
-          style={[s.glyphCard, tapped[i] && s.glyphCardDone]}
-          onPress={() => interactive && setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
-        >
-          <Text style={{ fontSize: 52 * scale, fontWeight: '900', color: colors.text }}>{form}</Text>
-          {tapped[i] ? <Text style={{ fontSize: 16 * scale, color: colors.success, fontWeight: '800' }}>✓</Text> : null}
-        </Pressable>
-      ))}
+      {forms.map((form, i) => {
+        const isTarget = i === targetIndex;
+        const cardStyle = [
+          s.glyphCard,
+          isTarget && s.glyphCardTarget,
+          tapped[i] && s.glyphCardDone,
+        ];
+        const content = (
+          <>
+            <Text style={{ fontSize: 52 * scale, fontWeight: '900', color: colors.text }}>{form}</Text>
+            {isTarget ? (
+              <Text style={{ fontSize: 15 * scale, color: colors.violet, fontWeight: '900' }}>⭐ المضاءة</Text>
+            ) : tapped[i] ? (
+              <Text style={{ fontSize: 16 * scale, color: colors.success, fontWeight: '800' }}>✓</Text>
+            ) : null}
+          </>
+        );
+        // QA-015: a non-interactive card is a plain View with pointerEvents
+        // none — it can never swallow a tap meant for its parent option.
+        if (!interactive) {
+          return (
+            <View
+              key={`${resetKey}-${i}`}
+              pointerEvents="none"
+              accessibilityLabel={isTarget ? `الحركة المضاءة ${form}` : form}
+              style={cardStyle}
+            >
+              {content}
+            </View>
+          );
+        }
+        return (
+          <Pressable
+            key={`${resetKey}-${i}`}
+            focusable
+            accessibilityRole="button"
+            accessibilityLabel={isTarget ? `الحركة المضاءة ${form}` : `المس ${form}`}
+            accessibilityState={{ selected: !!tapped[i] || isTarget }}
+            style={cardStyle}
+            onPress={() => setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
+          >
+            {content}
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
@@ -216,98 +315,158 @@ export function CountObjects({
   positions?: [number, number][];
 }) {
   const scale = useTextScale();
+  const { width: screenW } = useWindowDimensions();
   const [tapped, setTapped] = useState<boolean[]>(() => Array.from({ length: count }, () => false));
   useEffect(() => {
     setTapped(Array.from({ length: count }, () => false));
   }, [resetKey, count]);
   const tappedCount = tapped.filter(Boolean).length;
+  const ordinal = (i: number) => toEasternDigits(tapped.slice(0, i + 1).filter(Boolean).length);
+  const tapHint = tapMode && interactive ? (
+    <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: tappedCount === count ? colors.success : colors.muted }}>
+      {tappedCount === count
+        ? `أحسنت! عددت ${toEasternDigits(count)} 🎉`
+        : `المس كل واحد لعدّه — ${toEasternDigits(tappedCount)} من ${toEasternDigits(count)}`}
+    </Text>
+  ) : null;
   if (positions && positions.length === count) {
+    // QA-013: FIXED pixel box — a percentage box inside a centred option
+    // card shrink-wrapped to one cell and collapsed every x together.
+    // scatterRects honours the data fractions with zero cell overlaps.
+    const boxW = Math.min(320, Math.max(240, screenW - 96));
+    const rects = scatterRects(positions, boxW, boxW);
     return (
       <View style={s.center}>
-        <View style={s.scatterBox} accessibilityLabel={`مجموعة من ${count}`}>
-          {positions.map(([x, y], i) => (
-            <Pressable
-              key={`${resetKey}-${i}`}
-              focusable={interactive}
-              accessibilityRole="button"
-              accessibilityLabel={`المس ${emoji} رقم ${i + 1}`}
-              accessibilityState={{ selected: !!tapped[i] }}
-              style={[s.scatterCell, { left: `${Math.min(88, x * 100)}%`, top: `${Math.min(84, y * 100)}%` }, tapped[i] && s.countCellDone]}
-              onPress={() => interactive && setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
-            >
-              <Text style={{ fontSize: 30 * scale }}>{emoji}</Text>
-              {tapped[i] ? (
-                <Text style={{ fontSize: 15 * scale, fontWeight: '900', color: colors.success }}>
-                  {toEasternDigits(tapped.slice(0, i + 1).filter(Boolean).length)}
-                </Text>
-              ) : null}
-            </Pressable>
-          ))}
+        <View style={[s.scatterBox, { width: boxW, height: boxW }]} accessibilityLabel={`مجموعة من ${count}`}>
+          {rects.map((r, i) => {
+            const cellStyle = [
+              s.scatterCell,
+              { left: r.left, top: r.top, width: r.size, height: r.size },
+              tapped[i] && s.countCellDone,
+            ];
+            const content = (
+              <>
+                <Text style={{ fontSize: Math.round(r.size * 0.62) * scale }}>{emoji}</Text>
+                {tapped[i] ? (
+                  <Text style={{ fontSize: 13 * scale, fontWeight: '900', color: colors.success }}>{ordinal(i)}</Text>
+                ) : null}
+              </>
+            );
+            if (!interactive) {
+              return (
+                <View key={`${resetKey}-${i}`} pointerEvents="none" style={cellStyle}>
+                  {content}
+                </View>
+              );
+            }
+            return (
+              <Pressable
+                key={`${resetKey}-${i}`}
+                focusable
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={`المس ${emoji} رقم ${i + 1}`}
+                accessibilityState={{ selected: !!tapped[i] }}
+                style={cellStyle}
+                onPress={() => setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
+              >
+                {content}
+              </Pressable>
+            );
+          })}
         </View>
-        {tapMode && (
-          <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: tappedCount === count ? colors.success : colors.muted }}>
-            {tappedCount === count ? `أحسنت! عددت ${toEasternDigits(count)} 🎉` : `المس كل واحد لعدّه — ${toEasternDigits(tappedCount)} من ${toEasternDigits(count)}`}
-          </Text>
-        )}
+        {tapHint}
       </View>
     );
   }
   return (
     <View style={s.center}>
       <View style={s.row}>
-        {Array.from({ length: count }, (_, i) => (
-          <Pressable
-            key={`${resetKey}-${i}`}
-            focusable={interactive}
-            accessibilityRole="button"
-            accessibilityLabel={`المس ${emoji} رقم ${i + 1}`}
-            accessibilityState={{ selected: !!tapped[i] }}
-            style={[s.countCell, tapped[i] && s.countCellDone]}
-            onPress={() => interactive && setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
-          >
-            <Text style={{ fontSize: 36 * scale }}>{emoji}</Text>
-            {tapped[i] ? (
-              <Text style={{ fontSize: 17 * scale, fontWeight: '900', color: colors.success }}>
-                {toEasternDigits(tapped.slice(0, i + 1).filter(Boolean).length)}
-              </Text>
-            ) : null}
-          </Pressable>
-        ))}
+        {Array.from({ length: count }, (_, i) => {
+          const content = (
+            <>
+              <Text style={{ fontSize: 36 * scale }}>{emoji}</Text>
+              {tapped[i] ? (
+                <Text style={{ fontSize: 17 * scale, fontWeight: '900', color: colors.success }}>{ordinal(i)}</Text>
+              ) : null}
+            </>
+          );
+          if (!interactive) {
+            return (
+              <View key={`${resetKey}-${i}`} pointerEvents="none" style={s.countCell}>
+                {content}
+              </View>
+            );
+          }
+          return (
+            <Pressable
+              key={`${resetKey}-${i}`}
+              focusable
+              accessibilityRole="button"
+              accessibilityLabel={`المس ${emoji} رقم ${i + 1}`}
+              accessibilityState={{ selected: !!tapped[i] }}
+              style={[s.countCell, tapped[i] && s.countCellDone]}
+              onPress={() => setTapped((p) => p.map((v, j) => (j === i ? true : v)))}
+            >
+              {content}
+            </Pressable>
+          );
+        })}
       </View>
-      {tapMode && (
-        <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: tappedCount === count ? colors.success : colors.muted }}>
-          {tappedCount === count
-            ? `أحسنت! عددت ${toEasternDigits(count)} 🎉`
-            : `المس كل واحد لعدّه — ${toEasternDigits(tappedCount)} من ${toEasternDigits(count)}`}
-        </Text>
-      )}
+      {tapHint}
     </View>
   );
 }
 
-function TenFrame({ emoji, count, resetKey }: { emoji: string; count: number; resetKey: string }) {
+function TenFrame({
+  emoji,
+  count,
+  resetKey,
+  interactive,
+}: {
+  emoji: string;
+  count: number;
+  resetKey: string;
+  interactive: boolean;
+}) {
   const scale = useTextScale();
   const [filled, setFilled] = useState(0);
   useEffect(() => setFilled(0), [resetKey]);
+  // QA-016: a test prompt shows the quantity statically — no tapping,
+  // and no caption that would hand the child the count.
+  const shown = interactive ? filled : count;
   return (
     <View style={s.center}>
-      <View style={s.tenFrame}>
-        {Array.from({ length: 10 }, (_, i) => (
-          <Pressable
-            key={`${resetKey}-${i}`}
-            focusable
-            accessibilityRole="button"
-            accessibilityLabel={`خانة ${i + 1}`}
-            style={[s.tenCell, i < filled && s.tenCellFilled]}
-            onPress={() => setFilled(Math.min(count, i + 1))}
-          >
-            <Text style={{ fontSize: 26 * scale }}>{i < filled ? emoji : '·'}</Text>
-          </Pressable>
-        ))}
+      <View style={s.tenFrame} accessibilityLabel={`إطار عشرة فيه ${count}`}>
+        {Array.from({ length: 10 }, (_, i) => {
+          const cellStyle = [s.tenCell, i < shown && s.tenCellFilled];
+          const content = <Text style={{ fontSize: 26 * scale }}>{i < shown ? emoji : '·'}</Text>;
+          if (!interactive) {
+            return (
+              <View key={`${resetKey}-${i}`} pointerEvents="none" style={cellStyle}>
+                {content}
+              </View>
+            );
+          }
+          return (
+            <Pressable
+              key={`${resetKey}-${i}`}
+              focusable
+              accessibilityRole="button"
+              accessibilityLabel={`خانة ${i + 1}`}
+              style={cellStyle}
+              onPress={() => setFilled(Math.min(count, i + 1))}
+            >
+              {content}
+            </Pressable>
+          );
+        })}
       </View>
-      <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.text }}>
-        عندنا {toEasternDigits(filled)} — المس الخانات حتى {toEasternDigits(count)}
-      </Text>
+      {interactive ? (
+        <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.text }}>
+          عندنا {toEasternDigits(filled)} — المس الخانات حتى {toEasternDigits(count)}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -364,18 +523,27 @@ const s = StyleSheet.create({
     backgroundColor: colors.card,
   },
   tenCellFilled: { backgroundColor: '#E0F2FE', borderColor: colors.sky },
-  scatterBox: { width: '100%', maxWidth: 360, height: 240, position: 'relative' },
+  // QA-013: fixed pixel size set inline (width/height) — never a
+  // percentage that shrink-wraps inside a centred option card.
+  scatterBox: { position: 'relative', alignSelf: 'center' },
   scatterCell: {
     position: 'absolute',
-    minWidth: 52,
-    minHeight: 52,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.card,
     borderWidth: 2,
     borderColor: colors.border,
     backgroundColor: colors.card,
-    padding: 2,
+    padding: 1,
+  },
+  bigTargetFrame: {
+    borderWidth: 4,
+    borderColor: colors.violet,
+    backgroundColor: '#EDE9FE',
+    borderRadius: radii.card,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    alignItems: 'center',
   },
   compareGroup: {
     flex: 1,

@@ -17,7 +17,12 @@ export type ReviewStatus =
   | 'pending'
   | 'approved'
   | 'needs-fix'
-  | 'replaced-pending-review';
+  | 'replaced-pending-review'
+  // Official-reciter Quran clips only: converged machine verification
+  // (ayah-match + hashes + attribution) under Fariss's bypass rule.
+  // Plays in trial lessons labeled «تحقق آلي — قبول فارس معلّق»;
+  // it is NOT human approval (see engine/audioGate.ts).
+  | 'machine-verified';
 
 const STATUSES = (reviewData as { statuses: Record<string, string> }).statuses;
 
@@ -62,7 +67,7 @@ export function clipCategory(key: string): string {
 export function getClipReviewStatus(key: string): ReviewStatus | undefined {
   const s = STATUSES[key];
   return s === 'pending' || s === 'approved' || s === 'needs-fix' ||
-    s === 'replaced-pending-review'
+    s === 'replaced-pending-review' || s === 'machine-verified'
     ? s
     : undefined;
 }
@@ -78,7 +83,7 @@ export interface ReviewSummary {
 }
 
 function emptyCounts(): Record<ReviewStatus, number> {
-  return { pending: 0, approved: 0, 'needs-fix': 0, 'replaced-pending-review': 0 };
+  return { pending: 0, approved: 0, 'needs-fix': 0, 'replaced-pending-review': 0, 'machine-verified': 0 };
 }
 
 /** Review progress for the parent dashboard / diagnostics. */
