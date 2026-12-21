@@ -8,14 +8,19 @@
 //    bypass rule — trial playback labeled «تحقق آلي — قبول فارس معلّق»
 //    with reciter + source attribution). Otherwise a text-only state
 //    «التلاوة بصوت القارئ قريبًا» — never TTS, never a substitute voice.
-//  - Non-Quran clips remain approved-only: machine verification never
-//    substitutes for Fariss's listening judgment.
+//  - Non-Quran clips: approved, plus (trial builds only, 2026-12-21
+//    gate fix) machine-verified human recordings labeled «تحقق آلي —
+//    اعتماد فارس النهائي عند عودته» (partial convergence: «تحقق آلي
+//    جزئي — …»). Machine verification never substitutes for Fariss's
+//    listening judgment; unverified pending clips stay silent. Final
+//    builds (IS_TRIAL_BUILD=false) keep approved-only unchanged.
 //  - playClip has no TTS fallback path; Recovery code never calls TTS.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH } from '../../theme/colors';
 import { useTextScale } from '../hooks';
-import { canUseInLesson, isApprovedClip, isMachineVerifiedQuranClip } from '../../audio/approval';
+import { playApprovedClip } from './playApprovedClip';
+import { canUseInLesson, isApprovedClip, isMachineVerifiedClip, isMachineVerifiedQuranClip, isPartialMachineVerifiedClip, machineVerifiedLabelAr, RECOVERY_AUDIO_MODE } from '../../audio/approval';
 import {
   AUDIO_PENDING_LESSON_AR,
   QURAN_MACHINE_VERIFIED_LABEL_AR,
@@ -43,7 +48,9 @@ export function playableKeys(input: AudioGateInput): string[] {
       contentCategory: input.contentCategory,
       audioSource: input.audioSource as 'human' | 'tts' | 'quran-reciter' | undefined,
       hasReciterMeta: !!input.reciter,
-      clipApproved: canUseInLesson(key, 'approved-only'),
+      // Build-flag gate: trial builds admit machine-verified clips;
+      // final builds keep approved-only (RECOVERY_AUDIO_MODE).
+      clipApproved: canUseInLesson(key, RECOVERY_AUDIO_MODE),
       clipMachineVerified: isMachineVerifiedQuranClip(key),
     }),
   );
@@ -53,6 +60,22 @@ export function playableKeys(input: AudioGateInput): string[] {
 export function stepUsesMachineVerifiedQuran(input: AudioGateInput): boolean {
   if (!isQuranStep(input)) return false;
   return playableKeys(input).some((key) => !isApprovedClip(key) && isMachineVerifiedQuranClip(key));
+}
+
+/** True when this step plays any clip on machine verification alone. */
+export function stepUsesMachineVerified(input: AudioGateInput): boolean {
+  return playableKeys(input).some(
+    (key) => !isApprovedClip(key) && (isMachineVerifiedClip(key) || isMachineVerifiedQuranClip(key)),
+  );
+}
+
+/** Trial label for this step's machine-verified playback (partial-aware). */
+export function stepMachineVerifiedLabelAr(input: AudioGateInput): string | null {
+  const mv = playableKeys(input).filter((key) => isMachineVerifiedClip(key));
+  if (mv.length === 0) return null;
+  return mv.some((key) => isPartialMachineVerifiedClip(key))
+    ? machineVerifiedLabelAr(mv.find((key) => isPartialMachineVerifiedClip(key))!)
+    : machineVerifiedLabelAr(mv[0]);
 }
 
 /** Reciter + source attribution line for Quran playback. */
@@ -107,12 +130,11 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
             key={key}
             focusable
             accessibilityRole="button"
-            accessibilityLabel={quran ? 'اسمع التلاوة بصوت القارئ' : 'اسمع الصوت المعتمد'}
+            accessibilityLabel={quran ? 'اسمع التلاوة بصوت القارئ' : isMachineVerifiedClip(key) ? `اسمع الصوت (${machineVerifiedLabelAr(key)})` : 'اسمع الصوت المعتمد'}
             style={[s.playBtn, playingKey === key && s.playBtnActive]}
             onPress={async () => {
               setPlayingKey(key);
               setFailed(false);
-              const { playApprovedClip } = await import('./playApprovedClip');
               const ok = await playApprovedClip(key);
               setPlayingKey(null);
               if (!ok) setFailed(true);
@@ -124,6 +146,13 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
           </Pressable>
         ))}
       </View>
+      {!quran && stepMachineVerifiedLabelAr(input) ? (
+        <View style={s.trialChip} accessibilityLabel={stepMachineVerifiedLabelAr(input)!}>
+          <Text style={{ fontSize: 13 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+            🧪 {stepMachineVerifiedLabelAr(input)}
+          </Text>
+        </View>
+      ) : null}
       {quran && input.reciter ? (
         <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>
           {quranAttributionAr(input.reciter)}
@@ -171,7 +200,6 @@ export function BasmalaAudioButton({ input }: { input: AudioGateInput }) {
         onPress={async () => {
           setPlaying(true);
           setFailed(false);
-          const { playApprovedClip } = await import('./playApprovedClip');
           const ok = await playApprovedClip(key);
           setPlaying(false);
           if (!ok) setFailed(true);

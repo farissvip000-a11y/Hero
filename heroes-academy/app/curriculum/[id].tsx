@@ -7,6 +7,7 @@ import { curriculumContent } from '../../src/content/curriculumContent';
 import { colors, radii, spacing, MIN_TOUCH, WORLD_THEMES } from '../../src/theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card } from '../../src/components/ui';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
+import { hasClipForText } from '../../src/audio/speak';
 import { recordAttempt, computeReward, grantReward, getAllMastery, getMasteryState, type MasteryStateName } from '../../src/components/engineAdapter';
 import SyncReader, { type SyncLine } from '../../src/components/SyncReader';
 import { AUDIO_PENDING_NOTICE_AR, isBlockedClip } from '../../src/audio/approval';
@@ -95,7 +96,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   const [masteryMsg, setMasteryMsg] = useState<string | null>(null);
   const [dictPicked, setDictPicked] = useState<string | null>(null);
   const [dictClipMissing, setDictClipMissing] = useState(false);
-  useEffect(() => { let live = true; void import('../../src/audio/speak').then((sp) => { if (live) setDictClipMissing(!sp.hasClipForText(lesson.dictation.audioText)); }).catch(() => undefined); return () => { live = false; }; }, [lesson.dictation.audioText]);
+  useEffect(() => { setDictClipMissing(!hasClipForText(lesson.dictation.audioText)); }, [lesson.dictation.audioText]);
   const [expression, setExpression] = useState('');
   const [savedExpr, setSavedExpr] = useState(false);
 

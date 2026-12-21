@@ -1,31 +1,31 @@
 {
  "version": 1,
- "note": "Human listening-review status per clip. All clips start as 'pending'; no human review has been performed yet. Allowed: pending | approved | needs-fix | replaced-pending-review | machine-verified (official-reciter Quran clips only: converged ayah-match machine verification under Fariss's bypass rule — plays in trial lessons labeled «تحقق آلي — قبول فارس معلّق», NOT human approval). Automated QA (audio-qa.py) never changes a status except preserving it; replace-clip.py sets 'replaced-pending-review'. | Qaida 80 keys replaced-pending-review (754879f): Human listening-review status per clip. 'replaced-pending-review' = clip replaced by a machine-verified human recording (Qaida Noorania CC BY-SA / letter-name sets); human approval still pending Fariss. Automated QA never approves.",
- "updatedAt": "2026-12-20T23:30:00+00:00",
+ "note": "Human listening-review status per clip. Allowed: pending | approved | needs-fix | replaced-pending-review | machine-verified (converged machine verification under Fariss's bypass rule «اتجاوزها لو اجتمعت دقتها» — plays in TRIAL lessons/builds only, labeled «تحقق آلي — اعتماد فارس النهائي عند عودته», NOT human approval; Fariss's listening acceptance remains his and his own recordings override). machine-verified requires a per-clip entry in 'evidence' below (source + license/human evidence + ASR/checks). Quran machine-verified = official-reciter clips only (ayah-match + hashes + attribution in clip-meta/QURAN_AUDIO_MANIFEST); unverified Quran is blocked everywhere. 2026-12-21 audio gate fix: 27 ar_name letter-name clips machine-verified (26 razunat MIT human set + Qaida qaaf partial «تحقق آلي جزئي», ASR «فف»/«قف» disclosed); ar_name_16 (طاء) stays pending/held (old TTS clip, undocumented source). Qaida 80 harakat/madd/shadda slices (754879f) recorded machine-verified with slice evidence. Automated QA (audio-qa.py) preserves statuses+evidence and never approves; replace-clip.py sets 'replaced-pending-review' (not trial-playable until convergence evidence is recorded).",
+ "updatedAt": "2026-12-21T04:44:02+00:00",
  "statuses": {
   "ar_assess_static_1": "pending",
   "ar_assess_static_2": "pending",
   "ar_assess_static_3": "pending",
   "ar_assess_static_4": "pending",
-  "ar_haraka_01_damma": "replaced-pending-review",
-  "ar_haraka_01_kasra": "replaced-pending-review",
+  "ar_haraka_01_damma": "machine-verified",
+  "ar_haraka_01_kasra": "machine-verified",
   "ar_haraka_01_maddAlif": "pending",
   "ar_haraka_01_maddWaw": "pending",
   "ar_haraka_01_maddYa": "pending",
   "ar_haraka_01_shadda": "pending",
   "ar_haraka_01_sukun": "pending",
-  "ar_haraka_02_damma": "replaced-pending-review",
-  "ar_haraka_02_kasra": "replaced-pending-review",
-  "ar_haraka_02_maddAlif": "replaced-pending-review",
-  "ar_haraka_02_maddWaw": "replaced-pending-review",
-  "ar_haraka_02_maddYa": "replaced-pending-review",
-  "ar_haraka_02_shadda": "replaced-pending-review",
+  "ar_haraka_02_damma": "machine-verified",
+  "ar_haraka_02_kasra": "machine-verified",
+  "ar_haraka_02_maddAlif": "machine-verified",
+  "ar_haraka_02_maddWaw": "machine-verified",
+  "ar_haraka_02_maddYa": "machine-verified",
+  "ar_haraka_02_shadda": "machine-verified",
   "ar_haraka_02_sukun": "pending",
-  "ar_haraka_03_damma": "replaced-pending-review",
-  "ar_haraka_03_kasra": "replaced-pending-review",
+  "ar_haraka_03_damma": "machine-verified",
+  "ar_haraka_03_kasra": "machine-verified",
   "ar_haraka_03_maddAlif": "pending",
   "ar_haraka_03_maddWaw": "pending",
-  "ar_haraka_03_maddYa": "replaced-pending-review",
+  "ar_haraka_03_maddYa": "machine-verified",
   "ar_haraka_03_shadda": "pending",
   "ar_haraka_03_sukun": "pending",
   "ar_haraka_04_damma": "pending",
@@ -35,19 +35,19 @@
   "ar_haraka_04_maddYa": "pending",
   "ar_haraka_04_shadda": "pending",
   "ar_haraka_04_sukun": "pending",
-  "ar_haraka_05_damma": "replaced-pending-review",
-  "ar_haraka_05_kasra": "replaced-pending-review",
+  "ar_haraka_05_damma": "machine-verified",
+  "ar_haraka_05_kasra": "machine-verified",
   "ar_haraka_05_maddAlif": "pending",
   "ar_haraka_05_maddWaw": "pending",
   "ar_haraka_05_maddYa": "pending",
-  "ar_haraka_05_shadda": "replaced-pending-review",
+  "ar_haraka_05_shadda": "machine-verified",
   "ar_haraka_05_sukun": "pending",
-  "ar_haraka_06_damma": "replaced-pending-review",
-  "ar_haraka_06_kasra": "replaced-pending-review",
+  "ar_haraka_06_damma": "machine-verified",
+  "ar_haraka_06_kasra": "machine-verified",
   "ar_haraka_06_maddAlif": "pending",
   "ar_haraka_06_maddWaw": "pending",
   "ar_haraka_06_maddYa": "pending",
-  "ar_haraka_06_shadda": "replaced-pending-review",
+  "ar_haraka_06_shadda": "machine-verified",
   "ar_haraka_06_sukun": "pending",
   "ar_haraka_07_damma": "pending",
   "ar_haraka_07_kasra": "pending",
@@ -56,47 +56,47 @@
   "ar_haraka_07_maddYa": "pending",
   "ar_haraka_07_shadda": "pending",
   "ar_haraka_07_sukun": "pending",
-  "ar_haraka_08_damma": "replaced-pending-review",
-  "ar_haraka_08_kasra": "replaced-pending-review",
-  "ar_haraka_08_maddAlif": "replaced-pending-review",
-  "ar_haraka_08_maddWaw": "replaced-pending-review",
-  "ar_haraka_08_maddYa": "replaced-pending-review",
+  "ar_haraka_08_damma": "machine-verified",
+  "ar_haraka_08_kasra": "machine-verified",
+  "ar_haraka_08_maddAlif": "machine-verified",
+  "ar_haraka_08_maddWaw": "machine-verified",
+  "ar_haraka_08_maddYa": "machine-verified",
   "ar_haraka_08_shadda": "pending",
   "ar_haraka_08_sukun": "pending",
-  "ar_haraka_09_damma": "replaced-pending-review",
-  "ar_haraka_09_kasra": "replaced-pending-review",
+  "ar_haraka_09_damma": "machine-verified",
+  "ar_haraka_09_kasra": "machine-verified",
   "ar_haraka_09_maddAlif": "pending",
   "ar_haraka_09_maddWaw": "pending",
-  "ar_haraka_09_maddYa": "replaced-pending-review",
+  "ar_haraka_09_maddYa": "machine-verified",
   "ar_haraka_09_shadda": "pending",
   "ar_haraka_09_sukun": "pending",
-  "ar_haraka_10_damma": "replaced-pending-review",
-  "ar_haraka_10_kasra": "replaced-pending-review",
-  "ar_haraka_10_maddAlif": "replaced-pending-review",
+  "ar_haraka_10_damma": "machine-verified",
+  "ar_haraka_10_kasra": "machine-verified",
+  "ar_haraka_10_maddAlif": "machine-verified",
   "ar_haraka_10_maddWaw": "pending",
   "ar_haraka_10_maddYa": "pending",
   "ar_haraka_10_shadda": "pending",
   "ar_haraka_10_sukun": "pending",
-  "ar_haraka_11_damma": "replaced-pending-review",
-  "ar_haraka_11_kasra": "replaced-pending-review",
-  "ar_haraka_11_maddAlif": "replaced-pending-review",
+  "ar_haraka_11_damma": "machine-verified",
+  "ar_haraka_11_kasra": "machine-verified",
+  "ar_haraka_11_maddAlif": "machine-verified",
   "ar_haraka_11_maddWaw": "pending",
   "ar_haraka_11_maddYa": "pending",
   "ar_haraka_11_shadda": "pending",
   "ar_haraka_11_sukun": "pending",
-  "ar_haraka_12_damma": "replaced-pending-review",
-  "ar_haraka_12_kasra": "replaced-pending-review",
+  "ar_haraka_12_damma": "machine-verified",
+  "ar_haraka_12_kasra": "machine-verified",
   "ar_haraka_12_maddAlif": "pending",
-  "ar_haraka_12_maddWaw": "replaced-pending-review",
-  "ar_haraka_12_maddYa": "replaced-pending-review",
-  "ar_haraka_12_shadda": "replaced-pending-review",
+  "ar_haraka_12_maddWaw": "machine-verified",
+  "ar_haraka_12_maddYa": "machine-verified",
+  "ar_haraka_12_shadda": "machine-verified",
   "ar_haraka_12_sukun": "pending",
-  "ar_haraka_13_damma": "replaced-pending-review",
-  "ar_haraka_13_kasra": "replaced-pending-review",
-  "ar_haraka_13_maddAlif": "replaced-pending-review",
+  "ar_haraka_13_damma": "machine-verified",
+  "ar_haraka_13_kasra": "machine-verified",
+  "ar_haraka_13_maddAlif": "machine-verified",
   "ar_haraka_13_maddWaw": "pending",
   "ar_haraka_13_maddYa": "pending",
-  "ar_haraka_13_shadda": "replaced-pending-review",
+  "ar_haraka_13_shadda": "machine-verified",
   "ar_haraka_13_sukun": "pending",
   "ar_haraka_14_damma": "pending",
   "ar_haraka_14_kasra": "pending",
@@ -140,12 +140,12 @@
   "ar_haraka_19_maddYa": "pending",
   "ar_haraka_19_shadda": "pending",
   "ar_haraka_19_sukun": "pending",
-  "ar_haraka_20_damma": "replaced-pending-review",
-  "ar_haraka_20_kasra": "replaced-pending-review",
+  "ar_haraka_20_damma": "machine-verified",
+  "ar_haraka_20_kasra": "machine-verified",
   "ar_haraka_20_maddAlif": "pending",
-  "ar_haraka_20_maddWaw": "replaced-pending-review",
+  "ar_haraka_20_maddWaw": "machine-verified",
   "ar_haraka_20_maddYa": "pending",
-  "ar_haraka_20_shadda": "replaced-pending-review",
+  "ar_haraka_20_shadda": "machine-verified",
   "ar_haraka_20_sukun": "pending",
   "ar_haraka_21_damma": "pending",
   "ar_haraka_21_kasra": "pending",
@@ -154,54 +154,54 @@
   "ar_haraka_21_maddYa": "pending",
   "ar_haraka_21_shadda": "pending",
   "ar_haraka_21_sukun": "pending",
-  "ar_haraka_22_damma": "replaced-pending-review",
-  "ar_haraka_22_kasra": "replaced-pending-review",
+  "ar_haraka_22_damma": "machine-verified",
+  "ar_haraka_22_kasra": "machine-verified",
   "ar_haraka_22_maddAlif": "pending",
   "ar_haraka_22_maddWaw": "pending",
   "ar_haraka_22_maddYa": "pending",
   "ar_haraka_22_shadda": "pending",
   "ar_haraka_22_sukun": "pending",
-  "ar_haraka_23_damma": "replaced-pending-review",
-  "ar_haraka_23_kasra": "replaced-pending-review",
-  "ar_haraka_23_maddAlif": "replaced-pending-review",
+  "ar_haraka_23_damma": "machine-verified",
+  "ar_haraka_23_kasra": "machine-verified",
+  "ar_haraka_23_maddAlif": "machine-verified",
   "ar_haraka_23_maddWaw": "pending",
   "ar_haraka_23_maddYa": "pending",
-  "ar_haraka_23_shadda": "replaced-pending-review",
+  "ar_haraka_23_shadda": "machine-verified",
   "ar_haraka_23_sukun": "pending",
-  "ar_haraka_24_damma": "replaced-pending-review",
-  "ar_haraka_24_kasra": "replaced-pending-review",
+  "ar_haraka_24_damma": "machine-verified",
+  "ar_haraka_24_kasra": "machine-verified",
   "ar_haraka_24_maddAlif": "pending",
   "ar_haraka_24_maddWaw": "pending",
   "ar_haraka_24_maddYa": "pending",
-  "ar_haraka_24_shadda": "replaced-pending-review",
+  "ar_haraka_24_shadda": "machine-verified",
   "ar_haraka_24_sukun": "pending",
-  "ar_haraka_25_damma": "replaced-pending-review",
-  "ar_haraka_25_kasra": "replaced-pending-review",
+  "ar_haraka_25_damma": "machine-verified",
+  "ar_haraka_25_kasra": "machine-verified",
   "ar_haraka_25_maddAlif": "pending",
-  "ar_haraka_25_maddWaw": "replaced-pending-review",
-  "ar_haraka_25_maddYa": "replaced-pending-review",
+  "ar_haraka_25_maddWaw": "machine-verified",
+  "ar_haraka_25_maddYa": "machine-verified",
   "ar_haraka_25_shadda": "pending",
   "ar_haraka_25_sukun": "pending",
-  "ar_haraka_26_damma": "replaced-pending-review",
-  "ar_haraka_26_kasra": "replaced-pending-review",
+  "ar_haraka_26_damma": "machine-verified",
+  "ar_haraka_26_kasra": "machine-verified",
   "ar_haraka_26_maddAlif": "pending",
   "ar_haraka_26_maddWaw": "pending",
   "ar_haraka_26_maddYa": "pending",
   "ar_haraka_26_shadda": "pending",
   "ar_haraka_26_sukun": "pending",
-  "ar_haraka_27_damma": "replaced-pending-review",
-  "ar_haraka_27_kasra": "replaced-pending-review",
-  "ar_haraka_27_maddAlif": "replaced-pending-review",
-  "ar_haraka_27_maddWaw": "replaced-pending-review",
+  "ar_haraka_27_damma": "machine-verified",
+  "ar_haraka_27_kasra": "machine-verified",
+  "ar_haraka_27_maddAlif": "machine-verified",
+  "ar_haraka_27_maddWaw": "machine-verified",
   "ar_haraka_27_maddYa": "pending",
-  "ar_haraka_27_shadda": "replaced-pending-review",
+  "ar_haraka_27_shadda": "machine-verified",
   "ar_haraka_27_sukun": "pending",
-  "ar_haraka_28_damma": "replaced-pending-review",
-  "ar_haraka_28_kasra": "replaced-pending-review",
-  "ar_haraka_28_maddAlif": "replaced-pending-review",
-  "ar_haraka_28_maddWaw": "replaced-pending-review",
+  "ar_haraka_28_damma": "machine-verified",
+  "ar_haraka_28_kasra": "machine-verified",
+  "ar_haraka_28_maddAlif": "machine-verified",
+  "ar_haraka_28_maddWaw": "machine-verified",
   "ar_haraka_28_maddYa": "pending",
-  "ar_haraka_28_shadda": "replaced-pending-review",
+  "ar_haraka_28_shadda": "machine-verified",
   "ar_haraka_28_sukun": "pending",
   "ar_instr_03ec77c9": "pending",
   "ar_instr_043ef2de": "pending",
@@ -488,34 +488,34 @@
   "ar_math_prompt_f361d5e6": "pending",
   "ar_math_prompt_fbe9ff15": "pending",
   "ar_math_prompt_ff475bb9": "pending",
-  "ar_name_01": "pending",
-  "ar_name_02": "pending",
-  "ar_name_03": "pending",
-  "ar_name_04": "pending",
-  "ar_name_05": "pending",
-  "ar_name_06": "pending",
-  "ar_name_07": "pending",
-  "ar_name_08": "pending",
-  "ar_name_09": "pending",
-  "ar_name_10": "pending",
-  "ar_name_11": "pending",
-  "ar_name_12": "pending",
-  "ar_name_13": "pending",
-  "ar_name_14": "pending",
-  "ar_name_15": "pending",
+  "ar_name_01": "machine-verified",
+  "ar_name_02": "machine-verified",
+  "ar_name_03": "machine-verified",
+  "ar_name_04": "machine-verified",
+  "ar_name_05": "machine-verified",
+  "ar_name_06": "machine-verified",
+  "ar_name_07": "machine-verified",
+  "ar_name_08": "machine-verified",
+  "ar_name_09": "machine-verified",
+  "ar_name_10": "machine-verified",
+  "ar_name_11": "machine-verified",
+  "ar_name_12": "machine-verified",
+  "ar_name_13": "machine-verified",
+  "ar_name_14": "machine-verified",
+  "ar_name_15": "machine-verified",
   "ar_name_16": "pending",
-  "ar_name_17": "pending",
-  "ar_name_18": "pending",
-  "ar_name_19": "pending",
-  "ar_name_20": "pending",
-  "ar_name_21": "pending",
-  "ar_name_22": "pending",
-  "ar_name_23": "pending",
-  "ar_name_24": "pending",
-  "ar_name_25": "pending",
-  "ar_name_26": "pending",
-  "ar_name_27": "pending",
-  "ar_name_28": "pending",
+  "ar_name_17": "machine-verified",
+  "ar_name_18": "machine-verified",
+  "ar_name_19": "machine-verified",
+  "ar_name_20": "machine-verified",
+  "ar_name_21": "machine-verified",
+  "ar_name_22": "machine-verified",
+  "ar_name_23": "machine-verified",
+  "ar_name_24": "machine-verified",
+  "ar_name_25": "machine-verified",
+  "ar_name_26": "machine-verified",
+  "ar_name_27": "machine-verified",
+  "ar_name_28": "machine-verified",
   "ar_num_0": "pending",
   "ar_num_1": "pending",
   "ar_num_10": "pending",
@@ -764,19 +764,19 @@
   "ar_prompt_wordstart_26": "pending",
   "ar_prompt_wordstart_27": "pending",
   "ar_prompt_wordstart_28": "pending",
-  "ar_sound_01": "replaced-pending-review",
-  "ar_sound_02": "replaced-pending-review",
+  "ar_sound_01": "machine-verified",
+  "ar_sound_02": "machine-verified",
   "ar_sound_03": "pending",
   "ar_sound_04": "pending",
   "ar_sound_05": "pending",
-  "ar_sound_06": "replaced-pending-review",
+  "ar_sound_06": "machine-verified",
   "ar_sound_07": "pending",
   "ar_sound_08": "pending",
   "ar_sound_09": "pending",
-  "ar_sound_10": "replaced-pending-review",
-  "ar_sound_11": "replaced-pending-review",
+  "ar_sound_10": "machine-verified",
+  "ar_sound_11": "machine-verified",
   "ar_sound_12": "pending",
-  "ar_sound_13": "replaced-pending-review",
+  "ar_sound_13": "machine-verified",
   "ar_sound_14": "pending",
   "ar_sound_15": "pending",
   "ar_sound_16": "pending",
@@ -787,11 +787,11 @@
   "ar_sound_21": "pending",
   "ar_sound_22": "pending",
   "ar_sound_23": "pending",
-  "ar_sound_24": "replaced-pending-review",
-  "ar_sound_25": "replaced-pending-review",
-  "ar_sound_26": "replaced-pending-review",
-  "ar_sound_27": "replaced-pending-review",
-  "ar_sound_28": "replaced-pending-review",
+  "ar_sound_24": "machine-verified",
+  "ar_sound_25": "machine-verified",
+  "ar_sound_26": "machine-verified",
+  "ar_sound_27": "machine-verified",
+  "ar_sound_28": "machine-verified",
   "ar_story_1": "pending",
   "ar_story_10": "pending",
   "ar_story_11": "pending",
@@ -2177,6 +2177,22 @@
   "poem_ar-u5-l5_v2": "pending",
   "poem_ar-u5-l5_v3": "pending",
   "poem_ar-u5-l5_v4": "pending",
+  "quran_091_001": "machine-verified",
+  "quran_091_002": "machine-verified",
+  "quran_091_003": "machine-verified",
+  "quran_091_004": "machine-verified",
+  "quran_091_005": "machine-verified",
+  "quran_091_006": "machine-verified",
+  "quran_091_007": "machine-verified",
+  "quran_091_008": "machine-verified",
+  "quran_091_009": "machine-verified",
+  "quran_091_010": "machine-verified",
+  "quran_091_011": "machine-verified",
+  "quran_091_012": "machine-verified",
+  "quran_091_013": "machine-verified",
+  "quran_091_014": "machine-verified",
+  "quran_091_015": "machine-verified",
+  "quran_basmala": "machine-verified",
   "shop_q_03cdc6de": "pending",
   "shop_q_051658b4": "pending",
   "shop_q_10c84c71": "pending",
@@ -2257,22 +2273,2743 @@
   "sim_prompt_sound-tha-sin-d3": "pending",
   "sim_prompt_sound-thal-zay-d1": "pending",
   "sim_prompt_sound-thal-zay-d2": "pending",
-  "sim_prompt_sound-thal-zay-d3": "pending",
-  "quran_091_001": "machine-verified",
-  "quran_091_002": "machine-verified",
-  "quran_091_003": "machine-verified",
-  "quran_091_004": "machine-verified",
-  "quran_091_005": "machine-verified",
-  "quran_091_006": "machine-verified",
-  "quran_091_007": "machine-verified",
-  "quran_091_008": "machine-verified",
-  "quran_091_009": "machine-verified",
-  "quran_091_010": "machine-verified",
-  "quran_091_011": "machine-verified",
-  "quran_091_012": "machine-verified",
-  "quran_091_013": "machine-verified",
-  "quran_091_014": "machine-verified",
-  "quran_091_015": "machine-verified",
-  "quran_basmala": "machine-verified"
+  "sim_prompt_sound-thal-zay-d3": "pending"
+ },
+ "evidence": {
+  "ar_haraka_01_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04003.mp3",
+    "lesson": 4,
+    "spanSec": [
+     7.82,
+     9.08
+    ]
+   },
+   "checks": {
+    "asr_heard": "اه اي او",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 23.65,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "9f4157ab8542ff662dbbb31b1eac0640b1ce6d4bb1ad702833ebd0aafc339429",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_01_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04003.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.38,
+     4.98
+    ]
+   },
+   "checks": {
+    "asr_heard": "أعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 23.65,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "bec4c876d901039f5f50d1649ccf57ff5eb7479574e2ad00158b19437bedc104",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04029.mp3",
+    "lesson": 4,
+    "spanSec": [
+     9.62,
+     10.72
+    ]
+   },
+   "checks": {
+    "asr_heard": "بابيبو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "2ce709c6b7ec2d07a10b2fc2e0e8cd837a4ef9f6b06c2e34544f5742aad99ab5",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04029.mp3",
+    "lesson": 4,
+    "spanSec": [
+     6.2,
+     7.06
+    ]
+   },
+   "checks": {
+    "asr_heard": "بابي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.48,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "d31f983c8c1e016f82e23f26ba7979976ee730cfaa238fd56190dbbb53851806",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08004.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.95,
+     4.67
+    ]
+   },
+   "checks": {
+    "asr_heard": "با",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.7,
+    "snr_db": 23.7,
+    "listen_priority": false
+   },
+   "maddRatio": 2.69,
+   "shaddaRatio": null,
+   "sha256": "c6bab2196403461824058d428ca79169e805290020687fbdb949ca21fe0609e9",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08119.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.15,
+     3.91
+    ]
+   },
+   "checks": {
+    "asr_heard": "كون بو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.74,
+    "snr_db": 29.03,
+    "listen_priority": false
+   },
+   "maddRatio": 2.85,
+   "shaddaRatio": null,
+   "sha256": "59694a03df390b692d9b4a3626b66aab9006bb17b30e17d8353d14cbe30a7c79",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08120.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.47,
+     4.15
+    ]
+   },
+   "checks": {
+    "asr_heard": "بي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 29.21,
+    "listen_priority": false
+   },
+   "maddRatio": 2.54,
+   "shaddaRatio": null,
+   "sha256": "d8ab9d03d3becc9d5a13b0d293344637baadd9958054b38e42d06a37c88019cc",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_02_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11029.mp3",
+    "lesson": 11,
+    "spanSec": [
+     10.18,
+     11.66
+    ]
+   },
+   "checks": {
+    "asr_heard": "قوباً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.94,
+    "snr_db": 31.95,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 3.62,
+   "sha256": "0a1790dc0dd7dc2225fce2fb927938abbd8b07067eff4bb671ce8c91c22e8d69",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_03_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04020.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.26,
+     9.14
+    ]
+   },
+   "checks": {
+    "asr_heard": "تاديدو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 23.96,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "03ac5f6c0746315810434c5ed172433a9a599402396b9d48145bff65c7bfd810",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_03_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04020.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.8,
+     5.42
+    ]
+   },
+   "checks": {
+    "asr_heard": "تاتي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 23.96,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "f2068e7b0e9cc1a0fb46816de4e82f3f3a0dcc3bf6ed37e7f7dc8bc2417accba",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_03_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08009.mp3",
+    "lesson": 8,
+    "spanSec": [
+     4.21,
+     5.13
+    ]
+   },
+   "checks": {
+    "asr_heard": "بيييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييي",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.92,
+    "snr_db": 25.96,
+    "listen_priority": false
+   },
+   "maddRatio": 3.29,
+   "shaddaRatio": null,
+   "sha256": "9a3cc0787d58cc757e39a9925046f3987a2a61f23189b8644ddab6bd08d52a54",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_05_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04011.mp3",
+    "lesson": 4,
+    "spanSec": [
+     9.52,
+     10.8
+    ]
+   },
+   "checks": {
+    "asr_heard": "جيجي جو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "8ff400dd0904a2be9b4df1dd872d46e7bc5f27c4f6f3bb81ec9fe6a581b02a28",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_05_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04011.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.84,
+     6.82
+    ]
+   },
+   "checks": {
+    "asr_heard": "جدي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "09e87e3eed35c909d97405088379c55d6262407190d59357eb673bf0f987e65e",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_05_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11012.mp3",
+    "lesson": 11,
+    "spanSec": [
+     0.06,
+     1.36
+    ]
+   },
+   "checks": {
+    "asr_heard": "جمعاً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.94,
+    "snr_db": 29.92,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 3.92,
+   "sha256": "ea6ac9b6bddc0b0d8e0072aec9eff0a554312ce5436fe7b50e1acc0b71cde04c",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_06_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04006.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.02,
+     9.22
+    ]
+   },
+   "checks": {
+    "asr_heard": "حسيف",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.98,
+    "snr_db": 19.73,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "ce2b6d00d91ba68c33bf139e79c16c06f45e51e4051893b555ffd44e4fb02ba4",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_06_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04006.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.82,
+     5.48
+    ]
+   },
+   "checks": {
+    "asr_heard": "حافي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 19.73,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "ae061eae05f3aac302aa42feb82a3e11d473d3e3cb8588c4be8e9cef297a0f61",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_06_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11058.mp3",
+    "lesson": 11,
+    "spanSec": [
+     12.98,
+     14.36
+    ]
+   },
+   "checks": {
+    "asr_heard": "أفلح",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.96,
+    "snr_db": 30.21,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 1.41,
+   "sha256": "816428774e6fb772901fd0435f81a68de334a35a030b2d9b2eb5f7bd3e7b1a52",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_08_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04019.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.7,
+     9.8
+    ]
+   },
+   "checks": {
+    "asr_heard": "دا دي دو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 25.43,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "4834d10d2f46869b7853ea8ae364dfd280bd5302d4e9b454769443b9138a248b",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_08_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04019.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.28,
+     6.24
+    ]
+   },
+   "checks": {
+    "asr_heard": "دبي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 25.43,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "f168041c5072733857d7c880adcba9ce919e52f88ab5183b67ea372c8f2939db",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_08_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08046.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.8,
+     2.02
+    ]
+   },
+   "checks": {
+    "asr_heard": "دعو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 30.5,
+    "listen_priority": false
+   },
+   "maddRatio": 2.55,
+   "shaddaRatio": null,
+   "sha256": "c68d6676902ba87b549e14895a799afca1e1ba8eb6be265f571ffc728b6b777e",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_08_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08089.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.67,
+     1.07
+    ]
+   },
+   "checks": {
+    "asr_heard": "سمع تقفل لأشخص تحفظك مدعي لأصفك رفضك فرد من يستخدمت ففارضك المدعي لأصفك مدعي لأصفك رفضك حسناً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.4,
+    "snr_db": 31.34,
+    "listen_priority": false
+   },
+   "maddRatio": 1.82,
+   "shaddaRatio": null,
+   "sha256": "d4a06ba88c106b1c11af33b568bd1f7a4f1d64d3f237e3c143ff9eb9450e9169",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_08_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08094.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.61,
+     4.35
+    ]
+   },
+   "checks": {
+    "asr_heard": "وان دعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.72,
+    "snr_db": 30.07,
+    "listen_priority": false
+   },
+   "maddRatio": 3.27,
+   "shaddaRatio": null,
+   "sha256": "44eada49d719c279eb88bac5cc7487c8ecb413b0f28baa419261ba7ba8c5ebad",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_09_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04025.mp3",
+    "lesson": 4,
+    "spanSec": [
+     7.7,
+     8.78
+    ]
+   },
+   "checks": {
+    "asr_heard": "ذا ذيذو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 22.8,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "7fdd809c3be75264ba6ac347c9b83b971d0d95d473fc24ed2ef54c1f2c1795c1",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_09_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04025.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.32,
+     5.08
+    ]
+   },
+   "checks": {
+    "asr_heard": "ذا ذي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 22.8,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "c14bc0f9ba1986f8897b9592ef3ed6bdfc0c41daaceb30b69d4f2598daf1eead",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_09_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08096.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.35,
+     4.09
+    ]
+   },
+   "checks": {
+    "asr_heard": "",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.7,
+    "snr_db": 27.12,
+    "listen_priority": true
+   },
+   "maddRatio": 2.69,
+   "shaddaRatio": null,
+   "sha256": "5cbab12e26baedcc585a5b17f9735318a619d67d4026f85a99f218c407af3540",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_10_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04017.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.06,
+     9.18
+    ]
+   },
+   "checks": {
+    "asr_heard": "راريرو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "d63d8480bc31343b780ccee987b6e901a7903b87ea91f162aa606c8628f1ef09",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_10_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04017.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.66,
+     5.4
+    ]
+   },
+   "checks": {
+    "asr_heard": "رادي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.64,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "ab4bd3fb922cd961bdf1da5f7df8ef632c0838bf0c5aa15f67bae44ded4e0342",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_10_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08019.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.46,
+     4.59
+    ]
+   },
+   "checks": {
+    "asr_heard": "كون راااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.1,
+    "snr_db": 31.1,
+    "listen_priority": false
+   },
+   "maddRatio": 2.12,
+   "shaddaRatio": null,
+   "sha256": "37b2f54cef8ba4dadbb29838b92b59dacd7af5fd255563e376058068fbd7e200",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_11_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04023.mp3",
+    "lesson": 4,
+    "spanSec": [
+     7.72,
+     8.76
+    ]
+   },
+   "checks": {
+    "asr_heard": "ززيزو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.96,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "4106edf346a203e161e6243437a37e6c9bde59f0ec315a3d9d4ce15418418474",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_11_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04023.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.42,
+     5.22
+    ]
+   },
+   "checks": {
+    "asr_heard": "ززي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.68,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "031ad0580700630a848bb8c7c8771e901eba3a539c8d23aad65730f8d1ac623e",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_11_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08022.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.93,
+     5.01
+    ]
+   },
+   "checks": {
+    "asr_heard": "كونزا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.08,
+    "snr_db": 26.91,
+    "listen_priority": false
+   },
+   "maddRatio": 1.69,
+   "shaddaRatio": null,
+   "sha256": "4127637929fe20cdb89361a27937c50cb191659d03bb6efe866092f26d2b16fc",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_12_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04022.mp3",
+    "lesson": 4,
+    "spanSec": [
+     9.04,
+     10.18
+    ]
+   },
+   "checks": {
+    "asr_heard": "ساسيسو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "3c96d1b055476f02ec3acfef71ca9dc7036001dc64ae480d8e335baf21ca67b5",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_12_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04022.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.64,
+     6.4
+    ]
+   },
+   "checks": {
+    "asr_heard": "هذا",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.5,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "5538eae8574281ad9b23833160a802319e30b688a6356dfa4e0ffc644a89e025",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_12_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08058.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.38,
+     1.56
+    ]
+   },
+   "checks": {
+    "asr_heard": "ساو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 23.99,
+    "listen_priority": false
+   },
+   "maddRatio": 3.73,
+   "shaddaRatio": null,
+   "sha256": "1937ee2767a716d521d64d0a9d023067fa2a6682e8e4495a250c7c849bb865c7",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_12_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08102.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.55,
+     4.33
+    ]
+   },
+   "checks": {
+    "asr_heard": "ونسأل",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.74,
+    "snr_db": 28.69,
+    "listen_priority": false
+   },
+   "maddRatio": 3.36,
+   "shaddaRatio": null,
+   "sha256": "b047164fd0df259baa6b31c745848cd87dd582aa36e649dc14749b1580e79858",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_12_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11030.mp3",
+    "lesson": 11,
+    "spanSec": [
+     10.86,
+     12.02
+    ]
+   },
+   "checks": {
+    "asr_heard": "قطساً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 32.36,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 4.0,
+   "sha256": "d986e8b227511d3d884b97616640f3f6485ac814751b650b6c93b317e8180796",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_13_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04012.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.58,
+     10.08
+    ]
+   },
+   "checks": {
+    "asr_heard": "شاشي شو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.0,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "7821742eead64f7b32293924eefed8618f6d2a1bb7887ea9aaefe0923e4075c7",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_13_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04012.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.12,
+     5.86
+    ]
+   },
+   "checks": {
+    "asr_heard": "شاشي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "8003960caa4cd23d9b6367ebdfe8477849b4a8ad973f5539517638bb5487a893",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_13_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08055.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.03,
+     4.07
+    ]
+   },
+   "checks": {
+    "asr_heard": "نشاء",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.0,
+    "snr_db": 23.53,
+    "listen_priority": false
+   },
+   "maddRatio": 1.67,
+   "shaddaRatio": null,
+   "sha256": "17a16e68a9739ec9004f69fe697a9add2f294282021255dbd6fc59cb716ef41b",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_13_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11042.mp3",
+    "lesson": 11,
+    "spanSec": [
+     9.66,
+     11.46
+    ]
+   },
+   "checks": {
+    "asr_heard": "يوشى",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.32,
+    "snr_db": 28.38,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 2.2,
+   "sha256": "9abbbe393521bb6ac158824689fcd96f75c565448ab632101225e4cae379fda0",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_20_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04027.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.76,
+     9.9
+    ]
+   },
+   "checks": {
+    "asr_heard": "سافيفو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.78,
+    "snr_db": 26.06,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "bfeb3dfed8c984d56ee6a1d6468e3f599c8700734216527ab27ef78f6460ec6c",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_20_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04027.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.4,
+     6.2
+    ]
+   },
+   "checks": {
+    "asr_heard": "فافي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.46,
+    "snr_db": 26.06,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "c0dc2e3f6ceddae0f6516ca9a5f25da5ba3a15c1872c252a55fb474e4fd8d528",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_20_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08026.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.3,
+     1.68
+    ]
+   },
+   "checks": {
+    "asr_heard": "بوووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووو",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.88,
+    "snr_db": 24.95,
+    "listen_priority": false
+   },
+   "maddRatio": 3.67,
+   "shaddaRatio": null,
+   "sha256": "3391a807af9b4fd73c27e01e81b62ca0c02936b3f3e30ecf7cd1daeed2bcf2e2",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_20_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11027.mp3",
+    "lesson": 11,
+    "spanSec": [
+     1.34,
+     2.78
+    ]
+   },
+   "checks": {
+    "asr_heard": "فس لون",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.86,
+    "snr_db": 31.74,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 3.58,
+   "sha256": "66799452dbf9bd0cddc0636c9d3737bdb8a112886b5afc52ef37c9b5623125ea",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_22_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04010.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.26,
+     9.16
+    ]
+   },
+   "checks": {
+    "asr_heard": "كاكيكو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 24.54,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "112ff23d14d3657eca5a50f90a6150578df259fb4e8d4f8a0b97fb545f4a8e3f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_22_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04010.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.8,
+     5.44
+    ]
+   },
+   "checks": {
+    "asr_heard": "كاكي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 24.54,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "1418923b274adab4a25d6d805b1ebbc4341fa9791d9a374fde82359f92b94b40",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_23_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04015.mp3",
+    "lesson": 4,
+    "spanSec": [
+     9.04,
+     10.24
+    ]
+   },
+   "checks": {
+    "asr_heard": "لاليلو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 24.58,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "69957f523bde5220fabd4dfdaa96217f4dcd2f1bb42ce795cbb75c539a8b7d26",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_23_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04015.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.56,
+     6.34
+    ]
+   },
+   "checks": {
+    "asr_heard": "لالي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 24.58,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "ed08c19954ffdf6942d6fab0b98e813a7db7e7e93f69710f2cfa1948fc263b4a",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_23_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08076.mp3",
+    "lesson": 8,
+    "spanSec": [
+     2.87,
+     3.91
+    ]
+   },
+   "checks": {
+    "asr_heard": "كون لا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.02,
+    "snr_db": 25.54,
+    "listen_priority": false
+   },
+   "maddRatio": 1.82,
+   "shaddaRatio": null,
+   "sha256": "d0f3fd6ff3ee9f996ce2f1ca35e819336565149dcb7fc9569b5c29a01244065c",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_23_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11034.mp3",
+    "lesson": 11,
+    "spanSec": [
+     9.8,
+     11.18
+    ]
+   },
+   "checks": {
+    "asr_heard": "نخلن",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.04,
+    "snr_db": 31.81,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 1.86,
+   "sha256": "852fb2328091ebd781b76db323840c4a1e56578d4faab8d5eaa489ffa1f494a8",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_24_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04030.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.04,
+     9.08
+    ]
+   },
+   "checks": {
+    "asr_heard": "مامي مو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "0724b23df6f1eda1d0fbe1985ea2eae66d43850570591e48c345c71c9c8c4d1d",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_24_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04030.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.84,
+     5.58
+    ]
+   },
+   "checks": {
+    "asr_heard": "مامي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.64,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "eb2c3ceea83f7e439ac112c8c0502460a7c4434b7eefce99db0ea51f25b784c3",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_24_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11065.mp3",
+    "lesson": 11,
+    "spanSec": [
+     12.43,
+     13.71
+    ]
+   },
+   "checks": {
+    "asr_heard": "دال مدو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.26,
+    "snr_db": 32.52,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 2.1,
+   "sha256": "0ba3c1ad0c21aca8d72d410dbad477f0d17b8dd6d87fbd6e68a0145dd6703a50",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_25_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04016.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.56,
+     9.82
+    ]
+   },
+   "checks": {
+    "asr_heard": "ناني نو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "190fb7024f2f7aaeeef95d7e396b74ad34ccb469d12e212eeeea26c9b56254bc",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_25_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04016.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.22,
+     6.22
+    ]
+   },
+   "checks": {
+    "asr_heard": "لناني",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "2b01ace9b0acc776d1baaab368ccac84dc73ffc71de43136617f5ce8a549c3dc",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_25_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08083.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.58,
+     1.62
+    ]
+   },
+   "checks": {
+    "asr_heard": "نو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.98,
+    "snr_db": 27.7,
+    "listen_priority": false
+   },
+   "maddRatio": 1.69,
+   "shaddaRatio": null,
+   "sha256": "0ee67dac52171feb63cf6dbcdf04552850e3c587efc110bba661f140508fd42f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_25_maddYa": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08084.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.59,
+     4.73
+    ]
+   },
+   "checks": {
+    "asr_heard": "كوني",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.14,
+    "snr_db": 29.75,
+    "listen_priority": false
+   },
+   "maddRatio": 1.97,
+   "shaddaRatio": null,
+   "sha256": "4206eca36361b2f4235e90ed8e4f04fb66f66e3b369b6f3f30a002e38f002b57",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_26_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04004.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.04,
+     9.02
+    ]
+   },
+   "checks": {
+    "asr_heard": "هاهيه",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 21.28,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "812f8acf5ad26cd832d3fa9936b4bad624939d045ebaf3d67c42c961378f8fa3",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_26_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04004.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.84,
+     5.44
+    ]
+   },
+   "checks": {
+    "asr_heard": "ها هي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 21.28,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "f2470517282dc243dfda75879fbbdca0bb6ec4d8d8eab850fb7f3f5b2978b422",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_27_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04028.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.48,
+     9.48
+    ]
+   },
+   "checks": {
+    "asr_heard": "وفيه",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "73132a5c44d2e626c0babcc96aeb18439d664d21b9b8dd9ef466a7b6711d564d",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_27_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04028.mp3",
+    "lesson": 4,
+    "spanSec": [
+     5.08,
+     6.0
+    ]
+   },
+   "checks": {
+    "asr_heard": "وعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "9c25412c34a95ded741120a2ca2ae9241490d83c3903dabd31b0e2c56269e6fb",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_27_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08067.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.52,
+     4.52
+    ]
+   },
+   "checks": {
+    "asr_heard": "الغوز",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 22.19,
+    "listen_priority": false
+   },
+   "maddRatio": 1.71,
+   "shaddaRatio": null,
+   "sha256": "dac4509d8a63617036f590fb3f45c18417f4a3cdb03d5947cd1a24fd3a395369",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_27_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08029.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.48,
+     1.78
+    ]
+   },
+   "checks": {
+    "asr_heard": "الأول",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 27.24,
+    "listen_priority": false
+   },
+   "maddRatio": 1.75,
+   "shaddaRatio": null,
+   "sha256": "628651374053fb5a2bb24184bc07bd77a3d0b4600f7db34a7401bf0cd4d18334",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_27_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11032.mp3",
+    "lesson": 11,
+    "spanSec": [
+     9.55,
+     10.63
+    ]
+   },
+   "checks": {
+    "asr_heard": "لعوان",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.08,
+    "snr_db": 31.38,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 2.25,
+   "sha256": "2a1ec71942af63bd603b9fac1d68fc6cad56a4d10c7d4ad82ed9a908508d54fa",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_28_damma": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04013.mp3",
+    "lesson": 4,
+    "spanSec": [
+     8.1,
+     9.1
+    ]
+   },
+   "checks": {
+    "asr_heard": "يا ييو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "c75fb9cd00a1507fc8064f7fd433d25168133d1e8d8cd885172e89a09f42c9e8",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_28_kasra": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04013.mp3",
+    "lesson": 4,
+    "spanSec": [
+     4.54,
+     5.22
+    ]
+   },
+   "checks": {
+    "asr_heard": "يا إي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "43bf018876265389d97247eb0574ea67db4160395c1b33c555c806ddfff9c282",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_28_maddAlif": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08037.mp3",
+    "lesson": 8,
+    "spanSec": [
+     3.79,
+     4.93
+    ]
+   },
+   "checks": {
+    "asr_heard": "ون يأتي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.14,
+    "snr_db": 27.01,
+    "listen_priority": false
+   },
+   "maddRatio": 2.04,
+   "shaddaRatio": null,
+   "sha256": "15df3253ab98d10791463b1402ac4184291b146a95575b52bf0c6d675d1b8504",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_28_maddWaw": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "08038.mp3",
+    "lesson": 8,
+    "spanSec": [
+     0.74,
+     2.08
+    ]
+   },
+   "checks": {
+    "asr_heard": "يووو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.1,
+    "snr_db": 24.6,
+    "listen_priority": false
+   },
+   "maddRatio": 1.96,
+   "shaddaRatio": null,
+   "sha256": "11655437d5457b85624127b740c7d355cf68b43b55439aa846a300f36d304d74",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_haraka_28_shadda": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "11069.mp3",
+    "lesson": 11,
+    "spanSec": [
+     9.4,
+     10.82
+    ]
+   },
+   "checks": {
+    "asr_heard": "يشعر",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 31.75,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": 1.43,
+   "sha256": "a5d00159bd3941dc192d6f28a34b86e86d915d629c97d65d8a12d0a29e2372ac",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_name_01": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "ألي",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -17.61,
+    "durationSec": 1.06,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "70e054f82eec301f55a7882a4a40241da3df693d766c11e3c1e91989da6940b1",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_02": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "با",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.2,
+    "durationSec": 0.88,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "c28d417c6738d405d483132ff2ee86c92705b957f2777219117eef468e27fe64",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_03": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "تأكد",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.61,
+    "durationSec": 1.16,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "d9cada68cf95f03e922d1299dc10e6657f0b846a27a5c0ff7feb43672085deaa",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_04": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "ساة",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -17.71,
+    "durationSec": 1.54,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "dd8a95873bf8b669a69a44031ed93b9b9b11d72d9d27f4af41cef7e17c226e8e",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_05": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "جين",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.37,
+    "durationSec": 1.6,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "23b642b72f20f090d2e7a58f5fde4eb36faca0840ac43108bacce87f6ae712f3",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_06": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "حق",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.77,
+    "durationSec": 1.36,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "a33706cab0782a3077e55b685d1ceb296d59da37afeafc6a38edd9a7228d6eb5",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_07": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "حق",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.14,
+    "durationSec": 1.12,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "bdfececcc2c9424f7c506671a23699dec62f8d90fb8b8ad918b466114b41ef64",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_08": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "دال",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.6,
+    "durationSec": 1.04,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "6a42f2cbb01d04cf4b31edaeeba7204cd39e04a615046c620a0a54fb6a47104f",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_09": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "ذال",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.83,
+    "durationSec": 1.24,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "c69c19b99f8e68e4773e9124236967e27797d0e1f562081e5b907f40ec6b2804",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_10": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "رأة",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.79,
+    "durationSec": 1.08,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "2eb902fda04a830e808452ca61a020910ea0d590cdc398c7ba5846213ef5c7e9",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_11": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "زي",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.99,
+    "durationSec": 1.16,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "99127baf192ec7a3f20c8ce28d1fe756b62c6649ba197eb16d3502c61d093d05",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_12": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "سين",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.27,
+    "durationSec": 1.345,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "aa033c73ab76d49a165b993466a3eda3d931b60b6fc0fc0cfb2824f31396b67d",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_13": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "سيين",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.53,
+    "durationSec": 1.379,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "807b4aec54ea0792c6e0adc9cb489fb076cda7b6ba738a6250268c0c79ee06fd",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_14": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "صوت",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.31,
+    "durationSec": 1.2,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "52eee381a9a785e170bf5960e759e1daf9b1f9480c54379a41eea6e3f31fccc9",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_15": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "برد",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.25,
+    "durationSec": 1.14,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "e0eab56cf895a9acb312084dc7bd0ed55a9b76962dabe2180aa45a578b810319",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_16": {
+   "held": true,
+   "status": "pending",
+   "source": "مقطع سابق لدمج المجموعة البشرية (TTS ar-EG-SalmaNeural) — مصدره غير موثّق",
+   "asr": {
+    "heard": "حسناً",
+    "consonantPresent": false
+   },
+   "label": "محجوب بانتظار فارس: سماعه واستبداله أو اعتماده — لا يُقدَّم كصوت بشري معتمد",
+   "note": "razunat taa ASR «بو» clear fail (Scout C 2026-12-20); no candidate converged; Fariss recording batch decides."
+  },
+  "ar_name_17": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "الزو",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -18.93,
+    "durationSec": 1.22,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "af0af771472462ba1ada7c1088e2130296a8dc02b07c26e6d7ea0db438c6a233",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_18": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "أين",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -18.77,
+    "durationSec": 1.04,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "6f602972c9207b5ccd35ed7901ac4ce70e26a317520f73b9e00adb926131545a",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_19": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "رين",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.58,
+    "durationSec": 1.22,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "afe58a977e386d39d1a65820160b8d3ef273d2e59b15db0674238b027577ff62",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_20": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "فر",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.93,
+    "durationSec": 1.18,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "238e1b37fcb21b96914b0057527ec271a83752480d524b21f3689be646af5d53",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_21": {
+   "partial": true,
+   "source": "tahaaljabre/qaida-noorania-audio 01024.mp3 (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "humanEvidence": "named human reciter (Qaida Noorania); replaces razunat qaaf which ASR heard «آه» (clear fail, held)",
+   "asr": {
+    "readings": [
+     "فف",
+     "قف"
+    ],
+    "note": "scout ASR «فف» (ق→ف near-confusion; ق→خ also documented) vs integration faster-whisper-base «قف» consonant present — partial convergence only, no match claimed",
+    "lufs": -18.24,
+    "durationSec": 1.42
+   },
+   "label": "تحقق آلي جزئي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_22": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "كاف",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -17.86,
+    "durationSec": 1.6,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "97c12cdca5a65d2c899e84019b5130de1fb0302c67edd9a78053080efe67017f",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_23": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "لام",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -18.75,
+    "durationSec": 1.34,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "90b6c0944401bf5c95de75c44b92c123a9a15f745fe7f90504bfdd09c03cd23a",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_24": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "نن",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.71,
+    "durationSec": 1.36,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "ce662da6913a65e502bc474aacf31ba39b6d1469e5c31eef031576cb906160b2",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_25": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "نون",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.13,
+    "durationSec": 1.68,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "c33f1486a31b1b65a38aabfe29fc02f204436b626c1a18e31b06adfeb37ffc0a",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_26": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "حق",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -18.64,
+    "durationSec": 1.28,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": false,
+    "protocol_metrics": true
+   },
+   "sha256": "b6816728ec9245c6995a2318867c788a859fbc08debe929a3e887909ee305665",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_27": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "شخص",
+    "consonantPresent": false,
+    "matchFraction": 0.0,
+    "lufs": -19.25,
+    "durationSec": 1.14,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "28c87c968204c15860c09ebec61db010a2a9266db90707a107dce1c59b2bc8ec",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_name_28": {
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
+   "license": "MIT",
+   "humanEvidence": "Android 15 recording metadata in mp3 files + natural per-clip variation (Scout C verification 2026-12-20 19:52 CAT)",
+   "asr": {
+    "heard": "يا",
+    "consonantPresent": true,
+    "matchFraction": 1.0,
+    "lufs": -19.31,
+    "durationSec": 1.1,
+    "note": "ASR is a screening signal (emphatics/throat letters ASR-weak); Fariss ear decides"
+   },
+   "bypassSignals": {
+    "source_license_verified": true,
+    "asr_match": true,
+    "protocol_metrics": true
+   },
+   "sha256": "d618f2ca329649fb0e3ad7ebf30937fed6bf0a6acc76eddeea45443a928e19c1",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-20"
+  },
+  "ar_sound_01": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04003.mp3",
+    "lesson": 4,
+    "spanSec": [
+     0.77,
+     1.62
+    ]
+   },
+   "checks": {
+    "asr_heard": "تحقق",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.58,
+    "snr_db": 23.65,
+    "listen_priority": true
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "5c96634128d2f7e405e2f4dfd2d5e6942b3d97cae24e48d6e9fe60b1a185bb4f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_02": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04029.mp3",
+    "lesson": 4,
+    "spanSec": [
+     3.14,
+     3.43
+    ]
+   },
+   "checks": {
+    "asr_heard": "نبا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.26,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "794ef91a77ffe3e087a3e03b7ac66672cce640f052dc08aa49e7faad3513ec6f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_06": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04006.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.45,
+     2.26
+    ]
+   },
+   "checks": {
+    "asr_heard": "",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.68,
+    "snr_db": 19.73,
+    "listen_priority": true
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "9c06e56c1f47c47558e9564c3e4bf631c65ee63119124c499be6e84b8a4e917a",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_10": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04017.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.27,
+     1.79
+    ]
+   },
+   "checks": {
+    "asr_heard": "ارى",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "df99c5d6947ef0dc81fdbc9d82bf47630a8c096522ab7ce4d85af2340a01610f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_11": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04023.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.03,
+     1.69
+    ]
+   },
+   "checks": {
+    "asr_heard": "حزا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "3e0b10b906f4a8c671e93c4b67a1d1dea268a7f37aae3a2ef868a80d315df87f",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_13": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04012.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.59,
+     2.23
+    ]
+   },
+   "checks": {
+    "asr_heard": "تتحاشة",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "e228541db886101e33d273651b0327f0aa2712971a74f9dd2f40be4b45c139df",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_24": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04030.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.41,
+     2.03
+    ]
+   },
+   "checks": {
+    "asr_heard": "تحامة",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "51a25b85608521e35b1c73dd321121daf8afed07acf7a62dd08b0c96684d7bb1",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_25": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04016.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.93,
+     2.51
+    ]
+   },
+   "checks": {
+    "asr_heard": "حانا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "5ca780a82fbb3a93e056a81a2808d970c7749338bc8adb00d649f783b372beef",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_26": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04004.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.46,
+     2.32
+    ]
+   },
+   "checks": {
+    "asr_heard": "تحاها",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.68,
+    "snr_db": 21.27,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "da5a3f551c108e6c81a2f1e32f8ac0c744f50708d36ac9ffd4b3204e2835e0ca",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_27": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04028.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.39,
+     1.97
+    ]
+   },
+   "checks": {
+    "asr_heard": "عنها وقت",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.48,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "db9456e352a5ad44d4044e4527bb969ab918d82af1892893793d8a68b7a0ca17",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  },
+  "ar_sound_28": {
+   "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+   "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+   "license": "CC BY-SA 4.0",
+   "slice": {
+    "sourceFile": "04013.mp3",
+    "lesson": 4,
+    "spanSec": [
+     1.05,
+     1.63
+    ]
+   },
+   "checks": {
+    "asr_heard": "هيا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "maddRatio": null,
+   "shaddaRatio": null,
+   "sha256": "fc01b2d726701708bd8b6f20582a1d63859d2d8339a5fa93e1ff9318f41d1be5",
+   "convergence": "structural spelled-row position + letter ID + ASR consonant on slice + madd>=1.6x same-letter fatha voiced (shadda frame>=1.2x) + SNR>=12dB + duration sanity + no haraka-name contamination + no ASR loop (commit 754879f)",
+   "label": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+   "verifiedAt": "2026-12-21"
+  }
  }
 }

@@ -10,31 +10,17 @@ import {
 } from '../engine/wordSync';
 
 export interface SyncLine { text: string; clipKey: string; }
-// Cycle 2: full word timings (439KB) load lazily via dynamic import so
-// they stay out of the initial JS bundle; until they arrive, lines
-// highlight whole (never a wrong word) and audio still plays.
-let TIMING_MAP: Record<string, ClipTimings> = {};
-let timingsPromise: Promise<void> | null = null;
-function loadTimings(): Promise<void> {
-  if (!timingsPromise) {
-    timingsPromise = import('../audio/timings.json').then((m) => {
-      TIMING_MAP = (m as { default: unknown }).default as Record<string, ClipTimings>;
-    }).catch(() => { timingsPromise = null; });
-  }
-  return timingsPromise;
-}
-// Cycle 2: the clip asset map also loads lazily (same async chunk as
-// the speak module) so it stays out of the initial bundle.
-let CLIPS_MAP: Record<string, number> = {};
-let clipsPromise: Promise<void> | null = null;
-function loadClips(): Promise<void> {
-  if (!clipsPromise) {
-    clipsPromise = import('../audio/clips').then((m) => {
-      CLIPS_MAP = m.CLIPS;
-    }).catch(() => { clipsPromise = null; });
-  }
-  return clipsPromise;
-}
+// 2026-12-21 audio outage: dynamic import() chunks (speak/clips/
+// timings) were emitted unreferenced from the entry bundle, so
+// asyncRequire never resolved them and playback died silently.
+// Timings + clips are STATIC imports now (this route is an async
+// route chunk, so the bytes stay out of the initial entry JS).
+import TIMINGS from '../audio/timings.json';
+import { CLIPS } from '../audio/clips';
+const TIMING_MAP = TIMINGS as unknown as Record<string, ClipTimings>;
+const CLIPS_MAP: Record<string, number> = CLIPS as Record<string, number>;
+function loadTimings(): Promise<void> { return Promise.resolve(); }
+function loadClips(): Promise<void> { return Promise.resolve(); }
 const SPEEDS = [0.8, 0.9, 1.0, 1.1];
 const FONT_SIZES = [28, 32, 36];
 /** expo-audio reports currentTime/duration in ms on web, seconds on native. */

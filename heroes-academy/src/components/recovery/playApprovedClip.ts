@@ -1,26 +1,38 @@
-// Recovery clip playback without speak.ts: speak.ts statically imports
-// expo-speech, whose web registration throws in this build environment
-// ("Module implementation must be a class") and unmounts the lesson
-// route. Recovery never uses TTS (PRODUCT_SPEC_01 A7), so it plays
-// approved recorded clips through expo-audio only. Both imports are
-// dynamic so nothing audio-related evaluates at route load.
+// Recovery clip playback through expo-audio only (Recovery never
+// uses TTS — PRODUCT_SPEC_01 A7 — so no TTS path exists here).
+//
+// 2026-12-21 audio outage: this module used dynamic import() for
+// clips + expo-audio, the same asyncRequire failure that killed
+// hooks' speak loading (chunk emitted but unreferenced from the
+// entry bundle → import never resolves → silent taps). Imports are
+// STATIC now so playback depends on no chunk fetch, and failures
+// log to console + the parent-visible fallback log instead of
+// returning a silent false. (speak.ts is safe to import for the
+// logger: its expo-speech require is guarded since this fix.)
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { CLIPS } from '../../audio/clips';
 import { isBlockedClip } from '../../audio/approval';
+import { logAudioFailure } from '../../audio/speak';
 
-let current: { pause: () => void; remove: () => void } | null = null;
+let current: AudioPlayer | null = null;
 let modeReady = false;
 
 export async function playApprovedClip(key: string): Promise<boolean> {
-  if (isBlockedClip(key)) return false;
+  if (isBlockedClip(key)) {
+    logAudioFailure('blocked clip refused in Recovery playback', key);
+    return false;
+  }
+  const source = CLIPS[key];
+  if (!source) {
+    logAudioFailure('clip key missing from CLIPS map', key);
+    return false;
+  }
   try {
-    const [{ CLIPS }, audio] = await Promise.all([
-      import('../../audio/clips'),
-      import('expo-audio'),
-    ]);
-    const source = CLIPS[key];
-    if (!source) return false;
     if (!modeReady) {
       modeReady = true;
-      await audio.setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+      await setAudioModeAsync({ playsInSilentMode: true }).catch((e) => {
+        console.error('[audio] setAudioModeAsync failed:', e);
+      });
     }
     if (current) {
       try {
@@ -31,11 +43,12 @@ export async function playApprovedClip(key: string): Promise<boolean> {
       }
       current = null;
     }
-    const player = audio.createAudioPlayer(source);
+    const player = createAudioPlayer(source);
     current = player;
     player.play();
     return true;
-  } catch {
+  } catch (e) {
+    logAudioFailure(`createAudioPlayer/play threw: ${e instanceof Error ? e.message : String(e)}`, key);
     return false;
   }
 }

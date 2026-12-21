@@ -1,23 +1,31 @@
 import { useEffect, useState } from 'react';
 import { getSettings, saveSettings, getSessionSettings, saveSessionSettings, isParentPreview, DEFAULT_SESSION_SETTINGS, type Settings, type SessionSettings } from './engineAdapter';
+import * as speak from '../audio/speak';
 import type { LessonAudioMode } from '../audio/speak';
 
-// Cycle 2: the speak module (clip map + expo-audio/speech) loads lazily
-// so it stays out of the initial JS bundle. First speak call pays one
-// chunk fetch (runtime-cached by the SW afterwards); _layout preloads
-// it at idle so taps stay instant in practice.
-type SpeakModule = typeof import('../audio/speak');
-let speakMod: SpeakModule | null = null;
-let speakPromise: Promise<SpeakModule> | null = null;
+// 2026-12-21 audio outage root cause: speak was loaded via dynamic
+// import(), but Metro emitted speak-*.js without referencing it from
+// the entry bundle, so asyncRequire could never load it — every
+// speak call died silently in .catch(()=>undefined) (zero Audio
+// construction, zero .ogg requests, zero errors). speak is now a
+// STATIC import: the clips map already ships in the entry bundle,
+// and playback can never depend on a chunk fetch again. Failures
+// are logged to the parent-visible fallback log + console, never
+// swallowed. _layout's idle preload stays as a harmless no-op.
+type SpeakModule = typeof speak;
 export function loadSpeak(): Promise<SpeakModule> {
-  if (!speakPromise) {
-    speakPromise = import('../audio/speak').then((m) => { speakMod = m; return m; });
-  }
-  return speakPromise;
+  return Promise.resolve(speak);
+}
+/** Log an audio failure from UI callers (fallback log + console). */
+export function logSpeakFailure(detail: string): void {
+  speak.logAudioFailure(detail);
 }
 function withSpeak(fn: (m: SpeakModule) => void): void {
-  if (speakMod) fn(speakMod);
-  else void loadSpeak().then(fn).catch(() => undefined);
+  try {
+    fn(speak);
+  } catch (e) {
+    speak.logAudioFailure(`speak call threw: ${e instanceof Error ? e.message : String(e)}`);
+  }
 }
 
 let cache: Settings = { textScale: 1, reduceMotion: false, soundOn: true };

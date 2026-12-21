@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import { I18nManager } from 'react-native';
 import { migrateStorage } from '../src/components/engineAdapter';
 import { loadSettingsCache, loadSessionSettingsCache } from '../src/components/hooks';
+import { onAudioUnavailable, scheduleWarmCoreAudio } from '../src/audio/speak';
 import { PreviewBanner, SessionBreakGuard } from '../src/components/ui';
 I18nManager.allowRTL(true);
 I18nManager.forceRTL(true);
@@ -13,15 +14,14 @@ export default function Layout() {
   const [noAudio, setNoAudio] = useState(false);
   const noAudioTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
-    let unsub: (() => void) | undefined;
-    void import('../src/audio/speak').then((m) => {
-      unsub = m.onAudioUnavailable(() => {
-        setNoAudio(true);
-        if (noAudioTimer.current) clearTimeout(noAudioTimer.current);
-        noAudioTimer.current = setTimeout(() => setNoAudio(false), 2600);
-      });
-    }).catch(() => undefined);
-    return () => { if (unsub) unsub(); if (noAudioTimer.current) clearTimeout(noAudioTimer.current); };
+    // Static speak import (2026-12-21 outage fix): the dynamic
+    // import never resolved, so this banner never armed either.
+    const unsub = onAudioUnavailable(() => {
+      setNoAudio(true);
+      if (noAudioTimer.current) clearTimeout(noAudioTimer.current);
+      noAudioTimer.current = setTimeout(() => setNoAudio(false), 2600);
+    });
+    return () => { unsub(); if (noAudioTimer.current) clearTimeout(noAudioTimer.current); };
   }, []);
   // Cycle 3 bootstrap: content packs must be loaded before any screen
   // reads content (sync getters in src/content). The HTML splash covers
@@ -40,11 +40,10 @@ export default function Layout() {
   // Deferred, connection-gated warming of the tiny core phrase set only
   // (web; no bulk audio warming — clips cache on first play / lesson open).
   useEffect(() => {
-    // Cycle 2: speak module is a lazy chunk — preload it (and its tiny
-    // core-phrase warming) after first paint so taps stay instant
-    // without paying its bytes in the initial bundle.
+    // speak is statically imported since the 2026-12-21 outage fix;
+    // this idle warm-up of the tiny core-phrase set stays harmless.
     const t = setTimeout(() => {
-      void import('../src/audio/speak').then((m) => m.scheduleWarmCoreAudio()).catch(() => undefined);
+      try { scheduleWarmCoreAudio(); } catch (e) { console.error('[audio] warm core failed:', e); }
     }, 2500);
     return () => clearTimeout(t);
   }, []);

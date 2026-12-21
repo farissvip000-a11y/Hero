@@ -22,7 +22,7 @@
       "audioKeys": [
         "ar_name_02"
       ],
-      "audioSource": "tts",
+      "audioSource": "human",
       "fallbackVisual": {
         "kind": "pulse-highlight",
         "target": "dot-below"
@@ -52,7 +52,7 @@
         "ar_haraka_02_kasra",
         "ar_haraka_02_damma"
       ],
-      "audioSource": "tts",
+      "audioSource": "human",
       "fallbackVisual": {
         "kind": "sequence-glow"
       }
@@ -99,7 +99,7 @@
       "audioKeys": [
         "ar_name_02"
       ],
-      "audioSource": "tts",
+      "audioSource": "human",
       "fallbackVisual": {
         "kind": "count-dots",
         "counts": [
@@ -278,7 +278,7 @@
       ],
       "correctId": "o4",
       "audioKey": "ar_haraka_02_kasra",
-      "audioSource": "tts",
+      "audioSource": "human",
       "scaffold": {
         "hintVisual": "glow-haraka",
         "reduceTo": 2,

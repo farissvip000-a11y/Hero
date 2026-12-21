@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { colors, spacing } from '../theme/colors';
 import { ScreenHeader, ChoiceButton, HintBox, ProgressDots, ConfirmExit, PrimaryButton, Card, BidiText } from './ui';
-import { useTextScale, useSpeak } from './hooks';
+import { useTextScale, useSpeak, logSpeakFailure } from './hooks';
+import { prefetchLessonAudio } from '../audio/speak';
 import {
   createLessonProgress, currentStage, recordStageResult, canAdvance, advanceLesson, testPassed, resetStage, STAGE_LABELS_AR,
   recordAttempt, recordIndependentTest, computeReward, grantReward, XP, recordActivityType, type LessonProgress,
@@ -80,7 +81,7 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
   useEffect(() => {
     if (!speak.soundOn) return;
     const texts = [...guided, ...semi, ...independent, ...test].map((i) => i.audioText);
-    void import('../audio/speak').then((m) => m.prefetchLessonAudio(texts)).catch(() => undefined);
+    try { prefetchLessonAudio(texts); } catch (e) { logSpeakFailure(`lesson prefetch failed: ${e instanceof Error ? e.message : String(e)}`); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const exit = () => { setConfirmExit(false); (onExit ?? (() => router.back()))(); };

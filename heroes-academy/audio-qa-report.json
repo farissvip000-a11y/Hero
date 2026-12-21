@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-20T18:30:14+00:00",
+ "generatedAt": "2026-12-21T04:44:02+00:00",
  "method": "ffprobe (codec/duration) + full ffmpeg decode to null, parallel",
  "humanReviewNote": "Automated QA only. No human has listened to these clips yet; pronunciation correctness is NOT verified by this report.",
  "summary": {
-  "clipsReferenced": 2255,
+  "clipsReferenced": 2271,
   "filesOnDisk": 2285,
-  "decodedOk": 2255,
+  "decodedOk": 2271,
   "missing": 0,
   "empty": 0,
   "decodeFailed": 0,
@@ -14,12 +14,12 @@
   "duplicateHashDifferentTexts": 0,
   "danglingTextKeys": 0,
   "danglingAliasTargets": 0,
-  "clipsWithoutText": 0,
+  "clipsWithoutText": 16,
   "suspiciousDurations": 0,
-  "totalSizeBytes": 9624992,
-  "totalSizeMB": 9.18,
-  "totalDurationSec": 7338.4,
-  "totalDurationMin": 122.3,
+  "totalSizeBytes": 11117050,
+  "totalSizeMB": 10.6,
+  "totalDurationSec": 7354.9,
+  "totalDurationMin": 122.6,
   "byCategory": {
    "arabic-letter-sounds": 84,
    "arabic-phonics": 30,
@@ -34,15 +34,16 @@
    "harakat": 250,
    "instructions-and-feedback": 103,
    "math": 249,
-   "other": 426,
+   "other": 442,
    "similar-letters": 51,
    "stories": 150
   },
   "byLanguage": {
-   "ar": 1655,
+   "ar": 1671,
    "en": 600
   },
   "byCodec": {
+   "mp3": 16,
    "opus": 2255
   },
   "result": "PASS"
@@ -89,6 +90,23 @@
   "currvocab_8524494f",
   "currvocab_9cbb5669"
  ],
- "clipsWithoutText": [],
+ "clipsWithoutText": [
+  "quran_091_001",
+  "quran_091_002",
+  "quran_091_003",
+  "quran_091_004",
+  "quran_091_005",
+  "quran_091_006",
+  "quran_091_007",
+  "quran_091_008",
+  "quran_091_009",
+  "quran_091_010",
+  "quran_091_011",
+  "quran_091_012",
+  "quran_091_013",
+  "quran_091_014",
+  "quran_091_015",
+  "quran_basmala"
+ ],
  "suspiciousDurations": []
 }

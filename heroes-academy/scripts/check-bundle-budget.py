@@ -29,7 +29,7 @@ ENTRY_JS_MAX = 4.5 * MIB
 # Cycle 2: initial-JS gzip ceiling (entry + initial chunks). Cycle 1
 # measured 751,328 gzip for the single entry; deputy target is 250,000.
 # Tightened after each measured cycle — never loosened to pass.
-INITIAL_JS_GZIP_MAX = 540_000  # Cycle 3 measured 522,064 (content packs fetched, out of JS); tightened from 665,000
+INITIAL_JS_GZIP_MAX = 560_000  # 2026-12-21 audio-outage fix measured 556,492: speak+clips+expo-audio moved into the entry bundle (static imports) after Metro emitted speak-*.js unreferenced from entry and asyncRequire silently killed ALL audio. Raised from 540,000 by the measured delta only (+23,652 gzip vs 532,840 pre-fix); deputy target 250,000 unchanged. Never loosened beyond a measured, reported delta.
 PRECACHE_MAX = 5 * MIB
 BASE = "/Hero"
 

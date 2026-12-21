@@ -7,7 +7,8 @@
 // of asset requires) so the clip map stays in the lazy speak chunk.
 // Regenerate with scripts/build-clips-keys.py after clips.ts changes.
 import CLIP_KEYS from './clips-keys.json';
-import { getClipReviewStatus } from './reviewStatus';
+import { getClipReviewStatus, isPartialMachineVerified } from './reviewStatus';
+import { IS_TRIAL_BUILD } from '../version';
 
 const CLIP_KEY_SET = new Set(CLIP_KEYS as string[]);
 // Cycle 2: gate fields only (33KB) instead of full timings.json (439KB) —
@@ -20,10 +21,21 @@ import {
   isClipBlocked,
   isMachineVerifiedQuran,
   lessonAudioAllowed,
+  MACHINE_VERIFIED_LABEL_AR,
+  MACHINE_VERIFIED_PARTIAL_LABEL_AR,
   type ClipUsability,
   type LessonGateMode,
   type TimingGateMeta,
 } from '../engine/audioGate';
+
+export { MACHINE_VERIFIED_LABEL_AR, MACHINE_VERIFIED_PARTIAL_LABEL_AR };
+
+/**
+ * Gate mode for Recovery lessons/games in THIS build: trial builds
+ * admit machine-verified clips (labeled); final builds keep the
+ * approved-only gate unchanged. Flip via IS_TRIAL_BUILD (version.ts).
+ */
+export const RECOVERY_AUDIO_MODE: LessonGateMode = IS_TRIAL_BUILD ? 'trial' : 'approved-only';
 
 const TIMING_MAP = TIMINGS as unknown as Record<string, TimingGateMeta>;
 
@@ -51,11 +63,27 @@ export function isMachineVerifiedQuranClip(key: string): boolean {
   return isMachineVerifiedQuran(key, getClipReviewStatus(key)) && getClipUsability(key) === 'machine-verified-quran';
 }
 
+/** Non-Quran clip with converged machine verification (trial playback). */
+export function isMachineVerifiedClip(key: string): boolean {
+  return getClipUsability(key) === 'machine-verified';
+}
+
+/** Partial convergence (e.g. Qaida qaaf) — label must say «جزئي». */
+export function isPartialMachineVerifiedClip(key: string): boolean {
+  return isMachineVerifiedClip(key) && isPartialMachineVerified(key);
+}
+
+/** Honest trial label for a machine-verified clip (partial-aware). */
+export function machineVerifiedLabelAr(key: string): string {
+  return isPartialMachineVerifiedClip(key) ? MACHINE_VERIFIED_PARTIAL_LABEL_AR : MACHINE_VERIFIED_LABEL_AR;
+}
+
+
 export function canUseInLesson(key: string, mode: LessonGateMode): boolean {
   return lessonAudioAllowed(getClipUsability(key), mode);
 }
 
-/** Trial-lesson gate: approved + machine-verified reciter Quran only. */
+/** Trial-lesson gate: approved + machine-verified (Quran reciter + non-Quran). */
 export function canUseInTrialLesson(key: string): boolean {
   return canUseInLesson(key, 'trial');
 }
