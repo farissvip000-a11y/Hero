@@ -17,7 +17,7 @@ SRC = ROOT / "src" / "content"
 OUT = ROOT / "public" / "content"
 
 PACKS = {
-    "arabic": ["arabicLetters", "arabicWords", "harakat", "arabicPhonics", "similarLetters", "dictation", "arabicFluency"],
+    "arabic": ["arabicLetters", "arabicWords", "harakat", "arabicPhonics", "similarLetters", "dictation", "arabicFluency", "phonicsGames"],
     "math": ["mathExercises", "wordProblems"],
     "english": ["englishLetters", "englishTopics", "englishPhonics", "englishReading", "englishWriting", "englishDialogues", "englishProduction"],
     "curriculum": ["curriculum", "curriculumArabic", "curriculumMath", "weeklyPlan"],
@@ -27,7 +27,7 @@ KEY_FILE = {
     "arabicLetters": "arabic-letters.json", "arabicWords": "arabic-words.json",
     "harakat": "harakat.json", "arabicPhonics": "arabic-phonics.json",
     "similarLetters": "similar-letters.json", "dictation": "dictation.json",
-    "arabicFluency": "arabic-fluency.json", "mathExercises": "math-exercises.json",
+    "arabicFluency": "arabic-fluency.json", "phonicsGames": "phonics-games.json", "mathExercises": "math-exercises.json",
     "wordProblems": "word-problems.json", "englishLetters": "english-letters.json",
     "englishTopics": "english-topics.json", "englishPhonics": "english-phonics.json",
     "englishReading": "english-reading.json", "englishWriting": "english-writing.json",

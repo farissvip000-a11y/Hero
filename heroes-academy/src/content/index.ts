@@ -25,6 +25,7 @@ import type arabicFluencyJson from './arabic-fluency.json';
 import type englishDialoguesJson from './english-dialogues.json';
 import type englishProductionJson from './english-production.json';
 import type curriculumJson from './curriculum.json';
+import type phonicsGamesJson from './phonics-games.json';
 
 function key<T>(name: string): T {
   return getContentKey<T>(name) as T;
@@ -50,6 +51,7 @@ export const content = {
   get englishDialogues() { return key<typeof englishDialoguesJson>('englishDialogues'); },
   get englishProduction() { return key<typeof englishProductionJson>('englishProduction'); },
   get curriculum() { return key<typeof curriculumJson>('curriculum'); },
+  get phonicsGames() { return key<typeof phonicsGamesJson>('phonicsGames'); },
 };
 
 export const worlds: World[] = [
@@ -68,4 +70,5 @@ export const games: GameInfo[] = [
   { id: 'shop', route: '/games/shop', emoji: '🏪', title: 'متجر الأرقام', skill: 'addition' },
   { id: 'maze', route: '/games/maze', emoji: '🌀', title: 'متاهة الأبطال', skill: 'mixed' },
   { id: 'daily', route: '/games/daily', emoji: '📅', title: 'التحدي اليومي', skill: 'mixed' },
+  { id: 'phonics-feed', route: '/games/phonics-feed', emoji: '🦸', title: 'أطعم البطل بالمقاطع', skill: 'ar-blending' },
 ];

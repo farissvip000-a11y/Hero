@@ -88,6 +88,8 @@ export function useSpeak() {
     speakLessonArabic: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'ar', mode); }); },
     speakLessonEnglish: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'en', mode); }); },
     speakLetter: (n: string, w: string) => { if (soundOn) withSpeak((m) => m.speakLetter(n, w)); },
+    // Play a recorded clip by key (clip-only; missing clip = honest notice).
+    speakKey: (key: string, fallback: string) => { if (soundOn) withSpeak((m) => m.speakByKey(key, fallback, 'ar')); },
     successFeedback: () => { if (soundOn) withSpeak((m) => m.successFeedback()); },
     gentleFeedback: () => { if (soundOn) withSpeak((m) => m.gentleFeedback()); },
   };

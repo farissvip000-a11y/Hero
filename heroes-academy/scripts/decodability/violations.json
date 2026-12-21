@@ -1,0 +1,1658 @@
+[
+ {
+  "word": "أسد",
+  "form": "أسد",
+  "lesson": "ar-01",
+  "collection": "arabic-letters",
+  "untaught": "letter:د",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "أسد",
+  "form": "أسد",
+  "lesson": "ar-01",
+  "collection": "arabic-letters",
+  "untaught": "letter:س",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "بطة",
+  "form": "بطة",
+  "lesson": "ar-02",
+  "collection": "arabic-letters",
+  "untaught": "letter:ط",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "بطة",
+  "form": "بطة",
+  "lesson": "ar-02",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "تفاحة",
+  "form": "تفاحة",
+  "lesson": "ar-03",
+  "collection": "arabic-letters",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "تفاحة",
+  "form": "تفاحة",
+  "lesson": "ar-03",
+  "collection": "arabic-letters",
+  "untaught": "letter:ف",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "تفاحة",
+  "form": "تفاحة",
+  "lesson": "ar-03",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "تفاحة",
+  "form": "تفاحة",
+  "lesson": "ar-03",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ثعلب",
+  "form": "ثعلب",
+  "lesson": "ar-04",
+  "collection": "arabic-letters",
+  "untaught": "letter:ع",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ثعلب",
+  "form": "ثعلب",
+  "lesson": "ar-04",
+  "collection": "arabic-letters",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "جمل",
+  "form": "جمل",
+  "lesson": "ar-05",
+  "collection": "arabic-letters",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "جمل",
+  "form": "جمل",
+  "lesson": "ar-05",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "حصان",
+  "form": "حصان",
+  "lesson": "ar-06",
+  "collection": "arabic-letters",
+  "untaught": "letter:ص",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "حصان",
+  "form": "حصان",
+  "lesson": "ar-06",
+  "collection": "arabic-letters",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "حصان",
+  "form": "حصان",
+  "lesson": "ar-06",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "خبز",
+  "form": "خبز",
+  "lesson": "ar-07",
+  "collection": "arabic-letters",
+  "untaught": "letter:ز",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "دجاجة",
+  "form": "دجاجة",
+  "lesson": "ar-08",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "دجاجة",
+  "form": "دجاجة",
+  "lesson": "ar-08",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ذرة",
+  "form": "ذرة",
+  "lesson": "ar-09",
+  "collection": "arabic-letters",
+  "untaught": "letter:ر",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ذرة",
+  "form": "ذرة",
+  "lesson": "ar-09",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "رمان",
+  "form": "رمان",
+  "lesson": "ar-10",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "رمان",
+  "form": "رمان",
+  "lesson": "ar-10",
+  "collection": "arabic-letters",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "رمان",
+  "form": "رمان",
+  "lesson": "ar-10",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "زرافة",
+  "form": "زرافة",
+  "lesson": "ar-11",
+  "collection": "arabic-letters",
+  "untaught": "letter:ف",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "زرافة",
+  "form": "زرافة",
+  "lesson": "ar-11",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "زرافة",
+  "form": "زرافة",
+  "lesson": "ar-11",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "سمكة",
+  "form": "سمكة",
+  "lesson": "ar-12",
+  "collection": "arabic-letters",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "سمكة",
+  "form": "سمكة",
+  "lesson": "ar-12",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "سمكة",
+  "form": "سمكة",
+  "lesson": "ar-12",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "شمس",
+  "form": "شمس",
+  "lesson": "ar-13",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "صقر",
+  "form": "صقر",
+  "lesson": "ar-14",
+  "collection": "arabic-letters",
+  "untaught": "letter:ق",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ضفدع",
+  "form": "ضفدع",
+  "lesson": "ar-15",
+  "collection": "arabic-letters",
+  "untaught": "letter:ع",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ضفدع",
+  "form": "ضفدع",
+  "lesson": "ar-15",
+  "collection": "arabic-letters",
+  "untaught": "letter:ف",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "طائرة",
+  "form": "طائرة",
+  "lesson": "ar-16",
+  "collection": "arabic-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "طائرة",
+  "form": "طائرة",
+  "lesson": "ar-16",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "طائرة",
+  "form": "طائرة",
+  "lesson": "ar-16",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ظبي",
+  "form": "ظبي",
+  "lesson": "ar-17",
+  "collection": "arabic-letters",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "عنب",
+  "form": "عنب",
+  "lesson": "ar-18",
+  "collection": "arabic-letters",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "غيمة",
+  "form": "غيمة",
+  "lesson": "ar-19",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "غيمة",
+  "form": "غيمة",
+  "lesson": "ar-19",
+  "collection": "arabic-letters",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "غيمة",
+  "form": "غيمة",
+  "lesson": "ar-19",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "فيل",
+  "form": "فيل",
+  "lesson": "ar-20",
+  "collection": "arabic-letters",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "فيل",
+  "form": "فيل",
+  "lesson": "ar-20",
+  "collection": "arabic-letters",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "قمر",
+  "form": "قمر",
+  "lesson": "ar-21",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "كتاب",
+  "form": "كتاب",
+  "lesson": "ar-22",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ليمون",
+  "form": "ليمون",
+  "lesson": "ar-23",
+  "collection": "arabic-letters",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ليمون",
+  "form": "ليمون",
+  "lesson": "ar-23",
+  "collection": "arabic-letters",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ليمون",
+  "form": "ليمون",
+  "lesson": "ar-23",
+  "collection": "arabic-letters",
+  "untaught": "letter:و",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "ليمون",
+  "form": "ليمون",
+  "lesson": "ar-23",
+  "collection": "arabic-letters",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "موز",
+  "form": "موز",
+  "lesson": "ar-24",
+  "collection": "arabic-letters",
+  "untaught": "letter:و",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "نجمة",
+  "form": "نجمة",
+  "lesson": "ar-25",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "هلال",
+  "form": "هلال",
+  "lesson": "ar-26",
+  "collection": "arabic-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "وردة",
+  "form": "وردة",
+  "lesson": "ar-27",
+  "collection": "arabic-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها"
+ },
+ {
+  "word": "باب",
+  "form": "باب",
+  "lesson": "phstage-sound-awareness",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "ماء",
+  "form": "ماء",
+  "lesson": "phstage-sound-awareness",
+  "collection": "arabic-phonics",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "ماء",
+  "form": "ماء",
+  "lesson": "phstage-sound-awareness",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "صابون",
+  "form": "صابون",
+  "lesson": "phstage-discrimination",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "حصان",
+  "form": "حصان",
+  "lesson": "phstage-discrimination",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "باب",
+  "form": "باب",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "كتاب",
+  "form": "كتاب",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "كِ",
+  "form": "كِ",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:kasra",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "تا",
+  "form": "تا",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "مدرسة",
+  "form": "مدرسة",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "مَدْ",
+  "form": "مَدْ",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:fatha",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "مَدْ",
+  "form": "مَدْ",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "رَ",
+  "form": "رَ",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:fatha",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "سَة",
+  "form": "سَة",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:fatha",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "سَة",
+  "form": "سَة",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "مَد",
+  "form": "مَد",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:fatha",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "رَس",
+  "form": "رَس",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:fatha",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "درسة",
+  "form": "درسة",
+  "lesson": "phstage-analysis",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": ""
+ },
+ {
+  "word": "سَيَّارَة",
+  "form": "سَيَّارَة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "سَيَارَة",
+  "form": "سَيَارَة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "قِطَّة",
+  "form": "قِطَّة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "شَمْسِيَّة",
+  "form": "شَمْسِيَّة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "شَمْسِيَة",
+  "form": "شَمْسِيَة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "شَمِسِيَّة",
+  "form": "شَمِسِيَّة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "بَطَة",
+  "form": "بَطَة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "بَطِّة",
+  "form": "بَطِّة",
+  "lesson": "phstage-shadda",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مَدْرَسَةٍ",
+  "form": "مَدْرَسَةٍ",
+  "lesson": "phstage-tanween",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مَدْرَسَةٌ",
+  "form": "مَدْرَسَةٌ",
+  "lesson": "phstage-tanween",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مَدْرَسَةً",
+  "form": "مَدْرَسَةً",
+  "lesson": "phstage-tanween",
+  "collection": "arabic-phonics",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "كرة",
+  "form": "كُرَة",
+  "lesson": "word-061",
+  "collection": "arabic-words",
+  "untaught": "phoneticLevel:1<required:3",
+  "severity": "info",
+  "note": "ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة"
+ },
+ {
+  "word": "قوة",
+  "form": "قُوْوَة",
+  "lesson": "word-098",
+  "collection": "arabic-words",
+  "untaught": "phoneticLevel:1<required:3",
+  "severity": "info",
+  "note": "ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة"
+ },
+ {
+  "word": "ماء",
+  "form": "مَاء",
+  "lesson": "words-level-1",
+  "collection": "arabic-words",
+  "untaught": "feature:hamzaForm",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مدرسة",
+  "form": "مَدْرَسَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "حقيبة",
+  "form": "حَقِيبَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "حديقة",
+  "form": "حَدِيقَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مدينة",
+  "form": "مَدِينَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "قرية",
+  "form": "قَرْيَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "مزرعة",
+  "form": "مَزْرَعَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "نخلة",
+  "form": "نَخْلَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "دجاجة",
+  "form": "دَجَاجَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "بطة",
+  "form": "بَطْطَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "قطة",
+  "form": "قِطْطَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "زرافة",
+  "form": "زَرَافَة",
+  "lesson": "words-level-2",
+  "collection": "arabic-words",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "كرة",
+  "form": "كرة",
+  "lesson": "dictation-level-1",
+  "collection": "dictation",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "قوة",
+  "form": "قوة",
+  "lesson": "dictation-level-1",
+  "collection": "dictation",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "ماء",
+  "form": "ماء",
+  "lesson": "dictation-level-2",
+  "collection": "dictation",
+  "untaught": "feature:hamzaForm",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "قرية",
+  "form": "قرية",
+  "lesson": "dictation-level-2",
+  "collection": "dictation",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "نخلة",
+  "form": "نخلة",
+  "lesson": "dictation-level-2",
+  "collection": "dictation",
+  "untaught": "feature:taMarbuta",
+  "severity": "decode",
+  "note": ""
+ },
+ {
+  "word": "نقطة",
+  "form": "نقطة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "واحدة",
+  "form": "واحدة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "واحدة",
+  "form": "واحدة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "ثلاث",
+  "form": "ثلاث",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "نقاط",
+  "form": "نقاط",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "التاء",
+  "form": "التاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "التاء",
+  "form": "التاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "كلمة",
+  "form": "كلمة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "كتاب",
+  "form": "كتاب",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "نقطتان",
+  "form": "نقطتان",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "بلا",
+  "form": "بلا",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الخاء",
+  "form": "الخاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الخاء",
+  "form": "الخاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الدال",
+  "form": "الدال",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الذال",
+  "form": "الذال",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "ذئب",
+  "form": "ذئب",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الراء",
+  "form": "الراء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الراء",
+  "form": "الراء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الزاي",
+  "form": "الزاي",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الأولى",
+  "form": "الأولى",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:alifMaqsura",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "شجرة",
+  "form": "شجرة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الصاد",
+  "form": "الصاد",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "صابون",
+  "form": "صابون",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الضاد",
+  "form": "الضاد",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الطاء",
+  "form": "الطاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الطاء",
+  "form": "الطاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الظاء",
+  "form": "الظاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الظاء",
+  "form": "الظاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "غيمة",
+  "form": "غيمة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الفاء",
+  "form": "الفاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الفاء",
+  "form": "الفاء",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "القاف",
+  "form": "القاف",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "الكلمة",
+  "form": "الكلمة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "آخر",
+  "form": "آخر",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:hamzaForm",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "آخر",
+  "form": "آخر",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "دار",
+  "form": "دار",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "زرافة",
+  "form": "زرافة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "زرافة",
+  "form": "زرافة",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "حصان",
+  "form": "حصان",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "هلال",
+  "form": "هلال",
+  "lesson": "similar-letters",
+  "collection": "similar-letters",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
+ },
+ {
+  "word": "بَاب",
+  "form": "بَاب",
+  "lesson": "ar-f01",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddAlif",
+  "severity": "decode",
+  "note": "هدف الدرس يحدد المُعلَّم: حروف الدرس + الحركات القصيرة"
+ },
+ {
+  "word": "ت",
+  "form": "ت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ث",
+  "form": "ث",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ث",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ن",
+  "form": "ن",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ي",
+  "form": "ي",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ك",
+  "form": "ك",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ص",
+  "form": "ص",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ص",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ح",
+  "form": "ح",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:diphthong",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ق",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تـ",
+  "form": "تـ",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثـ",
+  "form": "ثـ",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ث",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "نـ",
+  "form": "نـ",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "عِنَب",
+  "form": "عِنَب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ع",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "عِنَب",
+  "form": "عِنَب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddYa",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ل",
+  "form": "ل",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ـت",
+  "form": "ـت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ـن",
+  "form": "ـن",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ـث",
+  "form": "ـث",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ث",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَاب",
+  "form": "تَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَاب",
+  "form": "تَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَاب",
+  "form": "ثَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ث",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَاب",
+  "form": "ثَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "نَاب",
+  "form": "نَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "نَاب",
+  "form": "نَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddAlif",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ن",
+  "form": "ن",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ي",
+  "form": "ي",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ط",
+  "form": "ط",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ط",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ـن",
+  "form": "ـن",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ـي",
+  "form": "ـي",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+ }
+]

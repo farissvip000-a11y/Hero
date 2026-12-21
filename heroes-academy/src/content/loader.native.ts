@@ -24,6 +24,7 @@ import curriculumMath from './curriculum-math.json';
 import weeklyPlan from './weekly-plan.json';
 import stories from './stories.json';
 import skills from './skills.json';
+import phonicsGames from './phonics-games.json';
 import lessonIndex from './recovery/lessons/index.json';
 
 interface RequireContext { keys(): string[]; (key: string): unknown }
@@ -33,7 +34,7 @@ const cache = new Map<string, unknown>(Object.entries({
   arabicLetters, arabicWords, harakat, arabicPhonics, similarLetters, dictation, arabicFluency,
   mathExercises, wordProblems, englishLetters, englishTopics, englishPhonics, englishReading,
   englishWriting, englishDialogues, englishProduction, curriculum, curriculumArabic,
-  curriculumMath, weeklyPlan, stories, skills,
+  curriculumMath, weeklyPlan, stories, skills, phonicsGames,
 }));
 
 const lessonsCtx = require.context('./recovery/lessons', false, /\.json$/);
