@@ -16,8 +16,8 @@
 //    builds (IS_TRIAL_BUILD=false) keep approved-only unchanged.
 //  - playClip has no TTS fallback path; Recovery code never calls TTS.
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radii, spacing, MIN_TOUCH } from '../../theme/colors';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { colors, radii, spacing, MIN_TOUCH, touchV3 } from '../../theme/colors';
 import { useTextScale } from '../hooks';
 import { playApprovedClip } from './playApprovedClip';
 import { canUseInLesson, isApprovedClip, isMachineVerifiedClip, isMachineVerifiedQuranClip, isPartialMachineVerifiedClip, machineVerifiedLabelAr, RECOVERY_AUDIO_MODE } from '../../audio/approval';
@@ -87,6 +87,8 @@ export function quranAttributionAr(reciter?: { reciterAr: string; sourceUrl: str
 
 export function AudioGateButton({ input }: { input: AudioGateInput }) {
   const scale = useTextScale();
+  const { width } = useWindowDimensions();
+  const tablet = width >= 700;
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const quran = isQuranStep(input);
@@ -131,7 +133,7 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
             focusable
             accessibilityRole="button"
             accessibilityLabel={quran ? 'اسمع التلاوة بصوت القارئ' : isMachineVerifiedClip(key) ? `اسمع الصوت (${machineVerifiedLabelAr(key)})` : 'اسمع الصوت المعتمد'}
-            style={[s.playBtn, playingKey === key && s.playBtnActive]}
+            style={[s.playBtn, tablet && s.playBtnTablet, playingKey === key && s.playBtnActive]}
             onPress={async () => {
               setPlayingKey(key);
               setFailed(false);
@@ -185,6 +187,8 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
  */
 export function BasmalaAudioButton({ input }: { input: AudioGateInput }) {
   const scale = useTextScale();
+  const { width } = useWindowDimensions();
+  const tablet = width >= 700;
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const keys = playableKeys(input);
@@ -196,7 +200,7 @@ export function BasmalaAudioButton({ input }: { input: AudioGateInput }) {
         focusable
         accessibilityRole="button"
         accessibilityLabel="اسمع البسملة بصوت القارئ"
-        style={[s.playBtn, playing && s.playBtnActive]}
+        style={[s.playBtn, tablet && s.playBtnTablet, playing && s.playBtnActive]}
         onPress={async () => {
           setPlaying(true);
           setFailed(false);
@@ -251,7 +255,8 @@ const s = StyleSheet.create({
     gap: spacing.xs,
   },
   playBtn: {
-    minHeight: MIN_TOUCH,
+    // Design v3 lesson speaker target: 68px phone / 80px tablet (CHECKS_V3 §2).
+    minHeight: touchV3.speaker,
     minWidth: 140,
     alignItems: 'center',
     justifyContent: 'center',
@@ -260,6 +265,7 @@ const s = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
+  playBtnTablet: { minHeight: touchV3.speakerTablet, minWidth: 180 },
   playBtnActive: { backgroundColor: colors.green },
   trialChip: {
     backgroundColor: colors.surfaceAlt,

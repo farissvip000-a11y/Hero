@@ -197,8 +197,8 @@ const s = StyleSheet.create({
   shell: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconBtn: {
-    minHeight: MIN_TOUCH,
-    minWidth: MIN_TOUCH,
+    minHeight: 56,
+    minWidth: 56,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.button,

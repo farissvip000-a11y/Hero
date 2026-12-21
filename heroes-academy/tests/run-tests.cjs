@@ -1229,6 +1229,25 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[1]), true, 'recovery: letters shield unlocks at ba mastery');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[2]), false, 'recovery: numbers shield locked without math mastery');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[3]), true, 'recovery: star hat unlocks at first stable');
+  // Design v3 board: 12 pieces, next-piece goal, 5-stage world growth
+  eq(rp.HERO_PIECES.length, 12, 'v3: hero piece board has 12 pieces');
+  eq(new Set(rp.HERO_PIECES.map((p) => p.id)).size, 12, 'v3: piece ids unique');
+  ok(rp.HERO_PIECES.every((p) => p.titleAr && p.icon), 'v3: every piece named with icon');
+  eq(rp.nextPiece(store)?.id, 'numbers-shield', 'v3: next piece is first locked in board order');
+  eq(rp.unlockedPieceCount(store), 3, 'v3: unlocked count = cape + letters shield + star hat');
+  eq(rp.worldGrowthStage(store), 2, 'v3: 3 pieces -> flower stage');
+  eq(rp.WORLD_GROWTH_STAGES.length, 5, 'v3: world growth has 5 stages');
+  const fresh = rp.emptyStore();
+  eq(rp.worldGrowthStage(fresh), 0, 'v3: fresh store at seed stage');
+  eq(rp.nextPiece(fresh)?.id, 'cape', 'v3: fresh next piece is cape');
+  // mastery-count thresholds: 2 masteries unlock chest-star, not collar
+  const s3 = rp.emptyStore();
+  for (const sid of ['ar-letter-ba', 'ma-count-1-10']) {
+    s3.skillStates[sid] = { ...rp.getSkillState(s3, sid), masteredAt: '2027-01-01' };
+  }
+  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'chest-star')), true, 'v3: chest-star at 2 masteries');
+  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'collar')), false, 'v3: collar still locked at 2 masteries');
+  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'numbers-shield')), true, 'v3: numbers shield at math mastery');
   // Test A failure -> remediation, no instant retest state
   let store2 = rp.emptyStore();
   const fItems = rp.selectTestItems(bank, 10, { seed: 3 });

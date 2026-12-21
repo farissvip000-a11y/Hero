@@ -17,18 +17,23 @@ import { PracticeView } from '../../../src/components/recovery/PracticeView';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
 import { ReadToChildEntry } from '../../../src/components/recovery/ReadToChild';
 import { HeroMascotV2 } from '../../../src/components/recovery/HeroMascotV2';
-import { getRecoveryLesson, hintSeenIds, type LessonBankItem } from '../../../src/components/recovery/lessons';
+import { LessonCompleteSequence } from '../../../src/components/recovery/LessonCompleteSequence';
+import { getRecoveryLesson, getRecoveryLessons, hintSeenIds, type LessonBankItem } from '../../../src/components/recovery/lessons';
 import {
   APP_VERSION,
   buildRemediation,
   getSkillState,
+  HERO_PIECES,
+  isPieceUnlocked,
   loadRecoveryStore,
   recordPractice,
   recordTest,
   saveRecoveryStore,
   seenItemIds,
   selectTestItems,
+  worldGrowthStage,
   type AnsweredItem,
+  type HeroPiece,
   type LessonProgress,
   type RecordTestOutcome,
   type RecoveryStore,
@@ -48,6 +53,9 @@ export default function RecoveryLessonScreen() {
   const [testItems, setTestItems] = useState<LessonBankItem[]>([]);
   const [testRun, setTestRun] = useState(0);
   const [outcome, setOutcome] = useState<RecordTestOutcome | null>(null);
+  const [newPiece, setNewPiece] = useState<HeroPiece | null>(null);
+  const [growthGrew, setGrowthGrew] = useState(false);
+  const [seqDone, setSeqDone] = useState(false);
   const [remedTeach, setRemedTeach] = useState<string[]>([]);
   const [remedPractice, setRemedPractice] = useState<string[]>([]);
   const loadedRef = useRef(false);
@@ -173,6 +181,8 @@ export default function RecoveryLessonScreen() {
   async function finishTestA(answers: AnsweredItem[]) {
     if (!lesson) return;
     const s = storeRef.current;
+    const piecesBefore = new Set(HERO_PIECES.filter((p) => isPieceUnlocked(s, p)).map((p) => p.id));
+    const stageBefore = worldGrowthStage(s);
     const result = recordTest(
       s,
       {
@@ -187,6 +197,9 @@ export default function RecoveryLessonScreen() {
       lesson.reward.stars,
     );
     setOutcome(result);
+    setNewPiece(HERO_PIECES.find((p) => isPieceUnlocked(s, p) && !piecesBefore.has(p.id)) ?? null);
+    setGrowthGrew(worldGrowthStage(s) > stageBefore);
+    setSeqDone(false);
     if (result.unreliable) {
       await persist(s, { phase: 'test-a', stepIndex: 0 });
     } else if (result.passed) {
@@ -416,15 +429,46 @@ export default function RecoveryLessonScreen() {
             </>
           ) : outcome.passed ? (
             <>
-              <HeroMascotV2 expression="celebrating" size={150} labelAr="البطل يحتفل بنجاحك" />
-              <Text style={{ fontSize: 30 * scale, textAlign: 'center' }}>🎉⭐🎉</Text>
-              <Text style={{ fontSize: 22 * scale, fontWeight: '900', color: colors.text, textAlign: 'center', lineHeight: 31 * scale }}>
-                {lesson.reward.messageAr}
-              </Text>
+              <LessonCompleteSequence
+                tier={outcome.masteredNow ? 'mastery' : 'lesson'}
+                starsEarned={lesson.reward.stars}
+                newPiece={newPiece}
+                growthStage={worldGrowthStage(store)}
+                growthGrew={growthGrew}
+                messageAr={lesson.reward.messageAr}
+                onDone={() => setSeqDone(true)}
+              />
               <Text style={{ fontSize: 17 * scale, color: colors.text, textAlign: 'center', lineHeight: 26 * scale }}>
                 نجحت في لعبة الأسئلة الأولى! غدًا تنتظرك لعبة أسئلة جديدة بأسئلة مختلفة لتكسب قطعة البطل.
               </Text>
-              <PrimaryButton label="العودة إلى البيت 🏠" color={theme.accent} onPress={() => router.replace('/recovery')} />
+              {seqDone ? (
+                <>
+                  <PrimaryButton
+                    label="الدرس التالي ⬅️"
+                    color={theme.accent}
+                    onPress={() => {
+                      const next = getRecoveryLessons().find(
+                        (l) => l.id !== lesson.id && getSkillState(storeRef.current, l.skillId).masteredAt === null,
+                      );
+                      if (next) router.replace(`/recovery/lesson/${next.id}`);
+                      else router.replace('/recovery');
+                    }}
+                  />
+                  <PrimaryButton
+                    label="العب مجددًا ↻"
+                    color={colors.sky}
+                    onPress={() => {
+                      setStepIndex(0);
+                      setPhase('teach');
+                    }}
+                  />
+                  <PrimaryButton
+                    label="العودة إلى البيت 🏠"
+                    color={colors.violet}
+                    onPress={() => router.replace(newPiece ? `/recovery?highlight=${newPiece.id}` : '/recovery')}
+                  />
+                </>
+              ) : null}
             </>
           ) : (
             <>
@@ -470,8 +514,8 @@ const s = StyleSheet.create({
   center: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   backBtn: {
-    minHeight: 48,
-    minWidth: 72,
+    minHeight: 56,
+    minWidth: 84,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: radii.button,
