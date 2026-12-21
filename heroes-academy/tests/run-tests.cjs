@@ -1561,4 +1561,75 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   }
 }
 
+// ---- SECURITY_REAUDIT_002 fixes M-A/M-B/M-C/M-D/M-J (Role 4) ----
+{
+  const ps = require('/tmp/ha-test/parentSession.js');
+  const cd = require('/tmp/ha-test/childData.js');
+  const fs = require('fs'); const path = require('path');
+  const root = path.join(__dirname, '..');
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+
+  // M-A: no export is authorized before the «مسح» confirmation, and the
+  // commit plan is export-then-wipe as ONE uncancellable sequence.
+  deepEq(ps.forgotWipeSteps('', true), [], 'M-A: no steps before wipe confirmation');
+  deepEq(ps.forgotWipeSteps('امسح', true), [], 'M-A: wrong word authorizes nothing');
+  deepEq(ps.forgotWipeSteps('مسح', true), ['export', 'wipe'], 'M-A: confirmed commit exports then wipes');
+  deepEq(ps.forgotWipeSteps(' مسح ', false), ['wipe'], 'M-A: wipe-only commit has no export step');
+  const gateSrc = read('src/components/ParentPinGate.tsx');
+  ok(gateSrc.includes('forgotWipeSteps'), 'M-A: gate plans the commit via forgotWipeSteps');
+  eq(gateSrc.includes('doExportFirst'), false, 'M-A: no standalone export-first path remains');
+  eq(gateSrc.includes('صدّر نسخة احتياطية أولًا'), false, 'M-A: no export-then-cancel button remains');
+  ok(gateSrc.includes('تصدير ثم مسح فورًا'), 'M-A: atomic export+wipe action labeled');
+  ok(gateSrc.includes('isWipeConfirmText(wipeText) && !committing'), 'M-A: commit control hidden until confirmed and while committing');
+  ok(gateSrc.includes('if (!session.unlocked)') && gateSrc.includes('void refreshMode()'), 'M-A: relock re-derives gate mode (no setup-form PIN overwrite after lock)');
+
+  // M-B: import is a true full replace — backup-covered keys absent
+  // from the backup are cleared; security/system/unregistered survive.
+  const present = cd.backupPresentKeys(['owned'], { arabic: 'ar-stories-l1', math: null, english: null });
+  ok(present.has('profile') && present.has('mastery') && present.has('owned'), 'M-B: core + extra keys present');
+  ok(present.has('placement:arabic') && !present.has('placement:math'), 'M-B: only non-null placements present');
+  const device = ['profile', 'mastery', 'owned', 'expression-ar-u1-l1', 'recoveryProgressV1',
+    'placement:arabic', 'placement:math', 'placementResult:math', 'round2.fluencyRecords',
+    'parentPin', 'pinGuard', 'storageVersion', 'parentPreview', 'recoveryCacheV1', 'unknownFutureKey'];
+  const cleared = cd.selectImportClearKeys(device, present);
+  for (const k of ['expression-ar-u1-l1', 'recoveryProgressV1', 'placement:math', 'placementResult:math', 'round2.fluencyRecords']) {
+    ok(cleared.includes(k), `M-B: stale ${k} cleared on import`);
+  }
+  for (const k of ['profile', 'mastery', 'owned', 'placement:arabic', 'parentPin', 'pinGuard', 'storageVersion', 'parentPreview', 'recoveryCacheV1', 'unknownFutureKey']) {
+    ok(!cleared.includes(k), `M-B: ${k} not cleared on import`);
+  }
+  const storeSrc = read('src/storage/childDataStore.ts');
+  ok(storeSrc.includes('selectImportClearKeys') && storeSrc.includes('clearedKeys'), 'M-B: storage import clears absent registry keys');
+  const progressSrc = read('src/storage/progress.ts');
+  ok(progressSrc.includes("removeItem('profile')") && progressSrc.includes("removeItem('settings')"), 'M-B: absent core fields removed, not left stale');
+
+  // M-C: activity touch is wired and throttled; idle is activity-based.
+  eq(ps.shouldTouchSession(ps.lockedSession(), 999999), false, 'M-C: locked session never touches');
+  eq(ps.shouldTouchSession(ps.unlockSession(0), ps.TOUCH_THROTTLE_MS - 1), false, 'M-C: touch throttled inside window');
+  eq(ps.shouldTouchSession(ps.unlockSession(0), ps.TOUCH_THROTTLE_MS), true, 'M-C: touch allowed after throttle');
+  const active = ps.touchSession(ps.unlockSession(0), 100000);
+  eq(ps.relockReason(active, { appState: 'active', nowMs: 210000 }), null, 'M-C: active parent survives past 120s from unlock');
+  eq(ps.relockReason(active, { appState: 'active', nowMs: 220000 }), 'idle', 'M-C: 120s without activity still relocks');
+  eq(ps.relockReason(active, { appState: 'background', nowMs: 110000 }), 'background', 'M-C: background still relocks immediately');
+  const sessSrc = read('src/components/ParentSession.tsx');
+  ok(sessSrc.includes('shouldTouchSession') && sessSrc.includes("'pointerdown'") && sessSrc.includes("'keydown'"), 'M-C: web activity listeners wired to touch');
+  ok(gateSrc.includes('onTouchStart={session.touch}'), 'M-C: parent-area touches wired to session.touch');
+
+  // M-D: fluency attribution is session-derived; observer is PIN-gated.
+  eq(ps.parentObservedBy(ps.unlockSession(0)), 'parent', 'M-D: unlocked session attributes parent');
+  eq(ps.parentObservedBy(ps.lockedSession()), null, 'M-D: locked session attributes nobody');
+  const fluSrc = read('src/components/FluencyObserver.tsx');
+  ok(fluSrc.includes('ParentPinGate'), 'M-D: FluencyObserver behind ParentPinGate');
+  ok(fluSrc.includes('session.observedBy()'), 'M-D: observedBy derived from session');
+  eq(fluSrc.includes("observedBy: 'parent' as const"), false, 'M-D: no hardcoded parent attribution');
+  ok(fluSrc.includes('لم يُسجَّل القياس'), 'M-D: relocked save records nothing');
+
+  // M-J (UI): attribution card states ar_name_16 honestly.
+  const parentSrc = read('app/parent.tsx');
+  ok(parentSrc.includes('ar_name_16'), 'M-J: attribution card names ar_name_16');
+  ok(parentSrc.includes('ليس من مجموعة MIT'), 'M-J: card states taa clip is not part of the MIT set');
+  ok(parentSrc.includes('بانتظار فارس'), 'M-J: card states taa clip is pending Fariss');
+  ok(parentSrc.includes('مصدره غير موثّق'), 'M-J: card states taa source is unverified');
+}
+
 console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

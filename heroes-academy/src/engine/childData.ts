@@ -133,6 +133,46 @@ export function exportablePrefixes(): string[] {
   return CHILD_DATA_KEYS.filter((s) => s.prefix && s.exportInBackup).map((s) => s.key);
 }
 
+/** Core backup fields: always (re)written or removed by the import core writer. */
+export const BACKUP_CORE_KEYS = [
+  'profile', 'rewards', 'mastery', 'settings', 'attemptLog',
+  'grantedAchievements', 'sessionSettings',
+] as const;
+
+/**
+ * Every storage key a restored backup accounts for: the core fields,
+ * each non-null placement domain, and every sanitized registry extra.
+ */
+export function backupPresentKeys(
+  extraKeys: Iterable<string>,
+  placements: Record<string, string | null>,
+): Set<string> {
+  const present = new Set<string>(BACKUP_CORE_KEYS);
+  for (const [domain, placed] of Object.entries(placements ?? {})) {
+    if (placed) present.add(`placement:${domain}`);
+  }
+  for (const key of extraKeys) present.add(key);
+  return present;
+}
+
+/**
+ * True-replace import planning (re-audit M-B): registry keys that are
+ * backup-exportable, currently on the device, and ABSENT from the
+ * backup being imported must be cleared — otherwise stale data (old
+ * `expression-*` writings, a `recoveryProgressV1` when importing a v2
+ * file, `placementResult:*`) survives an import the UI calls a full
+ * replacement. Security/system keys and unregistered keys are never
+ * cleared by import.
+ */
+export function selectImportClearKeys(allKeys: string[], presentInBackup: Iterable<string>): string[] {
+  const present = new Set(presentInBackup);
+  return allKeys.filter((key) => {
+    if (present.has(key)) return false;
+    const spec = specForKey(key);
+    return !!spec && spec.exportInBackup;
+  });
+}
+
 // ---------------------------------------------------------------------------
 // M4 import sanitization (pure). Identity on well-formed data.
 // ---------------------------------------------------------------------------

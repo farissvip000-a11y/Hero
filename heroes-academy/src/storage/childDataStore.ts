@@ -21,9 +21,11 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
+  backupPresentKeys,
   exportableExactKeys,
   exportablePrefixes,
   isImportableExtraKey,
+  selectImportClearKeys,
   selectWipeKeys,
   unregisteredKeys,
   type WipeMode,
@@ -91,13 +93,23 @@ export interface ImportOutcome {
   sanitizedDropped?: number;
   /** Registry extra keys written. */
   extraKeysWritten?: string[];
+  /** Stale registry keys cleared because the backup does not contain them (M-B). */
+  clearedKeys?: string[];
 }
 
 /**
- * Imports a backup file: checksum + M4 sanitization first (corrupt or
- * oversized files change nothing), then writes core fields and every
- * sanitized registry extra. `writeCore` performs the existing core
- * writes so progress.ts keeps ownership of its typed getters/setters.
+ * Imports a backup file as a TRUE full replace (re-audit M-B):
+ * checksum + M4 sanitization first (corrupt or oversized files change
+ * nothing), then writes core fields and every sanitized registry
+ * extra, then clears every backup-exportable registry key present on
+ * the device but absent from the backup — stale `expression-*`
+ * writings, Recovery stores or placement results can no longer
+ * survive an import the UI calls a full replacement. Writes happen
+ * before the clear so a mid-import failure leaves a superset, never
+ * an empty device; the parent UI additionally auto-exports the
+ * current data (after a preview) before calling this.
+ * `writeCore` performs the existing core writes so progress.ts keeps
+ * ownership of its typed getters/setters.
  */
 export async function importChildBackup(
   json: string,
@@ -116,7 +128,15 @@ export async function importChildBackup(
     await writeJsonValue(key, value);
     written.push(key);
   }
-  return { ok: true, sanitizedDropped: restored.sanitizedDropped, extraKeysWritten: written };
+  // M-B: clear backup-covered keys the imported file does not account for.
+  let allKeys: string[] = [];
+  try { allKeys = [...(await AsyncStorage.getAllKeys())]; } catch { allKeys = []; }
+  const present = backupPresentKeys(Object.keys(restored.extra), restored.placements);
+  const clearedKeys = selectImportClearKeys(allKeys, present);
+  for (let i = 0; i < clearedKeys.length; i += 50) {
+    await AsyncStorage.multiRemove(clearedKeys.slice(i, i + 50));
+  }
+  return { ok: true, sanitizedDropped: restored.sanitizedDropped, extraKeysWritten: written, clearedKeys };
 }
 
 export interface WipeOutcome {

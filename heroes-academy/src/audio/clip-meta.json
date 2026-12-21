@@ -8749,14 +8749,16 @@
     "ألف"
    ],
    "expectedPronunciation": "ألف — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.067,
    "sizeBytes": 4296,
-   "sha256": "70e054f82eec301f55a7882a4a40241da3df693d766c11e3c1e91989da6940b1"
+   "sha256": "70e054f82eec301f55a7882a4a40241da3df693d766c11e3c1e91989da6940b1",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_02",
@@ -8767,14 +8769,16 @@
     "باء"
    ],
    "expectedPronunciation": "باء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 0.886,
    "sizeBytes": 3495,
-   "sha256": "c28d417c6738d405d483132ff2ee86c92705b957f2777219117eef468e27fe64"
+   "sha256": "c28d417c6738d405d483132ff2ee86c92705b957f2777219117eef468e27fe64",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_03",
@@ -8785,14 +8789,16 @@
     "تاء"
    ],
    "expectedPronunciation": "تاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.167,
    "sizeBytes": 4403,
-   "sha256": "d9cada68cf95f03e922d1299dc10e6657f0b846a27a5c0ff7feb43672085deaa"
+   "sha256": "d9cada68cf95f03e922d1299dc10e6657f0b846a27a5c0ff7feb43672085deaa",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_04",
@@ -8803,14 +8809,16 @@
     "ثاء"
    ],
    "expectedPronunciation": "ثاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.546,
    "sizeBytes": 5895,
-   "sha256": "dd8a95873bf8b669a69a44031ed93b9b9b11d72d9d27f4af41cef7e17c226e8e"
+   "sha256": "dd8a95873bf8b669a69a44031ed93b9b9b11d72d9d27f4af41cef7e17c226e8e",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_05",
@@ -8821,14 +8829,16 @@
     "جيم"
    ],
    "expectedPronunciation": "جيم — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.607,
    "sizeBytes": 6417,
-   "sha256": "23b642b72f20f090d2e7a58f5fde4eb36faca0840ac43108bacce87f6ae712f3"
+   "sha256": "23b642b72f20f090d2e7a58f5fde4eb36faca0840ac43108bacce87f6ae712f3",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_06",
@@ -8839,14 +8849,16 @@
     "حاء"
    ],
    "expectedPronunciation": "حاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.367,
    "sizeBytes": 5406,
-   "sha256": "a33706cab0782a3077e55b685d1ceb296d59da37afeafc6a38edd9a7228d6eb5"
+   "sha256": "a33706cab0782a3077e55b685d1ceb296d59da37afeafc6a38edd9a7228d6eb5",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_07",
@@ -8857,14 +8869,16 @@
     "خاء"
    ],
    "expectedPronunciation": "خاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.127,
    "sizeBytes": 4722,
-   "sha256": "bdfececcc2c9424f7c506671a23699dec62f8d90fb8b8ad918b466114b41ef64"
+   "sha256": "bdfececcc2c9424f7c506671a23699dec62f8d90fb8b8ad918b466114b41ef64",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_08",
@@ -8875,14 +8889,16 @@
     "دال"
    ],
    "expectedPronunciation": "دال — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.046,
    "sizeBytes": 4581,
-   "sha256": "6a42f2cbb01d04cf4b31edaeeba7204cd39e04a615046c620a0a54fb6a47104f"
+   "sha256": "6a42f2cbb01d04cf4b31edaeeba7204cd39e04a615046c620a0a54fb6a47104f",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_09",
@@ -8893,14 +8909,16 @@
     "ذال"
    ],
    "expectedPronunciation": "ذال — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.246,
    "sizeBytes": 5145,
-   "sha256": "c69c19b99f8e68e4773e9124236967e27797d0e1f562081e5b907f40ec6b2804"
+   "sha256": "c69c19b99f8e68e4773e9124236967e27797d0e1f562081e5b907f40ec6b2804",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_10",
@@ -8911,14 +8929,16 @@
     "راء"
    ],
    "expectedPronunciation": "راء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.087,
    "sizeBytes": 4435,
-   "sha256": "2eb902fda04a830e808452ca61a020910ea0d590cdc398c7ba5846213ef5c7e9"
+   "sha256": "2eb902fda04a830e808452ca61a020910ea0d590cdc398c7ba5846213ef5c7e9",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_11",
@@ -8929,14 +8949,16 @@
     "زاي"
    ],
    "expectedPronunciation": "زاي — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.167,
    "sizeBytes": 4787,
-   "sha256": "99127baf192ec7a3f20c8ce28d1fe756b62c6649ba197eb16d3502c61d093d05"
+   "sha256": "99127baf192ec7a3f20c8ce28d1fe756b62c6649ba197eb16d3502c61d093d05",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_12",
@@ -8947,14 +8969,16 @@
     "سين"
    ],
    "expectedPronunciation": "سين — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.352,
    "sizeBytes": 5374,
-   "sha256": "aa033c73ab76d49a165b993466a3eda3d931b60b6fc0fc0cfb2824f31396b67d"
+   "sha256": "aa033c73ab76d49a165b993466a3eda3d931b60b6fc0fc0cfb2824f31396b67d",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_13",
@@ -8965,14 +8989,16 @@
     "شين"
    ],
    "expectedPronunciation": "شين — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.385,
    "sizeBytes": 5479,
-   "sha256": "807b4aec54ea0792c6e0adc9cb489fb076cda7b6ba738a6250268c0c79ee06fd"
+   "sha256": "807b4aec54ea0792c6e0adc9cb489fb076cda7b6ba738a6250268c0c79ee06fd",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_14",
@@ -8983,14 +9009,16 @@
     "صاد"
    ],
    "expectedPronunciation": "صاد — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.206,
    "sizeBytes": 4822,
-   "sha256": "52eee381a9a785e170bf5960e759e1daf9b1f9480c54379a41eea6e3f31fccc9"
+   "sha256": "52eee381a9a785e170bf5960e759e1daf9b1f9480c54379a41eea6e3f31fccc9",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_15",
@@ -9001,14 +9029,16 @@
     "ضاد"
    ],
    "expectedPronunciation": "ضاد — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.147,
    "sizeBytes": 4643,
-   "sha256": "e0eab56cf895a9acb312084dc7bd0ed55a9b76962dabe2180aa45a578b810319"
+   "sha256": "e0eab56cf895a9acb312084dc7bd0ed55a9b76962dabe2180aa45a578b810319",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_16",
@@ -9026,7 +9056,9 @@
    "reviewStatus": "pending",
    "durationSec": 1.6,
    "sizeBytes": 1827,
-   "sha256": "34c3aa8da3d886ef59af8fa513732ee69729621eb4356a2da4584dce078fba48"
+   "sha256": "34c3aa8da3d886ef59af8fa513732ee69729621eb4356a2da4584dce078fba48",
+   "source": "مقطع سابق لدمج المجموعة البشرية — مصدره غير موثّق بعد",
+   "trialLabel": "محجوب بانتظار فارس: سماعه واستبداله أو اعتماده — لا يُقدَّم كصوت بشري معتمد"
   },
   {
    "key": "ar_name_17",
@@ -9037,14 +9069,16 @@
     "ظاء"
    ],
    "expectedPronunciation": "ظاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.226,
    "sizeBytes": 4976,
-   "sha256": "af0af771472462ba1ada7c1088e2130296a8dc02b07c26e6d7ea0db438c6a233"
+   "sha256": "af0af771472462ba1ada7c1088e2130296a8dc02b07c26e6d7ea0db438c6a233",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_18",
@@ -9055,14 +9089,16 @@
     "عين"
    ],
    "expectedPronunciation": "عين — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.046,
    "sizeBytes": 4280,
-   "sha256": "6f602972c9207b5ccd35ed7901ac4ce70e26a317520f73b9e00adb926131545a"
+   "sha256": "6f602972c9207b5ccd35ed7901ac4ce70e26a317520f73b9e00adb926131545a",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_19",
@@ -9073,14 +9109,16 @@
     "غين"
    ],
    "expectedPronunciation": "غين — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.226,
    "sizeBytes": 4955,
-   "sha256": "afe58a977e386d39d1a65820160b8d3ef273d2e59b15db0674238b027577ff62"
+   "sha256": "afe58a977e386d39d1a65820160b8d3ef273d2e59b15db0674238b027577ff62",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_20",
@@ -9091,14 +9129,16 @@
     "فاء"
    ],
    "expectedPronunciation": "فاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.187,
    "sizeBytes": 4889,
-   "sha256": "238e1b37fcb21b96914b0057527ec271a83752480d524b21f3689be646af5d53"
+   "sha256": "238e1b37fcb21b96914b0057527ec271a83752480d524b21f3689be646af5d53",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_21",
@@ -9109,16 +9149,16 @@
     "قاف"
    ],
    "expectedPronunciation": "قاف — يُنطق كما هو مكتوب تمامًا",
-   "rate": null,
-   "voice": "Mufti Mohammed Ghiyas Mohiuddin (Qaida Noorania, human reciter)",
+   "rate": "-10%",
+   "voice": "ar-EG-SalmaNeural",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
-   "durationSec": 1.42,
-   "sizeBytes": 5558,
-   "sha256": "621145682c67f67ea5d4a26d51ec2d6054ae197c155ea5b398718b4d0b76ed3f",
-   "source": "tahaaljabre/qaida-noorania-audio 01024.mp3 (CC BY-SA 4.0, Qamar Apps)",
-   "trialLabel": "تحقق آلي جزئي — اعتماد فارس النهائي عند عودته"
+   "durationSec": 1.598,
+   "sizeBytes": 1744,
+   "sha256": "78c1e5c96777056d6e774ccf522a24c19c7079d62f9aca41b0cc8ffb791c4d33",
+   "source": "مقطع سابق محجوب — مرشح Qaida Noorania رُفض لعدم تطابق ASR («فف») ولم يُنشر",
+   "trialLabel": "محجوب بانتظار تسجيل فارس — لا يُقدَّم كصوت بشري معتمد"
   },
   {
    "key": "ar_name_22",
@@ -9129,14 +9169,16 @@
     "كاف"
    ],
    "expectedPronunciation": "كاف — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.607,
    "sizeBytes": 6404,
-   "sha256": "97c12cdca5a65d2c899e84019b5130de1fb0302c67edd9a78053080efe67017f"
+   "sha256": "97c12cdca5a65d2c899e84019b5130de1fb0302c67edd9a78053080efe67017f",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_23",
@@ -9147,14 +9189,16 @@
     "لام"
    ],
    "expectedPronunciation": "لام — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.347,
    "sizeBytes": 5382,
-   "sha256": "90b6c0944401bf5c95de75c44b92c123a9a15f745fe7f90504bfdd09c03cd23a"
+   "sha256": "90b6c0944401bf5c95de75c44b92c123a9a15f745fe7f90504bfdd09c03cd23a",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_24",
@@ -9165,14 +9209,16 @@
     "ميم"
    ],
    "expectedPronunciation": "ميم — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.367,
    "sizeBytes": 5619,
-   "sha256": "ce662da6913a65e502bc474aacf31ba39b6d1469e5c31eef031576cb906160b2"
+   "sha256": "ce662da6913a65e502bc474aacf31ba39b6d1469e5c31eef031576cb906160b2",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_25",
@@ -9183,14 +9229,16 @@
     "نون"
    ],
    "expectedPronunciation": "نون — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.687,
    "sizeBytes": 6544,
-   "sha256": "c33f1486a31b1b65a38aabfe29fc02f204436b626c1a18e31b06adfeb37ffc0a"
+   "sha256": "c33f1486a31b1b65a38aabfe29fc02f204436b626c1a18e31b06adfeb37ffc0a",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_26",
@@ -9201,14 +9249,16 @@
     "هاء"
    ],
    "expectedPronunciation": "هاء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.286,
    "sizeBytes": 4947,
-   "sha256": "b6816728ec9245c6995a2318867c788a859fbc08debe929a3e887909ee305665"
+   "sha256": "b6816728ec9245c6995a2318867c788a859fbc08debe929a3e887909ee305665",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_27",
@@ -9219,14 +9269,16 @@
     "واو"
    ],
    "expectedPronunciation": "واو — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.147,
    "sizeBytes": 4593,
-   "sha256": "28c87c968204c15860c09ebec61db010a2a9266db90707a107dce1c59b2bc8ec"
+   "sha256": "28c87c968204c15860c09ebec61db010a2a9266db90707a107dce1c59b2bc8ec",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_name_28",
@@ -9237,14 +9289,16 @@
     "ياء"
    ],
    "expectedPronunciation": "ياء — يُنطق كما هو مكتوب تمامًا",
-   "rate": "-10%",
-   "voice": "ar-EG-SalmaNeural",
+   "rate": null,
+   "voice": "تسجيل بشري (human recording)",
    "category": "arabic-letter-sounds",
    "subcategory": "letter-name",
    "reviewStatus": "pending",
    "durationSec": 1.107,
    "sizeBytes": 4473,
-   "sha256": "d618f2ca329649fb0e3ad7ebf30937fed6bf0a6acc76eddeea45443a928e19c1"
+   "sha256": "d618f2ca329649fb0e3ad7ebf30937fed6bf0a6acc76eddeea45443a928e19c1",
+   "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT, ©2025)",
+   "trialLabel": "تحقق آلي — اعتماد فارس النهائي بالسماع عند عودته"
   },
   {
    "key": "ar_num_0",
