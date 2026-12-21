@@ -450,6 +450,11 @@ def check_lesson(lesson, fname):
             chk(s.get('audioStatus') == 'none', f'{sw}: خطوة بلا audioKeys تتطلب audioStatus=none صريحًا')
             notice = s.get('audioNoticeAr') or lesson.get('audioNoticeAr')
             chk(isinstance(notice, str) and bool(notice.strip()), f'{sw}: خطوة نصية تتطلب audioNoticeAr')
+        # Basmala independent clip (Fariss 2026-12-21): a real referenced
+        # audio key — must resolve and be declared like any other clip.
+        bk = s.get('basmalaAudioKey')
+        if bk:
+            check_audio_key(bk, sw); referenced_audio.add(bk)
     chk(len(teach_ids) == len(steps), f'{where}: معرّفات تعليم مكررة')
 
     max_target = lesson.get('numberRangeMax', 10)
@@ -552,10 +557,22 @@ def check_lesson(lesson, fname):
     if lesson.get('subject') == 'quran':
         for s in steps:
             qt = s.get('quranText') or ''
-            chk(not qt.startswith('بِسْمِ'), f'{where}: بسملة ملصقة بنص الآية — البسملة عنوان مستقل بلا صوت')
-            if s.get('basmalaAr'):
-                chk(not any('basmala' in str(k).lower() for k in (s.get('audioKeys') or [])),
-                    f'{where}: البسملة بلا مقطع صوتي حتى يقرر فارس مقطعًا مستقلًا من القارئ')
+            chk(not qt.startswith('بِسْمِ'), f'{where}: بسملة ملصقة بنص الآية — البسملة عنوان مستقل')
+            # Basmala audio (Fariss decision 2026-12-21 «البسملة مقطع مستقل»):
+            # ONLY the independent official-reciter clip quran_basmala, via
+            # basmalaAudioKey — never inside audioKeys, never numbered among
+            # the ayahs, never glued into ayah text. Header stays separate.
+            chk(not any('basmala' in str(k).lower() for k in (s.get('audioKeys') or [])),
+                f'{where}: مقطع البسملة داخل audioKeys — مكانه basmalaAudioKey فقط')
+            bk = s.get('basmalaAudioKey')
+            if bk:
+                chk(bk == 'quran_basmala', f'{where}: basmalaAudioKey يجب أن يكون quran_basmala (مقطع القارئ المستقل) لا «{bk}»')
+                chk(bool(s.get('basmalaAr')), f'{where}: basmalaAudioKey بلا عنوان بسملة basmalaAr')
+                chk(s.get('audioSource') == 'quran-reciter' and isinstance(s.get('reciter'), dict),
+                    f'{where}: صوت البسملة يتطلب مصدر قارئ رسمي + بيانات إسناد')
+                ayahs = ((s.get('visual') or {}).get('ayahs') or [])
+                chk(all(not str(a.get('text', '')).startswith('بِسْمِ') for a in ayahs if isinstance(a, dict)),
+                    f'{where}: البسملة مرقّمة ضمن الآيات — تبقى عنوانًا مستقلًا بلا رقم')
 
     r = lesson.get('reward') or {}
     chk(isinstance(r.get('stars'), int) and r.get('stars', 0) >= 1, f'{where}: reward.stars ≥1')

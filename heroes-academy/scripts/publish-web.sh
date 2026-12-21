@@ -370,7 +370,12 @@ inject = (
     f'<meta name="theme-color" content="#8B5CF6" />'
     f'<link rel="icon" type="image/png" sizes="192x192" href="{base}/icons/icon-192.png" />'
     f'<link rel="apple-touch-icon" href="{base}/icons/icon-192.png" />'
-    f'<script>if("serviceWorker" in navigator){{window.addEventListener("load",function(){{navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/"}}).catch(function(e){{console.warn("SW",e)}})}})}}</script>'
+    # v0.8 SW update fix: updateViaCache:'none' + registration.update() on
+    # launch/focus/visibilitychange/hourly, so an installed PWA discovers a
+    # new shell promptly instead of serving the old one. On controllerchange
+    # (new SW activated via skipWaiting) show an Arabic update banner; the
+    # tap reloads once onto the new shell. First install never banners.
+    f'<script>if("serviceWorker" in navigator){{var __haHadController=!!navigator.serviceWorker.controller;var __haBannerShown=false;function __haShowUpdateBanner(){{if(__haBannerShown||!__haHadController)return;__haBannerShown=true;var b=document.createElement("button");b.textContent="يوجد تحديث جديد — اضغط للتحديث";b.setAttribute("dir","rtl");b.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#8B5CF6;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer";b.onclick=function(){{window.location.reload()}};document.body.appendChild(b)}}navigator.serviceWorker.addEventListener("controllerchange",__haShowUpdateBanner);window.addEventListener("load",function(){{navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/",updateViaCache:"none"}}).then(function(reg){{function __haCheck(){{reg.update().catch(function(){{}})}}__haCheck();document.addEventListener("visibilitychange",function(){{if(document.visibilityState==="visible")__haCheck()}});window.addEventListener("focus",__haCheck);setInterval(__haCheck,3600000);reg.addEventListener("updatefound",function(){{var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){{if(w.state==="installed"&&navigator.serviceWorker.controller)__haShowUpdateBanner()}})}})}}).catch(function(e){{console.warn("SW",e)}})}})}}</script>'
 )
 if 'manifest.webmanifest' not in html:
     html = html.replace('</head>', inject + '</head>', 1)

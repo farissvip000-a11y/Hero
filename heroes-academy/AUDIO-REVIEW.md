@@ -837,3 +837,13 @@ _جمل الكلمات البصرية، الجملة الأولى من كل نص
 
 - بقية المقاطع (تعليمات الشاشات، مطالبات الرياضيات والألعاب، الإملاء، الصوتيات العربية) موجودة في `src/audio/clip-meta.json` ويمكن مراجعتها لاحقًا بنفس الطريقة؛ الأولوية للمقاطع الأساسية أعلاه.
 - التزامن الدقيق بين الصوت وإبراز الكلمة على الشاشة يحتاج اختبارًا على جهاز حقيقي (انظر AUDIO.md).
+
+
+## Qaida Noorania harakat/madd/shadda slices — Round 2 (2026-12-20)
+
+- Source: tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps); reciter: Mufti Mohammed Ghiyas Mohiuddin. In-app attribution: parent screen «مصادر الصوت والنصوص».
+- Method: spelled-row slicing (fine VAD + sub-slicing), per-slice convergence (ASR consonant small, madd ≥1.6× fatha, shadda ≥1.2×, SNR ≥12dB, no source clipping, duration sanity, letter-ID from letter-name ASR).
+- Rows processed: 250; candidate slices attempted: 296; converged trial keys: 80/196; held keys (Fariss batches): 116; Quran-excluded rows: 0.
+- Status of every integrated slice: «متحقق آليًا — اعتماد فارس النهائي عند عودته» (review-status: replaced-pending-review — not approved). Fariss's recordings override on approval. Held keys + reasons: src/audio/qaida-manifest.json.
+- Listen-priority (ASR-weak emphatics passed on strong letter-ID): see qaida-manifest.json checks.listen_priority.
+- Rollback: git checkout -- assets/audio src/audio/review-status.json (backups in voice-packs/qaida-slices/backup-pre-qaida/).

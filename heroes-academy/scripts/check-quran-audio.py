@@ -185,6 +185,87 @@ if isinstance(review, dict):
         if not entry.get("machineVerified"):
             violations.append(f"clip-meta[{k}]: machine-verified without machineVerified evidence note")
 
+# 7) basmala independent-clip coverage (Fariss decision 2026-12-21
+#    «البسملة مقطع مستقل»): the basmala plays ONLY from the independent
+#    official-reciter clip quran_basmala (Alafasy, Tanzil 1:1) — verified
+#    like an ayah clip (reciter meta + machineVerified evidence + hash),
+#    referenced by lessons ONLY via basmalaAudioKey, header separate and
+#    unnumbered, text byte-equal to Tanzil 1:1.
+import hashlib as _hashlib
+
+TANZIL_BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+_tanzil_xml = ROOT.parent.parent.parent / "goals" / "fariss" / "hidden_files" / "sources" / "quran-audio" / "tanzil-uthmani-v1.1.xml"
+if _tanzil_xml.exists():
+    import xml.etree.ElementTree as _ET
+    _s1 = _ET.parse(_tanzil_xml).getroot().find("sura[@index='1']")
+    if _s1 is not None:
+        _a1 = _s1.find("aya[@index='1']")
+        if _a1 is not None and _a1.get("text"):
+            TANZIL_BASMALA = _a1.get("text")
+
+basmala_entry = meta_by_key.get("quran_basmala")
+if "quran_basmala" not in quran_keys:
+    violations.append("basmala: quran_basmala clip key missing from clips.ts")
+if not basmala_entry:
+    violations.append("basmala: quran_basmala has no clip-meta entry")
+else:
+    check_reciter_meta("clip-meta[quran_basmala]", basmala_entry)
+    if not basmala_entry.get("machineVerified"):
+        violations.append("basmala: quran_basmala without machineVerified evidence note")
+    if basmala_entry.get("text") != TANZIL_BASMALA:
+        violations.append("basmala: clip-meta text is not byte-equal to Tanzil 1:1")
+    _bf = ROOT / "assets" / "audio" / str(basmala_entry.get("file") or "quran_basmala.mp3")
+    if not _bf.exists():
+        violations.append(f"basmala: audio file missing: {_bf.name}")
+    elif _hashlib.sha256(_bf.read_bytes()).hexdigest() != basmala_entry.get("sha256"):
+        violations.append("basmala: audio file hash does not match clip-meta sha256")
+if isinstance(review, dict) and (review.get("statuses") or {}).get("quran_basmala") != "machine-verified":
+    violations.append("basmala: review-status[quran_basmala] must be machine-verified (تحقق آلي — قبول فارس معلّق)")
+
+# app-side manifest must carry the basmala entry with a matching hash
+_app_manifest = SRC / "audio" / "QURAN_AUDIO_MANIFEST.json"
+if not _app_manifest.exists():
+    violations.append("basmala: src/audio/QURAN_AUDIO_MANIFEST.json missing")
+else:
+    _am = load_json(_app_manifest) or {}
+    _am_b = next((e for e in (_am.get("clips") or []) if isinstance(e, dict) and e.get("key") == "quran_basmala"), None)
+    if not _am_b:
+        violations.append("basmala: QURAN_AUDIO_MANIFEST.json has no quran_basmala entry")
+    else:
+        check_reciter_meta("QURAN_AUDIO_MANIFEST[quran_basmala]", _am_b)
+        if basmala_entry and _am_b.get("sha256") != basmala_entry.get("sha256"):
+            violations.append("basmala: manifest sha256 disagrees with clip-meta sha256")
+
+# recovery lessons: basmalaAudioKey integrity + unnumbered header
+_lessons_dir = SRC / "content" / "recovery" / "lessons"
+_basmala_lessons = 0
+for _lf in sorted(_lessons_dir.glob("*.json")):
+    if _lf.name == "index.json" or _lf.name.endswith(".bank.json"):
+        continue
+    _ld = load_json(_lf)
+    if not isinstance(_ld, dict):
+        continue
+    for _st in _ld.get("steps") or []:
+        if not isinstance(_st, dict):
+            continue
+        _bk = _st.get("basmalaAudioKey")
+        if _bk:
+            _basmala_lessons += 1
+            if _bk != "quran_basmala":
+                violations.append(f"basmala: {_lf.name} step {_st.get('id')} basmalaAudioKey={_bk!r} — only quran_basmala may play the basmala")
+            if _st.get("basmalaAr") != TANZIL_BASMALA:
+                violations.append(f"basmala: {_lf.name} step {_st.get('id')} basmalaAr is not byte-equal to Tanzil 1:1")
+            if _st.get("audioSource") != "quran-reciter" or not isinstance(_st.get("reciter"), dict):
+                violations.append(f"basmala: {_lf.name} step {_st.get('id')} basmala audio without reciter source/meta")
+            if "quran_basmala" not in ((_ld.get("assets") or {}).get("audioKeys") or []):
+                violations.append(f"basmala: {_lf.name} uses quran_basmala without declaring it in assets.audioKeys")
+        if any("basmala" in str(k).lower() for k in (_st.get("audioKeys") or [])):
+            violations.append(f"basmala: {_lf.name} step {_st.get('id')} carries a basmala key inside audioKeys — basmalaAudioKey only")
+        for _a in ((_st.get("visual") or {}).get("ayahs") or []):
+            if isinstance(_a, dict) and str(_a.get("text", "")).startswith("بِسْمِ"):
+                violations.append(f"basmala: {_lf.name} step {_st.get('id')} numbers the basmala as an ayah — header stays separate/unnumbered")
+infos.append(f"basmala: independent clip quran_basmala checked; lesson steps referencing it: {_basmala_lessons}")
+
 print("== Quran-audio guard ==")
 for i in infos:
     print(f"  [info] {i}")

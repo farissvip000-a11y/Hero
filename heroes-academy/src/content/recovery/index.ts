@@ -93,8 +93,11 @@ export interface RecoveryTeachStep {
   quranText?: string;
   quranRef?: string;
   reciter?: ReciterMeta;
-  // البسملة عنوان مستقل كما في الكتاب/المصحف — بلا مقطع صوتي حتى قرار فارس (QURAN_AYAH_VERIFICATION §5)
+  // البسملة عنوان مستقل غير مرقّم كما في الكتاب/المصحف (QURAN_AYAH_VERIFICATION §5).
+  // بقرار فارس 2026-12-21 «البسملة مقطع مستقل»: لها مقطع مستقل بصوت القارئ نفسه
+  // (quran_basmala) يُشغَّل عند بدء الدرس — لا يُلصق ولا يُركَّب ولا TTS أبدًا.
   basmalaAr?: string;
+  basmalaAudioKey?: string;
   // خطوة نصية صريحة بلا صوت بعد (حديث): audioStatus='none' + إشعار صادق
   audioStatus?: 'none';
   audioNoticeAr?: string;

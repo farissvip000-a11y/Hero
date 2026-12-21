@@ -12,6 +12,7 @@ import { router } from 'expo-router';
 import { colors, radii, spacing, MIN_TOUCH } from '../src/theme/colors';
 import { ScreenHeader, PrimaryButton, Card, SkillStateBadge, ChoiceButton } from '../src/components/ui';
 import { useTextScale } from '../src/components/hooks';
+import { BUILD_LABEL_AR } from '../src/version';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getProfile, getRewards, getAllMastery, getMasteredSkills, getWeakSkills, getTotalMinutes,
@@ -283,6 +284,14 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
         <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{audioReview ? `حالة مراجعة المقاطع الصوتية: ${audioReview}` : 'لا توجد بيانات مراجعة صوت بعد على هذا الجهاز.'}</Text>
       </Card>
 
+      <Card>
+        <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>📜 مصادر الصوت والنصوص</Text>
+        <Text style={{ fontSize: 14 * scale, color: colors.text }}>تلاوة القرآن الكريم بصوت مشاري راشد العفاسي — المصدر: AlQuran Cloud (alquran.cloud). نص الآيات من Tanzil (CC BY 3.0).</Text>
+        <Text style={{ fontSize: 14 * scale, color: colors.text }}>أصوات الحركات والمد والشدة من القاعدة النورانية بصوت المفتي محمد غياث محيي الدين — المصدر: tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0، Qamar Apps).</Text>
+        <Text style={{ fontSize: 14 * scale, color: colors.text }}>أسماء الحروف من تسجيلات razunatmohammed88-cyber/arabic-alphabet-audio (MIT).</Text>
+        <Text style={{ fontSize: 13 * scale, color: colors.muted }}>هذه المقاطع متحقق منها آليًا، واعتمادها النهائي عند سماع ولي الأمر لها.</Text>
+      </Card>
+
       <Text style={{ fontSize: 19 * scale, fontWeight: '800', color: colors.text }}>📊 أدلة المهارات</Text>
       {skills.length === 0 && <Text style={{ fontSize: 15 * scale, color: colors.muted }}>لا توجد أدلة بعد — شجّع طفلك على بدء أول درس.</Text>}
       {skills.map((sk) => {
@@ -430,6 +439,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
           </View>
         </View>
       </Modal>
+      <Text accessibilityLabel={BUILD_LABEL_AR} style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center', marginTop: spacing.md }}>{BUILD_LABEL_AR}</Text>
     </ScrollView>
   );
 }

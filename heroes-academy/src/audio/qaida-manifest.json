@@ -1,0 +1,2364 @@
+{
+ "generated": "2026-12-20",
+ "round": "Heroes Academy MAX Round 2 (Role 10)",
+ "source": "tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0, Qamar Apps)",
+ "reciter": "Mufti Mohammed Ghiyas Mohiuddin",
+ "license": "CC BY-SA 4.0 — attribution in-app required",
+ "status_label": "متحقق آليًا — اعتماد فارس النهائي عند عودته",
+ "primary_source_note": "Fariss batches remain primary and override on approval",
+ "summary": {
+  "rows_processed": 250,
+  "candidate_slices_attempted": 296,
+  "converged_trial_keys": 80,
+  "held_keys": 116,
+  "universe_keys": 196,
+  "excluded_quran_rows": 0,
+  "held_rows": 94
+ },
+ "winners": {
+  "ar_haraka_01_damma": {
+   "source_file": "04003.mp3",
+   "lesson": 4,
+   "span_s": [
+    7.82,
+    9.08
+   ],
+   "sha256": "9f4157ab8542ff662dbbb31b1eac0640b1ce6d4bb1ad702833ebd0aafc339429",
+   "checks": {
+    "asr_heard": "اه اي او",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 23.65,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_01_kasra": {
+   "source_file": "04003.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.38,
+    4.98
+   ],
+   "sha256": "bec4c876d901039f5f50d1649ccf57ff5eb7479574e2ad00158b19437bedc104",
+   "checks": {
+    "asr_heard": "أعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 23.65,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_damma": {
+   "source_file": "04029.mp3",
+   "lesson": 4,
+   "span_s": [
+    9.62,
+    10.72
+   ],
+   "sha256": "2ce709c6b7ec2d07a10b2fc2e0e8cd837a4ef9f6b06c2e34544f5742aad99ab5",
+   "checks": {
+    "asr_heard": "بابيبو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_kasra": {
+   "source_file": "04029.mp3",
+   "lesson": 4,
+   "span_s": [
+    6.2,
+    7.06
+   ],
+   "sha256": "d31f983c8c1e016f82e23f26ba7979976ee730cfaa238fd56190dbbb53851806",
+   "checks": {
+    "asr_heard": "بابي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.48,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_maddAlif": {
+   "source_file": "08004.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.95,
+    4.67
+   ],
+   "sha256": "c6bab2196403461824058d428ca79169e805290020687fbdb949ca21fe0609e9",
+   "checks": {
+    "asr_heard": "با",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.7,
+    "snr_db": 23.7,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.69,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_maddWaw": {
+   "source_file": "08119.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.15,
+    3.91
+   ],
+   "sha256": "59694a03df390b692d9b4a3626b66aab9006bb17b30e17d8353d14cbe30a7c79",
+   "checks": {
+    "asr_heard": "كون بو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.74,
+    "snr_db": 29.03,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.85,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_maddYa": {
+   "source_file": "08120.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.47,
+    4.15
+   ],
+   "sha256": "d8ab9d03d3becc9d5a13b0d293344637baadd9958054b38e42d06a37c88019cc",
+   "checks": {
+    "asr_heard": "بي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 29.21,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.54,
+   "shadda_ratio": null
+  },
+  "ar_haraka_02_shadda": {
+   "source_file": "11029.mp3",
+   "lesson": 11,
+   "span_s": [
+    10.18,
+    11.66
+   ],
+   "sha256": "0a1790dc0dd7dc2225fce2fb927938abbd8b07067eff4bb671ce8c91c22e8d69",
+   "checks": {
+    "asr_heard": "قوباً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.94,
+    "snr_db": 31.95,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 3.62
+  },
+  "ar_haraka_03_damma": {
+   "source_file": "04020.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.26,
+    9.14
+   ],
+   "sha256": "03ac5f6c0746315810434c5ed172433a9a599402396b9d48145bff65c7bfd810",
+   "checks": {
+    "asr_heard": "تاديدو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 23.96,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_03_kasra": {
+   "source_file": "04020.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.8,
+    5.42
+   ],
+   "sha256": "f2068e7b0e9cc1a0fb46816de4e82f3f3a0dcc3bf6ed37e7f7dc8bc2417accba",
+   "checks": {
+    "asr_heard": "تاتي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 23.96,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_03_maddYa": {
+   "source_file": "08009.mp3",
+   "lesson": 8,
+   "span_s": [
+    4.21,
+    5.13
+   ],
+   "sha256": "9a3cc0787d58cc757e39a9925046f3987a2a61f23189b8644ddab6bd08d52a54",
+   "checks": {
+    "asr_heard": "بيييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييييي",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.92,
+    "snr_db": 25.96,
+    "listen_priority": false
+   },
+   "madd_ratio": 3.29,
+   "shadda_ratio": null
+  },
+  "ar_haraka_05_damma": {
+   "source_file": "04011.mp3",
+   "lesson": 4,
+   "span_s": [
+    9.52,
+    10.8
+   ],
+   "sha256": "8ff400dd0904a2be9b4df1dd872d46e7bc5f27c4f6f3bb81ec9fe6a581b02a28",
+   "checks": {
+    "asr_heard": "جيجي جو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_05_kasra": {
+   "source_file": "04011.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.84,
+    6.82
+   ],
+   "sha256": "09e87e3eed35c909d97405088379c55d6262407190d59357eb673bf0f987e65e",
+   "checks": {
+    "asr_heard": "جدي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_05_shadda": {
+   "source_file": "11012.mp3",
+   "lesson": 11,
+   "span_s": [
+    0.06,
+    1.36
+   ],
+   "sha256": "ea6ac9b6bddc0b0d8e0072aec9eff0a554312ce5436fe7b50e1acc0b71cde04c",
+   "checks": {
+    "asr_heard": "جمعاً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.94,
+    "snr_db": 29.92,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 3.92
+  },
+  "ar_haraka_06_damma": {
+   "source_file": "04006.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.02,
+    9.22
+   ],
+   "sha256": "ce2b6d00d91ba68c33bf139e79c16c06f45e51e4051893b555ffd44e4fb02ba4",
+   "checks": {
+    "asr_heard": "حسيف",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.98,
+    "snr_db": 19.73,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_06_kasra": {
+   "source_file": "04006.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.82,
+    5.48
+   ],
+   "sha256": "ae061eae05f3aac302aa42feb82a3e11d473d3e3cb8588c4be8e9cef297a0f61",
+   "checks": {
+    "asr_heard": "حافي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 19.73,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_06_shadda": {
+   "source_file": "11058.mp3",
+   "lesson": 11,
+   "span_s": [
+    12.98,
+    14.36
+   ],
+   "sha256": "816428774e6fb772901fd0435f81a68de334a35a030b2d9b2eb5f7bd3e7b1a52",
+   "checks": {
+    "asr_heard": "أفلح",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.96,
+    "snr_db": 30.21,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 1.41
+  },
+  "ar_haraka_08_damma": {
+   "source_file": "04019.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.7,
+    9.8
+   ],
+   "sha256": "4834d10d2f46869b7853ea8ae364dfd280bd5302d4e9b454769443b9138a248b",
+   "checks": {
+    "asr_heard": "دا دي دو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 25.43,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_08_kasra": {
+   "source_file": "04019.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.28,
+    6.24
+   ],
+   "sha256": "f168041c5072733857d7c880adcba9ce919e52f88ab5183b67ea372c8f2939db",
+   "checks": {
+    "asr_heard": "دبي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 25.43,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_08_maddAlif": {
+   "source_file": "08046.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.8,
+    2.02
+   ],
+   "sha256": "c68d6676902ba87b549e14895a799afca1e1ba8eb6be265f571ffc728b6b777e",
+   "checks": {
+    "asr_heard": "دعو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 30.5,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.55,
+   "shadda_ratio": null
+  },
+  "ar_haraka_08_maddWaw": {
+   "source_file": "08089.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.67,
+    1.07
+   ],
+   "sha256": "d4a06ba88c106b1c11af33b568bd1f7a4f1d64d3f237e3c143ff9eb9450e9169",
+   "checks": {
+    "asr_heard": "سمع تقفل لأشخص تحفظك مدعي لأصفك رفضك فرد من يستخدمت ففارضك المدعي لأصفك مدعي لأصفك رفضك حسناً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.4,
+    "snr_db": 31.34,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.82,
+   "shadda_ratio": null
+  },
+  "ar_haraka_08_maddYa": {
+   "source_file": "08094.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.61,
+    4.35
+   ],
+   "sha256": "44eada49d719c279eb88bac5cc7487c8ecb413b0f28baa419261ba7ba8c5ebad",
+   "checks": {
+    "asr_heard": "وان دعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.72,
+    "snr_db": 30.07,
+    "listen_priority": false
+   },
+   "madd_ratio": 3.27,
+   "shadda_ratio": null
+  },
+  "ar_haraka_09_damma": {
+   "source_file": "04025.mp3",
+   "lesson": 4,
+   "span_s": [
+    7.7,
+    8.78
+   ],
+   "sha256": "7fdd809c3be75264ba6ac347c9b83b971d0d95d473fc24ed2ef54c1f2c1795c1",
+   "checks": {
+    "asr_heard": "ذا ذيذو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 22.8,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_09_kasra": {
+   "source_file": "04025.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.32,
+    5.08
+   ],
+   "sha256": "c14bc0f9ba1986f8897b9592ef3ed6bdfc0c41daaceb30b69d4f2598daf1eead",
+   "checks": {
+    "asr_heard": "ذا ذي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 22.8,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_09_maddYa": {
+   "source_file": "08096.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.35,
+    4.09
+   ],
+   "sha256": "5cbab12e26baedcc585a5b17f9735318a619d67d4026f85a99f218c407af3540",
+   "checks": {
+    "asr_heard": "",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.7,
+    "snr_db": 27.12,
+    "listen_priority": true
+   },
+   "madd_ratio": 2.69,
+   "shadda_ratio": null
+  },
+  "ar_haraka_10_damma": {
+   "source_file": "04017.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.06,
+    9.18
+   ],
+   "sha256": "d63d8480bc31343b780ccee987b6e901a7903b87ea91f162aa606c8628f1ef09",
+   "checks": {
+    "asr_heard": "راريرو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_10_kasra": {
+   "source_file": "04017.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.66,
+    5.4
+   ],
+   "sha256": "ab4bd3fb922cd961bdf1da5f7df8ef632c0838bf0c5aa15f67bae44ded4e0342",
+   "checks": {
+    "asr_heard": "رادي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.64,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_10_maddAlif": {
+   "source_file": "08019.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.46,
+    4.59
+   ],
+   "sha256": "37b2f54cef8ba4dadbb29838b92b59dacd7af5fd255563e376058068fbd7e200",
+   "checks": {
+    "asr_heard": "كون راااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااااا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.1,
+    "snr_db": 31.1,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.12,
+   "shadda_ratio": null
+  },
+  "ar_haraka_11_damma": {
+   "source_file": "04023.mp3",
+   "lesson": 4,
+   "span_s": [
+    7.72,
+    8.76
+   ],
+   "sha256": "4106edf346a203e161e6243437a37e6c9bde59f0ec315a3d9d4ce15418418474",
+   "checks": {
+    "asr_heard": "ززيزو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.96,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_11_kasra": {
+   "source_file": "04023.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.42,
+    5.22
+   ],
+   "sha256": "031ad0580700630a848bb8c7c8771e901eba3a539c8d23aad65730f8d1ac623e",
+   "checks": {
+    "asr_heard": "ززي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.68,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_11_maddAlif": {
+   "source_file": "08022.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.93,
+    5.01
+   ],
+   "sha256": "4127637929fe20cdb89361a27937c50cb191659d03bb6efe866092f26d2b16fc",
+   "checks": {
+    "asr_heard": "كونزا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.08,
+    "snr_db": 26.91,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.69,
+   "shadda_ratio": null
+  },
+  "ar_haraka_12_damma": {
+   "source_file": "04022.mp3",
+   "lesson": 4,
+   "span_s": [
+    9.04,
+    10.18
+   ],
+   "sha256": "3c96d1b055476f02ec3acfef71ca9dc7036001dc64ae480d8e335baf21ca67b5",
+   "checks": {
+    "asr_heard": "ساسيسو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_12_kasra": {
+   "source_file": "04022.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.64,
+    6.4
+   ],
+   "sha256": "5538eae8574281ad9b23833160a802319e30b688a6356dfa4e0ffc644a89e025",
+   "checks": {
+    "asr_heard": "هذا",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.5,
+    "snr_db": 26.0,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_12_maddWaw": {
+   "source_file": "08058.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.38,
+    1.56
+   ],
+   "sha256": "1937ee2767a716d521d64d0a9d023067fa2a6682e8e4495a250c7c849bb865c7",
+   "checks": {
+    "asr_heard": "ساو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 23.99,
+    "listen_priority": false
+   },
+   "madd_ratio": 3.73,
+   "shadda_ratio": null
+  },
+  "ar_haraka_12_maddYa": {
+   "source_file": "08102.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.55,
+    4.33
+   ],
+   "sha256": "b047164fd0df259baa6b31c745848cd87dd582aa36e649dc14749b1580e79858",
+   "checks": {
+    "asr_heard": "ونسأل",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.74,
+    "snr_db": 28.69,
+    "listen_priority": false
+   },
+   "madd_ratio": 3.36,
+   "shadda_ratio": null
+  },
+  "ar_haraka_12_shadda": {
+   "source_file": "11030.mp3",
+   "lesson": 11,
+   "span_s": [
+    10.86,
+    12.02
+   ],
+   "sha256": "d986e8b227511d3d884b97616640f3f6485ac814751b650b6c93b317e8180796",
+   "checks": {
+    "asr_heard": "قطساً",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 32.36,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 4.0
+  },
+  "ar_haraka_13_damma": {
+   "source_file": "04012.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.58,
+    10.08
+   ],
+   "sha256": "7821742eead64f7b32293924eefed8618f6d2a1bb7887ea9aaefe0923e4075c7",
+   "checks": {
+    "asr_heard": "شاشي شو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.0,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_13_kasra": {
+   "source_file": "04012.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.12,
+    5.86
+   ],
+   "sha256": "8003960caa4cd23d9b6367ebdfe8477849b4a8ad973f5539517638bb5487a893",
+   "checks": {
+    "asr_heard": "شاشي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_13_maddAlif": {
+   "source_file": "08055.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.03,
+    4.07
+   ],
+   "sha256": "17a16e68a9739ec9004f69fe697a9add2f294282021255dbd6fc59cb716ef41b",
+   "checks": {
+    "asr_heard": "نشاء",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.0,
+    "snr_db": 23.53,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.67,
+   "shadda_ratio": null
+  },
+  "ar_haraka_13_shadda": {
+   "source_file": "11042.mp3",
+   "lesson": 11,
+   "span_s": [
+    9.66,
+    11.46
+   ],
+   "sha256": "9abbbe393521bb6ac158824689fcd96f75c565448ab632101225e4cae379fda0",
+   "checks": {
+    "asr_heard": "يوشى",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.32,
+    "snr_db": 28.38,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 2.2
+  },
+  "ar_haraka_20_damma": {
+   "source_file": "04027.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.76,
+    9.9
+   ],
+   "sha256": "bfeb3dfed8c984d56ee6a1d6468e3f599c8700734216527ab27ef78f6460ec6c",
+   "checks": {
+    "asr_heard": "سافيفو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.78,
+    "snr_db": 26.06,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_20_kasra": {
+   "source_file": "04027.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.4,
+    6.2
+   ],
+   "sha256": "c0dc2e3f6ceddae0f6516ca9a5f25da5ba3a15c1872c252a55fb474e4fd8d528",
+   "checks": {
+    "asr_heard": "فافي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.46,
+    "snr_db": 26.06,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_20_maddWaw": {
+   "source_file": "08026.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.3,
+    1.68
+   ],
+   "sha256": "3391a807af9b4fd73c27e01e81b62ca0c02936b3f3e30ecf7cd1daeed2bcf2e2",
+   "checks": {
+    "asr_heard": "بوووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووو",
+    "asr_consonant": false,
+    "consonant_gate": "pair-evidence",
+    "voiced_duration_s": 0.88,
+    "snr_db": 24.95,
+    "listen_priority": false
+   },
+   "madd_ratio": 3.67,
+   "shadda_ratio": null
+  },
+  "ar_haraka_20_shadda": {
+   "source_file": "11027.mp3",
+   "lesson": 11,
+   "span_s": [
+    1.34,
+    2.78
+   ],
+   "sha256": "66799452dbf9bd0cddc0636c9d3737bdb8a112886b5afc52ef37c9b5623125ea",
+   "checks": {
+    "asr_heard": "فس لون",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.86,
+    "snr_db": 31.74,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 3.58
+  },
+  "ar_haraka_22_damma": {
+   "source_file": "04010.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.26,
+    9.16
+   ],
+   "sha256": "112ff23d14d3657eca5a50f90a6150578df259fb4e8d4f8a0b97fb545f4a8e3f",
+   "checks": {
+    "asr_heard": "كاكيكو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 24.54,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_22_kasra": {
+   "source_file": "04010.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.8,
+    5.44
+   ],
+   "sha256": "1418923b274adab4a25d6d805b1ebbc4341fa9791d9a374fde82359f92b94b40",
+   "checks": {
+    "asr_heard": "كاكي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 24.54,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_23_damma": {
+   "source_file": "04015.mp3",
+   "lesson": 4,
+   "span_s": [
+    9.04,
+    10.24
+   ],
+   "sha256": "69957f523bde5220fabd4dfdaa96217f4dcd2f1bb42ce795cbb75c539a8b7d26",
+   "checks": {
+    "asr_heard": "لاليلو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 24.58,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_23_kasra": {
+   "source_file": "04015.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.56,
+    6.34
+   ],
+   "sha256": "ed08c19954ffdf6942d6fab0b98e813a7db7e7e93f69710f2cfa1948fc263b4a",
+   "checks": {
+    "asr_heard": "لالي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 24.58,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_23_maddAlif": {
+   "source_file": "08076.mp3",
+   "lesson": 8,
+   "span_s": [
+    2.87,
+    3.91
+   ],
+   "sha256": "d0f3fd6ff3ee9f996ce2f1ca35e819336565149dcb7fc9569b5c29a01244065c",
+   "checks": {
+    "asr_heard": "كون لا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.02,
+    "snr_db": 25.54,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.82,
+   "shadda_ratio": null
+  },
+  "ar_haraka_23_shadda": {
+   "source_file": "11034.mp3",
+   "lesson": 11,
+   "span_s": [
+    9.8,
+    11.18
+   ],
+   "sha256": "852fb2328091ebd781b76db323840c4a1e56578d4faab8d5eaa489ffa1f494a8",
+   "checks": {
+    "asr_heard": "نخلن",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.04,
+    "snr_db": 31.81,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 1.86
+  },
+  "ar_haraka_24_damma": {
+   "source_file": "04030.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.04,
+    9.08
+   ],
+   "sha256": "0724b23df6f1eda1d0fbe1985ea2eae66d43850570591e48c345c71c9c8c4d1d",
+   "checks": {
+    "asr_heard": "مامي مو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.9,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_24_kasra": {
+   "source_file": "04030.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.84,
+    5.58
+   ],
+   "sha256": "eb2c3ceea83f7e439ac112c8c0502460a7c4434b7eefce99db0ea51f25b784c3",
+   "checks": {
+    "asr_heard": "مامي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.64,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_24_shadda": {
+   "source_file": "11065.mp3",
+   "lesson": 11,
+   "span_s": [
+    12.43,
+    13.71
+   ],
+   "sha256": "0ba3c1ad0c21aca8d72d410dbad477f0d17b8dd6d87fbd6e68a0145dd6703a50",
+   "checks": {
+    "asr_heard": "دال مدو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.26,
+    "snr_db": 32.52,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 2.1
+  },
+  "ar_haraka_25_damma": {
+   "source_file": "04016.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.56,
+    9.82
+   ],
+   "sha256": "190fb7024f2f7aaeeef95d7e396b74ad34ccb469d12e212eeeea26c9b56254bc",
+   "checks": {
+    "asr_heard": "ناني نو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_25_kasra": {
+   "source_file": "04016.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.22,
+    6.22
+   ],
+   "sha256": "2b01ace9b0acc776d1baaab368ccac84dc73ffc71de43136617f5ce8a549c3dc",
+   "checks": {
+    "asr_heard": "لناني",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.66,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_25_maddWaw": {
+   "source_file": "08083.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.58,
+    1.62
+   ],
+   "sha256": "0ee67dac52171feb63cf6dbcdf04552850e3c587efc110bba661f140508fd42f",
+   "checks": {
+    "asr_heard": "نو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.98,
+    "snr_db": 27.7,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.69,
+   "shadda_ratio": null
+  },
+  "ar_haraka_25_maddYa": {
+   "source_file": "08084.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.59,
+    4.73
+   ],
+   "sha256": "4206eca36361b2f4235e90ed8e4f04fb66f66e3b369b6f3f30a002e38f002b57",
+   "checks": {
+    "asr_heard": "كوني",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.14,
+    "snr_db": 29.75,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.97,
+   "shadda_ratio": null
+  },
+  "ar_haraka_26_damma": {
+   "source_file": "04004.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.04,
+    9.02
+   ],
+   "sha256": "812f8acf5ad26cd832d3fa9936b4bad624939d045ebaf3d67c42c961378f8fa3",
+   "checks": {
+    "asr_heard": "هاهيه",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 21.28,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_26_kasra": {
+   "source_file": "04004.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.84,
+    5.44
+   ],
+   "sha256": "f2470517282dc243dfda75879fbbdca0bb6ec4d8d8eab850fb7f3f5b2978b422",
+   "checks": {
+    "asr_heard": "ها هي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.5,
+    "snr_db": 21.28,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_27_damma": {
+   "source_file": "04028.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.48,
+    9.48
+   ],
+   "sha256": "73132a5c44d2e626c0babcc96aeb18439d664d21b9b8dd9ef466a7b6711d564d",
+   "checks": {
+    "asr_heard": "وفيه",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_27_kasra": {
+   "source_file": "04028.mp3",
+   "lesson": 4,
+   "span_s": [
+    5.08,
+    6.0
+   ],
+   "sha256": "9c25412c34a95ded741120a2ca2ae9241490d83c3903dabd31b0e2c56269e6fb",
+   "checks": {
+    "asr_heard": "وعي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_27_maddAlif": {
+   "source_file": "08067.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.52,
+    4.52
+   ],
+   "sha256": "dac4509d8a63617036f590fb3f45c18417f4a3cdb03d5947cd1a24fd3a395369",
+   "checks": {
+    "asr_heard": "الغوز",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.82,
+    "snr_db": 22.19,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.71,
+   "shadda_ratio": null
+  },
+  "ar_haraka_27_maddWaw": {
+   "source_file": "08029.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.48,
+    1.78
+   ],
+   "sha256": "628651374053fb5a2bb24184bc07bd77a3d0b4600f7db34a7401bf0cd4d18334",
+   "checks": {
+    "asr_heard": "الأول",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.84,
+    "snr_db": 27.24,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.75,
+   "shadda_ratio": null
+  },
+  "ar_haraka_27_shadda": {
+   "source_file": "11032.mp3",
+   "lesson": 11,
+   "span_s": [
+    9.55,
+    10.63
+   ],
+   "sha256": "2a1ec71942af63bd603b9fac1d68fc6cad56a4d10c7d4ad82ed9a908508d54fa",
+   "checks": {
+    "asr_heard": "لعوان",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.08,
+    "snr_db": 31.38,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 2.25
+  },
+  "ar_haraka_28_damma": {
+   "source_file": "04013.mp3",
+   "lesson": 4,
+   "span_s": [
+    8.1,
+    9.1
+   ],
+   "sha256": "c75fb9cd00a1507fc8064f7fd433d25168133d1e8d8cd885172e89a09f42c9e8",
+   "checks": {
+    "asr_heard": "يا ييو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.88,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_28_kasra": {
+   "source_file": "04013.mp3",
+   "lesson": 4,
+   "span_s": [
+    4.54,
+    5.22
+   ],
+   "sha256": "43bf018876265389d97247eb0574ea67db4160395c1b33c555c806ddfff9c282",
+   "checks": {
+    "asr_heard": "يا إي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_haraka_28_maddAlif": {
+   "source_file": "08037.mp3",
+   "lesson": 8,
+   "span_s": [
+    3.79,
+    4.93
+   ],
+   "sha256": "15df3253ab98d10791463b1402ac4184291b146a95575b52bf0c6d675d1b8504",
+   "checks": {
+    "asr_heard": "ون يأتي",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.14,
+    "snr_db": 27.01,
+    "listen_priority": false
+   },
+   "madd_ratio": 2.04,
+   "shadda_ratio": null
+  },
+  "ar_haraka_28_maddWaw": {
+   "source_file": "08038.mp3",
+   "lesson": 8,
+   "span_s": [
+    0.74,
+    2.08
+   ],
+   "sha256": "11655437d5457b85624127b740c7d355cf68b43b55439aa846a300f36d304d74",
+   "checks": {
+    "asr_heard": "يووو",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 1.1,
+    "snr_db": 24.6,
+    "listen_priority": false
+   },
+   "madd_ratio": 1.96,
+   "shadda_ratio": null
+  },
+  "ar_haraka_28_shadda": {
+   "source_file": "11069.mp3",
+   "lesson": 11,
+   "span_s": [
+    9.4,
+    10.82
+   ],
+   "sha256": "a5d00159bd3941dc192d6f28a34b86e86d915d629c97d65d8a12d0a29e2372ac",
+   "checks": {
+    "asr_heard": "يشعر",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.8,
+    "snr_db": 31.75,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": 1.43
+  },
+  "ar_sound_01": {
+   "source_file": "04003.mp3",
+   "lesson": 4,
+   "span_s": [
+    0.77,
+    1.62
+   ],
+   "sha256": "5c96634128d2f7e405e2f4dfd2d5e6942b3d97cae24e48d6e9fe60b1a185bb4f",
+   "checks": {
+    "asr_heard": "تحقق",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.58,
+    "snr_db": 23.65,
+    "listen_priority": true
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_02": {
+   "source_file": "04029.mp3",
+   "lesson": 4,
+   "span_s": [
+    3.14,
+    3.43
+   ],
+   "sha256": "794ef91a77ffe3e087a3e03b7ac66672cce640f052dc08aa49e7faad3513ec6f",
+   "checks": {
+    "asr_heard": "نبا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.26,
+    "snr_db": 26.77,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_06": {
+   "source_file": "04006.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.45,
+    2.26
+   ],
+   "sha256": "9c06e56c1f47c47558e9564c3e4bf631c65ee63119124c499be6e84b8a4e917a",
+   "checks": {
+    "asr_heard": "",
+    "asr_consonant": false,
+    "consonant_gate": "asr-weak+strong-id",
+    "voiced_duration_s": 0.68,
+    "snr_db": 19.73,
+    "listen_priority": true
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_10": {
+   "source_file": "04017.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.27,
+    1.79
+   ],
+   "sha256": "df99c5d6947ef0dc81fdbc9d82bf47630a8c096522ab7ce4d85af2340a01610f",
+   "checks": {
+    "asr_heard": "ارى",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.52,
+    "snr_db": 20.92,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_11": {
+   "source_file": "04023.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.03,
+    1.69
+   ],
+   "sha256": "3e0b10b906f4a8c671e93c4b67a1d1dea268a7f37aae3a2ef868a80d315df87f",
+   "checks": {
+    "asr_heard": "حزا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 19.99,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_13": {
+   "source_file": "04012.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.59,
+    2.23
+   ],
+   "sha256": "e228541db886101e33d273651b0327f0aa2712971a74f9dd2f40be4b45c139df",
+   "checks": {
+    "asr_heard": "تتحاشة",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.6,
+    "snr_db": 23.71,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_24": {
+   "source_file": "04030.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.41,
+    2.03
+   ],
+   "sha256": "51a25b85608521e35b1c73dd321121daf8afed07acf7a62dd08b0c96684d7bb1",
+   "checks": {
+    "asr_heard": "تحامة",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 22.02,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_25": {
+   "source_file": "04016.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.93,
+    2.51
+   ],
+   "sha256": "5ca780a82fbb3a93e056a81a2808d970c7749338bc8adb00d649f783b372beef",
+   "checks": {
+    "asr_heard": "حانا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.58,
+    "snr_db": 25.84,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_26": {
+   "source_file": "04004.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.46,
+    2.32
+   ],
+   "sha256": "da5a3f551c108e6c81a2f1e32f8ac0c744f50708d36ac9ffd4b3204e2835e0ca",
+   "checks": {
+    "asr_heard": "تحاها",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.68,
+    "snr_db": 21.27,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_27": {
+   "source_file": "04028.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.39,
+    1.97
+   ],
+   "sha256": "db9456e352a5ad44d4044e4527bb969ab918d82af1892893793d8a68b7a0ca17",
+   "checks": {
+    "asr_heard": "عنها وقت",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.48,
+    "snr_db": 24.87,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  },
+  "ar_sound_28": {
+   "source_file": "04013.mp3",
+   "lesson": 4,
+   "span_s": [
+    1.05,
+    1.63
+   ],
+   "sha256": "fc01b2d726701708bd8b6f20582a1d63859d2d8339a5fa93e1ff9318f41d1be5",
+   "checks": {
+    "asr_heard": "هيا",
+    "asr_consonant": true,
+    "consonant_gate": "pass",
+    "voiced_duration_s": 0.56,
+    "snr_db": 21.73,
+    "listen_priority": false
+   },
+   "madd_ratio": null,
+   "shadda_ratio": null
+  }
+ },
+ "held_keys": {
+  "ar_haraka_01_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_01_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_01_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.14 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_03": {
+   "group": "harakat",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_03_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_03_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_04": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_04_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_05": {
+   "group": "harakat",
+   "reasons": [
+    "fatha slice voiced 0.24s < 0.45x kasra plain 0.54s (truncated?)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_05_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_05_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_05_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_06_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_06_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.09 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_06_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.09 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_07": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_07_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_08": {
+   "group": "harakat",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)",
+    "fatha slice voiced 0.22s < 0.45x kasra plain 0.52s (truncated?)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_08_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_09": {
+   "group": "harakat",
+   "reasons": [
+    "spelled slice: weak-set bypass needs voiced >=0.3s",
+    "fatha slice voiced 0.26s < 0.45x kasra plain 0.66s (truncated?)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_09_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_09_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.38 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_09_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_10_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.46 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_10_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.58 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_11_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_11_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_11_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_12": {
+   "group": "harakat",
+   "reasons": [
+    "fatha slice voiced 0.22s < 0.45x kasra plain 0.54s (truncated?)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_12_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_13_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 0.9 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_13_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_14": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_14_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_15": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_15_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_16": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no fatha reference for madd ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_16_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_17": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_17_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_18": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no fatha reference for madd ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_18_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no fatha reference for shadda ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_19": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_19_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no fatha reference for shadda ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_20": {
+   "group": "harakat",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_20_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_20_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "voiced duration 0.2s outside 0.3-2.5",
+    "ASR consonant absent (no pair/weak-set evidence)",
+    "lin (ratio 0.83 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_21": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_damma": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_kasra": {
+   "group": "harakat",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "voiced duration 0.24s outside 0.3-2.5",
+    "no fatha reference for madd ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_21_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no fatha reference for shadda ratio"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_22": {
+   "group": "harakat",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_22_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_22_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_22_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_sound_23": {
+   "group": "harakat",
+   "reasons": [
+    "ASR consonant absent (no pair/weak-set evidence)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_23_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.43 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_23_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.25 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_24_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_24_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "madd ratio 1.53 < 1.6"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_24_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.4 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_25_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_26_maddAlif": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_26_maddWaw": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 1.09 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_26_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_26_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_27_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "no converged candidate (see rows)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_28_maddYa": {
+   "group": "madd",
+   "reasons": [
+    "lin (ratio 0.54 < 1.6): no app key (ar_haraka_*_lin* absent)"
+   ],
+   "fallback": "Fariss recording batches (primary)"
+  },
+  "ar_haraka_01_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "shadda letter ID single-occurrence; spelled segment is madd/sukun spelling (همزة فتحة ألف سكون) — ambiguous, held for Fariss batches"
+   ],
+   "fallback": "Fariss recording batches (primary)",
+   "demoted_candidate": "ar_haraka_01_shadda__11060.ogg"
+  },
+  "ar_haraka_03_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "shadda letter ID single-occurrence; spelled segment reads sukun spelling (تاء فتحة جيم سكون), word تجري — ambiguous, held for Fariss batches"
+   ],
+   "fallback": "Fariss recording batches (primary)",
+   "demoted_candidate": "ar_haraka_03_shadda__11046.ogg"
+  },
+  "ar_haraka_10_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "shadda letter ID single-occurrence; spelled segment reads sukun spelling (همزة فتحة راء سكون), word أرسل — ambiguous, held for Fariss batches"
+   ],
+   "fallback": "Fariss recording batches (primary)",
+   "demoted_candidate": "ar_haraka_10_shadda__11056.ogg"
+  },
+  "ar_haraka_22_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "shadda letter ID single-occurrence; قاف/كاف confusable in spelled ASR — ambiguous, held for Fariss batches"
+   ],
+   "fallback": "Fariss recording batches (primary)",
+   "demoted_candidate": "ar_haraka_22_shadda__11031.ogg"
+  },
+  "ar_haraka_25_shadda": {
+   "group": "shadda",
+   "reasons": [
+    "shadda letter ID single-occurrence in spelled ASR — ambiguous, held for Fariss batches"
+   ],
+   "fallback": "Fariss recording batches (primary)",
+   "demoted_candidate": "ar_haraka_25_shadda__11034.ogg"
+  }
+ }
+}

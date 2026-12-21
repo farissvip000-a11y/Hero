@@ -1880,11 +1880,12 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   const out = rp.recordTest(store, { skillId: 'is-quran-ash-shams', kind: 'test-a', answers: items.map((it) => ({ itemId: it.id, chosenId: 'a', correct: true })), passScore: 9, bankVersion: 1, audioMode: 'machine-verified-audio', appVersion: '0.3.0', now: new Date('2026-12-20T22:00:00+02:00') }, 3);
   eq(out.record.audioMode, 'machine-verified-audio', 'mv-quran: test record stores machine-verified-audio, not approved-audio');
 
-  // Data: all 15 Ash-Shams clips machine-verified, nothing else is.
+  // Data: 15 Ash-Shams ayah clips + the independent basmala clip
+  // (Fariss 2026-12-21 «البسملة مقطع مستقل») machine-verified, nothing else.
   const review = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/review-status.json'), 'utf8'));
   const mvKeys = Object.entries(review.statuses).filter(([, v]) => v === 'machine-verified').map(([k]) => k);
-  eq(mvKeys.length, 15, 'mv-quran data: exactly 15 machine-verified clips');
-  ok(mvKeys.every((k) => k.startsWith('quran_091_')), 'mv-quran data: machine-verified only on Ash-Shams reciter clips');
+  eq(mvKeys.length, 16, 'mv-quran data: exactly 16 machine-verified clips (15 ayahs + basmala)');
+  ok(mvKeys.every((k) => k.startsWith('quran_091_') || k === 'quran_basmala'), 'mv-quran data: machine-verified only on reciter clips (ayahs + basmala)');
   const meta = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clip-meta.json'), 'utf8'));
   const metaByKey = Object.fromEntries(meta.clips.map((e) => [e.key, e]));
   for (const k of mvKeys) {
@@ -1892,23 +1893,33 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
     ok(e && e.reciter && e.sourceUrl && e.terms && e.machineVerified && e.sha256, `mv-quran data: ${k} carries reciter attribution + verification evidence + hash`);
     eq(e.reviewStatus, 'machine-verified', `mv-quran data: clip-meta mirrors status for ${k}`);
   }
-  // Basmala stays text-only: no basmala clip exists anywhere.
+  // Basmala: independent official-reciter clip quran_basmala (Fariss
+  // 2026-12-21) — verified like an ayah clip, never a spliced quran_091_000.
   const clipsTs = fs.readFileSync(path.join(root, 'src/audio/clips.ts'), 'utf8');
-  eq(clipsTs.includes('quran_091_000'), false, 'mv-quran data: no basmala audio clip (quran_091_000 absent)');
-  eq(/"[^"]*basmala[^"]*"\s*:\s*require\(/.test(clipsTs), false, 'mv-quran data: no basmala-keyed clip');
+  eq(clipsTs.includes('quran_091_000'), false, 'mv-quran data: no spliced basmala clip (quran_091_000 absent)');
+  ok(clipsTs.includes('"quran_basmala": require('), 'mv-quran data: independent basmala clip quran_basmala present');
+  const basmalaMeta = metaByKey.quran_basmala;
+  ok(basmalaMeta && basmalaMeta.subcategory === 'basmala' && basmalaMeta.reciter.includes('العفاسي'), 'mv-quran data: basmala clip is Alafasy recitation');
+  eq(basmalaMeta.text, 'ب\u0650س\u0652م\u0650 ٱلل\u0651\u064eه\u0650 ٱلر\u0651\u064eح\u0652م\u064e\u0670ن\u0650 ٱلر\u0651\u064eح\u0650يم\u0650', 'mv-quran data: basmala text is Tanzil 1:1 (byte-equal, Tanzil shadda-fatha order)');
+  const qManifest = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/QURAN_AUDIO_MANIFEST.json'), 'utf8'));
+  const qmBasmala = qManifest.clips.find((e) => e.key === 'quran_basmala');
+  ok(qmBasmala && qmBasmala.sha256 === basmalaMeta.sha256 && qmBasmala.reciter && qmBasmala.terms, 'mv-quran data: manifest basmala entry matches clip-meta hash + attribution');
 
   // Lesson is-1-h1: trial label, reciter meta everywhere, basmala header only.
   const lesson = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/is-1-h1.json'), 'utf8'));
   eq(lesson.trialLabelAr, 'تحقق آلي — قبول فارس معلّق', 'mv-quran lesson: trial label present');
   eq(lesson.audioSource, 'quran-reciter', 'mv-quran lesson: reciter source');
-  eq(lesson.version, 2, 'mv-quran lesson: version bumped for trial playback');
+  eq(lesson.version, 3, 'mv-quran lesson: version bumped for basmala independent clip');
   ok(lesson.steps.every((s) => s.audioSource === 'quran-reciter' && s.reciter && s.reciter.reciterAr.includes('العفاسي')), 'mv-quran lesson: every step carries Alafasy reciter meta');
   ok(lesson.practice.filter((p) => p.audioKey).every((p) => p.audioSource === 'quran-reciter' && p.reciter), 'mv-quran lesson: practice audio is reciter-only with meta');
   eq(lesson.steps.filter((s) => s.basmalaAr).length, 1, 'mv-quran lesson: basmala header on first step only');
-  ok(lesson.steps.every((s) => !(s.audioKeys || []).some((k) => k.includes('basmala') || k === 'quran_091_000')), 'mv-quran lesson: basmala has no audio key');
+  ok(lesson.steps.every((s) => !(s.audioKeys || []).some((k) => k.includes('basmala') || k === 'quran_091_000')), 'mv-quran lesson: basmala key never inside ayah audioKeys');
+  eq(lesson.steps[0].basmalaAudioKey, 'quran_basmala', 'mv-quran lesson: first step plays independent basmala clip at lesson start');
+  ok(lesson.steps.slice(1).every((s) => !s.basmalaAudioKey), 'mv-quran lesson: basmala audio only on first step');
+  ok(lesson.steps.every((s) => !((s.visual && s.visual.ayahs) || []).some((a) => a.text.startsWith('بِسْمِ'))), 'mv-quran lesson: basmala never numbered among ayahs');
   ok(lesson.parentTipAr.includes('تحقق آلي — قبول فارس معلّق'), 'mv-quran lesson: parent tip states trial status honestly');
   eq(lesson.parentTipAr.includes('يظهر بعد اعتماد'), false, 'mv-quran lesson: stale pre-trial parent tip removed');
-  deepEq([...lesson.assets.audioKeys].sort(), [...mvKeys].sort(), 'mv-quran lesson: declared audio = the 15 verified clips');
+  deepEq([...lesson.assets.audioKeys].sort(), [...mvKeys].sort(), 'mv-quran lesson: declared audio = the 16 verified clips (15 ayahs + basmala)');
 
   // UI wiring: label + attribution render on the lesson screen path.
   const gateBtn = fs.readFileSync(path.join(root, 'src/components/recovery/AudioGateButton.tsx'), 'utf8');
@@ -1916,6 +1927,9 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(gateBtn.includes('clipMachineVerified'), 'mv-quran UI: playableKeys consults machine verification');
   const lessonScreen = fs.readFileSync(path.join(root, 'app/recovery/lesson/[id].tsx'), 'utf8');
   ok(lessonScreen.includes('trialBanner') && lessonScreen.includes('machine-verified-audio'), 'mv-quran UI: lesson screen banner + honest audioMode');
+  ok(lessonScreen.includes('BasmalaAudioButton') && lessonScreen.includes('basmalaAudioKey'), 'mv-quran UI: lesson screen renders basmala playback at lesson start');
+  ok(lessonScreen.includes('CC BY 3.0'), 'mv-quran UI: Tanzil CC BY 3.0 attribution visible on Quran steps');
+  ok(gateBtn.includes('BasmalaAudioButton') && gateBtn.includes('playableKeys'), 'mv-quran UI: basmala button rides the same Quran gate');
   const conn = fs.readFileSync(path.join(root, 'app/recovery/connection.tsx'), 'utf8');
   ok(conn.includes("canUseInLesson(key, 'trial')"), 'mv-quran UI: connection screen counts trial-playable audio');
   const approval = fs.readFileSync(path.join(root, 'src/audio/approval.ts'), 'utf8');

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { colors, radii, spacing, MIN_TOUCH } from '../src/theme/colors';
+import { BUILD_LABEL_AR } from '../src/version';
 import { worlds } from '../src/content';
 import { getRewards, getProfile, addSessionSeconds, getAllMastery, getDueReviews, getPlacement, levelForXp, getActivityHistory, nextActivityType, firstWinPlan, type SkillEvidence, type ActivityType } from '../src/components/engineAdapter';
 import { getSkills, skillTitle, skillRoute, lockedBy, masteredSkillIds, type Skill } from '../src/components/contentAdapter';
@@ -178,6 +179,7 @@ export default function Home() {
             </Pressable>))}
         </>
       )}
+      <Text accessibilityLabel={BUILD_LABEL_AR} style={{ fontSize: 12, color: colors.muted, textAlign: 'center', marginTop: 8 }}>{BUILD_LABEL_AR}</Text>
     </ScrollView>
   );
 }

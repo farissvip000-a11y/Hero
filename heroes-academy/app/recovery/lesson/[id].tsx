@@ -9,7 +9,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { colors, radii, spacing, WORLD_THEMES } from '../../../src/theme/colors';
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton, isolate } from '../../../src/components/ui';
-import { AudioGateButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
+import { AudioGateButton, BasmalaAudioButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
 import { RecoveryVisualView } from '../../../src/components/recovery/RecoveryVisual';
 import { PracticeView } from '../../../src/components/recovery/PracticeView';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
@@ -270,9 +270,21 @@ export default function RecoveryLessonScreen() {
                   {step.titleAr}
                 </Text>
                 {step.basmalaAr ? (
-                  <Text style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
-                    {step.basmalaAr}
-                  </Text>
+                  <>
+                    <Text style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+                      {step.basmalaAr}
+                    </Text>
+                    {step.basmalaAudioKey ? (
+                      <BasmalaAudioButton
+                        input={{
+                          audioKeys: [step.basmalaAudioKey],
+                          audioSource: step.audioSource,
+                          contentCategory: step.contentCategory,
+                          reciter: step.reciter,
+                        }}
+                      />
+                    ) : null}
+                  </>
                 ) : null}
                 {step.audioStatus === 'none' && (step.audioNoticeAr ?? lesson.audioNoticeAr) ? (
                   <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>
@@ -294,6 +306,11 @@ export default function RecoveryLessonScreen() {
                     quranRef: step.quranRef,
                   }}
                 />
+                {step.contentCategory === 'quran' ? (
+                  <Text style={{ fontSize: 12 * scale, color: colors.muted, textAlign: 'center' }}>
+                    نص الآيات والبسملة: Tanzil العثماني ١.١ (CC BY 3.0)
+                  </Text>
+                ) : null}
                 <ReadToChildEntry step={step} />
                 <PrimaryButton
                   label="التالي ▶️"

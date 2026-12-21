@@ -67,7 +67,7 @@ for t in topics:
 # ---- Round 1 files ----
 skills=load('skills.json')
 skill_ids={s['id'] for s in skills}
-for dom,need in [('arabic',23),('math',22),('english',13)]:  # +2 مهارتا تأسيس Recovery (ar-letter-ba, ma-count-1-10)
+for dom,need in [('arabic',24),('math',24),('english',13),('islamic',2)]:  # v0.6: +ar-letter-family-btt, ma-zero-11-20, ma-compare-20, is-quran-ash-shams, is-hadith-honesty (committed f57d395); counts = integrated skills.json
     chk(sum(1 for s in skills if s['domain']==dom)==need, f'skills {dom} != {need}')
 for s in skills:
     for p in s['prerequisites']:
