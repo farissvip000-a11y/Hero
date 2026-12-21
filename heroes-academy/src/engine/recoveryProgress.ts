@@ -75,7 +75,7 @@ export interface TestRecord {
   missedTags: string[];
   fastTapCount: number;
   unreliable: boolean;
-  audioMode: 'visual-fallback' | 'approved-audio';
+  audioMode: 'visual-fallback' | 'approved-audio' | 'machine-verified-audio';
   appVersion: string;
 }
 
@@ -289,7 +289,7 @@ export interface RecordTestInput {
   answers: AnsweredItem[];
   passScore: number;
   bankVersion: number;
-  audioMode: 'visual-fallback' | 'approved-audio';
+  audioMode: 'visual-fallback' | 'approved-audio' | 'machine-verified-audio';
   appVersion: string;
   now?: Date;
 }
@@ -475,7 +475,7 @@ export function recordPlacement(
     skillId: string;
     answers: AnsweredItem[];
     bankVersion: number;
-    audioMode: 'visual-fallback' | 'approved-audio';
+    audioMode: 'visual-fallback' | 'approved-audio' | 'machine-verified-audio';
     appVersion: string;
     now?: Date;
   },
@@ -595,23 +595,39 @@ export interface QuranGateInput {
   audioSource?: 'human' | 'tts' | 'quran-reciter';
   hasReciterMeta: boolean;
   clipApproved: boolean;
+  /**
+   * Official-reciter clip with converged machine verification
+   * (ayah-match + hashes + attribution; director decision under
+   * Fariss's bypass rule). Plays in trial lessons only, labeled
+   * «تحقق آلي — قبول فارس معلّق»; never counts as human-approved.
+   */
+  clipMachineVerified?: boolean;
 }
 
 /**
- * Quran audio (Fariss 19:27): a Quran step may play ONLY an approved
- * clip sourced from an official reciter with attribution metadata.
- * Anything else → text-only state. Non-Quran content follows the plain
- * approved-only gate.
+ * Quran audio (Fariss 19:27): a Quran step may play ONLY a clip sourced
+ * from an official reciter with attribution metadata that is either
+ * human-approved by Fariss or machine-verified under the bypass rule
+ * (trial playback with the pending-acceptance label). Anything else →
+ * text-only state; TTS/synthetic Quran audio is banned absolutely.
+ * Non-Quran content follows the plain approved-only gate — machine
+ * verification never substitutes for Fariss's ear there.
  */
 export function recoveryAudioAllowed(input: QuranGateInput): boolean {
   const isQuran = input.contentCategory === 'quran' || input.audioSource === 'quran-reciter';
   if (isQuran) {
-    return input.audioSource === 'quran-reciter' && input.hasReciterMeta && input.clipApproved;
+    return (
+      input.audioSource === 'quran-reciter' &&
+      input.hasReciterMeta &&
+      (input.clipApproved || input.clipMachineVerified === true)
+    );
   }
   return input.clipApproved;
 }
 
 export const QURAN_PENDING_NOTICE_AR = 'التلاوة بصوت القارئ قريبًا';
+/** Visible trial label on machine-verified reciter playback. */
+export const QURAN_MACHINE_VERIFIED_LABEL_AR = 'تحقق آلي — قبول فارس معلّق';
 export const AUDIO_PENDING_LESSON_AR = 'الصوت قيد المراجعة — سنتعلم بالصور اليوم';
 
 // --- Offline availability --------------------------------------------------

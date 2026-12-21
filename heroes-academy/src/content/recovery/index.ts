@@ -9,11 +9,12 @@ interface RequireContext {
 }
 declare const require: { context: (dir: string, recursive: boolean, re: RegExp) => RequireContext };
 
-export type RecoverySubject = 'arabic' | 'math';
+export type RecoverySubject = 'arabic' | 'math' | 'quran' | 'islamic';
 
 // مصدر الصوت — قاعدة فارس المطلقة (20 ديسمبر 2026): صوت القرآن لا يكون اصطناعيًا أبدًا؛ قارئ رسمي فقط.
 // 'human' = تسجيل بشري، 'tts' = توليد آلي (مقاطع المكتبة الحالية)، 'quran-reciter' = تلاوة قارئ رسمي مع بيانات المصدر.
-export type AudioSource = 'human' | 'tts' | 'quran-reciter';
+// 'none' = درس نصي صريح بلا صوت بعد (مثال: حديث بانتظار تسجيل فارس) — يتطلب audioNoticeAr، ولا يصح لدرس قرآني أبدًا.
+export type AudioSource = 'human' | 'tts' | 'quran-reciter' | 'none';
 
 export interface ReciterMeta {
   reciterAr: string;
@@ -32,7 +33,11 @@ export type RecoveryVisualKind =
   | 'ten-frame'
   | 'numeral-groups'
   | 'compare-groups'
-  | 'sequence';
+  | 'sequence'
+  // Round 2 (Islamic Unit 1): per-ayah list, verbatim hadith card, word meanings
+  | 'quran-ayahs'
+  | 'hadith-card'
+  | 'word-meanings';
 
 export interface RecoveryVisual {
   kind: RecoveryVisualKind;
@@ -66,6 +71,11 @@ export interface RecoveryVisual {
   positions?: [number, number][];
   // إنتاج كمية: الطفل يلمس الأشياء حتى يبلغ targetCount
   targetCount?: number;
+  // Round 2: quran-ayahs (آيات حرفية بمفاتيح قارئها)، hadith-card (متن حرفي + تخريج)، word-meanings
+  ayahs?: { n: number; text: string; audioKey: string }[];
+  text?: string;
+  takhrijAr?: string;
+  words?: { wordAr: string; meaningAr: string }[];
 }
 
 export interface RecoveryFallbackVisual {
@@ -87,6 +97,11 @@ export interface RecoveryTeachStep {
   quranText?: string;
   quranRef?: string;
   reciter?: ReciterMeta;
+  // البسملة عنوان مستقل كما في الكتاب/المصحف — بلا مقطع صوتي حتى قرار فارس (QURAN_AYAH_VERIFICATION §5)
+  basmalaAr?: string;
+  // خطوة نصية صريحة بلا صوت بعد (حديث): audioStatus='none' + إشعار صادق
+  audioStatus?: 'none';
+  audioNoticeAr?: string;
 }
 
 export interface RecoveryOption {
@@ -193,6 +208,15 @@ export interface RecoveryLesson {
   bankVersion: number;
   // المصدر الافتراضي لصوت الدرس؛ خطوة تحمل audioSource خاصًا تتجاوزه. المدقّق يطابق الإعلان مع صوت المقطع الفعلي.
   audioSource: AudioSource;
+  // درس نصي (audioSource='none'): إشعار صادق يظهر للطفل وولي الأمر
+  audioNoticeAr?: string;
+  // وسم تجريبي صريح (مثال: «تحقق آلي — قبول فارس معلّق» لدروس القرآن)
+  trialLabelAr?: string;
+  // متن حديث حرفي + تخريجه المعروض معه دائمًا (لا يُعرض المتن بلا تخريج)
+  hadithText?: string;
+  takhrijAr?: string;
+  // رياضيات: أعلى عدد في الدرس (هدف بنود الإنتاج ≤ هذه القيمة؛ الافتراضي ١٠)
+  numberRangeMax?: number;
   steps: RecoveryTeachStep[];
   practice: RecoveryPracticeItem[];
   assessment: RecoveryAssessment;

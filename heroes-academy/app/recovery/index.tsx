@@ -132,6 +132,18 @@ export default function RecoveryHome() {
             color={WORLD.math}
             onPress={() => router.push('/recovery/subject/math')}
           />
+          <WorldCard
+            icon={SUBJECT_META.quran.icon}
+            titleAr="القرآن"
+            color={WORLD.play}
+            onPress={() => router.push('/recovery/subject/quran')}
+          />
+          <WorldCard
+            icon={SUBJECT_META.islamic.icon}
+            titleAr="إسلامية"
+            color={WORLD.sky}
+            onPress={() => router.push('/recovery/subject/islamic')}
+          />
           <WorldCard icon="🎮" titleAr="الألعاب" color={WORLD.games} onPress={() => router.push('/recovery/games/letter')} />
         </View>
 

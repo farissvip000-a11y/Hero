@@ -580,7 +580,7 @@
   },
   {
    "id": "p6",
-   "kind": "match-pairs",
+   "kind": "count-select",
    "promptAr": "ٱلْمِسِ ٱلرَّقْمَ ٨ ثُمَّ مَجْمُوعَتَهُ.",
    "visual": {
     "kind": "numeral-groups",

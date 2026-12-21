@@ -45,6 +45,16 @@ CONTENT = ROOT / "src" / "content"
 REPORT_JSON = ROOT / "audio-qa-report.json"
 META_JSON = ROOT / "src" / "audio" / "clip-meta.json"
 REVIEW_JSON = ROOT / "src" / "audio" / "review-status.json"
+
+# Previous clip-meta entries (for carrying Quran reciter attribution
+# forward across regeneration — see the quran_ branch in main()).
+PREV_META_BY_KEY = {}
+if META_JSON.is_file():
+    try:
+        _prev = json.loads(META_JSON.read_text(encoding="utf-8")).get("clips", [])
+        PREV_META_BY_KEY = {e.get("key"): e for e in _prev if isinstance(e, dict)}
+    except Exception:  # noqa: BLE001
+        PREV_META_BY_KEY = {}
 REVIEW_MD = ROOT / "AUDIO-REVIEW.md"
 
 FATHA = "َ"  # U+064E
@@ -521,14 +531,25 @@ def main():
             statuses = {}
     for k in clips:
         statuses.setdefault(k, "pending")
+    # 'machine-verified' is meaningful ONLY for official-reciter Quran
+    # clips (converged ayah-match verification under Fariss's bypass
+    # rule). On any other key it would falsely imply an approval path
+    # that does not exist — reset it to pending, loudly.
+    for k, v in list(statuses.items()):
+        if v == "machine-verified" and not k.startswith("quran_"):
+            print(f"WARNING: machine-verified on non-Quran clip {k} — reset to pending")
+            statuses[k] = "pending"
     statuses = {k: statuses[k] for k in sorted(clips)}
     REVIEW_JSON.write_text(json.dumps({
         "version": 1,
         "note": "Human listening-review status per clip. All clips start as 'pending'; "
                 "no human review has been performed yet. Allowed: pending | approved | "
-                "needs-fix | replaced-pending-review. Automated QA (audio-qa.py) never "
-                "changes a status except preserving it; replace-clip.py sets "
-                "'replaced-pending-review'.",
+                "needs-fix | replaced-pending-review | machine-verified (official-reciter "
+                "Quran clips only: converged ayah-match machine verification under "
+                "Fariss's bypass rule — plays in trial lessons labeled "
+                "«تحقق آلي — قبول فارس معلّق», NOT human approval). Automated QA "
+                "(audio-qa.py) never changes a status except preserving it; "
+                "replace-clip.py sets 'replaced-pending-review'.",
         "updatedAt": generated_at,
         "statuses": statuses,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -579,6 +600,16 @@ def main():
         }
         if k in HUMAN_VOICE_OVERRIDES:
             entry.update(HUMAN_VOICE_OVERRIDES[k])
+        # Quran reciter metadata (reciter/source/terms/machineVerified)
+        # is authored by the verification pipeline, not derivable here —
+        # carry it forward from the previous clip-meta so regeneration
+        # can never strip attribution from a recitation clip.
+        if k.startswith("quran_"):
+            prev = PREV_META_BY_KEY.get(k, {})
+            for field in ("reciter", "sourceUrl", "terms", "machineVerified",
+                          "voice", "expectedPronunciation", "category", "subcategory", "rate"):
+                if prev.get(field):
+                    entry[field] = prev[field]
         meta_clips.append(entry)
     META_JSON.write_text(json.dumps({
         "version": 1, "generatedAt": generated_at,

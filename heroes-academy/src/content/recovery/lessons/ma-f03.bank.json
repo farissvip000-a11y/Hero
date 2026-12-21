@@ -1,0 +1,1260 @@
+{
+ "lessonId": "ma-f03",
+ "bankVersion": 1,
+ "bank": [
+  {
+   "id": "ma-f03-A-K1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَكْثَرَ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 13,
+      "layout": "scattered",
+      "positions": [[0.45, 0.06], [0.4, 0.44], [0.32, 0.73], [0.86, 0.39], [0.66, 0.7], [0.26, 0.33], [0.7, 0.28], [0.57, 0.39], [0.12, 0.59], [0.07, 0.34], [0.27, 0.09], [0.63, 0.88], [0.54, 0.21]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 16,
+      "layout": "row",
+      "size": "small"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 18,
+      "layout": "row",
+      "size": "small"
+     },
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 11,
+      "layout": "scattered",
+      "positions": [[0.66, 0.28], [0.15, 0.4], [0.34, 0.84], [0.85, 0.32], [0.08, 0.11], [0.69, 0.71], [0.31, 0.27], [0.06, 0.88], [0.82, 0.1], [0.57, 0.44], [0.23, 0.56]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٨ أَكْثَرُ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-A-K2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 19,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 14,
+      "layout": "scattered",
+      "positions": [[0.25, 0.31], [0.19, 0.49], [0.67, 0.18], [0.42, 0.65], [0.59, 0.86], [0.88, 0.38], [0.18, 0.7], [0.81, 0.65], [0.48, 0.11], [0.44, 0.37], [0.23, 0.07], [0.84, 0.88], [0.88, 0.14], [0.12, 0.91]]
+     },
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 17,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 12,
+      "layout": "scattered",
+      "positions": [[0.78, 0.17], [0.59, 0.81], [0.54, 0.31], [0.37, 0.15], [0.21, 0.92], [0.08, 0.25], [0.84, 0.8], [0.31, 0.43], [0.24, 0.72], [0.54, 0.06], [0.69, 0.62], [0.79, 0.44]]
+     },
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٢ أَقَلُّ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-A-K3",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 11,
+      "layout": "row",
+      "size": "small"
+     },
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 16,
+      "layout": "scattered",
+      "positions": [[0.74, 0.76], [0.46, 0.7], [0.11, 0.54], [0.58, 0.42], [0.28, 0.23], [0.18, 0.84], [0.33, 0.56], [0.49, 0.25], [0.72, 0.2], [0.41, 0.07], [0.78, 0.45], [0.48, 0.89], [0.13, 0.12], [0.19, 0.38], [0.64, 0.62], [0.88, 0.09]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 19,
+      "layout": "scattered",
+      "positions": [[0.13, 0.1], [0.5, 0.31], [0.22, 0.89], [0.81, 0.82], [0.78, 0.44], [0.69, 0.14], [0.24, 0.6], [0.47, 0.72], [0.24, 0.32], [0.59, 0.58], [0.87, 0.23], [0.47, 0.1], [0.12, 0.73], [0.37, 0.44], [0.07, 0.39], [0.6, 0.9], [0.81, 0.61], [0.42, 0.92], [0.85, 0.06]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 13,
+      "layout": "row",
+      "size": "small"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١١ أَقَلُّ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-A-K4",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَكْثَرَ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 12,
+      "layout": "scattered",
+      "positions": [[0.46, 0.12], [0.77, 0.32], [0.83, 0.06], [0.3, 0.31], [0.21, 0.85], [0.57, 0.35], [0.81, 0.68], [0.29, 0.59], [0.57, 0.6], [0.87, 0.46], [0.14, 0.44], [0.88, 0.88]]
+     },
+     "errorTag": "comparison-direction",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 18,
+      "layout": "scattered",
+      "positions": [[0.28, 0.57], [0.26, 0.39], [0.67, 0.19], [0.26, 0.19], [0.1, 0.5], [0.17, 0.75], [0.59, 0.73], [0.49, 0.29], [0.8, 0.81], [0.47, 0.59], [0.78, 0.62], [0.84, 0.24], [0.53, 0.07], [0.44, 0.87], [0.12, 0.06], [0.65, 0.92], [0.66, 0.47], [0.25, 0.92]]
+     },
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 15,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 14,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٨ أَكْثَرُ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-B-K1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَكْثَرَ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 11,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 14,
+      "layout": "scattered",
+      "positions": [[0.22, 0.32], [0.35, 0.82], [0.14, 0.68], [0.62, 0.69], [0.87, 0.64], [0.31, 0.64], [0.2, 0.5], [0.75, 0.22], [0.49, 0.45], [0.77, 0.91], [0.07, 0.06], [0.23, 0.12], [0.52, 0.18], [0.14, 0.89]]
+     },
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 17,
+      "layout": "scattered",
+      "positions": [[0.81, 0.36], [0.47, 0.74], [0.64, 0.82], [0.5, 0.44], [0.3, 0.17], [0.1, 0.46], [0.06, 0.06], [0.78, 0.62], [0.75, 0.18], [0.1, 0.27], [0.29, 0.64], [0.5, 0.12], [0.59, 0.61], [0.09, 0.82], [0.79, 0.91], [0.3, 0.35], [0.33, 0.9]]
+     },
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 13,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٧ أَكْثَرُ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-B-K2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 18,
+      "layout": "scattered",
+      "positions": [[0.59, 0.85], [0.59, 0.33], [0.17, 0.09], [0.82, 0.24], [0.87, 0.52], [0.18, 0.48], [0.28, 0.33], [0.14, 0.89], [0.38, 0.07], [0.65, 0.11], [0.53, 0.51], [0.33, 0.76], [0.62, 0.66], [0.11, 0.66], [0.78, 0.76], [0.36, 0.55], [0.7, 0.49], [0.09, 0.3]],
+      "size": "small"
+     },
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 15,
+      "layout": "scattered",
+      "positions": [[0.52, 0.2], [0.29, 0.31], [0.35, 0.84], [0.69, 0.51], [0.77, 0.09], [0.13, 0.75], [0.88, 0.87], [0.72, 0.73], [0.49, 0.39], [0.21, 0.14], [0.12, 0.33], [0.31, 0.66], [0.52, 0.57], [0.57, 0.86], [0.13, 0.5]],
+      "size": "small"
+     },
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 20,
+      "layout": "row",
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "mango",
+      "emoji": "🥭",
+      "count": 12,
+      "layout": "row",
+      "size": "big"
+     },
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٢ أَقَلُّ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-B-K3",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 12,
+      "layout": "scattered",
+      "positions": [[0.53, 0.72], [0.11, 0.87], [0.74, 0.82], [0.84, 0.15], [0.81, 0.38], [0.2, 0.39], [0.33, 0.24], [0.59, 0.5], [0.86, 0.55], [0.17, 0.58], [0.65, 0.25], [0.38, 0.44]]
+     },
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 14,
+      "layout": "scattered",
+      "positions": [[0.74, 0.76], [0.46, 0.7], [0.11, 0.54], [0.58, 0.42], [0.28, 0.23], [0.18, 0.84], [0.33, 0.56], [0.49, 0.25], [0.72, 0.2], [0.41, 0.07], [0.78, 0.45], [0.48, 0.89], [0.13, 0.12], [0.19, 0.38]]
+     },
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 17,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 19,
+      "layout": "row"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ١٢ أَقَلُّ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-B-K4",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلْأَكْثَرَ.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 13,
+      "layout": "scattered",
+      "positions": [[0.46, 0.12], [0.77, 0.32], [0.83, 0.06], [0.3, 0.31], [0.21, 0.85], [0.57, 0.35], [0.81, 0.68], [0.29, 0.59], [0.57, 0.6], [0.87, 0.46], [0.14, 0.44], [0.88, 0.88], [0.37, 0.75]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 20,
+      "layout": "row",
+      "size": "small"
+     },
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 18,
+      "layout": "row",
+      "size": "small"
+     },
+     "errorTag": "row-length-trap",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 15,
+      "layout": "scattered",
+      "positions": [[0.32, 0.67], [0.79, 0.46], [0.59, 0.7], [0.56, 0.23], [0.87, 0.12], [0.09, 0.2], [0.31, 0.39], [0.52, 0.46], [0.43, 0.11], [0.09, 0.42], [0.7, 0.83], [0.77, 0.27], [0.15, 0.9], [0.41, 0.82], [0.78, 0.66]],
+      "size": "big"
+     },
+     "errorTag": "size-trap",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "عَدَدْنَا كُلَّ مَجْمُوعَةٍ. ٢٠ أَكْثَرُ مِنْ غَيْرِهَا."
+  },
+  {
+   "id": "ma-f03-A-N1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَكْبَرَ.",
+   "options": [
+    {
+     "labelAr": "١٣",
+     "value": 13,
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١١",
+     "value": 11,
+     "errorTag": "comparison-direction",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٨",
+     "value": 18,
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٦",
+     "value": 16,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١٨ أَكْبَرُ."
+  },
+  {
+   "id": "ma-f03-A-N2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "labelAr": "١٧",
+     "value": 17,
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٩",
+     "value": 19,
+     "errorTag": "comparison-direction",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٤",
+     "value": 14,
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢",
+     "value": 12,
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١٢ أَصْغَرُ."
+  },
+  {
+   "id": "ma-f03-A-N3",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَكْبَرَ.",
+   "options": [
+    {
+     "labelAr": "٢٠",
+     "value": 20,
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٥",
+     "value": 15,
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٢",
+     "value": 12,
+     "errorTag": "comparison-direction",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٨",
+     "value": 18,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ٢٠ أَكْبَرُ."
+  },
+  {
+   "id": "ma-f03-A-O1",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٧، ١٤، ١١",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١١، ١٤، ١٧",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٤، ١١، ١٧",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١١، ١٧، ١٤",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٤",
+     "١١",
+     "١٧"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١١، ١٤، ١٧."
+  },
+  {
+   "id": "ma-f03-A-O2",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٩، ١٦، ١٣",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٦، ١٣، ١٩",
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٣، ١٦، ١٩",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٣، ١٩، ١٦",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٩",
+     "١٣",
+     "١٦"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٣، ١٦، ١٩."
+  },
+  {
+   "id": "ma-f03-A-O3",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٨، ١٥، ١٢",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٥، ١٢، ١٨",
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٢، ١٨، ١٥",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢، ١٥، ١٨",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٢",
+     "١٨",
+     "١٥"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٢، ١٥، ١٨."
+  },
+  {
+   "id": "ma-f03-A-O4",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٤، ١٧، ٢٠",
+     "id": "o1"
+    },
+    {
+     "labelAr": "٢٠، ١٧، ١٤",
+     "errorTag": "backward",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٧، ١٤، ٢٠",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٤، ٢٠، ١٧",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "٢٠",
+     "١٤",
+     "١٧"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٤، ١٧، ٢٠."
+  },
+  {
+   "id": "ma-f03-A-M1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٤.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 13,
+      "layout": "row"
+     },
+     "errorTag": "double-count",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 14,
+      "layout": "row"
+     },
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 15,
+      "layout": "row"
+     },
+     "errorTag": "skip-one",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "star",
+      "emoji": "⭐",
+      "count": 16,
+      "layout": "row"
+     },
+     "errorTag": "skip-two",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مطابقة",
+   "explanationAr": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٤. هَذِهِ مَجْمُوعَةُ ١٤."
+  },
+  {
+   "id": "ma-f03-A-M2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٧.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 16,
+      "layout": "row"
+     },
+     "errorTag": "double-count",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 18,
+      "layout": "row"
+     },
+     "errorTag": "skip-one",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 17,
+      "layout": "row"
+     },
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "dates",
+      "emoji": "🌴",
+      "count": 19,
+      "layout": "row"
+     },
+     "errorTag": "skip-two",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مطابقة",
+   "explanationAr": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٧. هَذِهِ مَجْمُوعَةُ ١٧."
+  },
+  {
+   "id": "ma-f03-A-PR1",
+   "kind": "produce-quantity",
+   "promptAr": "ٱلْمِسْ ١٣ حَبَّةَ مَانْجُو.",
+   "skillTag": "مطابقة",
+   "target": 13,
+   "trayCount": 17,
+   "produceContract": {
+    "lockOnTap": true,
+    "ordinalTags": true,
+    "undoLast": true,
+    "doneDisabledUntilFirstTap": true,
+    "scoring": "produced==target"
+   },
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "mango",
+    "emoji": "🥭",
+    "interactive": "tap-produce",
+    "targetCount": 13
+   },
+   "explanationAr": "لَمَسْنَا ١٣ مَرَّاتٍ. صَنَعْنَا مَجْمُوعَةَ ١٣."
+  },
+  {
+   "id": "ma-f03-A-PR2",
+   "kind": "produce-quantity",
+   "promptAr": "ٱلْمِسْ ١٨ حَبَّةَ مَانْجُو.",
+   "skillTag": "مطابقة",
+   "target": 18,
+   "trayCount": 22,
+   "produceContract": {
+    "lockOnTap": true,
+    "ordinalTags": true,
+    "undoLast": true,
+    "doneDisabledUntilFirstTap": true,
+    "scoring": "produced==target"
+   },
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "mango",
+    "emoji": "🥭",
+    "interactive": "tap-produce",
+    "targetCount": 18
+   },
+   "explanationAr": "لَمَسْنَا ١٨ مَرَّاتٍ. صَنَعْنَا مَجْمُوعَةَ ١٨."
+  },
+  {
+   "id": "ma-f03-B-N1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "labelAr": "١٤",
+     "value": 14,
+     "errorTag": "perception-only",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٩",
+     "value": 19,
+     "errorTag": "comparison-direction",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٧",
+     "value": 17,
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢",
+     "value": 12,
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١٢ أَصْغَرُ."
+  },
+  {
+   "id": "ma-f03-B-N2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَكْبَرَ.",
+   "options": [
+    {
+     "labelAr": "٢٠",
+     "value": 20,
+     "id": "o1"
+    },
+    {
+     "labelAr": "١١",
+     "value": 11,
+     "errorTag": "comparison-direction",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٦",
+     "value": 16,
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٣",
+     "value": 13,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ٢٠ أَكْبَرُ."
+  },
+  {
+   "id": "ma-f03-B-N3",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْعَدَدَ ٱلْأَقَلَّ.",
+   "options": [
+    {
+     "labelAr": "١٨",
+     "value": 18,
+     "errorTag": "comparison-direction",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١١",
+     "value": 11,
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٣",
+     "value": 13,
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٥",
+     "value": 15,
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا ثُمَّ ٱلْآحَادِ. ١١ أَصْغَرُ."
+  },
+  {
+   "id": "ma-f03-B-O1",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٩، ١٦، ١٢",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٦، ١٢، ١٩",
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٢، ١٦، ١٩",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢، ١٩، ١٦",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٦",
+     "١٢",
+     "١٩"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٢، ١٦، ١٩."
+  },
+  {
+   "id": "ma-f03-B-O2",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٧، ١٤، ١١",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٤، ١١، ١٧",
+     "errorTag": "perception-only",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١١، ١٧، ١٤",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١١، ١٤، ١٧",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١١",
+     "١٧",
+     "١٤"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١١، ١٤، ١٧."
+  },
+  {
+   "id": "ma-f03-B-O3",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٣، ١٨، ٢٠",
+     "id": "o1"
+    },
+    {
+     "labelAr": "٢٠، ١٨، ١٣",
+     "errorTag": "backward",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٨، ١٣، ٢٠",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٣، ٢٠، ١٨",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٨",
+     "١٣",
+     "٢٠"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٣، ١٨، ٢٠."
+  },
+  {
+   "id": "ma-f03-B-O4",
+   "kind": "order-sequence",
+   "promptAr": "ٱخْتَرِ ٱلتَّرْتِيبَ مِنَ ٱلْأَصْغَرِ إِلَى ٱلْأَكْبَرِ.",
+   "options": [
+    {
+     "labelAr": "١٩، ١٥، ١٢",
+     "errorTag": "backward",
+     "id": "o1"
+    },
+    {
+     "labelAr": "١٢، ١٥، ١٩",
+     "id": "o2"
+    },
+    {
+     "labelAr": "١٥، ١٢، ١٩",
+     "errorTag": "perception-only",
+     "id": "o3"
+    },
+    {
+     "labelAr": "١٢، ١٩، ١٥",
+     "errorTag": "perception-only",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "ترتيب",
+   "visual": {
+    "kind": "sequence",
+    "items": [
+     "١٥",
+     "١٩",
+     "١٢"
+    ]
+   },
+   "explanationAr": "رَتَّبْنَا مِنَ ٱلْأَصْغَرِ: ١٢، ١٥، ١٩."
+  },
+  {
+   "id": "ma-f03-B-M1",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٦.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 15,
+      "layout": "row"
+     },
+     "errorTag": "double-count",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 17,
+      "layout": "row"
+     },
+     "errorTag": "skip-one",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 16,
+      "layout": "row"
+     },
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "apple",
+      "emoji": "🍎",
+      "count": 18,
+      "layout": "row"
+     },
+     "errorTag": "skip-two",
+     "id": "o4"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مطابقة",
+   "explanationAr": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٦. هَذِهِ مَجْمُوعَةُ ١٦."
+  },
+  {
+   "id": "ma-f03-B-M2",
+   "kind": "count-select",
+   "promptAr": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٩.",
+   "options": [
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 18,
+      "layout": "row"
+     },
+     "errorTag": "double-count",
+     "id": "o1"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 20,
+      "layout": "row"
+     },
+     "errorTag": "skip-one",
+     "id": "o2"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 21,
+      "layout": "row"
+     },
+     "errorTag": "skip-two",
+     "id": "o3"
+    },
+    {
+     "visual": {
+      "kind": "count-objects",
+      "objectKey": "pencil",
+      "emoji": "✏️",
+      "count": 19,
+      "layout": "row"
+     },
+     "id": "o4"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مطابقة",
+   "explanationAr": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٩. هَذِهِ مَجْمُوعَةُ ١٩."
+  },
+  {
+   "id": "ma-f03-B-PR1",
+   "kind": "produce-quantity",
+   "promptAr": "ٱلْمِسْ ١٥ حَبَّةَ مَانْجُو.",
+   "skillTag": "مطابقة",
+   "target": 15,
+   "trayCount": 19,
+   "produceContract": {
+    "lockOnTap": true,
+    "ordinalTags": true,
+    "undoLast": true,
+    "doneDisabledUntilFirstTap": true,
+    "scoring": "produced==target"
+   },
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "mango",
+    "emoji": "🥭",
+    "interactive": "tap-produce",
+    "targetCount": 15
+   },
+   "explanationAr": "لَمَسْنَا ١٥ مَرَّاتٍ. صَنَعْنَا مَجْمُوعَةَ ١٥."
+  },
+  {
+   "id": "ma-f03-B-PR2",
+   "kind": "produce-quantity",
+   "promptAr": "ٱلْمِسْ ٢٠ حَبَّةَ مَانْجُو.",
+   "skillTag": "مطابقة",
+   "target": 20,
+   "trayCount": 24,
+   "produceContract": {
+    "lockOnTap": true,
+    "ordinalTags": true,
+    "undoLast": true,
+    "doneDisabledUntilFirstTap": true,
+    "scoring": "produced==target"
+   },
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "mango",
+    "emoji": "🥭",
+    "interactive": "tap-produce",
+    "targetCount": 20
+   },
+   "explanationAr": "لَمَسْنَا ٢٠ مَرَّاتٍ. صَنَعْنَا مَجْمُوعَةَ ٢٠."
+  }
+ ]
+}

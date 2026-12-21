@@ -88,13 +88,15 @@ export function PracticeView({
     }
   }
 
-  if (item.kind === 'match-pairs' && item.pairs) {
+  // QA-012: only a real matching game (≥2 pairs) renders the pairs board;
+  // an empty/absent pairs list falls through to the authored options.
+  if (item.kind === 'match-pairs' && item.pairs && item.pairs.length >= 2) {
     return (
       <MatchPairsView
         item={item}
         itemKey={itemKey}
-        onDone={(firstTry) =>
-          onDone({ solved: true, firstTryCorrect: firstTry, hintLevel: firstTry ? 0 : 1 })
+        onDone={(firstTry, solved = true) =>
+          onDone({ solved, firstTryCorrect: firstTry, hintLevel: solved ? (firstTry ? 0 : 1) : 3 })
         }
       />
     );
@@ -127,7 +129,19 @@ export function PracticeView({
         </View>
       )}
 
-      {showExample && workedExample && !solved ? (
+      {visibleOptions.length === 0 ? (
+        // Never-trap fallback (QA-012): an item with nothing tappable must
+        // still let the child move on — recorded honestly as not solved.
+        <>
+          <Text style={{ fontSize: 17 * scale, fontWeight: '700', color: colors.text, textAlign: 'center' }}>
+            🌿 هيا نكمل اللعب
+          </Text>
+          <PrimaryButton
+            label="التالي ▶️"
+            onPress={() => onDone({ solved: false, firstTryCorrect: false, hintLevel: 3 })}
+          />
+        </>
+      ) : showExample && workedExample && !solved ? (
         <View style={s.exampleBox}>
           <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.sky, textAlign: 'center' }}>
             👀 مثال محلول — {workedExample.titleAr}
@@ -211,7 +225,10 @@ export function OptionButton({
         style={[s.visualOption, state === 'correct' && s.optCorrect, state === 'wrong' && s.optWrong, state === 'selected' && s.optSelected]}
         onPress={onPress}
       >
-        <RecoveryVisualView visual={option.visual} resetKey={option.id} interactive={false} />
+        {/* QA-015: option visuals must never swallow the option's own tap. */}
+        <View pointerEvents="none">
+          <RecoveryVisualView visual={option.visual} resetKey={option.id} interactive={false} />
+        </View>
         {state === 'correct' ? (
           <Text style={{ fontSize: 18 * scale, color: colors.success, fontWeight: '900' }}>✓ ⭐</Text>
         ) : null}
@@ -229,7 +246,7 @@ function MatchPairsView({
 }: {
   item: LessonPracticeItem;
   itemKey: string;
-  onDone: (firstTry: boolean) => void;
+  onDone: (firstTry: boolean, solved?: boolean) => void;
 }) {
   const scale = useTextScale();
   const pairs = item.pairs ?? [];
@@ -252,6 +269,18 @@ function MatchPairsView({
   }, [pairs]);
 
   const allMatched = matched.size === pairs.length && pairs.length > 0;
+
+  // Defense in depth (QA-012): an empty board can never trap the child.
+  if (pairs.length < 2) {
+    return (
+      <View style={s.card}>
+        <Text style={{ fontSize: 17 * scale, fontWeight: '700', color: colors.text, textAlign: 'center' }}>
+          🌿 هيا نكمل اللعب
+        </Text>
+        <PrimaryButton label="التالي ▶️" onPress={() => onDone(false, false)} />
+      </View>
+    );
+  }
 
   function tapRight(pairId: string) {
     if (!selectedLeft || matched.has(pairId)) return;

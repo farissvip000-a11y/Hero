@@ -722,5 +722,63 @@
     "route": "/math",
     "descriptionAr": "يعد حتى ١٠ أشياء بالأرقام العربية المشرقية ويربط الكمية بالرمز وينتج كمية مطلوبة — درس Recovery ma-f01",
     "legacyIds": []
+  },
+  {
+    "id": "ar-letter-family-btt",
+    "domain": "arabic",
+    "titleAr": "عائلة ب ت ث (تأسيس)",
+    "order": 0,
+    "prerequisites": [
+      "ar-letter-ba"
+    ],
+    "route": "/recovery/subject/arabic",
+    "descriptionAr": "يميز بين الباء والتاء والثاء بعدّ النقاط وموضعها ويتعرف عليها في أول الكلمة وآخرها — درس Recovery ar-f02",
+    "legacyIds": []
+  },
+  {
+    "id": "ma-zero-11-20",
+    "domain": "math",
+    "titleAr": "الصفر والأعداد ١١–٢٠ (تأسيس)",
+    "order": 0,
+    "prerequisites": [
+      "ma-count-1-10"
+    ],
+    "route": "/recovery/subject/math",
+    "descriptionAr": "يعرف الصفر بمعنى لا شيء ويعدّ حتى ٢٠ بالأرقام المشرقية ويعرف العدد قبل وبعد — درس Recovery ma-f02 (درجة L2)",
+    "legacyIds": []
+  },
+  {
+    "id": "ma-compare-20",
+    "domain": "math",
+    "titleAr": "المقارنة والترتيب حتى ٢٠ (تأسيس)",
+    "order": 0,
+    "prerequisites": [
+      "ma-zero-11-20"
+    ],
+    "route": "/recovery/subject/math",
+    "descriptionAr": "يقارن الكميات والأعداد حتى ٢٠ بأكثر وأقل ويساوي ويرتبها من الأصغر — درس Recovery ma-f03 (درجة L3)",
+    "legacyIds": []
+  },
+  {
+    "id": "is-quran-ash-shams",
+    "domain": "islamic",
+    "titleAr": "حفظ سورة الشمس",
+    "order": 0,
+    "prerequisites": [],
+    "route": "/recovery/subject/quran",
+    "descriptionAr": "يحفظ سورة الشمس آية آية بالاستماع لقارئ رسمي فقط (لا صوت اصطناعي أبدًا) والترديد — درس Recovery is-1-h1 (تحقق آلي، قبول فارس معلّق)",
+    "legacyIds": []
+  },
+  {
+    "id": "is-hadith-honesty",
+    "domain": "islamic",
+    "titleAr": "الحديث الثالث: من غشنا فليس منا",
+    "order": 0,
+    "prerequisites": [
+      "is-quran-ash-shams"
+    ],
+    "route": "/recovery/subject/islamic",
+    "descriptionAr": "يفهم حديث «من غش فليس مني» (رواه مسلم) ومعاني كلماته ويطبق الصدق في بيعه وكلامه — درس Recovery is-2-3 (نصي بلا صوت بعد، تسجيل فارس مفضّل)",
+    "legacyIds": []
   }
 ]

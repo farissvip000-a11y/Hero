@@ -1,7 +1,7 @@
 {
  "version": 1,
- "note": "Human listening-review status per clip. All clips start as 'pending'; no human review has been performed yet. Allowed: pending | approved | needs-fix | replaced-pending-review. Automated QA (audio-qa.py) never changes a status except preserving it; replace-clip.py sets 'replaced-pending-review'.",
- "updatedAt": "2026-12-20T18:30:14+00:00",
+ "note": "Human listening-review status per clip. All clips start as 'pending'; no human review has been performed yet. Allowed: pending | approved | needs-fix | replaced-pending-review | machine-verified (official-reciter Quran clips only: converged ayah-match machine verification under Fariss's bypass rule — plays in trial lessons labeled «تحقق آلي — قبول فارس معلّق», NOT human approval). Automated QA (audio-qa.py) never changes a status except preserving it; replace-clip.py sets 'replaced-pending-review'.",
+ "updatedAt": "2026-12-20T23:20:00+02:00",
  "statuses": {
   "ar_assess_static_1": "pending",
   "ar_assess_static_2": "pending",
@@ -2257,6 +2257,21 @@
   "sim_prompt_sound-tha-sin-d3": "pending",
   "sim_prompt_sound-thal-zay-d1": "pending",
   "sim_prompt_sound-thal-zay-d2": "pending",
-  "sim_prompt_sound-thal-zay-d3": "pending"
+  "sim_prompt_sound-thal-zay-d3": "pending",
+  "quran_091_001": "machine-verified",
+  "quran_091_002": "machine-verified",
+  "quran_091_003": "machine-verified",
+  "quran_091_004": "machine-verified",
+  "quran_091_005": "machine-verified",
+  "quran_091_006": "machine-verified",
+  "quran_091_007": "machine-verified",
+  "quran_091_008": "machine-verified",
+  "quran_091_009": "machine-verified",
+  "quran_091_010": "machine-verified",
+  "quran_091_011": "machine-verified",
+  "quran_091_012": "machine-verified",
+  "quran_091_013": "machine-verified",
+  "quran_091_014": "machine-verified",
+  "quran_091_015": "machine-verified"
  }
 }

@@ -80,6 +80,10 @@ infos.append(f"clips.ts keys scanned: {len(keys)}; Quran-pattern keys: {len(qura
 # 2) clip-meta.json
 meta = load_json(SRC / "audio" / "clip-meta.json") or {}
 meta_clips = meta.get("clips", meta) if isinstance(meta, dict) else {}
+# Round 2: clip-meta stores clips as a LIST of {key, ...} entries; normalize
+# to a key->entry dict so the reciter-metadata checks below actually run.
+if isinstance(meta_clips, list):
+    meta_clips = {c.get("key"): c for c in meta_clips if isinstance(c, dict) and c.get("key")}
 if isinstance(meta_clips, dict):
     for k, v in meta_clips.items():
         cat = ""
@@ -154,6 +158,32 @@ for sp in sorted(SCRIPTS.glob("*.py")):
     if re.search(r"(import\s+edge_tts|edge_tts\.Communicate|from\s+edge_tts)", stext):
         if not GUARD_PAT.search(stext):
             violations.append(f"{sp.name}: TTS generation script lacks Quran guard")
+
+# 6) machine-verified status discipline (bypass-rule trial playback):
+#    'machine-verified' may exist ONLY on quran_* clips carrying reciter
+#    metadata AND a machineVerified evidence note in clip-meta. It is
+#    not human approval and must never appear on a non-Quran clip.
+review = load_json(SRC / "audio" / "review-status.json")
+meta_by_key = {}
+_meta = load_json(SRC / "audio" / "clip-meta.json")
+if isinstance(_meta, dict):
+    for e in _meta.get("clips", []):
+        if isinstance(e, dict) and e.get("key"):
+            meta_by_key[e["key"]] = e
+if isinstance(review, dict):
+    for k, status in (review.get("statuses") or {}).items():
+        if status != "machine-verified":
+            continue
+        if not k.startswith("quran_"):
+            violations.append(f"review-status[{k}]: machine-verified on a non-Quran clip — forbidden")
+            continue
+        entry = meta_by_key.get(k)
+        if not entry:
+            violations.append(f"review-status[{k}]: machine-verified without clip-meta entry")
+            continue
+        check_reciter_meta(f"clip-meta[{k}]", entry)
+        if not entry.get("machineVerified"):
+            violations.append(f"clip-meta[{k}]: machine-verified without machineVerified evidence note")
 
 print("== Quran-audio guard ==")
 for i in infos:
