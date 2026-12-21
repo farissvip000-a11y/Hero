@@ -6,7 +6,6 @@
         "foregroundImage": "./assets/icon-maskable-512.png"
       },
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
@@ -19,7 +18,7 @@
         "android.permission.VIBRATE"
       ],
       "supportsTablet": true,
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false
     },
     "experiments": {
@@ -46,14 +45,14 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false
+          "microphonePermission": "يحتاج التطبيق إلى الميكروفون فقط داخل استوديو الصوت المحمي بالرقم السري، لتسجيل صوت ولي الأمر في المقاطع التعليمية. لا يُستخدم الميكروفون في أي شاشة للطفل."
         }
       ]
     ],
     "scheme": "heroes-academy",
     "slug": "heroes-academy",
     "userInterfaceStyle": "light",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "web": {
       "backgroundColor": "#FFF7E6",
       "bundler": "metro",

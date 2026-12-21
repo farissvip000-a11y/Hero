@@ -18,8 +18,10 @@ import TIMINGS from './timings-gate.json';
 import {
   clipUsability,
   isClipBlocked,
+  isMachineVerifiedQuran,
   lessonAudioAllowed,
   type ClipUsability,
+  type LessonGateMode,
   type TimingGateMeta,
 } from '../engine/audioGate';
 
@@ -41,11 +43,21 @@ export function isApprovedClip(key: string): boolean {
   return getClipUsability(key) === 'approved';
 }
 
-export function canUseInLesson(
-  key: string,
-  mode: 'approved-only' | 'legacy-trial',
-): boolean {
+/**
+ * Official-reciter Quran clip with converged machine verification
+ * (trial playback under Fariss's bypass rule; not human approval).
+ */
+export function isMachineVerifiedQuranClip(key: string): boolean {
+  return isMachineVerifiedQuran(key, getClipReviewStatus(key)) && getClipUsability(key) === 'machine-verified-quran';
+}
+
+export function canUseInLesson(key: string, mode: LessonGateMode): boolean {
   return lessonAudioAllowed(getClipUsability(key), mode);
+}
+
+/** Trial-lesson gate: approved + machine-verified reciter Quran only. */
+export function canUseInTrialLesson(key: string): boolean {
+  return canUseInLesson(key, 'trial');
 }
 
 /** Arabic notice shown instead of playing a blocked/unapproved clip. */
