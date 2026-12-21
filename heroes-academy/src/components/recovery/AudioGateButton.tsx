@@ -145,6 +145,51 @@ export function AudioGateButton({ input }: { input: AudioGateInput }) {
   );
 }
 
+/**
+ * Lesson-start basmala playback (Fariss decision 2026-12-21 «البسملة مقطع
+ * مستقل»): plays ONLY the independent official-reciter basmala clip
+ * (quran_basmala) through the same Quran gate as ayah clips — reciter
+ * attribution + «تحقق آلي — قبول فارس معلّق» label ride the step's gate
+ * button below. The basmala header itself stays separate and unnumbered,
+ * exactly as in the book/mushaf. If the clip is not gate-playable, no
+ * button renders (text-only header — never TTS, never a substitute).
+ */
+export function BasmalaAudioButton({ input }: { input: AudioGateInput }) {
+  const scale = useTextScale();
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const keys = playableKeys(input);
+  if (!isQuranStep(input) || keys.length === 0) return null;
+  const key = keys[0];
+  return (
+    <View style={{ alignItems: 'center', gap: spacing.xs }}>
+      <Pressable
+        focusable
+        accessibilityRole="button"
+        accessibilityLabel="اسمع البسملة بصوت القارئ"
+        style={[s.playBtn, playing && s.playBtnActive]}
+        onPress={async () => {
+          setPlaying(true);
+          setFailed(false);
+          const { playApprovedClip } = await import('./playApprovedClip');
+          const ok = await playApprovedClip(key);
+          setPlaying(false);
+          if (!ok) setFailed(true);
+        }}
+      >
+        <Text style={{ fontSize: 19 * scale, fontWeight: '800', color: '#fff' }}>
+          {playing ? '🔊…' : '🔊 اسمع البسملة'}
+        </Text>
+      </Pressable>
+      {failed && (
+        <Text style={{ fontSize: 14 * scale, color: colors.muted, textAlign: 'center' }}>
+          تعذّر تشغيل الصوت الآن — تابع بالصور واللمس.
+        </Text>
+      )}
+    </View>
+  );
+}
+
 /** Shown once at lesson start when any step audio is still pending. */
 export function LessonAudioNotice({ anyPending }: { anyPending: boolean }) {
   const scale = useTextScale();

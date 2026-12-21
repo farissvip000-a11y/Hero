@@ -41070,6 +41070,28 @@
    "durationSec": 5.598,
    "sizeBytes": 90824,
    "sha256": "21cfd0f04bed64c7a18910c291b55939cfc55a5418a0a3ca4f8a5fd44736fb2d"
+  },
+  {
+   "key": "quran_basmala",
+   "file": "quran_basmala.mp3",
+   "language": "ar",
+   "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "allTexts": [
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+   ],
+   "expectedPronunciation": "تلاوة البسملة (الفاتحة ١:١) بصوت القارئ مشاري راشد العفاسي (مرتل، حفص) — مقطع مستقل بقرار فارس 2026-12-21؛ نص العرض Tanzil العثماني حرفيًا",
+   "rate": "reciter",
+   "voice": "مشاري راشد العفاسي (قارئ رسمي)",
+   "category": "quran-recitation",
+   "subcategory": "basmala",
+   "reciter": "مشاري راشد العفاسي",
+   "sourceUrl": "https://api.alquran.cloud/v1/surah/1/ar.alafasy",
+   "terms": "AlQuran Cloud / Islamic Network terms (read 2026-12-20): recitations remain the reciters' copyright; stream/embed/download permitted for personal and educational use; commercial use may draw a removal request. Attribution: reciter + AlQuran Cloud (alquran.cloud).",
+   "reviewStatus": "machine-verified",
+   "machineVerified": "تحقق آلي — قبول فارس معلّق (BASMALA_VERIFICATION.md: ASR small 1.0 مقابل Tanzil ١:١ + استبعاد الجارين ١:٢/١:٣ + بصمة SHA-256 + مدة ٦٫٠٣ث + VAD متصل بلا تركيب؛ السماع البشري لفارس)",
+   "durationSec": 6.031,
+   "sizeBytes": 146830,
+   "sha256": "c0d5ba887523e64b5cf7db8f26a6ddd3936b1ac9286f133e258f0dd7f6b7353e"
   }
  ]
 }

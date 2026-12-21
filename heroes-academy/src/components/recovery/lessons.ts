@@ -59,6 +59,7 @@ export interface LessonTeachStep {
   quranRef?: string;
   reciter?: { reciterAr: string; sourceUrl: string; terms: string };
   basmalaAr?: string;
+  basmalaAudioKey?: string;
   audioStatus?: 'none';
   audioNoticeAr?: string;
 }
@@ -114,6 +115,7 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
       quranRef: s.quranRef,
       reciter: s.reciter,
       basmalaAr: s.basmalaAr,
+      basmalaAudioKey: s.basmalaAudioKey,
       audioStatus: s.audioStatus,
       audioNoticeAr: s.audioNoticeAr,
     } satisfies LessonTeachStep;
