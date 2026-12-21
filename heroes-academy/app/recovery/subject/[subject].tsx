@@ -115,8 +115,8 @@ const s = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   backBtn: {
-    minHeight: 48,
-    minWidth: 72,
+    minHeight: 56,
+    minWidth: 84,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: radii.button,

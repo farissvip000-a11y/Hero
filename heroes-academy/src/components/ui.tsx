@@ -290,7 +290,7 @@ export function PrimaryButton({ label, onPress, color = colors.violet, accessibi
       <Pressable focusable accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={accessibilityHint} accessibilityRole="button" style={[s.primaryBtn, { backgroundColor: color }]} onPress={onPress}
         onPressIn={() => { if (!reduceMotion) Animated.spring(press, { toValue: 0.95, friction: 6, useNativeDriver: true }).start(); }}
         onPressOut={() => { if (!reduceMotion) Animated.spring(press, { toValue: 1, friction: 5, useNativeDriver: true }).start(); }}>
-        <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: '#fff' }}>{label}</Text>
+        <Text style={{ fontSize: 20 * scale, fontWeight: '900', color: '#fff' }}>{label}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -333,7 +333,7 @@ const s = StyleSheet.create({
   badge: { borderRadius: radii.chip, paddingVertical: 5, paddingHorizontal: 12, alignSelf: 'flex-start' },
   modalBg: { flex: 1, backgroundColor: 'rgba(30,41,59,0.55)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   modalCard: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.lg, gap: spacing.md, width: '100%', maxWidth: 420 },
-  primaryBtn: { minHeight: MIN_TOUCH, backgroundColor: colors.violet, borderRadius: radii.button, paddingHorizontal: 26, alignItems: 'center', justifyContent: 'center' },
+  primaryBtn: { minHeight: 64, backgroundColor: colors.violet, borderRadius: radii.button, paddingHorizontal: 26, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
   secondaryBtn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderRadius: radii.button, paddingHorizontal: 26, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
   card: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.md, gap: spacing.sm, width: '100%' },
   previewBanner: { backgroundColor: colors.gold, paddingVertical: 8, paddingHorizontal: spacing.md, alignItems: 'center' },

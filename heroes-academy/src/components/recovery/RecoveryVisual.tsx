@@ -128,7 +128,7 @@ export function RecoveryVisualView({
         <View style={s.row} accessibilityLabel="تسلسل أرقام">
           {items.map((n, i) => (
             <View key={`${resetKey}-${i}`} style={[s.seqCell, n === null && s.seqMissing]}>
-              <Text style={{ fontSize: 30 * scale, fontWeight: '900', color: n === null ? colors.orange : colors.text }}>
+              <Text style={{ fontSize: 36 * scale, fontWeight: '900', color: n === null ? colors.orange : colors.text }}>
                 {n === null ? '؟' : toEasternDigits(n)}
               </Text>
             </View>
@@ -141,11 +141,11 @@ export function RecoveryVisualView({
       return (
         <View style={s.center}>
           {visual.emoji ? <Text style={{ fontSize: 56 * scale }}>{visual.emoji}</Text> : null}
-          <Text style={{ fontSize: 40 * scale, fontWeight: '900', color: colors.text }}>{visual.wordAr ?? ''}</Text>
+          <Text style={{ fontSize: 40 * scale, fontWeight: '900', color: colors.text, lineHeight: 80 * scale }}>{visual.wordAr ?? ''}</Text>
           <View style={s.row}>
             {letters.map((l, i) => (
               <View key={`${resetKey}-${i}`} style={s.seqCell}>
-                <Text style={{ fontSize: 30 * scale, fontWeight: '900', color: colors.text }}>{l}</Text>
+                <Text style={{ fontSize: 32 * scale, fontWeight: '900', color: colors.text, lineHeight: 64 * scale }}>{l}</Text>
               </View>
             ))}
           </View>
@@ -178,7 +178,7 @@ export function RecoveryVisualView({
           {ayahs.map((a) => (
             <Text
               key={a.n}
-              style={{ fontSize: 21 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 32 * scale }}
+              style={{ fontSize: 26 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 52 * scale }}
             >
               {a.text} ﴿{toEasternDigits(a.n)}﴾
             </Text>

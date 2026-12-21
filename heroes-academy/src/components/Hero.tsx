@@ -1,11 +1,11 @@
+// Hero (legacy screens) — Design v3 art via HeroMascotV2. Mood mapping:
+// welcome/idle/happy → happy, celebrate → celebrating, encourage →
+// encouraging, rest → thinking, proud → proud (v3 «فخور»).
 import { Pressable, Text, StyleSheet } from 'react-native';
 import { useSettings, loadSpeak, logSpeakFailure } from './hooks';
-import Mascot, { type HeroArtState } from './art/HeroMascot';
+import { HeroMascotV2, type HeroExpression } from './recovery/HeroMascotV2';
 
-export { default as HeroMascot } from './art/HeroMascot';
-export type { HeroArtState } from './art/HeroMascot';
-
-export type HeroMood = 'welcome' | 'idle' | 'happy' | 'encourage' | 'celebrate' | 'rest';
+export type HeroMood = 'welcome' | 'idle' | 'happy' | 'encourage' | 'celebrate' | 'rest' | 'proud';
 const LINES: Record<HeroMood, string> = {
   welcome: 'أهلاً بك يا بطل!',
   idle: 'أنا معك يا بطل، هيا نلعب ونتعلم!',
@@ -13,22 +13,24 @@ const LINES: Record<HeroMood, string> = {
   encourage: 'أنت قريب جدًا، حاول مرة أخرى',
   celebrate: 'رائع! أنجزت مهمة جديدة',
   rest: 'استرح قليلًا يا بطل، عقلك يتذكر أفضل',
+  proud: 'أنا فخور بك يا بطل!',
 };
-const MOOD_TO_STATE: Record<HeroMood, HeroArtState> = {
-  welcome: 'idle',
-  idle: 'idle',
+const MOOD_TO_EXPRESSION: Record<HeroMood, HeroExpression> = {
+  welcome: 'happy',
+  idle: 'happy',
   happy: 'happy',
-  encourage: 'encourage',
-  celebrate: 'celebrate',
-  rest: 'rest',
+  encourage: 'encouraging',
+  celebrate: 'celebrating',
+  rest: 'thinking',
+  proud: 'proud',
 };
 
 export default function Hero({ mood = 'welcome', size = 72, showLine = true }: { mood?: HeroMood; size?: number; showLine?: boolean }) {
-  const { reduceMotion, textScale } = useSettings();
+  const { textScale } = useSettings();
   return (
     <Pressable style={s.wrap} onPress={() => { void loadSpeak().then((m) => m.speakArabic(LINES[mood])).catch((e) => logSpeakFailure(`hero line failed: ${e instanceof Error ? e.message : String(e)}`)); }} accessibilityLabel={`البطل يقول: ${LINES[mood]}`} accessibilityRole="button" accessibilityHint="اضغط لسماع البطل">
-      <Mascot state={MOOD_TO_STATE[mood]} size={size} reduceMotion={reduceMotion} accessibilityLabel={`البطل: ${LINES[mood]}`} />
-      {showLine && <Text style={{ fontSize: 16 * textScale, fontWeight: '700', color: '#1E293B', textAlign: 'center' }}>{LINES[mood]}</Text>}
+      <HeroMascotV2 expression={MOOD_TO_EXPRESSION[mood]} size={size} labelAr={`البطل: ${LINES[mood]}`} />
+      {showLine && <Text style={{ fontSize: 16 * textScale, fontWeight: '700', color: '#13294B', textAlign: 'center' }}>{LINES[mood]}</Text>}
     </Pressable>
   );
 }
