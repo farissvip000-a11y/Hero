@@ -155,7 +155,7 @@ const s = StyleSheet.create({
   section: { fontWeight: '800', color: colors.text },
   hint: { backgroundColor: '#FEF3C7', borderRadius: radii.card, padding: spacing.md, borderWidth: 2, borderColor: '#F59E0B' },
   unitCard: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.lg, gap: spacing.sm, borderWidth: 2, borderColor: colors.border },
-  lessonRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH, paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.border },
+  lessonRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.surfaceAlt, borderRadius: 16, borderWidth: 1, borderColor: colors.border },
   nextRung: { backgroundColor: '#0284C7', borderRadius: radii.card, padding: spacing.md, gap: 4, minHeight: 56 },
-  rungRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 36 },
+  rungRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, paddingHorizontal: 10, backgroundColor: colors.surfaceAlt, borderRadius: 12 },
 });

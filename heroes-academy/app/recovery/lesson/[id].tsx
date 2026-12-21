@@ -346,7 +346,7 @@ export default function RecoveryLessonScreen() {
                 <ReadToChildEntry step={step} />
                 <PrimaryButton
                   label="التالي ▶️"
-                  color={theme.accent}
+                  color={colors.violet}
                   onPress={async () => {
                     const s2 = storeRef.current;
                     if (phase === 'teach') {
@@ -444,8 +444,8 @@ export default function RecoveryLessonScreen() {
               {seqDone ? (
                 <>
                   <PrimaryButton
-                    label="الدرس التالي ⬅️"
-                    color={theme.accent}
+                    label="الدرس التالي ▶️"
+                    color={colors.violet}
                     onPress={() => {
                       const next = getRecoveryLessons().find(
                         (l) => l.id !== lesson.id && getSkillState(storeRef.current, l.skillId).masteredAt === null,

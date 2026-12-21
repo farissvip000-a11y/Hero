@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { colors, spacing } from '../theme/colors';
 import { ScreenHeader, ChoiceButton, HintBox, ProgressDots, ConfirmExit, PrimaryButton, Card, BidiText } from './ui';
+import { hasClipForText } from '../audio/speak';
 import { useTextScale, useSpeak, logSpeakFailure } from './hooks';
 import { prefetchLessonAudio } from '../audio/speak';
 import {
@@ -104,7 +105,7 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
           {item.visual ? <Text style={{ fontSize: 24 * scale, textAlign: 'center' }}>{item.visual}</Text> : null}
           <BidiText style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{item.promptAr}</BidiText>
           {item.audioText && stage !== 'test' && (
-            <PrimaryButton label="🔊 اسمع" color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakLessonEnglish(item.audioText as string) : speak.speakLessonArabic(item.audioText as string))} />
+            <PrimaryButton label={hasClipForText(item.audioText as string, item.audioEnglish ? 'en' : 'ar') ? "🔊 اسمع" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(item.audioText as string, item.audioEnglish ? 'en' : 'ar')} color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakLessonEnglish(item.audioText as string) : speak.speakLessonArabic(item.audioText as string))} />
           )}
           <View style={s.row}>
             {item.options.map((o) => (
@@ -158,6 +159,6 @@ export default function LessonRunner({ skillId, alsoSkillId, titleAr, instructio
   );
 }
 const s = StyleSheet.create({
-  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1, alignItems: 'center' },
+  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1, alignItems: 'stretch' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
 });

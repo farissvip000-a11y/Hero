@@ -63,7 +63,10 @@ export default function Layout() {
     );
   }
   return (
-    <View style={{ flex: 1 }}>
+    // direction:'rtl' on the root: forceRTL alone does not flip RN Web
+    // flex layout (button audit 2026-12-21, RC-1) — without this every
+    // row packed left-to-right in an Arabic app.
+    <View style={{ flex: 1, direction: 'rtl' }}>
       <PreviewBanner />
       {noAudio ? (
         <View accessibilityLiveRegion="polite" style={{ backgroundColor: '#FEF3C7', paddingVertical: 8, paddingHorizontal: 16 }}>

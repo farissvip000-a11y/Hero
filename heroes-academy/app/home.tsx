@@ -92,7 +92,7 @@ export default function Home() {
 
   return (
     <ScrollView contentContainerStyle={s.wrap}>
-      <ScreenHeader title="أكاديمية الأبطال" showBack={false} instructionAr={`مرحبًا يا ${name}. تابع خطوتك التالية`} />
+      <ScreenHeader title="أكاديمية الأبطال" showBack={false} instructionAr="مرحبًا يا بطل! تابع خطوتك التالية" />
       <Hero mood="idle" size={64} />
       <Text style={{ fontSize: 26 * scale, fontWeight: '800', color: colors.text }}>🦸 مرحبًا يا {name}!</Text>
       <Text style={{ fontSize: 16 * scale, color: colors.muted }}>✨ نقاطك: <CountUpText value={xp} style={{ fontSize: 16 * scale, color: colors.muted, fontWeight: '800' }} /> XP — مستواك: {levelForXp(xp)}</Text>

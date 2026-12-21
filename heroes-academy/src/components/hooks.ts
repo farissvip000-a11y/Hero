@@ -82,6 +82,7 @@ export function useSpeak() {
   return {
     soundOn,
     speakArabic: (t: string) => { if (soundOn) withSpeak((m) => m.speakArabic(t)); },
+    speakSequenceArabic: (ts: string[]) => { if (soundOn) withSpeak((m) => { void m.speakSequenceArabic(ts); }); },
     speakEnglish: (t: string) => { if (soundOn) withSpeak((m) => m.speakEnglish(t)); },
     // Lesson content: recorded clips only, never device TTS (M10).
     speakLessonArabic: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'ar', mode); }); },

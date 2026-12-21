@@ -32,7 +32,47 @@ import { isBlockedClip, canUseInLesson } from './approval';
 
 /** Mirror of normalize() in scripts/generate-audio.py — keep both in sync. */
 export function normalizeSpokenText(text: string): string {
-  return text.trim().replace(/\s+/g, ' ').replace(/[.!؟?]+$/u, '').trim();
+  return text
+    .trim()
+    .replace(/\s+/g, ' ')
+    // Math prompts use ASCII '-' while clips are keyed with '−' (U+2212):
+    // normalize digit-dash-digit so subtraction clips resolve (audio
+    // matrix 2026-12-21 P1.4). Mirrored in scripts/generate-audio.py.
+    .replace(/(\d)\s*-\s*(\d)/g, '$1 \u2212 $2')
+    .replace(/[.!؟?]+$/u, '')
+    .trim();
+}
+
+const AR_DIACRITICS = /[\u064B-\u0652\u0670\u0640]/g;
+function stripDiacritics(t: string): string {
+  return t.replace(AR_DIACRITICS, '');
+}
+
+// Diacritic-insensitive fallback index (audio matrix P1.1): stories and
+// poem vocab speak diacritized text while clips are keyed to the plain
+// form. Exact match always wins; the stripped index only fills gaps.
+let strippedIndexAr: Record<string, string> | null = null;
+function resolveTextKey(text: string, lang: 'ar' | 'en'): string | undefined {
+  const norm = normalizeSpokenText(text);
+  const exact = TEXT_TO_KEY[lang][norm];
+  if (exact) return exact;
+  if (lang !== 'ar') return undefined;
+  // Letter-screen header: «اسمع حرف {name} وتدرّب عليه» — clips exist as
+  // ar_instr_letter_XX speaking «نتعلم حرف…» (P1.2).
+  const m = /^اسمع حرف (.+) وتدرّب عليه$/.exec(norm);
+  if (m) {
+    const names = ['ألف','باء','تاء','ثاء','جيم','حاء','خاء','دال','ذال','راء','زاي','سين','شين','صاد','ضاد','طاء','ظاء','عين','غين','فاء','قاف','كاف','لام','ميم','نون','هاء','واو','ياء'];
+    const i = names.indexOf(m[1]);
+    if (i >= 0) return `ar_instr_letter_${String(i + 1).padStart(2, '0')}`;
+  }
+  if (!strippedIndexAr) {
+    strippedIndexAr = {};
+    for (const [t, k] of Object.entries(TEXT_TO_KEY.ar)) {
+      const st = stripDiacritics(t);
+      if (!(st in strippedIndexAr)) strippedIndexAr[st] = k;
+    }
+  }
+  return strippedIndexAr[stripDiacritics(norm)];
 }
 
 let current: AudioPlayer | null = null;
@@ -287,8 +327,10 @@ export async function playLessonClip(key: string, mode: LessonAudioMode): Promis
 
 /** True when a recorded clip exists for this exact spoken text. */
 export function hasClipForText(text: string, lang: 'ar' | 'en' = 'ar'): boolean {
-  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
-  return !!key && hasClip(key);
+  const key = resolveTextKey(text, lang);
+  if (key && hasClip(key)) return true;
+  // Compositional math coverage counts as audible.
+  return lang === 'ar' && /\d/.test(text) && mathSegments(text) !== null;
 }
 
 /** Speak lesson text via its recorded clip only. Never uses TTS. */
@@ -297,7 +339,7 @@ export async function speakLessonText(
   lang: 'ar' | 'en' = 'ar',
   mode: LessonAudioMode = 'legacy-trial',
 ): Promise<LessonSpeakResult> {
-  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+  const key = resolveTextKey(text, lang);
   if (!key) {
     recordFallback({ reason: 'lesson-tts-blocked', text, lang });
     return 'no-clip';
@@ -306,17 +348,57 @@ export async function speakLessonText(
 }
 
 export function speakArabic(text: string): void {
-  const key = TEXT_TO_KEY.ar[normalizeSpokenText(text)];
+  const key = resolveTextKey(text, 'ar');
   if (key) speakByKey(key, text, 'ar');
-  else {
+  else if (/\d/.test(text) && mathSegments(text)) {
+    // Generated math prompts: speak compositionally (fragments +
+    // number clips) instead of staying silent (audio matrix 2026-12-21).
+    void speakMathText(text);
+  } else {
     // M-E: no recorded clip for this text — honest silence + notice, no TTS.
     recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
     notifyAudioUnavailable();
   }
 }
 
+// ---------------------------------------------------------------------------
+// Compositional math speech: a generated prompt («ما العدد الذي يأتي قبل 17
+// مباشرة؟», «45 + 38 = ؟») is split into number tokens and text fragments;
+// each maps to a recorded clip (num_N, frag_*) played in sequence. Returns
+// null when any segment has no clip — the button then stays honestly
+// disabled instead of enabled-but-silent.
+const MATH_SEG_SPLIT = /(\d+|[+\-\u2212×=؟/])/;
+export function mathSegments(text: string): string[] | null {
+  const keys: string[] = [];
+  for (const seg of text.split(MATH_SEG_SPLIT)) {
+    if (!seg) continue;
+    if (/^\d+$/.test(seg)) {
+      const n = parseInt(seg, 10);
+      if (n > 999 || !hasClip(`num_${n}`)) return null;
+      keys.push(`num_${n}`);
+      continue;
+    }
+    const frag = seg.trim().replace(/^[؟.:،\s]+|[؟.:،\s]+$/gu, '').trim();
+    if (!frag) continue;
+    const key = resolveTextKey(frag, 'ar');
+    if (!key || !hasClip(key)) return null;
+    keys.push(key);
+  }
+  return keys.length ? keys : null;
+}
+
+export async function speakMathText(text: string): Promise<void> {
+  const keys = mathSegments(text);
+  if (!keys) {
+    recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
+    notifyAudioUnavailable();
+    return;
+  }
+  for (const key of keys) await playClipAndWait(key);
+}
+
 export function speakEnglish(text: string): void {
-  const key = TEXT_TO_KEY.en[normalizeSpokenText(text)];
+  const key = resolveTextKey(text, 'en');
   if (key) speakByKey(key, text, 'en');
   else {
     recordFallback({ reason: 'no-text-match', text, lang: 'en' });
@@ -326,6 +408,58 @@ export function speakEnglish(text: string): void {
 
 export function speakLetter(name: string, word: string): void {
   speakArabic(`${name}، ${word}`);
+}
+
+/**
+ * Play a sequence of Arabic texts back-to-back, each via its own clip
+ * (fluency texts: per-sentence flu_* clips exist, the joined text has
+ * none — audio matrix P1.3). Missing sentences are skipped with the
+ * honest notice, never TTS-substituted.
+ */
+export async function speakSequenceArabic(texts: string[]): Promise<void> {
+  for (const text of texts) {
+    const key = resolveTextKey(text, 'ar');
+    if (!key) {
+      recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
+      notifyAudioUnavailable();
+      continue;
+    }
+    await playClipAndWait(key);
+  }
+}
+
+async function playClipAndWait(key: string): Promise<void> {
+  const resolved = resolveKey(key);
+  const source = CLIPS[resolved];
+  if (!source || isBlockedClip(resolved)) {
+    recordFallback({ reason: !source ? 'missing-clip' : 'blocked-text-mismatch', key, text: getClipText(resolved), lang: 'ar' });
+    notifyAudioUnavailable();
+    return;
+  }
+  try {
+    if (!modeReady) {
+      modeReady = true;
+      await setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+    }
+    if (current) {
+      try { current.pause(); current.remove(); } catch { /* already released */ }
+      current = null;
+    }
+    const player = createAudioPlayer(source);
+    current = player;
+    await new Promise<void>((resolve) => {
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; resolve(); } };
+      const sub = player.addListener('playbackStatusUpdate', (st: { didJustFinish?: boolean; duration?: number }) => {
+        if (st.didJustFinish) { sub.remove(); done(); }
+      });
+      player.play();
+      setTimeout(done, 30000);
+    });
+  } catch {
+    recordFallback({ reason: 'playback-failed', key, text: getClipText(resolved), lang: 'ar' });
+    notifyAudioUnavailable();
+  }
 }
 
 export function successFeedback(): void {
@@ -414,7 +548,7 @@ export function prefetchLessonAudio(texts: (string | undefined)[], lang: 'ar' | 
   const keys: string[] = [];
   for (const text of texts) {
     if (!text) continue;
-    const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+    const key = resolveTextKey(text, lang);
     if (key) keys.push(key);
   }
   if (keys.length) void prefetchClips(keys);

@@ -191,7 +191,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>✍️ إملاء الدرس</Text>
         <Text style={{ fontSize: 15 * scale, color: colors.muted }}>استمع إلى الجملة ثم اختر كتابتها الصحيحة.</Text>
-        <PrimaryButton label="🔊 اسمع الجملة" onPress={() => speak.speakLessonArabic(lesson.dictation.audioText)} />
+        <PrimaryButton label={dictClipMissing ? "🔇 الصوت قيد التسجيل" : "🔊 اسمع الجملة"} disabled={dictClipMissing} onPress={() => speak.speakLessonArabic(lesson.dictation.audioText)} />
         {dictClipMissing ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
         {dictOptions.map((o: string) => (
           <ChoiceButton key={o} label={o} state={dictPicked === o ? (o === lesson.dictation.sentence ? 'correct' : 'wrong') : dictPicked && o === lesson.dictation.sentence ? 'correct' : 'idle'} onPress={() => answerDict(o)} />

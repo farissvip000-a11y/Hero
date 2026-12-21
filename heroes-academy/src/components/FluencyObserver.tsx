@@ -40,6 +40,7 @@ export interface FluencyObserverProps {
   words: string[];
   questions: FluencyQuestionItem[];
   audioText: string;
+  audioSentences?: string[];
   skillId: string;
   onClose: () => void;
 }
@@ -58,7 +59,7 @@ export function FluencyObserver(props: FluencyObserverProps) {
   );
 }
 
-function FluencyObserverInner({ language, level, textId, title, words, questions, audioText, skillId, onClose }: FluencyObserverProps) {
+function FluencyObserverInner({ language, level, textId, title, words, questions, audioText, audioSentences, skillId, onClose }: FluencyObserverProps) {
   const session = useParentSession();
   const scale = useTextScale();
   const speak = useSpeak();
@@ -207,7 +208,7 @@ function FluencyObserverInner({ language, level, textId, title, words, questions
         <ChoiceButton label="🎧 استماع" state={mode === 'listening' ? 'selected' : 'idle'} onPress={() => setMode('listening')} />
       </View>
       {mode !== 'independent' && (
-        <PrimaryButton label="🔊 اسمع النص" color={colors.sky} onPress={() => (language === 'english' ? speak.speakEnglish(audioText) : speak.speakArabic(audioText))} />
+        <PrimaryButton label="🔊 اسمع النص" color={colors.sky} onPress={() => (language === 'english' ? speak.speakEnglish(audioText) : speak.speakSequenceArabic(audioSentences && audioSentences.length ? audioSentences : [audioText]))} />
       )}
       <View style={s.row}>
         <PrimaryButton label={running ? '⏸ إيقاف المؤقت' : elapsed > 0 ? '▶ متابعة المؤقت' : '▶ بدء المؤقت'} color={running ? colors.orange : colors.green} onPress={toggleTimer} accessibilityHint="شغّل المؤقت عند بدء القراءة وأوقفه عند الانتهاء" />

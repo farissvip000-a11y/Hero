@@ -120,6 +120,18 @@ _route_chunks = [c for c in _all_chunks if c not in _initial]
 _shell_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _initial)
 _route_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _route_chunks)
 
+# Core audio precache (scout P0, 2026-12-21): the 5 feedback phrases +
+# 27 human letter names (~160KB) are fetched into AUDIO_CACHE at SW
+# install so the first lesson sounds work offline immediately and never
+# depend on runtime caching of a Range response. Best-effort: a failed
+# clip fetch never fails the install.
+_core_audio = []
+for _pat in ("ar_phrase_success.*.ogg", "ar_phrase_gentle.*.ogg", "ar_phrase_welcome.*.ogg",
+             "ar_phrase_encourage.*.ogg", "ar_phrase_celebrate.*.ogg", "ar_name_*.ogg"):
+    for _f in sorted(docs.rglob(_pat)):
+        _core_audio.append("/" + str(_f.relative_to(docs)))
+_core_audio_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _core_audio)
+
 sw = f"""// أكاديمية الأبطال — Service Worker (Cycle 1 performance fix).
 // Shell-only precache on install (HTML/JS/manifest/icons). Audio clips
 // ({ogg_count} .ogg files on the server) are cached at runtime on first
@@ -147,6 +159,10 @@ const APP_SHELL = [
 const ROUTE_CHUNKS = [
 {_route_js}
 ];
+// Core audio precached at install into AUDIO_CACHE (best-effort).
+const CORE_AUDIO = [
+{_core_audio_js}
+];
 
 self.addEventListener('install', (event) => {{
   event.waitUntil((async () => {{
@@ -154,6 +170,14 @@ self.addEventListener('install', (event) => {{
     // cache:'reload' bypasses the HTTP cache (GitHub Pages serves
     // max-age=600) so a new shell is never precached from stale bytes.
     await c.addAll(APP_SHELL.map((u) => new Request(u, {{ cache: 'reload' }})));
+    try {{
+      const ac = await caches.open(AUDIO_CACHE);
+      await Promise.allSettled(CORE_AUDIO.map(async (u) => {{
+        if (await ac.match(u, {{ ignoreVary: true }})) return;
+        const r = await fetch(u);
+        if (r && r.status === 200) await ac.put(u, r);
+      }}));
+    }} catch (e) {{ /* core audio precache is best-effort */ }}
     await self.skipWaiting();
   }})());
 }});
@@ -348,7 +372,7 @@ self.addEventListener('fetch', (event) => {{
 }});
 """
 (docs / "sw.js").write_text(sw, encoding="utf-8")
-print(f"sw.js: cache={cache} shell={7 + len(_initial)} initial_js={len(_initial)} route_chunks={len(_route_chunks)} precached_audio=0 ogg_on_server={ogg_count}")
+print(f"sw.js: cache={cache} shell={7 + len(_initial)} initial_js={len(_initial)} route_chunks={len(_route_chunks)} precached_audio={len(_core_audio)} ogg_on_server={ogg_count}")
 PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
@@ -389,6 +413,7 @@ inject = (
     f'var b=document.createElement("div");b.textContent="يوجد تحديث جديد — جارٍ التحديث…";b.setAttribute("dir","rtl");b.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#8B5CF6;color:#fff;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.35)";document.body.appendChild(b);'
     f'setTimeout(function(){{location.reload()}},600)}});'
     f'window.addEventListener("load",function(){{'
+    f'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){{}});'
     f'navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/",updateViaCache:"none"}}).then(function(reg){{'
     f'function haCheck(){{reg.update().catch(function(){{}})}}'
     f'haCheck();setInterval(haCheck,1800000);'

@@ -1,41 +1,78 @@
-import { useMemo, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { content } from '../../src/content';
-import { recordAttempt, addXp } from '../../src/storage/progress';
-import { colors, radii, spacing } from '../../src/theme/colors';
+import { useEffect, useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { colors, spacing } from '../../src/theme/colors';
+import { ChoiceButton, HintBox, PrimaryButton, Card, BidiText } from '../../src/components/ui';
+import { hasClipForText } from '../../src/audio/speak';
+import { GameShell, useRoundReward, type Difficulty } from '../../src/components/GameShell';
+import { useTextScale, useSpeak } from '../../src/components/hooks';
+import { recordAttempt, computeReward, grantReward, getDueReviews, getWeakSkills, getPlacement } from '../../src/components/engineAdapter';
+import { GAME_SKILL_TITLES, skillTitle } from '../../src/components/contentAdapter';
+import { buildQuestionForSkill, type BankQuestion } from '../../src/components/questionBank';
+import Celebration from '../../src/components/Celebration';
+
+const GATES = 5;
 export default function Maze() {
-  const [step, setStep] = useState(0); const [picked, setPicked] = useState<string | null>(null);
-  const gates = useMemo(() => content.mathExercises.slice(0, 5), []);
-  const gate = gates[step];
-  async function answer(v: string) {
-    if (!gate || picked) return; setPicked(v);
-    const ok = v === String(gate.answer);
-    await recordAttempt(gate.skill, ok); if (ok) await addXp(10);
+  const scale = useTextScale();
+  const speak = useSpeak();
+  const [difficulty, setDifficulty] = useState<Difficulty>(1);
+  const [practice, setPractice] = useState(false);
+  const [step, setStep] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [questions, setQuestions] = useState<BankQuestion[]>([]);
+  const rr = useRoundReward();
+
+  async function loadQuestions(d: Difficulty) {
+    const due = await getDueReviews();
+    const weak = await getWeakSkills();
+    const placed = [await getPlacement('arabic'), await getPlacement('math'), await getPlacement('english')].filter(Boolean) as string[];
+    const skillPool = [...new Set([...due, ...weak, ...placed, 'ar-letter-names', 'math-add-concrete', 'en-letter-names'])];
+    const qs = Array.from({ length: GATES }, (_, i) => buildQuestionForSkill(skillPool[i % skillPool.length], 20 + i * 9, d));
+    setQuestions(qs);
   }
-  if (!gate) return (<View style={s.wrap}><Text style={s.title}>🏆 وصلت نهاية المتاهة!</Text><Pressable style={s.next} onPress={() => { setStep(0); setPicked(null); }}><Text style={s.nextText}>العب مرة أخرى</Text></Pressable></View>);
+  useEffect(() => { void loadQuestions(difficulty); }, [difficulty]);
+  const gate = questions[step];
+
+  async function answer(v: string) {
+    if (!gate || picked) return;
+    const ok = v === gate.answer;
+    setPicked(v);
+    const inputs = rr.rewardInputs(practice);
+    await recordAttempt(gate.skillId, ok, { independent: inputs.independent, hintLevel: inputs.hintLevel });
+    if (ok) { const r = computeReward({ base: 10, independent: inputs.independent, hintLevel: inputs.hintLevel }); await grantReward(r); speak.successFeedback(); }
+    else { rr.noteWrong(); speak.gentleFeedback(); }
+  }
+  function restart() { setStep(0); setPicked(null); rr.reset(); void loadQuestions(difficulty); }
   return (
-    <View style={s.wrap}>
-      <Text style={s.title}>🌀 متاهة الأبطال</Text>
-      <Text style={s.path}>{'🧱'.repeat(step)}🦸{'⬜'.repeat(5 - step)}🏁</Text>
-      <Text style={s.q}>بوابة {step + 1}: {gate.prompt}</Text>
-      <View style={s.row}>{gate.options.map((o) => (
-        <Pressable key={o} onPress={() => answer(String(o))} style={[s.choice, picked === String(o) && (String(o) === String(gate.answer) ? s.good : s.bad)]}><Text style={s.choiceText}>{o}</Text></Pressable>))}
-      </View>
-      {picked && <><Text style={s.fb}>{picked === String(gate.answer) ? '🎉 فتحت البوابة!' : '💪 البوابة مغلقة، جرّب بابًا آخر'}</Text>
-      <Pressable style={s.next} onPress={() => { if (picked === String(gate.answer)) setStep(step + 1); setPicked(null); }}><Text style={s.nextText}>{picked === String(gate.answer) ? 'تقدّم' : 'حاول مجددًا'}</Text></Pressable></>}
-    </View>
+    <GameShell gameId="maze" titleAr="🌀 متاهة الأبطال" skillTitleAr={GAME_SKILL_TITLES.maze} instructionAr="كل بوابة تفتح بسؤال من مهاراتك الحالية. أجب صح لتتقدم"
+      difficulty={difficulty} onDifficulty={(d) => { setDifficulty(d); setStep(0); setPicked(null); }} practice={practice} onPractice={setPractice}>
+      <Card>
+        <Text style={{ fontSize: 24 * scale, textAlign: 'center' }}>{'🧱'.repeat(step)}🦸{'⬜'.repeat(Math.max(0, GATES - step))}🏁</Text>
+        {!gate ? (
+          <>
+            <Celebration show intensity="big" />
+            <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>🏆 وصلت نهاية المتاهة يا بطل!</Text>
+            <PrimaryButton label="العب مرة أخرى" color={colors.green} onPress={restart} />
+          </>
+        ) : (
+          <>
+            <Text style={{ fontSize: 14 * scale, color: colors.muted, textAlign: 'center' }}>بوابة {step + 1} من {GATES} — مهارة: {skillTitle(gate.skillId)}</Text>
+            {gate.visual ? <Text style={{ fontSize: 22 * scale, textAlign: 'center' }}>{gate.visual}</Text> : null}
+            <BidiText style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{gate.promptAr}</BidiText>
+            <PrimaryButton label={hasClipForText(gate.audioText ?? gate.promptAr, gate.audioEnglish ? 'en' : 'ar') ? "🔊 اسمع السؤال" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(gate.audioText ?? gate.promptAr, gate.audioEnglish ? 'en' : 'ar')} color={colors.sky} onPress={() => (gate.audioEnglish ? speak.speakEnglish(gate.audioText ?? gate.promptAr) : speak.speakArabic(gate.audioText ?? gate.promptAr))} />
+            <View style={s.row}>{gate.options.map((o) => (
+              <ChoiceButton key={o} label={o} big state={picked === o ? (o === gate.answer ? 'correct' : 'wrong') : picked && o === gate.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />))}
+            </View>
+            <HintBox resetKey={`maze-${step}-${gate.skillId}`} ctx={{ prompt: gate.promptAr, answer: gate.answer, skillId: gate.skillId }} onHintLevelChange={rr.setHintLevel} />
+            {picked && (
+              <>
+                <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{picked === gate.answer ? '🎉 فتحت البوابة!' : '💪 البوابة تحتاج مفتاحًا آخر، جرّب مجددًا'}</Text>
+                <PrimaryButton label={picked === gate.answer ? 'تقدّم' : 'حاول مجددًا'} onPress={() => { if (picked === gate.answer) setStep(step + 1); setPicked(null); rr.reset(); }} />
+              </>
+            )}
+          </>
+        )}
+      </Card>
+    </GameShell>
   );
 }
-const s = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md, alignItems: 'center' },
-  title: { fontSize: 27, fontWeight: '800', color: colors.text },
-  path: { fontSize: 26 },
-  q: { fontSize: 24, fontWeight: '800', color: colors.text },
-  row: { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap', justifyContent: 'center' },
-  choice: { backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 14, paddingHorizontal: 22 },
-  good: { backgroundColor: '#BBF7D0' }, bad: { backgroundColor: '#FDE68A' },
-  choiceText: { fontSize: 24, fontWeight: '800', color: colors.text },
-  fb: { fontSize: 18, fontWeight: '700', color: colors.text },
-  next: { backgroundColor: colors.violet, borderRadius: radii.button, paddingVertical: 12, paddingHorizontal: 28 },
-  nextText: { color: '#fff', fontSize: 17, fontWeight: '700' },
-});
+const s = StyleSheet.create({ row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' } });
