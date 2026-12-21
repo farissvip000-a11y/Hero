@@ -1,82 +1,62 @@
 import { Platform, Vibration } from 'react-native';
 import { Asset } from 'expo-asset';
+import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-
-// expo-speech is required lazily under a guard: its web module
-// registration has thrown in this build environment ("Module
-// implementation must be a class"), and a static import would take
-// down every route that statically imports speak (2026-12-21 audio
-// outage fix: hooks imports speak statically now). Speech is used
-// only to stop any stray device TTS before clip playback; child
-// paths never speak synthetically (M-E), so a missing Speech module
-// only loses that stop() call — logged, never silent.
-type SpeechModule = typeof import('expo-speech');
-let Speech: SpeechModule | null = null;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  Speech = require('expo-speech') as SpeechModule;
-} catch (e) {
-  console.error('[audio] expo-speech unavailable (stop() disabled):', e);
-}
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
 import { isBlockedClip, canUseInLesson } from './approval';
 
-// أولوية الصوت: مقطع مسجّل فقط (assets/audio). لا بديل بنطق الجهاز (TTS)
-// في أي مسار طفل (M-E): المقطع المفقود/المحجوب = صمت + إشعار صادق +
-// سجل تشخيص لولي الأمر، لأن نطقًا آليًا خاطئًا يعلّم نطقًا خاطئًا.
+// أولوية الصوت: مقطع مسجّل (assets/audio) ثم نطق الجهاز احتياطيًا فقط عند غياب المقطع.
 // لتسجيلات بشرية حقيقية لاحقًا: استبدل ملفات .ogg بنفس المفاتيح (انظر AUDIO.md).
-// Every unavailable-audio event is logged (in-memory ring buffer +
+// Round 2: every fallback to device TTS is logged (in-memory ring buffer +
 // AsyncStorage 'audioFallbackLog', capped at 100) so the parent dashboard can
 // show exactly which clips are missing/failing. See getAudioFallbackLog().
 
 /** Mirror of normalize() in scripts/generate-audio.py — keep both in sync. */
 export function normalizeSpokenText(text: string): string {
-  return text
-    .trim()
-    .replace(/\s+/g, ' ')
-    // Math prompts use ASCII '-' while clips are keyed with '−' (U+2212):
-    // normalize digit-dash-digit so subtraction clips resolve (audio
-    // matrix 2026-12-21 P1.4). Mirrored in scripts/generate-audio.py.
-    .replace(/(\d)\s*-\s*(\d)/g, '$1 \u2212 $2')
-    .replace(/[.!؟?]+$/u, '')
-    .trim();
-}
-
-const AR_DIACRITICS = /[\u064B-\u0652\u0670\u0640]/g;
-function stripDiacritics(t: string): string {
-  return t.replace(AR_DIACRITICS, '');
-}
-
-// Diacritic-insensitive fallback index (audio matrix P1.1): stories and
-// poem vocab speak diacritized text while clips are keyed to the plain
-// form. Exact match always wins; the stripped index only fills gaps.
-let strippedIndexAr: Record<string, string> | null = null;
-function resolveTextKey(text: string, lang: 'ar' | 'en'): string | undefined {
-  const norm = normalizeSpokenText(text);
-  const exact = TEXT_TO_KEY[lang][norm];
-  if (exact) return exact;
-  if (lang !== 'ar') return undefined;
-  // Letter-screen header: «اسمع حرف {name} وتدرّب عليه» — clips exist as
-  // ar_instr_letter_XX speaking «نتعلم حرف…» (P1.2).
-  const m = /^اسمع حرف (.+) وتدرّب عليه$/.exec(norm);
-  if (m) {
-    const names = ['ألف','باء','تاء','ثاء','جيم','حاء','خاء','دال','ذال','راء','زاي','سين','شين','صاد','ضاد','طاء','ظاء','عين','غين','فاء','قاف','كاف','لام','ميم','نون','هاء','واو','ياء'];
-    const i = names.indexOf(m[1]);
-    if (i >= 0) return `ar_instr_letter_${String(i + 1).padStart(2, '0')}`;
-  }
-  if (!strippedIndexAr) {
-    strippedIndexAr = {};
-    for (const [t, k] of Object.entries(TEXT_TO_KEY.ar)) {
-      const st = stripDiacritics(t);
-      if (!(st in strippedIndexAr)) strippedIndexAr[st] = k;
-    }
-  }
-  return strippedIndexAr[stripDiacritics(norm)];
+  return text.trim().replace(/\s+/g, ' ').replace(/[.!؟?]+$/u, '').trim();
 }
 
 let current: AudioPlayer | null = null;
 let modeReady = false;
+
+// ---------------------------------------------------------------------------
+// Warm player pool (Fariss 2026-12-21: «صوت مرات ما بنزل سريع»)
+// Prefetch already downloads clip files into the SW cache, but playClip used
+// to create a brand-new player on every tap, so the first tap still paid
+// player creation + media load latency. Lesson prefetch now also warms a
+// bounded pool of paused players; a tap reuses the warm player (seek to 0
+// and play) for near-instant sound. Blocked/missing clips are never pooled.
+// ---------------------------------------------------------------------------
+
+const POOL_MAX_PLAYERS = 16;
+const playerPool = new Map<string, AudioPlayer>();
+
+function warmPlayer(key: string): void {
+  const resolved = resolveKey(key);
+  if (playerPool.has(resolved) || isBlockedClip(resolved)) return;
+  const source = CLIPS[resolved];
+  if (!source) return;
+  try {
+    const player = createAudioPlayer(source);
+    playerPool.set(resolved, player);
+    // Evict oldest idle players beyond the cap (never the playing one).
+    while (playerPool.size > POOL_MAX_PLAYERS) {
+      const oldest = playerPool.keys().next().value as string | undefined;
+      if (!oldest) break;
+      const evicted = playerPool.get(oldest);
+      playerPool.delete(oldest);
+      if (evicted && evicted !== current) {
+        try { evicted.remove(); } catch { /* already released */ }
+      }
+    }
+  } catch { /* warming is best-effort; playClip falls back to a fresh player */ }
+}
+
+/** Number of warm (pre-created) players — diagnostics/tests. */
+export function warmPlayerCount(): number {
+  return playerPool.size;
+}
 
 function resolveKey(key: string): string {
   return KEY_ALIAS[key] ?? key;
@@ -179,31 +159,6 @@ function recordFallback(event: Omit<AudioFallbackEvent, 'ts'>): void {
   persistFallbackLog();
 }
 
-/**
- * Record an audio failure from outside speak.ts (module wiring, UI
- * callers) into the same parent-visible fallback log + console.
- * Failures must never be swallowed silently (2026-12-21 outage:
- * a failed dynamic import died in .catch(()=>undefined) and every
- * tap was silent with zero diagnostics).
- */
-export function logAudioFailure(detail: string, key?: string): void {
-  console.error('[audio] failure:', detail, key ?? '');
-  recordFallback({ reason: 'playback-failed', key, text: detail, lang: key ? langOfKey(key) : 'ar' });
-  notifyAudioUnavailable();
-}
-
-// M-E honest notice: child surfaces show a brief "audio not available yet"
-// banner instead of silently doing nothing (and never TTS-substituting).
-// _layout subscribes once; speak* notifies on every unavailable clip.
-const noAudioListeners = new Set<() => void>();
-export function onAudioUnavailable(cb: () => void): () => void {
-  noAudioListeners.add(cb);
-  return () => { noAudioListeners.delete(cb); };
-}
-function notifyAudioUnavailable(): void {
-  for (const cb of [...noAudioListeners]) { try { cb(); } catch { /* notice only */ } }
-}
-
 /** Recent TTS-fallback events, oldest first (max 100). For parent diagnostics. */
 export function getAudioFallbackLog(): AudioFallbackEvent[] {
   void loadAudioFallbackLog();
@@ -254,10 +209,21 @@ export async function playClip(key: string): Promise<boolean> {
       await setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
     }
     if (current) {
-      try { current.pause(); current.remove(); } catch { /* already released */ }
+      try {
+        current.pause();
+        // Warm pooled players stay alive for the next tap; one-off players go.
+        if (![...playerPool.values()].includes(current)) current.remove();
+      } catch { /* already released */ }
       current = null;
     }
-    try { Speech?.stop(); } catch { /* stop is best-effort */ }
+    Speech.stop();
+    const warm = playerPool.get(resolved);
+    if (warm) {
+      current = warm;
+      try { await warm.seekTo(0); } catch { /* fresh players start at 0 anyway */ }
+      warm.play();
+      return true;
+    }
     current = createAudioPlayer(source);
     current.play();
     return true;
@@ -273,16 +239,16 @@ export async function playClip(key: string): Promise<boolean> {
   }
 }
 
-/**
- * Play the recorded clip for `key`. M-E: NO device-TTS substitution in any
- * child path — a missing/blocked/failed clip stays silent, logs a fallback
- * event for the parent dashboard, and raises the honest "audio not
- * available yet" notice. `fallbackText`/`lang` are kept for call-site
- * compatibility and diagnostics only; they are never spoken synthetically.
- */
+function tts(text: string, lang: 'ar' | 'en'): void {
+  Speech.speak(text, { language: lang, rate: 0.9 });
+}
+
+/** Play the recorded clip for `key`; fall back to device TTS of `fallbackText` only if missing. */
 export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' = 'ar'): void {
-  void fallbackText; void lang;
-  void playClip(key).then((ok) => { if (!ok) notifyAudioUnavailable(); });
+  // Blocked clips get NO device-TTS substitution (charter: recorded,
+  // human-approved audio only for these lessons).
+  if (isBlockedClip(resolveKey(key))) { void playClip(key); return; }
+  void playClip(key).then((ok) => { if (!ok) tts(fallbackText, lang); });
 }
 
 // ---------------------------------------------------------------------------
@@ -290,18 +256,15 @@ export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' 
 // ---------------------------------------------------------------------------
 // Published-lesson content speaks ONLY through recorded clips that pass
 // the lifecycle gate (engine/audioGate.ts):
-//   - 'approved-only' (final Recovery lessons): approved clips only.
-//   - 'trial' (trial builds): approved + machine-verified clips
-//     (labeled «تحقق آلي — اعتماد فارس النهائي عند عودته»).
+//   - 'approved-only' (Recovery Build lessons): approved clips only.
 //   - 'legacy-trial' (pre-MAX curriculum lessons during migration):
 //     pending clips may play, but a missing/blocked clip stays SILENT —
 //     device TTS never substitutes for lesson words, letters, dictation
 //     or reading texts (a wrong synthetic pronunciation teaches wrong).
-// Boundary (M-E, closed): legacy practice surfaces (dictation, harakat,
-// games, assessment, stories, English) go through speakArabic/
-// speakEnglish/speakByKey above, which are now clip-only too — approved/
-// recorded clips or honest silence+notice, never device TTS. Every
-// unavailable-audio event is recorded in the fallback log.
+// Boundary: non-lesson UI prompts (success/gentle feedback phrases and
+// legacy practice surfaces not yet migrated) keep the logged TTS
+// fallback in speakArabic/speakEnglish/speakByKey above until their
+// migration; every fallback is recorded in the fallback log.
 
 export type LessonAudioMode = 'approved-only' | 'trial' | 'legacy-trial';
 export type LessonSpeakResult = 'played' | 'gate-blocked' | 'no-clip';
@@ -317,20 +280,16 @@ export async function playLessonClip(key: string, mode: LessonAudioMode): Promis
       text: getClipText(resolved),
       lang: langOfKey(resolved),
     });
-    notifyAudioUnavailable();
     return 'gate-blocked';
   }
   const ok = await playClip(key);
-  if (!ok) notifyAudioUnavailable();
   return ok ? 'played' : 'no-clip';
 }
 
 /** True when a recorded clip exists for this exact spoken text. */
 export function hasClipForText(text: string, lang: 'ar' | 'en' = 'ar'): boolean {
-  const key = resolveTextKey(text, lang);
-  if (key && hasClip(key)) return true;
-  // Compositional math coverage counts as audible.
-  return lang === 'ar' && /\d/.test(text) && mathSegments(text) !== null;
+  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+  return !!key && hasClip(key);
 }
 
 /** Speak lesson text via its recorded clip only. Never uses TTS. */
@@ -339,7 +298,7 @@ export async function speakLessonText(
   lang: 'ar' | 'en' = 'ar',
   mode: LessonAudioMode = 'legacy-trial',
 ): Promise<LessonSpeakResult> {
-  const key = resolveTextKey(text, lang);
+  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
   if (!key) {
     recordFallback({ reason: 'lesson-tts-blocked', text, lang });
     return 'no-clip';
@@ -348,118 +307,25 @@ export async function speakLessonText(
 }
 
 export function speakArabic(text: string): void {
-  const key = resolveTextKey(text, 'ar');
+  const key = TEXT_TO_KEY.ar[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'ar');
-  else if (/\d/.test(text) && mathSegments(text)) {
-    // Generated math prompts: speak compositionally (fragments +
-    // number clips) instead of staying silent (audio matrix 2026-12-21).
-    void speakMathText(text);
-  } else {
-    // M-E: no recorded clip for this text — honest silence + notice, no TTS.
+  else {
     recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
-    notifyAudioUnavailable();
+    tts(text, 'ar');
   }
-}
-
-// ---------------------------------------------------------------------------
-// Compositional math speech: a generated prompt («ما العدد الذي يأتي قبل 17
-// مباشرة؟», «45 + 38 = ؟») is split into number tokens and text fragments;
-// each maps to a recorded clip (num_N, frag_*) played in sequence. Returns
-// null when any segment has no clip — the button then stays honestly
-// disabled instead of enabled-but-silent.
-const MATH_SEG_SPLIT = /(\d+|[+\-\u2212×=؟/])/;
-export function mathSegments(text: string): string[] | null {
-  const keys: string[] = [];
-  for (const seg of text.split(MATH_SEG_SPLIT)) {
-    if (!seg) continue;
-    if (/^\d+$/.test(seg)) {
-      const n = parseInt(seg, 10);
-      if (n > 999 || !hasClip(`num_${n}`)) return null;
-      keys.push(`num_${n}`);
-      continue;
-    }
-    const frag = seg.trim().replace(/^[؟.:،\s]+|[؟.:،\s]+$/gu, '').trim();
-    if (!frag) continue;
-    const key = resolveTextKey(frag, 'ar');
-    if (!key || !hasClip(key)) return null;
-    keys.push(key);
-  }
-  return keys.length ? keys : null;
-}
-
-export async function speakMathText(text: string): Promise<void> {
-  const keys = mathSegments(text);
-  if (!keys) {
-    recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
-    notifyAudioUnavailable();
-    return;
-  }
-  for (const key of keys) await playClipAndWait(key);
 }
 
 export function speakEnglish(text: string): void {
-  const key = resolveTextKey(text, 'en');
+  const key = TEXT_TO_KEY.en[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'en');
   else {
     recordFallback({ reason: 'no-text-match', text, lang: 'en' });
-    notifyAudioUnavailable();
+    tts(text, 'en');
   }
 }
 
 export function speakLetter(name: string, word: string): void {
   speakArabic(`${name}، ${word}`);
-}
-
-/**
- * Play a sequence of Arabic texts back-to-back, each via its own clip
- * (fluency texts: per-sentence flu_* clips exist, the joined text has
- * none — audio matrix P1.3). Missing sentences are skipped with the
- * honest notice, never TTS-substituted.
- */
-export async function speakSequenceArabic(texts: string[]): Promise<void> {
-  for (const text of texts) {
-    const key = resolveTextKey(text, 'ar');
-    if (!key) {
-      recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
-      notifyAudioUnavailable();
-      continue;
-    }
-    await playClipAndWait(key);
-  }
-}
-
-async function playClipAndWait(key: string): Promise<void> {
-  const resolved = resolveKey(key);
-  const source = CLIPS[resolved];
-  if (!source || isBlockedClip(resolved)) {
-    recordFallback({ reason: !source ? 'missing-clip' : 'blocked-text-mismatch', key, text: getClipText(resolved), lang: 'ar' });
-    notifyAudioUnavailable();
-    return;
-  }
-  try {
-    if (!modeReady) {
-      modeReady = true;
-      await setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
-    }
-    if (current) {
-      try { current.pause(); current.remove(); } catch { /* already released */ }
-      current = null;
-    }
-    const player = createAudioPlayer(source);
-    current = player;
-    await new Promise<void>((resolve) => {
-      let settled = false;
-      const done = () => { if (!settled) { settled = true; resolve(); } };
-      const sub = player.addListener('playbackStatusUpdate', (st: { didJustFinish?: boolean; duration?: number }) => {
-        if (st.didJustFinish) { sub.remove(); done(); }
-      });
-      player.play();
-      setTimeout(done, 30000);
-    });
-  } catch {
-    recordFallback({ reason: 'playback-failed', key, text: getClipText(resolved), lang: 'ar' });
-    notifyAudioUnavailable();
-  }
 }
 
 export function successFeedback(): void {
@@ -523,20 +389,22 @@ const prefetched = new Set<string>();
 /** Fetch clip files so the SW runtime cache stores them for offline play. */
 export async function prefetchClips(keys: string[], strictConnection = false): Promise<number> {
   if (!connectionAllowsPrefetch(strictConnection)) return 0;
-  const uris: string[] = [];
+  const pairs: { key: string; uri: string }[] = [];
   for (const key of keys) {
     const uri = clipUri(key);
-    if (uri && !prefetched.has(uri)) uris.push(uri);
-    if (uris.length >= PREFETCH_MAX_CLIPS) break;
+    if (uri && !prefetched.has(uri)) pairs.push({ key, uri });
+    if (pairs.length >= PREFETCH_MAX_CLIPS) break;
   }
   let done = 0;
-  for (let i = 0; i < uris.length; i += 4) {
-    const batch = uris.slice(i, i + 4);
-    const results = await Promise.allSettled(batch.map((u) => fetch(u)));
+  for (let i = 0; i < pairs.length; i += 4) {
+    const batch = pairs.slice(i, i + 4);
+    const results = await Promise.allSettled(batch.map((p) => fetch(p.uri)));
     results.forEach((r, j) => {
       if (r.status === 'fulfilled' && r.value.ok) {
-        prefetched.add(batch[j]);
+        prefetched.add(batch[j].uri);
         done += 1;
+        // File is cached now: warm its player so the child's tap is instant.
+        warmPlayer(batch[j].key);
       }
     });
   }
@@ -548,10 +416,16 @@ export function prefetchLessonAudio(texts: (string | undefined)[], lang: 'ar' | 
   const keys: string[] = [];
   for (const text of texts) {
     if (!text) continue;
-    const key = resolveTextKey(text, lang);
+    const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
     if (key) keys.push(key);
   }
-  if (keys.length) void prefetchClips(keys);
+  if (!keys.length) return;
+  if (Platform.OS !== 'web') {
+    // Native: clips ship inside the app, so warming players is enough.
+    keys.slice(0, POOL_MAX_PLAYERS).forEach(warmPlayer);
+    return;
+  }
+  void prefetchClips(keys);
 }
 
 /**

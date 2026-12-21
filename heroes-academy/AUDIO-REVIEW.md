@@ -5,7 +5,7 @@
 <!-- HAND-NOTES:START — ملاحظات بشرية محفوظة، لا تُحذف عند التجديد -->
 > **تقييم المالك للصوت (2026-12-19): 3/10 إجمالًا.** جودة الصوت فئة عيب رئيسية: ابدأ بـ«عيّنة جودة الصوت» في شاشة مراجعة الصوت داخل التطبيق (مقاطع ممثلة من كل مجموعة) وعلّم «صوت ضعيف/غير مناسب لطفل» عند الحاجة. قد تتبع تقييم العيّنة جولة استبدال للصوت نفسه؛ عندها تُعاد المقاطع المستبدلة إلى `pending` تلقائيًا (آلية `regenerated-clips.json`) وتحتاج سماعًا جديدًا — فلا تُكمل مراجعة نطق شاملة قبل حسم قرار الصوت.
 <!-- HAND-NOTES:END -->
-- تاريخ التوليد: 2026-12-21T04:44:02+00:00
+- تاريخ التوليد: 2026-12-20T18:30:14+00:00
 - عدد المقاطع الأساسية للمراجعة: 766 مفتاحًا فريدًا في 8 مجموعات (بعض أصوات الحروف تتكرر بين المجموعتين ١ و٣ للاستماع المقارن).
 - طريقة المراجعة: استمع لكل مقطع، ضع علامة ✓ إن كان النطق صحيحًا وواضحًا لطفل، واكتب في خانة الحكم أي ملاحظة (حرف خاطئ، مدّ قصير، تشكيل ناقص…).
 - بعد المراجعة: حدّث `src/audio/review-status.json` (approved / needs-fix) أو أعد تشغيل `python3 scripts/audio-qa.py` لتجديد هذه القائمة من ملف الحالة.
@@ -43,47 +43,47 @@ _صوت الحرف بالفتحة (ar_sound) هو أساس القراءة؛ تح
 - [ ] `ar_letter_26` — «هاء، هلال» — الحكم: ______
 - [ ] `ar_letter_27` — «واو، وردة» — الحكم: ______
 - [ ] `ar_letter_28` — «ياء، يد» — الحكم: ______
-- [ ] `ar_name_01` — «ألف» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_02` — «باء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_03` — «تاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_04` — «ثاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_05` — «جيم» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_06` — «حاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_07` — «خاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_08` — «دال» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_09` — «ذال» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_10` — «راء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_11` — «زاي» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_12` — «سين» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_13` — «شين» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_14` — «صاد» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_15` — «ضاد» — الحكم: ______ [machine-verified]
+- [ ] `ar_name_01` — «ألف» — الحكم: ______
+- [ ] `ar_name_02` — «باء» — الحكم: ______
+- [ ] `ar_name_03` — «تاء» — الحكم: ______
+- [ ] `ar_name_04` — «ثاء» — الحكم: ______
+- [ ] `ar_name_05` — «جيم» — الحكم: ______
+- [ ] `ar_name_06` — «حاء» — الحكم: ______
+- [ ] `ar_name_07` — «خاء» — الحكم: ______
+- [ ] `ar_name_08` — «دال» — الحكم: ______
+- [ ] `ar_name_09` — «ذال» — الحكم: ______
+- [ ] `ar_name_10` — «راء» — الحكم: ______
+- [ ] `ar_name_11` — «زاي» — الحكم: ______
+- [ ] `ar_name_12` — «سين» — الحكم: ______
+- [ ] `ar_name_13` — «شين» — الحكم: ______
+- [ ] `ar_name_14` — «صاد» — الحكم: ______
+- [ ] `ar_name_15` — «ضاد» — الحكم: ______
 - [ ] `ar_name_16` — «طاء» — الحكم: ______
-- [ ] `ar_name_17` — «ظاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_18` — «عين» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_19` — «غين» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_20` — «فاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_21` — «قاف» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_22` — «كاف» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_23` — «لام» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_24` — «ميم» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_25` — «نون» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_26` — «هاء» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_27` — «واو» — الحكم: ______ [machine-verified]
-- [ ] `ar_name_28` — «ياء» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_01` — «أ» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_02` — «ب» — الحكم: ______ [machine-verified]
+- [ ] `ar_name_17` — «ظاء» — الحكم: ______
+- [ ] `ar_name_18` — «عين» — الحكم: ______
+- [ ] `ar_name_19` — «غين» — الحكم: ______
+- [ ] `ar_name_20` — «فاء» — الحكم: ______
+- [ ] `ar_name_21` — «قاف» — الحكم: ______
+- [ ] `ar_name_22` — «كاف» — الحكم: ______
+- [ ] `ar_name_23` — «لام» — الحكم: ______
+- [ ] `ar_name_24` — «ميم» — الحكم: ______
+- [ ] `ar_name_25` — «نون» — الحكم: ______
+- [ ] `ar_name_26` — «هاء» — الحكم: ______
+- [ ] `ar_name_27` — «واو» — الحكم: ______
+- [ ] `ar_name_28` — «ياء» — الحكم: ______
+- [ ] `ar_sound_01` — «أ» — الحكم: ______
+- [ ] `ar_sound_02` — «ب» — الحكم: ______
 - [ ] `ar_sound_03` — «ت» — الحكم: ______
 - [ ] `ar_sound_04` — «ث» — الحكم: ______
 - [ ] `ar_sound_05` — «ج» — الحكم: ______
-- [ ] `ar_sound_06` — «ح» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_06` — «ح» — الحكم: ______
 - [ ] `ar_sound_07` — «خ» — الحكم: ______
 - [ ] `ar_sound_08` — «د» — الحكم: ______
 - [ ] `ar_sound_09` — «ذ» — الحكم: ______
-- [ ] `ar_sound_10` — «ر» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_11` — «ز» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_10` — «ر» — الحكم: ______
+- [ ] `ar_sound_11` — «ز» — الحكم: ______
 - [ ] `ar_sound_12` — «س» — الحكم: ______
-- [ ] `ar_sound_13` — «ش» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_13` — «ش» — الحكم: ______
 - [ ] `ar_sound_14` — «ص» — الحكم: ______
 - [ ] `ar_sound_15` — «ض» — الحكم: ______
 - [ ] `ar_sound_16` — «ط» — الحكم: ______
@@ -94,72 +94,72 @@ _صوت الحرف بالفتحة (ar_sound) هو أساس القراءة؛ تح
 - [ ] `ar_sound_21` — «ق» — الحكم: ______
 - [ ] `ar_sound_22` — «ك» — الحكم: ______
 - [ ] `ar_sound_23` — «ل» — الحكم: ______
-- [ ] `ar_sound_24` — «م» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_25` — «ن» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_26` — «هـ» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_27` — «و» — الحكم: ______ [machine-verified]
-- [ ] `ar_sound_28` — «ي» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_24` — «م» — الحكم: ______
+- [ ] `ar_sound_25` — «ن» — الحكم: ______
+- [ ] `ar_sound_26` — «هـ» — الحكم: ______
+- [ ] `ar_sound_27` — «و» — الحكم: ______
+- [ ] `ar_sound_28` — «ي» — الحكم: ______
 
 ## ٢) الحركات: الفتحة والضمة والكسرة والسكون والشدة والمد والتنوين (240)
 
 _الفتحة في المجموعة (١). هنا: ضمة/كسرة/سكون/شدة/مد بالألف والواو والياء لكل حرف، ثم أمثلة دروس الحركات، ثم تدريبات التنوين والشدة والسكون والمد من منهج الصوتيات. تحقق خصوصًا من طول المد، ووضوح الشدة، ونطق التنوين (ً ٍ ٌ) في آخر الكلمة._
 
-- [ ] `ar_haraka_01_damma` — «أُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_02_damma` — «بُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_03_damma` — «تُ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_01_damma` — «أُ» — الحكم: ______
+- [ ] `ar_haraka_02_damma` — «بُ» — الحكم: ______
+- [ ] `ar_haraka_03_damma` — «تُ» — الحكم: ______
 - [ ] `ar_haraka_04_damma` — «ثُ» — الحكم: ______
-- [ ] `ar_haraka_05_damma` — «جُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_06_damma` — «حُ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_05_damma` — «جُ» — الحكم: ______
+- [ ] `ar_haraka_06_damma` — «حُ» — الحكم: ______
 - [ ] `ar_haraka_07_damma` — «خُ» — الحكم: ______
-- [ ] `ar_haraka_08_damma` — «دُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_09_damma` — «ذُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_10_damma` — «رُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_11_damma` — «زُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_12_damma` — «سُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_13_damma` — «شُ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_08_damma` — «دُ» — الحكم: ______
+- [ ] `ar_haraka_09_damma` — «ذُ» — الحكم: ______
+- [ ] `ar_haraka_10_damma` — «رُ» — الحكم: ______
+- [ ] `ar_haraka_11_damma` — «زُ» — الحكم: ______
+- [ ] `ar_haraka_12_damma` — «سُ» — الحكم: ______
+- [ ] `ar_haraka_13_damma` — «شُ» — الحكم: ______
 - [ ] `ar_haraka_14_damma` — «صُ» — الحكم: ______
 - [ ] `ar_haraka_15_damma` — «ضُ» — الحكم: ______
 - [ ] `ar_haraka_16_damma` — «طُ» — الحكم: ______
 - [ ] `ar_haraka_17_damma` — «ظُ» — الحكم: ______
 - [ ] `ar_haraka_18_damma` — «عُ» — الحكم: ______
 - [ ] `ar_haraka_19_damma` — «غُ» — الحكم: ______
-- [ ] `ar_haraka_20_damma` — «فُ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_20_damma` — «فُ» — الحكم: ______
 - [ ] `ar_haraka_21_damma` — «قُ» — الحكم: ______
-- [ ] `ar_haraka_22_damma` — «كُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_23_damma` — «لُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_24_damma` — «مُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_25_damma` — «نُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_26_damma` — «هُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_27_damma` — «وُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_28_damma` — «يُ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_01_kasra` — «أِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_02_kasra` — «بِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_03_kasra` — «تِ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_22_damma` — «كُ» — الحكم: ______
+- [ ] `ar_haraka_23_damma` — «لُ» — الحكم: ______
+- [ ] `ar_haraka_24_damma` — «مُ» — الحكم: ______
+- [ ] `ar_haraka_25_damma` — «نُ» — الحكم: ______
+- [ ] `ar_haraka_26_damma` — «هُ» — الحكم: ______
+- [ ] `ar_haraka_27_damma` — «وُ» — الحكم: ______
+- [ ] `ar_haraka_28_damma` — «يُ» — الحكم: ______
+- [ ] `ar_haraka_01_kasra` — «أِ» — الحكم: ______
+- [ ] `ar_haraka_02_kasra` — «بِ» — الحكم: ______
+- [ ] `ar_haraka_03_kasra` — «تِ» — الحكم: ______
 - [ ] `ar_haraka_04_kasra` — «ثِ» — الحكم: ______
-- [ ] `ar_haraka_05_kasra` — «جِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_06_kasra` — «حِ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_05_kasra` — «جِ» — الحكم: ______
+- [ ] `ar_haraka_06_kasra` — «حِ» — الحكم: ______
 - [ ] `ar_haraka_07_kasra` — «خِ» — الحكم: ______
-- [ ] `ar_haraka_08_kasra` — «دِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_09_kasra` — «ذِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_10_kasra` — «رِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_11_kasra` — «زِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_12_kasra` — «سِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_13_kasra` — «شِ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_08_kasra` — «دِ» — الحكم: ______
+- [ ] `ar_haraka_09_kasra` — «ذِ» — الحكم: ______
+- [ ] `ar_haraka_10_kasra` — «رِ» — الحكم: ______
+- [ ] `ar_haraka_11_kasra` — «زِ» — الحكم: ______
+- [ ] `ar_haraka_12_kasra` — «سِ» — الحكم: ______
+- [ ] `ar_haraka_13_kasra` — «شِ» — الحكم: ______
 - [ ] `ar_haraka_14_kasra` — «صِ» — الحكم: ______
 - [ ] `ar_haraka_15_kasra` — «ضِ» — الحكم: ______
 - [ ] `ar_haraka_16_kasra` — «طِ» — الحكم: ______
 - [ ] `ar_haraka_17_kasra` — «ظِ» — الحكم: ______
 - [ ] `ar_haraka_18_kasra` — «عِ» — الحكم: ______
 - [ ] `ar_haraka_19_kasra` — «غِ» — الحكم: ______
-- [ ] `ar_haraka_20_kasra` — «فِ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_20_kasra` — «فِ» — الحكم: ______
 - [ ] `ar_haraka_21_kasra` — «قِ» — الحكم: ______
-- [ ] `ar_haraka_22_kasra` — «كِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_23_kasra` — «لِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_24_kasra` — «مِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_25_kasra` — «نِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_26_kasra` — «هِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_27_kasra` — «وِ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_28_kasra` — «يِ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_22_kasra` — «كِ» — الحكم: ______
+- [ ] `ar_haraka_23_kasra` — «لِ» — الحكم: ______
+- [ ] `ar_haraka_24_kasra` — «مِ» — الحكم: ______
+- [ ] `ar_haraka_25_kasra` — «نِ» — الحكم: ______
+- [ ] `ar_haraka_26_kasra` — «هِ» — الحكم: ______
+- [ ] `ar_haraka_27_kasra` — «وِ» — الحكم: ______
+- [ ] `ar_haraka_28_kasra` — «يِ» — الحكم: ______
 - [ ] `ar_haraka_01_sukun` — «أْ» — الحكم: ______
 - [ ] `ar_haraka_02_sukun` — «بْ» — الحكم: ______
 - [ ] `ar_haraka_03_sukun` — «تْ» — الحكم: ______
@@ -189,46 +189,46 @@ _الفتحة في المجموعة (١). هنا: ضمة/كسرة/سكون/شد�
 - [ ] `ar_haraka_27_sukun` — «وْ» — الحكم: ______
 - [ ] `ar_haraka_28_sukun` — «يْ» — الحكم: ______
 - [ ] `ar_haraka_01_shadda` — «أَّ» — الحكم: ______
-- [ ] `ar_haraka_02_shadda` — «بَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_02_shadda` — «بَّ» — الحكم: ______
 - [ ] `ar_haraka_03_shadda` — «تَّ» — الحكم: ______
 - [ ] `ar_haraka_04_shadda` — «ثَّ» — الحكم: ______
-- [ ] `ar_haraka_05_shadda` — «جَّ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_06_shadda` — «حَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_05_shadda` — «جَّ» — الحكم: ______
+- [ ] `ar_haraka_06_shadda` — «حَّ» — الحكم: ______
 - [ ] `ar_haraka_07_shadda` — «خَّ» — الحكم: ______
 - [ ] `ar_haraka_08_shadda` — «دَّ» — الحكم: ______
 - [ ] `ar_haraka_09_shadda` — «ذَّ» — الحكم: ______
 - [ ] `ar_haraka_10_shadda` — «رَّ» — الحكم: ______
 - [ ] `ar_haraka_11_shadda` — «زَّ» — الحكم: ______
-- [ ] `ar_haraka_12_shadda` — «سَّ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_13_shadda` — «شَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_12_shadda` — «سَّ» — الحكم: ______
+- [ ] `ar_haraka_13_shadda` — «شَّ» — الحكم: ______
 - [ ] `ar_haraka_14_shadda` — «صَّ» — الحكم: ______
 - [ ] `ar_haraka_15_shadda` — «ضَّ» — الحكم: ______
 - [ ] `ar_haraka_16_shadda` — «طَّ» — الحكم: ______
 - [ ] `ar_haraka_17_shadda` — «ظَّ» — الحكم: ______
 - [ ] `ar_haraka_18_shadda` — «عَّ» — الحكم: ______
 - [ ] `ar_haraka_19_shadda` — «غَّ» — الحكم: ______
-- [ ] `ar_haraka_20_shadda` — «فَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_20_shadda` — «فَّ» — الحكم: ______
 - [ ] `ar_haraka_21_shadda` — «قَّ» — الحكم: ______
 - [ ] `ar_haraka_22_shadda` — «كَّ» — الحكم: ______
-- [ ] `ar_haraka_23_shadda` — «لَّ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_24_shadda` — «مَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_23_shadda` — «لَّ» — الحكم: ______
+- [ ] `ar_haraka_24_shadda` — «مَّ» — الحكم: ______
 - [ ] `ar_haraka_25_shadda` — «نَّ» — الحكم: ______
 - [ ] `ar_haraka_26_shadda` — «هَّ» — الحكم: ______
-- [ ] `ar_haraka_27_shadda` — «وَّ» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_28_shadda` — «يَّ» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_27_shadda` — «وَّ» — الحكم: ______
+- [ ] `ar_haraka_28_shadda` — «يَّ» — الحكم: ______
 - [ ] `ar_haraka_01_maddAlif` — «أَا» — الحكم: ______
-- [ ] `ar_haraka_02_maddAlif` — «بَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_02_maddAlif` — «بَا» — الحكم: ______
 - [ ] `ar_haraka_03_maddAlif` — «تَا» — الحكم: ______
 - [ ] `ar_haraka_04_maddAlif` — «ثَا» — الحكم: ______
 - [ ] `ar_haraka_05_maddAlif` — «جَا» — الحكم: ______
 - [ ] `ar_haraka_06_maddAlif` — «حَا» — الحكم: ______
 - [ ] `ar_haraka_07_maddAlif` — «خَا» — الحكم: ______
-- [ ] `ar_haraka_08_maddAlif` — «دَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_08_maddAlif` — «دَا» — الحكم: ______
 - [ ] `ar_haraka_09_maddAlif` — «ذَا» — الحكم: ______
-- [ ] `ar_haraka_10_maddAlif` — «رَا» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_11_maddAlif` — «زَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_10_maddAlif` — «رَا» — الحكم: ______
+- [ ] `ar_haraka_11_maddAlif` — «زَا» — الحكم: ______
 - [ ] `ar_haraka_12_maddAlif` — «سَا» — الحكم: ______
-- [ ] `ar_haraka_13_maddAlif` — «شَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_13_maddAlif` — «شَا» — الحكم: ______
 - [ ] `ar_haraka_14_maddAlif` — «صَا» — الحكم: ______
 - [ ] `ar_haraka_15_maddAlif` — «ضَا» — الحكم: ______
 - [ ] `ar_haraka_16_maddAlif` — «طَا» — الحكم: ______
@@ -238,24 +238,24 @@ _الفتحة في المجموعة (١). هنا: ضمة/كسرة/سكون/شد�
 - [ ] `ar_haraka_20_maddAlif` — «فَا» — الحكم: ______
 - [ ] `ar_haraka_21_maddAlif` — «قَا» — الحكم: ______
 - [ ] `ar_haraka_22_maddAlif` — «كَا» — الحكم: ______
-- [ ] `ar_haraka_23_maddAlif` — «لَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_23_maddAlif` — «لَا» — الحكم: ______
 - [ ] `ar_haraka_24_maddAlif` — «مَا» — الحكم: ______
 - [ ] `ar_haraka_25_maddAlif` — «نَا» — الحكم: ______
 - [ ] `ar_haraka_26_maddAlif` — «هَا» — الحكم: ______
-- [ ] `ar_haraka_27_maddAlif` — «وَا» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_28_maddAlif` — «يَا» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_27_maddAlif` — «وَا» — الحكم: ______
+- [ ] `ar_haraka_28_maddAlif` — «يَا» — الحكم: ______
 - [ ] `ar_haraka_01_maddWaw` — «أُو» — الحكم: ______
-- [ ] `ar_haraka_02_maddWaw` — «بُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_02_maddWaw` — «بُو» — الحكم: ______
 - [ ] `ar_haraka_03_maddWaw` — «تُو» — الحكم: ______
 - [ ] `ar_haraka_04_maddWaw` — «ثُو» — الحكم: ______
 - [ ] `ar_haraka_05_maddWaw` — «جُو» — الحكم: ______
 - [ ] `ar_haraka_06_maddWaw` — «حُو» — الحكم: ______
 - [ ] `ar_haraka_07_maddWaw` — «خُو» — الحكم: ______
-- [ ] `ar_haraka_08_maddWaw` — «دُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_08_maddWaw` — «دُو» — الحكم: ______
 - [ ] `ar_haraka_09_maddWaw` — «ذُو» — الحكم: ______
 - [ ] `ar_haraka_10_maddWaw` — «رُو» — الحكم: ______
 - [ ] `ar_haraka_11_maddWaw` — «زُو» — الحكم: ______
-- [ ] `ar_haraka_12_maddWaw` — «سُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_12_maddWaw` — «سُو» — الحكم: ______
 - [ ] `ar_haraka_13_maddWaw` — «شُو» — الحكم: ______
 - [ ] `ar_haraka_14_maddWaw` — «صُو» — الحكم: ______
 - [ ] `ar_haraka_15_maddWaw` — «ضُو» — الحكم: ______
@@ -263,27 +263,27 @@ _الفتحة في المجموعة (١). هنا: ضمة/كسرة/سكون/شد�
 - [ ] `ar_haraka_17_maddWaw` — «ظُو» — الحكم: ______
 - [ ] `ar_haraka_18_maddWaw` — «عُو» — الحكم: ______
 - [ ] `ar_haraka_19_maddWaw` — «غُو» — الحكم: ______
-- [ ] `ar_haraka_20_maddWaw` — «فُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_20_maddWaw` — «فُو» — الحكم: ______
 - [ ] `ar_haraka_21_maddWaw` — «قُو» — الحكم: ______
 - [ ] `ar_haraka_22_maddWaw` — «كُو» — الحكم: ______
 - [ ] `ar_haraka_23_maddWaw` — «لُو» — الحكم: ______
 - [ ] `ar_haraka_24_maddWaw` — «مُو» — الحكم: ______
-- [ ] `ar_haraka_25_maddWaw` — «نُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_25_maddWaw` — «نُو» — الحكم: ______
 - [ ] `ar_haraka_26_maddWaw` — «هُو» — الحكم: ______
-- [ ] `ar_haraka_27_maddWaw` — «وُو» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_28_maddWaw` — «يُو» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_27_maddWaw` — «وُو» — الحكم: ______
+- [ ] `ar_haraka_28_maddWaw` — «يُو» — الحكم: ______
 - [ ] `ar_haraka_01_maddYa` — «أِي» — الحكم: ______
-- [ ] `ar_haraka_02_maddYa` — «بِي» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_03_maddYa` — «تِي» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_02_maddYa` — «بِي» — الحكم: ______
+- [ ] `ar_haraka_03_maddYa` — «تِي» — الحكم: ______
 - [ ] `ar_haraka_04_maddYa` — «ثِي» — الحكم: ______
 - [ ] `ar_haraka_05_maddYa` — «جِي» — الحكم: ______
 - [ ] `ar_haraka_06_maddYa` — «حِي» — الحكم: ______
 - [ ] `ar_haraka_07_maddYa` — «خِي» — الحكم: ______
-- [ ] `ar_haraka_08_maddYa` — «دِي» — الحكم: ______ [machine-verified]
-- [ ] `ar_haraka_09_maddYa` — «ذِي» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_08_maddYa` — «دِي» — الحكم: ______
+- [ ] `ar_haraka_09_maddYa` — «ذِي» — الحكم: ______
 - [ ] `ar_haraka_10_maddYa` — «رِي» — الحكم: ______
 - [ ] `ar_haraka_11_maddYa` — «زِي» — الحكم: ______
-- [ ] `ar_haraka_12_maddYa` — «سِي» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_12_maddYa` — «سِي» — الحكم: ______
 - [ ] `ar_haraka_13_maddYa` — «شِي» — الحكم: ______
 - [ ] `ar_haraka_14_maddYa` — «صِي» — الحكم: ______
 - [ ] `ar_haraka_15_maddYa` — «ضِي» — الحكم: ______
@@ -296,7 +296,7 @@ _الفتحة في المجموعة (١). هنا: ضمة/كسرة/سكون/شد�
 - [ ] `ar_haraka_22_maddYa` — «كِي» — الحكم: ______
 - [ ] `ar_haraka_23_maddYa` — «لِي» — الحكم: ______
 - [ ] `ar_haraka_24_maddYa` — «مِي» — الحكم: ______
-- [ ] `ar_haraka_25_maddYa` — «نِي» — الحكم: ______ [machine-verified]
+- [ ] `ar_haraka_25_maddYa` — «نِي» — الحكم: ______
 - [ ] `ar_haraka_26_maddYa` — «هِي» — الحكم: ______
 - [ ] `ar_haraka_27_maddYa` — «وِي» — الحكم: ______
 - [ ] `ar_haraka_28_maddYa` — «يِي» — الحكم: ______
@@ -400,13 +400,13 @@ _مطالبات التمييز (sim_prompt) ثم أصوات الحروف الم�
 - [ ] `sim_prompt_sound-thal-zay-d1` — «اسمع: «ذئب» — أي حرف سمعت» — الحكم: ______
 - [ ] `sim_prompt_sound-thal-zay-d2` — «اسمع: «زرافة» — أي حرف سمعت» — الحكم: ______
 - [ ] `sim_prompt_sound-thal-zay-d3` — «اسمع: «ظبي» — أي حرف سمعت» — الحكم: ______
-- [ ] `ar_sound_01` — «أ» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_01` — «أ» — الحكم: ______
 - [ ] `ar_sound_03` — «ت» — الحكم: ______
 - [ ] `ar_sound_04` — «ث» — الحكم: ______
-- [ ] `ar_sound_06` — «ح» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_06` — «ح» — الحكم: ______
 - [ ] `ar_sound_08` — «د» — الحكم: ______
 - [ ] `ar_sound_09` — «ذ» — الحكم: ______
-- [ ] `ar_sound_11` — «ز» — الحكم: ______ [machine-verified]
+- [ ] `ar_sound_11` — «ز» — الحكم: ______
 - [ ] `ar_sound_12` — «س» — الحكم: ______
 - [ ] `ar_sound_14` — «ص» — الحكم: ______
 - [ ] `ar_sound_15` — «ض» — الحكم: ______

@@ -3,7 +3,6 @@ import { View, Text, Pressable, StyleSheet, Modal, Animated } from 'react-native
 import { router } from 'expo-router';
 import { colors, radii, spacing, MIN_TOUCH, WORLD_THEMES, type WorldTheme } from '../theme/colors';
 import { useTextScale, useSpeak, useSessionSettings, useParentPreview, useSettings } from './hooks';
-import { hasClipForText } from '../audio/speak';
 import { getHint, getRevealHint, HINT_LEVELS, STAGE_LABELS_AR, LESSON_STAGES, shouldSuggestBreak, type HintContext, type MasteryStateName } from './engineAdapter';
 import Hero from './Hero';
 
@@ -84,10 +83,7 @@ export function SessionBreakGuard() {
 
 /** عزل النصوص المختلطة (أرقام/إنجليزية داخل العربية) بعلامات Unicode. */
 export function isolate(text: string): string {
-  return text.replace(/([A-Za-z0-9][A-Za-z0-9 .+\-×÷=<>/%]*)/g, (m) => {
-    const core = m.replace(/\s+$/, '');
-    return '\u2066' + core + '\u2069' + m.slice(core.length);
-  });
+  return text.replace(/([A-Za-z0-9][A-Za-z0-9 .+\-×÷=<>/%]*)/g, '\u2066$1\u2069');
 }
 export function BidiText({ children, style }: { children: string; style?: object }) {
   return <Text style={style}>{isolate(children)}</Text>;
@@ -97,7 +93,20 @@ export function BackButton({ onPress, label = 'رجوع' }: { onPress?: () => vo
   const scale = useTextScale();
   return (
     <Pressable focusable accessibilityLabel={label} accessibilityRole="button" onPress={onPress ?? (() => router.back())} style={s.backBtn}>
-      <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.violet }}>➡️ {label}</Text>
+      <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.violet }}>⬅️ {label}</Text>
+    </Pressable>
+  );
+}
+
+/**
+ * One-tap escape to the child home from any depth (Fariss 2026-12-21:
+ * pages felt like a maze). Always visible beside Back on child screens.
+ */
+export function HomeButton() {
+  const scale = useTextScale();
+  return (
+    <Pressable focusable accessibilityLabel="الصفحة الرئيسية" accessibilityRole="button" accessibilityHint="يرجع بك إلى الصفحة الرئيسية مباشرة" onPress={() => router.replace('/home' as never)} style={s.backBtn}>
+      <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.violet }}>🏠 الرئيسية</Text>
     </Pressable>
   );
 }
@@ -108,19 +117,18 @@ export function ScreenHeader({ title, instructionAr, onBack, showBack = true, sp
   return (
     <View>
     <View style={s.header}>
-      {showBack ? <BackButton onPress={onBack} /> : <View style={{ width: MIN_TOUCH }} />}
+      {showBack ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+          <BackButton onPress={onBack} />
+          <HomeButton />
+        </View>
+      ) : <View style={{ width: MIN_TOUCH }} />}
       <Text accessibilityRole="header" style={{ flex: 1, textAlign: 'center', fontSize: 22 * scale, fontWeight: '800', color: colors.text }}>{title}</Text>
       {instructionAr ? (
-        hasClipForText(speakEnglishText ?? instructionAr, speakEnglishText ? 'en' : 'ar') ? (
-          <Pressable focusable accessibilityLabel="اسمع التعليمات" accessibilityRole="button" style={s.audioBtn}
-            onPress={() => (speakEnglishText ? speak.speakEnglish(speakEnglishText) : speak.speakArabic(instructionAr))}>
-            <Text style={{ fontSize: 20 }}>🔊</Text>
-          </Pressable>
-        ) : (
-          <View accessibilityLabel="الصوت قيد التسجيل" style={[s.audioBtn, { opacity: 0.55 }]}>
-            <Text style={{ fontSize: 20 }}>🔇</Text>
-          </View>
-        )
+        <Pressable focusable accessibilityLabel="اسمع التعليمات" accessibilityRole="button" style={s.audioBtn}
+          onPress={() => (speakEnglishText ? speak.speakEnglish(speakEnglishText) : speak.speakArabic(instructionAr))}>
+          <Text style={{ fontSize: 20 }}>🔊</Text>
+        </Pressable>
       ) : <View style={{ width: MIN_TOUCH }} />}
     </View>
     {theme && (
@@ -165,7 +173,7 @@ export function ChoiceButton({ label, state = 'idle', onPress, accessibilityLabe
   const mark = state === 'correct' ? ' ✓' : state === 'wrong' ? ' ↻' : '';
   const star = state === 'correct' ? ' ⭐' : '';
   return (
-    <Animated.View style={{ transform: [{ scale: Animated.multiply(press, pop) }, { translateX: wiggle }], alignSelf: 'stretch' }}>
+    <Animated.View style={{ transform: [{ scale: Animated.multiply(press, pop) }, { translateX: wiggle }] }}>
       <Pressable focusable
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityRole="button"
@@ -175,7 +183,7 @@ export function ChoiceButton({ label, state = 'idle', onPress, accessibilityLabe
         onPressIn={() => { if (!reduceMotion) Animated.spring(press, { toValue: 0.94, friction: 6, useNativeDriver: true }).start(); }}
         onPressOut={() => { if (!reduceMotion) Animated.spring(press, { toValue: 1, friction: 5, useNativeDriver: true }).start(); }}
         style={[s.choice, state === 'correct' && s.choiceCorrect, state === 'wrong' && s.choiceWrong, state === 'selected' && s.choiceSelected, state === 'disabled' && s.choiceDisabled]}>
-        <Text style={{ fontSize: (big || label.trim().length <= 2 ? 28 : 19) * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{isolate(label)}<Text style={{ opacity: mark ? 1 : 0 }}>{mark || ' ✓'}{star || ' ⭐'}</Text></Text>
+        <Text style={{ fontSize: (big ? 28 : 19) * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{isolate(label)}{mark}{star}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -248,7 +256,7 @@ export function ProgressDots({ stageIndex, completed }: { stageIndex: number; co
           <View style={[s.dot, i < stageIndex || completed?.[i] ? s.dotDone : i === stageIndex ? s.dotNow : s.dotTodo]}>
             <Text style={{ fontSize: 12 * scale, fontWeight: '800', color: i <= stageIndex ? '#fff' : colors.muted }}>{i < stageIndex || completed?.[i] ? '✓' : i + 1}</Text>
           </View>
-          <Text numberOfLines={2} style={{ fontSize: 12 * scale, lineHeight: 14 * scale, height: 28 * scale, textAlign: 'center', color: i === stageIndex ? colors.text : colors.muted, fontWeight: i === stageIndex ? '800' : '400' }}>{STAGE_LABELS_AR[st]}</Text>
+          <Text style={{ fontSize: 10 * scale, color: i === stageIndex ? colors.text : colors.muted, fontWeight: i === stageIndex ? '800' : '400' }}>{STAGE_LABELS_AR[st]}</Text>
         </View>
       ))}
     </View>
@@ -291,16 +299,16 @@ export function ConfirmExit({ visible, onStay, onExit, messageAr }: { visible: b
   );
 }
 
-export function PrimaryButton({ label, onPress, color = colors.violet, accessibilityLabel, accessibilityHint, disabled }: { label: string; onPress?: () => void; color?: string; accessibilityLabel?: string; accessibilityHint?: string; disabled?: boolean }) {
+export function PrimaryButton({ label, onPress, color = colors.violet, accessibilityLabel, accessibilityHint }: { label: string; onPress?: () => void; color?: string; accessibilityLabel?: string; accessibilityHint?: string }) {
   const scale = useTextScale();
   const { reduceMotion } = useSettings();
   const press = useRef(new Animated.Value(1)).current;
   return (
-    <Animated.View style={{ transform: [{ scale: press }], alignSelf: 'stretch' }}>
-      <Pressable focusable disabled={disabled} accessibilityState={{ disabled: !!disabled }} accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={accessibilityHint} accessibilityRole="button" style={[s.primaryBtn, { backgroundColor: disabled ? colors.muted : color, width: '100%' }]} onPress={onPress}
+    <Animated.View style={{ transform: [{ scale: press }] }}>
+      <Pressable focusable accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={accessibilityHint} accessibilityRole="button" style={[s.primaryBtn, { backgroundColor: color }]} onPress={onPress}
         onPressIn={() => { if (!reduceMotion) Animated.spring(press, { toValue: 0.95, friction: 6, useNativeDriver: true }).start(); }}
         onPressOut={() => { if (!reduceMotion) Animated.spring(press, { toValue: 1, friction: 5, useNativeDriver: true }).start(); }}>
-        <Text style={{ fontSize: 20 * scale, fontWeight: '900', color: '#fff' }}>{label}</Text>
+        <Text style={{ fontSize: 17 * scale, fontWeight: '800', color: '#fff' }}>{label}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -326,7 +334,7 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH },
   backBtn: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radii.button, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   audioBtn: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', borderRadius: radii.button, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
-  choice: { minHeight: MIN_TOUCH, minWidth: 72, backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
+  choice: { minHeight: MIN_TOUCH, minWidth: 64, backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
   choiceCorrect: { backgroundColor: colors.correctBg, borderColor: colors.success },
   choiceWrong: { backgroundColor: colors.wrongBg, borderColor: colors.gentleWrong },
   choiceSelected: { borderColor: colors.violet, backgroundColor: colors.surfaceAlt },
@@ -343,7 +351,7 @@ const s = StyleSheet.create({
   badge: { borderRadius: radii.chip, paddingVertical: 5, paddingHorizontal: 12, alignSelf: 'flex-start' },
   modalBg: { flex: 1, backgroundColor: 'rgba(30,41,59,0.55)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   modalCard: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.lg, gap: spacing.md, width: '100%', maxWidth: 420 },
-  primaryBtn: { minHeight: 64, backgroundColor: colors.violet, borderRadius: radii.button, paddingHorizontal: 26, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  primaryBtn: { minHeight: MIN_TOUCH, backgroundColor: colors.violet, borderRadius: radii.button, paddingHorizontal: 26, alignItems: 'center', justifyContent: 'center' },
   secondaryBtn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderRadius: radii.button, paddingHorizontal: 26, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
   card: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.md, gap: spacing.sm, width: '100%' },
   previewBanner: { backgroundColor: colors.gold, paddingVertical: 8, paddingHorizontal: spacing.md, alignItems: 'center' },

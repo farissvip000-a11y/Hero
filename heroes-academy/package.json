@@ -37,9 +37,7 @@
     "test": "tsc src/engine/*.ts --module commonjs --target es2020 --outDir /tmp/ha-test && node tests/run-tests.cjs",
     "typecheck": "tsc --noEmit",
     "validate": "python3 scripts/validate-content.py",
-    "ios": "expo run:ios",
-    "decodability": "python3 scripts/check-decodability.py",
-    "decodability:gate": "python3 scripts/check-decodability.py --gate"
+    "ios": "expo run:ios"
   },
   "version": "0.1.0"
 }

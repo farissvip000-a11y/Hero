@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, FlatList, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { content } from '../../src/content';
@@ -72,8 +72,64 @@ export default function CurriculumHome() {
     );
   }
 
+  // Virtualized rows (Fariss 2026-12-21 lag fix): unit cards render on
+  // demand instead of the whole curriculum mounting in one ScrollView.
+  type Row =
+    | { kind: 'section'; key: string; title: string }
+    | { kind: 'unit'; key: string; unit: any; domain: 'ar' | 'math' }
+    | { kind: 'grammar'; key: string }
+    | { kind: 'wordProblems'; key: string };
+  const rows: Row[] = [
+    { kind: 'section', key: 'sec-ar', title: '📖 اللغة العربية' },
+    ...ar.units.map((u: any): Row => ({ kind: 'unit', key: `ar-${u.id}`, unit: u, domain: 'ar' })),
+    { kind: 'grammar', key: 'grammar' },
+    { kind: 'section', key: 'sec-math', title: '🔢 الرياضيات' },
+    ...ma.units.map((u: any): Row => ({ kind: 'unit', key: `ma-${u.id}`, unit: u, domain: 'math' })),
+    { kind: 'wordProblems', key: 'word-problems' },
+  ];
+
+  function renderRow({ item }: { item: Row }) {
+    if (item.kind === 'section') return <Text style={[s.section, { fontSize: 21 * scale }]}>{item.title}</Text>;
+    if (item.kind === 'unit') return unitCard(item.unit, item.domain);
+    if (item.kind === 'grammar') {
+      return (
+        <View style={s.unitCard}>
+          <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>✏️ قواعد اللغة</Text>
+          <Text style={{ fontSize: 14 * scale, color: colors.muted }}>موضوعات قواعد كتابك مع تدريبات</Text>
+          {ar.grammar.map((g: any) => (
+            <Pressable key={g.id} accessibilityLabel={`قواعد ${g.title}`} accessibilityRole="button" style={s.lessonRow}
+              onPress={() => router.push(`/curriculum/${g.id}` as never)}>
+              <Text style={{ fontSize: 18 }}>{done.has(g.id) ? '✅' : '✏️'}</Text>
+              <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.text, flex: 1 }}>{g.title}</Text>
+              <Text style={{ fontSize: 14, color: colors.muted }}>{g.drills.length} تدريبات</Text>
+            </Pressable>
+          ))}
+        </View>
+      );
+    }
+    return (
+      <View style={s.unitCard}>
+        <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>🧮 مسائل لفظية من المنهج</Text>
+        <Pressable accessibilityLabel="مسائل لفظية" accessibilityRole="button" style={s.lessonRow}
+          onPress={() => router.push('/curriculum/word-problems' as never)}>
+          <Text style={{ fontSize: 18 }}>🧮</Text>
+          <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.text, flex: 1 }}>مسائل سودانية لكل وحدة</Text>
+          <Text style={{ fontSize: 14, color: colors.muted }}>{ma.wordProblems.length} مسألة</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
   return (
-    <ScrollView style={s.wrap} contentContainerStyle={{ gap: spacing.md, paddingBottom: 32 }}>
+    <FlatList
+      style={s.wrap}
+      contentContainerStyle={{ gap: spacing.md, paddingBottom: 32 }}
+      data={rows}
+      keyExtractor={(r) => r.key}
+      renderItem={renderRow}
+      initialNumToRender={4}
+      windowSize={5}
+      ListHeaderComponent={<View style={{ gap: spacing.md }}>
       <ScreenHeader title="📚 منهج الصف الرابع" instructionAr="وحدات كتابك المدرسي بالترتيب: عربي ورياضيات" theme={WORLD_THEMES.curriculum} />
       {!foundationReady ? (
         <Pressable accessibilityLabel="ابدأ التأسيس في الحروف والأصوات" accessibilityRole="button" style={s.hint}
@@ -121,32 +177,8 @@ export default function CurriculumHome() {
         })}
       </View>
 
-      <Text style={[s.section, { fontSize: 21 * scale }]}>📖 اللغة العربية</Text>
-      {ar.units.map((u: any) => unitCard(u, 'ar'))}
-      <View style={s.unitCard}>
-        <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>✏️ قواعد اللغة</Text>
-        <Text style={{ fontSize: 14 * scale, color: colors.muted }}>موضوعات قواعد كتابك مع تدريبات</Text>
-        {ar.grammar.map((g: any) => (
-          <Pressable key={g.id} accessibilityLabel={`قواعد ${g.title}`} accessibilityRole="button" style={s.lessonRow}
-            onPress={() => router.push(`/curriculum/${g.id}` as never)}>
-            <Text style={{ fontSize: 18 }}>{done.has(g.id) ? '✅' : '✏️'}</Text>
-            <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.text, flex: 1 }}>{g.title}</Text>
-            <Text style={{ fontSize: 14, color: colors.muted }}>{g.drills.length} تدريبات</Text>
-          </Pressable>
-        ))}
-      </View>
-      <Text style={[s.section, { fontSize: 21 * scale }]}>🔢 الرياضيات</Text>
-      {ma.units.map((u: any) => unitCard(u, 'math'))}
-      <View style={s.unitCard}>
-        <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>🧮 مسائل لفظية من المنهج</Text>
-        <Pressable accessibilityLabel="مسائل لفظية" accessibilityRole="button" style={s.lessonRow}
-          onPress={() => router.push('/curriculum/word-problems' as never)}>
-          <Text style={{ fontSize: 18 }}>🧮</Text>
-          <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.text, flex: 1 }}>مسائل سودانية لكل وحدة</Text>
-          <Text style={{ fontSize: 14, color: colors.muted }}>{ma.wordProblems.length} مسألة</Text>
-        </Pressable>
-      </View>
-    </ScrollView>
+      </View>}
+    />
   );
 }
 
@@ -155,7 +187,7 @@ const s = StyleSheet.create({
   section: { fontWeight: '800', color: colors.text },
   hint: { backgroundColor: '#FEF3C7', borderRadius: radii.card, padding: spacing.md, borderWidth: 2, borderColor: '#F59E0B' },
   unitCard: { backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.lg, gap: spacing.sm, borderWidth: 2, borderColor: colors.border },
-  lessonRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.surfaceAlt, borderRadius: 16, borderWidth: 1, borderColor: colors.border },
+  lessonRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH, paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.border },
   nextRung: { backgroundColor: '#0284C7', borderRadius: radii.card, padding: spacing.md, gap: 4, minHeight: 56 },
-  rungRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, paddingHorizontal: 10, backgroundColor: colors.surfaceAlt, borderRadius: 12 },
+  rungRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 36 },
 });

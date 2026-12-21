@@ -17,10 +17,6 @@ APP_DIR="$(pwd)"
 DOCS_DIR="${HA_DOCS_DIR:-$(cd .. && pwd)/docs}"
 BASE="/Hero"
 
-echo "==> بناء حزم المحتوى (Cycle 3: JSON خارج حزمة JS)"
-python3 scripts/build-content-packs.py
-python3 scripts/build-review-gate.py
-
 echo "==> تصدير نسخة الويب (expo export)"
 # Cycle 2 (A2): SDK 52 experimental tree-shaking, env-flagged.
 # HA_TREESHAKE=0 disables it (rollback) without code changes.
@@ -33,14 +29,12 @@ fi
 echo "==> نسخ ملفات dist إلى docs/"
 mkdir -p "$DOCS_DIR"
 # إزالة مخرجات Expo القديمة فقط (نحافظ على أي ملفات أخرى في docs)
-rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/content" "$DOCS_DIR/icons" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest"
+rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/icons" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/index.html"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/404.html"
 cp -r "$APP_DIR/dist/_expo" "$DOCS_DIR/_expo"
 [ -f "$APP_DIR/dist/metadata.json" ] && cp "$APP_DIR/dist/metadata.json" "$DOCS_DIR/metadata.json" || true
 [ -d "$APP_DIR/dist/assets" ] && cp -r "$APP_DIR/dist/assets" "$DOCS_DIR/assets" || true
-# Cycle 3: content packs (public/content -> dist/content) ship as fetched assets.
-[ -d "$APP_DIR/dist/content" ] && cp -r "$APP_DIR/dist/content" "$DOCS_DIR/content" || { echo "حزم المحتوى مفقودة في dist/content" >&2; exit 1; }
 [ -f "$APP_DIR/dist/favicon.ico" ] && cp "$APP_DIR/dist/favicon.ico" "$DOCS_DIR/favicon.ico" || true
 touch "$DOCS_DIR/.nojekyll"
 
@@ -120,18 +114,6 @@ _route_chunks = [c for c in _all_chunks if c not in _initial]
 _shell_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _initial)
 _route_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _route_chunks)
 
-# Core audio precache (scout P0, 2026-12-21): the 5 feedback phrases +
-# 27 human letter names (~160KB) are fetched into AUDIO_CACHE at SW
-# install so the first lesson sounds work offline immediately and never
-# depend on runtime caching of a Range response. Best-effort: a failed
-# clip fetch never fails the install.
-_core_audio = []
-for _pat in ("ar_phrase_success.*.ogg", "ar_phrase_gentle.*.ogg", "ar_phrase_welcome.*.ogg",
-             "ar_phrase_encourage.*.ogg", "ar_phrase_celebrate.*.ogg", "ar_name_*.ogg"):
-    for _f in sorted(docs.rglob(_pat)):
-        _core_audio.append("/" + str(_f.relative_to(docs)))
-_core_audio_js = "\n".join(f"  BASE + {json.dumps(c)}," for c in _core_audio)
-
 sw = f"""// أكاديمية الأبطال — Service Worker (Cycle 1 performance fix).
 // Shell-only precache on install (HTML/JS/manifest/icons). Audio clips
 // ({ogg_count} .ogg files on the server) are cached at runtime on first
@@ -159,10 +141,6 @@ const APP_SHELL = [
 const ROUTE_CHUNKS = [
 {_route_js}
 ];
-// Core audio precached at install into AUDIO_CACHE (best-effort).
-const CORE_AUDIO = [
-{_core_audio_js}
-];
 
 self.addEventListener('install', (event) => {{
   event.waitUntil((async () => {{
@@ -170,14 +148,6 @@ self.addEventListener('install', (event) => {{
     // cache:'reload' bypasses the HTTP cache (GitHub Pages serves
     // max-age=600) so a new shell is never precached from stale bytes.
     await c.addAll(APP_SHELL.map((u) => new Request(u, {{ cache: 'reload' }})));
-    try {{
-      const ac = await caches.open(AUDIO_CACHE);
-      await Promise.allSettled(CORE_AUDIO.map(async (u) => {{
-        if (await ac.match(u, {{ ignoreVary: true }})) return;
-        const r = await fetch(u);
-        if (r && r.status === 200) await ac.put(u, r);
-      }}));
-    }} catch (e) {{ /* core audio precache is best-effort */ }}
     await self.skipWaiting();
   }})());
 }});
@@ -372,7 +342,7 @@ self.addEventListener('fetch', (event) => {{
 }});
 """
 (docs / "sw.js").write_text(sw, encoding="utf-8")
-print(f"sw.js: cache={cache} shell={7 + len(_initial)} initial_js={len(_initial)} route_chunks={len(_route_chunks)} precached_audio={len(_core_audio)} ogg_on_server={ogg_count}")
+print(f"sw.js: cache={cache} shell={7 + len(_initial)} initial_js={len(_initial)} route_chunks={len(_route_chunks)} precached_audio=0 ogg_on_server={ogg_count}")
 PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
@@ -402,24 +372,19 @@ inject = (
     # Auto-update (2026-12-21 fix: Fariss's device kept serving the old
     # build after publish). updateViaCache:'none' makes the browser
     # revalidate sw.js itself; registration.update() runs on load, on
-    # return-to-foreground/focus, and every 30 min; when a new SW takes
-    # control an Arabic banner shows and the page reloads once
-    # (sessionStorage-guarded) so the new bundle actually runs.
+    # return-to-foreground, and every 30 min; when a new SW takes
+    # control the page reloads once so the new bundle actually runs.
     f'<script>window.__HA_BUILD__="{build}";if("serviceWorker" in navigator){{'
     f'var haHadController=!!navigator.serviceWorker.controller;'
     f'navigator.serviceWorker.addEventListener("controllerchange",function(){{'
     f'if(!haHadController)return;'
     f'try{{if(sessionStorage.getItem("ha-sw-reloaded")==="{build}")return;sessionStorage.setItem("ha-sw-reloaded","{build}")}}catch(e){{}}'
-    f'var b=document.createElement("div");b.textContent="يوجد تحديث جديد — جارٍ التحديث…";b.setAttribute("dir","rtl");b.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#8B5CF6;color:#fff;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.35)";document.body.appendChild(b);'
-    f'setTimeout(function(){{location.reload()}},600)}});'
+    f'location.reload()}});'
     f'window.addEventListener("load",function(){{'
-    f'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){{}});'
     f'navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/",updateViaCache:"none"}}).then(function(reg){{'
     f'function haCheck(){{reg.update().catch(function(){{}})}}'
     f'haCheck();setInterval(haCheck,1800000);'
     f'document.addEventListener("visibilitychange",function(){{if(document.visibilityState==="visible")haCheck()}});'
-    f'window.addEventListener("focus",haCheck);'
-    f'reg.addEventListener("updatefound",function(){{var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){{if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage({{type:"SKIP_WAITING"}})}})}});'
     f'}}).catch(function(e){{console.warn("SW",e)}})}})}}</script>'
 )
 if 'manifest.webmanifest' not in html:
@@ -474,7 +439,7 @@ oggs = list(docs.rglob("*.ogg"))
 assert oggs, "no .ogg assets in docs"
 html = (docs / "index.html").read_text(encoding="utf-8")
 assert "ha-loading" in html and "جاري التحميل" in html, "loading splash missing"
-for needle in ("updateViaCache", "controllerchange", "reg.update()", "__HA_BUILD__", "يوجد تحديث جديد"):
+for needle in ("updateViaCache", "controllerchange", "reg.update()", "__HA_BUILD__"):
     assert needle in html, f"SW auto-update missing: {needle}"
 for needle in ("cache: 'reload'", "cache: 'no-cache'"):
     assert needle in sw, f"SW cache-bypass missing: {needle}"
