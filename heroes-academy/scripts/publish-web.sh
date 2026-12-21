@@ -19,6 +19,7 @@ BASE="/Hero"
 
 echo "==> بناء حزم المحتوى (Cycle 3: JSON خارج حزمة JS)"
 python3 scripts/build-content-packs.py
+python3 scripts/build-review-gate.py
 
 echo "==> تصدير نسخة الويب (expo export)"
 # Cycle 2 (A2): SDK 52 experimental tree-shaking, env-flagged.
@@ -150,7 +151,9 @@ const ROUTE_CHUNKS = [
 self.addEventListener('install', (event) => {{
   event.waitUntil((async () => {{
     const c = await caches.open(CACHE);
-    await c.addAll(APP_SHELL);
+    // cache:'reload' bypasses the HTTP cache (GitHub Pages serves
+    // max-age=600) so a new shell is never precached from stale bytes.
+    await c.addAll(APP_SHELL.map((u) => new Request(u, {{ cache: 'reload' }})));
     await self.skipWaiting();
   }})());
 }});
@@ -306,11 +309,12 @@ self.addEventListener('fetch', (event) => {{
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE + '/')) return;
 
-  // Navigations: network-first, offline fallback to the cached app shell.
+  // Navigations: network-first (revalidated, never HTTP-cache-stale),
+  // offline fallback to the cached app shell.
   if (req.mode === 'navigate') {{
     event.respondWith((async () => {{
       try {{
-        const res = await fetch(req);
+        const res = await fetch(req.url, {{ cache: 'no-cache' }});
         if (res && res.status === 200) {{
           const copy = res.clone();
           const c = await caches.open(CACHE);
@@ -349,9 +353,10 @@ PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
 for f in "$DOCS_DIR/index.html" "$DOCS_DIR/404.html"; do
-  python3 - "$f" "$BASE" <<'PYEOF'
+  python3 - "$f" "$BASE" "$CACHE_VERSION" <<'PYEOF'
 import sys
 path, base = sys.argv[1], sys.argv[2]
+build = sys.argv[3] if len(sys.argv) > 3 else ""
 html = open(path, encoding='utf-8').read()
 # M8: Content-Security-Policy (meta-delivered; GitHub Pages cannot set
 # headers). 'unsafe-inline' is required by the inline splash/SW-register
@@ -370,12 +375,27 @@ inject = (
     f'<meta name="theme-color" content="#8B5CF6" />'
     f'<link rel="icon" type="image/png" sizes="192x192" href="{base}/icons/icon-192.png" />'
     f'<link rel="apple-touch-icon" href="{base}/icons/icon-192.png" />'
-    # v0.8 SW update fix: updateViaCache:'none' + registration.update() on
-    # launch/focus/visibilitychange/hourly, so an installed PWA discovers a
-    # new shell promptly instead of serving the old one. On controllerchange
-    # (new SW activated via skipWaiting) show an Arabic update banner; the
-    # tap reloads once onto the new shell. First install never banners.
-    f'<script>if("serviceWorker" in navigator){{var __haHadController=!!navigator.serviceWorker.controller;var __haBannerShown=false;function __haShowUpdateBanner(){{if(__haBannerShown||!__haHadController)return;__haBannerShown=true;var b=document.createElement("button");b.textContent="يوجد تحديث جديد — اضغط للتحديث";b.setAttribute("dir","rtl");b.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#8B5CF6;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer";b.onclick=function(){{window.location.reload()}};document.body.appendChild(b)}}navigator.serviceWorker.addEventListener("controllerchange",__haShowUpdateBanner);window.addEventListener("load",function(){{navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/",updateViaCache:"none"}}).then(function(reg){{function __haCheck(){{reg.update().catch(function(){{}})}}__haCheck();document.addEventListener("visibilitychange",function(){{if(document.visibilityState==="visible")__haCheck()}});window.addEventListener("focus",__haCheck);setInterval(__haCheck,3600000);reg.addEventListener("updatefound",function(){{var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){{if(w.state==="installed"&&navigator.serviceWorker.controller)__haShowUpdateBanner()}})}})}}).catch(function(e){{console.warn("SW",e)}})}})}}</script>'
+    # Auto-update (2026-12-21 fix: Fariss's device kept serving the old
+    # build after publish). updateViaCache:'none' makes the browser
+    # revalidate sw.js itself; registration.update() runs on load, on
+    # return-to-foreground/focus, and every 30 min; when a new SW takes
+    # control an Arabic banner shows and the page reloads once
+    # (sessionStorage-guarded) so the new bundle actually runs.
+    f'<script>window.__HA_BUILD__="{build}";if("serviceWorker" in navigator){{'
+    f'var haHadController=!!navigator.serviceWorker.controller;'
+    f'navigator.serviceWorker.addEventListener("controllerchange",function(){{'
+    f'if(!haHadController)return;'
+    f'try{{if(sessionStorage.getItem("ha-sw-reloaded")==="{build}")return;sessionStorage.setItem("ha-sw-reloaded","{build}")}}catch(e){{}}'
+    f'var b=document.createElement("div");b.textContent="يوجد تحديث جديد — جارٍ التحديث…";b.setAttribute("dir","rtl");b.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#8B5CF6;color:#fff;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.35)";document.body.appendChild(b);'
+    f'setTimeout(function(){{location.reload()}},600)}});'
+    f'window.addEventListener("load",function(){{'
+    f'navigator.serviceWorker.register("{base}/sw.js",{{scope:"{base}/",updateViaCache:"none"}}).then(function(reg){{'
+    f'function haCheck(){{reg.update().catch(function(){{}})}}'
+    f'haCheck();setInterval(haCheck,1800000);'
+    f'document.addEventListener("visibilitychange",function(){{if(document.visibilityState==="visible")haCheck()}});'
+    f'window.addEventListener("focus",haCheck);'
+    f'reg.addEventListener("updatefound",function(){{var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){{if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage({{type:"SKIP_WAITING"}})}})}});'
+    f'}}).catch(function(e){{console.warn("SW",e)}})}})}}</script>'
 )
 if 'manifest.webmanifest' not in html:
     html = html.replace('</head>', inject + '</head>', 1)
@@ -394,6 +414,7 @@ if 'ha-loading' not in html:
         '<div id="ha-loading" dir="rtl" lang="ar"><div class="ha-star">⭐</div>'
         '<div class="ha-title">أكاديمية الأبطال</div>'
         '<div class="ha-msg" id="ha-loading-msg">جاري التحميل… استعد يا بطل 🦸</div>'
+        f'<div style="font-size:12px;color:#9CA3AF">إصدار {build[:8]}</div>'
         '<div id="ha-loading-retry" style="display:none"><div class="ha-msg">يبدو أن التحميل بطيء. تأكد من الإنترنت ثم حاول مرة أخرى.</div>'
         '<p><button onclick="location.reload()">حاول مرة أخرى</button></p></div></div>'
         '<noscript><div dir="rtl" lang="ar" style="text-align:center;padding:24px">هذا التطبيق يحتاج تفعيل JavaScript ليعمل.</div></noscript>'
@@ -428,6 +449,10 @@ oggs = list(docs.rglob("*.ogg"))
 assert oggs, "no .ogg assets in docs"
 html = (docs / "index.html").read_text(encoding="utf-8")
 assert "ha-loading" in html and "جاري التحميل" in html, "loading splash missing"
+for needle in ("updateViaCache", "controllerchange", "reg.update()", "__HA_BUILD__", "يوجد تحديث جديد"):
+    assert needle in html, f"SW auto-update missing: {needle}"
+for needle in ("cache: 'reload'", "cache: 'no-cache'"):
+    assert needle in sw, f"SW cache-bypass missing: {needle}"
 assert "Content-Security-Policy" in html, "CSP meta missing (M8)"
 for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS", "ROUTE_CHUNKS"):
     assert needle in sw, f"SW M9/chunk API missing: {needle}"

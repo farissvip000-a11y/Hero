@@ -12,14 +12,19 @@
 //    clips are unusable there (no device-TTS substitution either).
 //  - Legacy trial surfaces keep pending clips playable EXCEPT blocked
 //    ones, until their lessons migrate to the approved-only gate.
-//  - Quran exception (director decision under Fariss's bypass rule
-//    «اتجاوزها لو اجتمعت دقتها», 2026-12-20): an official-reciter clip
-//    whose ayah match converged under machine verification (reciter
-//    source + ayah-match verification + hashes + attribution) carries
-//    review status 'machine-verified' and plays in TRIAL lessons only,
-//    labeled «تحقق آلي — قبول فارس معلّق». It is NOT 'approved': Fariss's
-//    listening acceptance remains his. Non-Quran clips can never use
-//    this path — their acceptability is decided by Fariss's ear alone.
+//  - Machine-verified trial playback (Fariss's bypass rule
+//    «اتجاوزها لو اجتمعت دقتها»): a clip whose accuracy converged under
+//    independent machine checks carries review status
+//    'machine-verified' WITH a per-clip evidence entry
+//    (review-status.json 'evidence': source + license/human evidence +
+//    ASR/checks) and plays in TRIAL lessons/builds only, labeled
+//    «تحقق آلي — اعتماد فارس النهائي عند عودته» (partial convergence:
+//    «تحقق آلي جزئي — …»). It is NOT 'approved': Fariss's listening
+//    acceptance remains his, and his own recordings override on
+//    approval. Quran clips additionally require an official reciter
+//    with attribution (ayah-match + hashes). A clip merely replaced
+//    ('replaced-pending-review') is NOT machine-verified until its
+//    convergence evidence is recorded.
 //  - Quran hard ban (Fariss 19:27): a quran_* clip that is neither
 //    human-approved nor machine-verified is BLOCKED everywhere — no
 //    pending/synthetic Quran audio can reach a child on any surface.
@@ -36,6 +41,7 @@ export type CharterAudioState =
 
 export type ClipUsability =
   | 'approved'
+  | 'machine-verified'
   | 'machine-verified-quran'
   | 'pending'
   | 'blocked-text-mismatch'
@@ -49,12 +55,16 @@ export function isQuranClipKey(key: string): boolean {
 
 /**
  * True only for an official-reciter Quran clip carrying the converged
- * machine-verification status. The status is meaningless (and ignored)
- * on non-Quran keys by design.
+ * machine-verification status.
  */
 export function isMachineVerifiedQuran(key: string, reviewStatus: string | undefined): boolean {
   return isQuranClipKey(key) && reviewStatus === 'machine-verified';
 }
+
+/** Honest label shown wherever a machine-verified clip surfaces. */
+export const MACHINE_VERIFIED_LABEL_AR = 'تحقق آلي — اعتماد فارس النهائي عند عودته';
+/** Label for partial convergence (e.g. Qaida qaaf, ASR «فف»/«قف»). */
+export const MACHINE_VERIFIED_PARTIAL_LABEL_AR = 'تحقق آلي جزئي — اعتماد فارس النهائي عند عودته';
 
 export interface TimingGateMeta {
   reviewStatus?: string;
@@ -109,6 +119,16 @@ export function clipUsability(
   if (isMachineVerifiedQuran(key, reviewStatus)) return 'machine-verified-quran';
   // Quran hard ban: unverified recitation audio never plays anywhere.
   if (isQuranClipKey(key)) return 'blocked-quran-unverified';
+  // Machine-verified non-Quran (2026-12-21 gate fix): a human recording
+  // whose source/license/ASR checks converged and whose evidence is
+  // recorded in review-status.json. Plays in TRIAL lessons labeled
+  // «تحقق آلي — اعتماد فارس النهائي عند عودته»; Fariss's listening
+  // approval is still pending and his own recordings override.
+  // 'replaced-pending-review' alone never qualifies — replacement is
+  // not convergence.
+  if (reviewStatus === 'machine-verified') {
+    return 'machine-verified';
+  }
   return 'pending';
 }
 
@@ -123,14 +143,17 @@ export type LessonGateMode = 'approved-only' | 'trial' | 'legacy-trial';
  * May this clip be used inside a lesson?
  *  - 'approved-only' (final published lessons): approved clips only.
  *  - 'trial' (trial lessons under Fariss's bypass rule): approved clips
- *    plus machine-verified official-reciter Quran clips (labeled
- *    «تحقق آلي — قبول فارس معلّق» with reciter attribution). Non-Quran
- *    pending clips stay unusable — Fariss's listening decides them.
- *  - 'legacy-trial' (pre-MAX surfaces during migration): pending clips
- *    still play, blocked/missing never do.
+ *    plus machine-verified clips (official-reciter Quran with reciter
+ *    attribution, and non-Quran human recordings whose source/license/
+ *    ASR checks converged), labeled «تحقق آلي — اعتماد فارس النهائي
+ *    عند عودته». Pending (unverified) clips stay unusable — Fariss's
+ *    listening decides them; machine verification is never human
+ *    approval.
+ *  - 'legacy-trial' (pre-MAX surfaces during migration): pending and
+ *    machine-verified clips still play, blocked/missing never do.
  */
 export function lessonAudioAllowed(u: ClipUsability, mode: LessonGateMode): boolean {
   if (mode === 'approved-only') return u === 'approved';
-  if (mode === 'trial') return u === 'approved' || u === 'machine-verified-quran';
-  return u === 'approved' || u === 'pending' || u === 'machine-verified-quran';
+  if (mode === 'trial') return u === 'approved' || u === 'machine-verified' || u === 'machine-verified-quran';
+  return u === 'approved' || u === 'pending' || u === 'machine-verified' || u === 'machine-verified-quran';
 }

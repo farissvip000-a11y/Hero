@@ -1500,7 +1500,16 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   const fs = require('fs');
   const path = require('path');
   const root = path.join(__dirname, '..');
+  // clips-keys.json (approval.ts CLIP_KEY_SET) must cover every clips.ts
+  // key: a missing key reads as 'missing' and silently hides the clip's
+  // button (quran_basmala shipped in v0.8 without it — basmala button
+  // never rendered; found by the 2026-12-21 tap-test).
+  const clipKeysJson = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clips-keys.json'), 'utf8'));
+  ok(clipKeysJson.includes('quran_basmala'), 'gate-fix data: clips-keys.json includes quran_basmala');
   const clipsTs = fs.readFileSync(path.join(root, 'src/audio/clips.ts'), 'utf8');
+  const clipsTsKeys = [...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]);
+  eq(clipKeysJson.length, clipsTsKeys.length, 'gate-fix data: clips-keys.json covers every clips.ts key');
+  ok(clipsTsKeys.every((k) => clipKeysJson.includes(k)), 'gate-fix data: no clips.ts key missing from clips-keys.json');
   const clipKeys = new Set([...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]));
   const skillIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'src/content/skills.json'), 'utf8')).map((s) => s.id));
   const index = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/index.json'), 'utf8'));
@@ -1858,7 +1867,16 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(gate.clipUsability('quran_091_001', true, 'pending'), 'blocked-quran-unverified', 'mv-quran: pending recitation is blocked everywhere');
   eq(gate.clipUsability('quran_091_001', true, 'needs-fix'), 'blocked-quran-unverified', 'mv-quran: needs-fix recitation is blocked');
   eq(gate.clipUsability('quran_091_001', true, 'replaced-pending-review'), 'blocked-quran-unverified', 'mv-quran: replaced recitation blocked until re-verified/approved');
-  eq(gate.clipUsability('ar_sound_02', true, 'machine-verified'), 'pending', 'mv-quran: machine-verified ignored on non-Quran keys');
+  eq(gate.clipUsability('ar_sound_02', true, 'machine-verified'), 'machine-verified', 'gate-fix: machine-verified human recording usable in trial (2026-12-21)');
+  eq(gate.clipUsability('ar_sound_02', true, 'replaced-pending-review'), 'pending', 'gate-fix: replacement alone is not convergence — replaced clip stays pending until evidence recorded');
+  eq(gate.clipUsability('ar_name_16', true, 'pending'), 'pending', 'gate-fix: held taa clip stays pending (never trial-playable in Recovery)');
+  ok(gate.lessonAudioAllowed('machine-verified', 'trial'), 'gate-fix: trial allows machine-verified');
+  ok(!gate.lessonAudioAllowed('machine-verified', 'approved-only'), 'gate-fix: approved-only still excludes machine-verified (not human approval)');
+  ok(gate.lessonAudioAllowed('machine-verified', 'legacy-trial'), 'gate-fix: legacy surfaces play machine-verified clips');
+  ok(!gate.lessonAudioAllowed('pending', 'trial'), 'gate-fix: trial still excludes unverified pending clips');
+  eq(gate.lessonAudioAllowed('blocked-text-mismatch', 'trial'), false, 'gate-fix: text-mismatch poem clips stay blocked in trial');
+  eq(gate.MACHINE_VERIFIED_LABEL_AR, 'تحقق آلي — اعتماد فارس النهائي عند عودته', 'gate-fix: machine-verified label wording exact');
+  eq(gate.MACHINE_VERIFIED_PARTIAL_LABEL_AR, 'تحقق آلي جزئي — اعتماد فارس النهائي عند عودته', 'gate-fix: partial label wording exact');
   eq(gate.isMachineVerifiedQuran('ar_sound_02', 'machine-verified'), false, 'mv-quran: status meaningless off quran_ keys');
   eq(gate.isClipBlocked('blocked-quran-unverified'), true, 'mv-quran: unverified Quran counts as blocked');
 
@@ -1884,14 +1902,42 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   // (Fariss 2026-12-21 «البسملة مقطع مستقل») machine-verified, nothing else.
   const review = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/review-status.json'), 'utf8'));
   const mvKeys = Object.entries(review.statuses).filter(([, v]) => v === 'machine-verified').map(([k]) => k);
-  eq(mvKeys.length, 16, 'mv-quran data: exactly 16 machine-verified clips (15 ayahs + basmala)');
-  ok(mvKeys.every((k) => k.startsWith('quran_091_') || k === 'quran_basmala'), 'mv-quran data: machine-verified only on reciter clips (ayahs + basmala)');
+  // Gate fix 2026-12-21: machine-verified = 16 reciter clips (15 ayahs +
+  // basmala) + 27 human letter-name clips (ar_name_16 stays pending:
+  // TTS, undocumented source) + 80 Qaida slices recorded
+  // machine-verified with slice evidence.
+  const mvQuran = mvKeys.filter((k) => k.startsWith('quran_'));
+  eq(mvQuran.length, 16, 'mv-quran data: exactly 16 machine-verified reciter clips (15 ayahs + basmala)');
+  const mvNames = mvKeys.filter((k) => k.startsWith('ar_name_'));
+  eq(mvNames.length, 27, 'gate-fix data: 27 machine-verified letter-name clips');
+  ok(!mvKeys.includes('ar_name_16'), 'gate-fix data: ar_name_16 (TTS, undocumented) not machine-verified');
+  ok(mvKeys.every((k) => k.startsWith('quran_091_') || k === 'quran_basmala' || k.startsWith('ar_name_') || k.startsWith('ar_haraka_') || k.startsWith('ar_sound_')), 'gate-fix data: machine-verified only on reciter + letter-name + Qaida clips');
+  eq(mvKeys.length, 123, 'gate-fix data: 123 machine-verified clips (16 reciter + 27 letter names + 80 Qaida)');
+  const qaidaManifest = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/qaida-manifest.json'), 'utf8'));
+  const qaidaKeys = Object.keys(qaidaManifest.winners || {});
+  eq(qaidaKeys.length, 80, 'gate-fix data: 80 Qaida winner slices in manifest');
+  ok(qaidaKeys.every((k) => review.statuses[k] === 'machine-verified'), 'gate-fix data: every Qaida slice recorded machine-verified');
+  // Evidence discipline: every non-Quran machine-verified clip carries
+  // a per-clip evidence entry; qaaf is partial with ASR «فف» disclosed;
+  // ar_name_16 held evidence explains the pending state.
+  const mvNonQuran = mvKeys.filter((k) => !k.startsWith('quran_'));
+  eq(mvNonQuran.length, 107, 'gate-fix data: 107 non-Quran machine-verified clips (27 letter names + 80 Qaida)');
+  ok(mvNonQuran.every((k) => review.evidence && review.evidence[k] && review.evidence[k].source && (review.evidence[k].asr || review.evidence[k].checks)), 'gate-fix data: every non-Quran machine-verified clip has source + ASR/checks evidence');
+  ok(mvNonQuran.every((k) => String(review.evidence[k].label || '').includes('اعتماد فارس النهائي')), 'gate-fix data: every evidence label states Fariss final acceptance pending (never human-approved)');
+  eq(review.evidence.ar_name_21.partial, true, 'gate-fix data: qaaf flagged partial machine verification');
+  ok(JSON.stringify(review.evidence.ar_name_21.asr.readings).includes('فف'), 'gate-fix data: qaaf ASR «فف» disclosed in evidence');
+  eq(review.statuses.ar_name_16, 'pending', 'gate-fix data: ar_name_16 stays pending/held');
+  eq(review.evidence.ar_name_16.held, true, 'gate-fix data: ar_name_16 held evidence recorded');
   const meta = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clip-meta.json'), 'utf8'));
   const metaByKey = Object.fromEntries(meta.clips.map((e) => [e.key, e]));
-  for (const k of mvKeys) {
+  for (const k of mvQuran) {
     const e = metaByKey[k];
     ok(e && e.reciter && e.sourceUrl && e.terms && e.machineVerified && e.sha256, `mv-quran data: ${k} carries reciter attribution + verification evidence + hash`);
     eq(e.reviewStatus, 'machine-verified', `mv-quran data: clip-meta mirrors status for ${k}`);
+  }
+  for (const k of mvNames) {
+    const e = metaByKey[k];
+    ok(e && /human|Qaida Noorania/i.test(String(e.voice || '')), `gate-fix data: ${k} is a documented human recording`);
   }
   // Basmala: independent official-reciter clip quran_basmala (Fariss
   // 2026-12-21) — verified like an ayah clip, never a spliced quran_091_000.
@@ -1919,7 +1965,7 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(lesson.steps.every((s) => !((s.visual && s.visual.ayahs) || []).some((a) => a.text.startsWith('بِسْمِ'))), 'mv-quran lesson: basmala never numbered among ayahs');
   ok(lesson.parentTipAr.includes('تحقق آلي — قبول فارس معلّق'), 'mv-quran lesson: parent tip states trial status honestly');
   eq(lesson.parentTipAr.includes('يظهر بعد اعتماد'), false, 'mv-quran lesson: stale pre-trial parent tip removed');
-  deepEq([...lesson.assets.audioKeys].sort(), [...mvKeys].sort(), 'mv-quran lesson: declared audio = the 16 verified clips (15 ayahs + basmala)');
+  deepEq([...lesson.assets.audioKeys].sort(), [...mvQuran].sort(), 'mv-quran lesson: declared audio = the 16 verified reciter clips (15 ayahs + basmala)');
 
   // UI wiring: label + attribution render on the lesson screen path.
   const gateBtn = fs.readFileSync(path.join(root, 'src/components/recovery/AudioGateButton.tsx'), 'utf8');
@@ -1931,9 +1977,37 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(lessonScreen.includes('CC BY 3.0'), 'mv-quran UI: Tanzil CC BY 3.0 attribution visible on Quran steps');
   ok(gateBtn.includes('BasmalaAudioButton') && gateBtn.includes('playableKeys'), 'mv-quran UI: basmala button rides the same Quran gate');
   const conn = fs.readFileSync(path.join(root, 'app/recovery/connection.tsx'), 'utf8');
-  ok(conn.includes("canUseInLesson(key, 'trial')"), 'mv-quran UI: connection screen counts trial-playable audio');
+  ok(conn.includes('RECOVERY_AUDIO_MODE') && conn.includes('canUseInLesson(key, RECOVERY_AUDIO_MODE)'), 'gate-fix UI: connection screen counts audio via build-flag gate mode');
   const approval = fs.readFileSync(path.join(root, 'src/audio/approval.ts'), 'utf8');
   ok(approval.includes('isMachineVerifiedQuranClip'), 'mv-quran wiring: approval module exposes machine-verified check');
+  ok(approval.includes('RECOVERY_AUDIO_MODE') && approval.includes('IS_TRIAL_BUILD'), 'gate-fix wiring: Recovery gate mode derives from the trial build flag');
+  ok(approval.includes('isPartialMachineVerifiedClip') && approval.includes('machineVerifiedLabelAr'), 'gate-fix wiring: partial-aware trial label exposed');
+  // 2026-12-21 audio outage guard: speak/clips must be STATIC imports
+  // on every child playback path (dynamic import chunks were emitted
+  // unreferenced from entry → asyncRequire dead → silent taps), and
+  // failures must log instead of dying in .catch(()=>undefined).
+  const hooksSrc = fs.readFileSync(path.join(root, 'src/components/hooks.ts'), 'utf8');
+  ok(hooksSrc.includes("import * as speak from '../audio/speak'"), 'outage-fix: hooks statically imports speak');
+  ok(!hooksSrc.includes("import('../audio/speak')"), 'outage-fix: hooks has no dynamic speak import');
+  ok(hooksSrc.includes('logAudioFailure'), 'outage-fix: hooks logs speak failures (no silent catch)');
+  const pacSrc = fs.readFileSync(path.join(root, 'src/components/recovery/playApprovedClip.ts'), 'utf8');
+  ok(pacSrc.includes("from 'expo-audio'") && pacSrc.includes("from '../../audio/clips'"), 'outage-fix: playApprovedClip static expo-audio + clips');
+  ok(!pacSrc.split('\n').some((l) => !l.trim().startsWith('//') && /\bimport\s*\(/.test(l)), 'outage-fix: playApprovedClip has no dynamic imports');
+  ok(pacSrc.includes('logAudioFailure'), 'outage-fix: playApprovedClip logs failures');
+  ok(!gateBtn.includes("import('./playApprovedClip')"), 'outage-fix: AudioGateButton statically imports playApprovedClip');
+  const speakSrc = fs.readFileSync(path.join(root, 'src/audio/speak.ts'), 'utf8');
+  ok(speakSrc.includes("require('expo-speech')") && !speakSrc.includes("from 'expo-speech'"), 'outage-fix: expo-speech behind guarded require (static speak import cannot crash web)');
+  ok(speakSrc.includes('export function logAudioFailure'), 'outage-fix: speak exports logAudioFailure');
+  const layoutSrc = fs.readFileSync(path.join(root, 'app/_layout.tsx'), 'utf8');
+  ok(!layoutSrc.includes("import('../src/audio/speak')"), 'outage-fix: _layout no dynamic speak import');
+  const versionSrc = fs.readFileSync(path.join(root, 'src/version.ts'), 'utf8');
+  ok(versionSrc.includes('IS_TRIAL_BUILD = true'), 'gate-fix wiring: this build is flagged trial (approved-only path preserved for final builds)');
+  ok(gateBtn.includes('RECOVERY_AUDIO_MODE') && gateBtn.includes('stepMachineVerifiedLabelAr'), 'gate-fix UI: step button uses build-flag gate + honest machine-verified label');
+  ok(lessonScreen.includes('usesMachineVerifiedAudio') && lessonScreen.includes('machineVerifiedLabel'), 'gate-fix UI: lesson screen banners machine-verified audio on non-Quran lessons too');
+  for (const k of mvNonQuran) {
+    const e = metaByKey[k];
+    ok(e && e.machineVerified && e.reviewStatus === 'machine-verified', `gate-fix data: clip-meta mirrors machine-verified + evidence note for ${k}`);
+  }
   // Regression guard (found by headless lesson check): the status
   // whitelist in getClipReviewStatus must pass machine-verified through,
   // or the gate silently sees 'pending' and blocks verified recitation.

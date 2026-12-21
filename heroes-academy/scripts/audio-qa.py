@@ -524,34 +524,52 @@ def main():
 
     # --- review statuses (preserve human verdicts across runs)
     statuses = {}
+    evidence = {}
     if REVIEW_JSON.is_file() and not args.reset_review:
         try:
-            statuses = json.loads(REVIEW_JSON.read_text(encoding="utf-8")).get("statuses", {})
+            _prev_review = json.loads(REVIEW_JSON.read_text(encoding="utf-8"))
+            statuses = _prev_review.get("statuses", {})
+            evidence = _prev_review.get("evidence", {})
         except Exception:  # noqa: BLE001
             statuses = {}
+            evidence = {}
     for k in clips:
         statuses.setdefault(k, "pending")
-    # 'machine-verified' is meaningful ONLY for official-reciter Quran
-    # clips (converged ayah-match verification under Fariss's bypass
-    # rule). On any other key it would falsely imply an approval path
-    # that does not exist — reset it to pending, loudly.
+    # 'machine-verified' (Fariss's bypass rule «اتجاوزها لو اجتمعت
+    # دقتها») requires a per-clip evidence entry (source + license/
+    # human evidence + ASR/checks) for non-Quran clips; Quran clips
+    # require official-reciter metadata + machineVerified evidence in
+    # clip-meta (enforced by check-quran-audio.py). A machine-verified
+    # status WITHOUT evidence would falsely imply a convergence that
+    # was never recorded — reset it to pending, loudly.
     for k, v in list(statuses.items()):
-        if v == "machine-verified" and not k.startswith("quran_"):
-            print(f"WARNING: machine-verified on non-Quran clip {k} — reset to pending")
+        if v == "machine-verified" and not k.startswith("quran_") and k not in evidence:
+            print(f"WARNING: machine-verified on non-Quran clip {k} without evidence — reset to pending")
             statuses[k] = "pending"
     statuses = {k: statuses[k] for k in sorted(clips)}
+    evidence = {k: evidence[k] for k in sorted(evidence) if k in clips}
     REVIEW_JSON.write_text(json.dumps({
         "version": 1,
-        "note": "Human listening-review status per clip. All clips start as 'pending'; "
-                "no human review has been performed yet. Allowed: pending | approved | "
-                "needs-fix | replaced-pending-review | machine-verified (official-reciter "
-                "Quran clips only: converged ayah-match machine verification under "
-                "Fariss's bypass rule — plays in trial lessons labeled "
-                "«تحقق آلي — قبول فارس معلّق», NOT human approval). Automated QA "
-                "(audio-qa.py) never changes a status except preserving it; "
-                "replace-clip.py sets 'replaced-pending-review'.",
+        "note": "Human listening-review status per clip. Allowed: pending | approved | "
+                "needs-fix | replaced-pending-review | machine-verified (converged machine "
+                "verification under Fariss's bypass rule «اتجاوزها لو اجتمعت دقتها» — plays in "
+                "TRIAL lessons/builds only, labeled «تحقق آلي — اعتماد فارس النهائي عند عودته», "
+                "NOT human approval; Fariss's listening acceptance remains his and his own "
+                "recordings override). machine-verified requires a per-clip entry in "
+                "'evidence' below (source + license/human evidence + ASR/checks). Quran "
+                "machine-verified = official-reciter clips only (ayah-match + hashes + "
+                "attribution in clip-meta/QURAN_AUDIO_MANIFEST); unverified Quran is blocked "
+                "everywhere. 2026-12-21 audio gate fix: 27 ar_name letter-name clips "
+                "machine-verified (26 razunat MIT human set + Qaida qaaf partial «تحقق آلي "
+                "جزئي», ASR «فف»/«قف» disclosed); ar_name_16 (طاء) stays pending/held (old TTS "
+                "clip, undocumented source). Qaida 80 harakat/madd/shadda slices (754879f) "
+                "recorded machine-verified with slice evidence. Automated QA (audio-qa.py) "
+                "preserves statuses+evidence and never approves; replace-clip.py sets "
+                "'replaced-pending-review' (not trial-playable until convergence evidence "
+                "is recorded).",
         "updatedAt": generated_at,
         "statuses": statuses,
+        "evidence": evidence,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # --- per-clip metadata
@@ -565,25 +583,56 @@ def main():
         f"ar_name_{i:02d}": {
             "voice": "human-recording (repo author, Android 15 metadata)",
             "source": "razunatmohammed88-cyber/arabic-alphabet-audio (MIT ©2025)",
-            "trialLabel": "متحقق آليًا — اعتماد فارس النهائي عند عودته",
+            "trialLabel": "تحقق آلي — اعتماد فارس النهائي عند عودته",
             "rate": None,
         }
         for i in range(1, 29) if i not in (16, 21)
     }
     # Qaaf (ar_name_21): Qaida Noorania 01024.mp3, named human reciter,
-    # CC BY-SA 4.0 (director decision, Scout C dossier). ASR hears ق→خ
-    # (documented near-confusion) -> partial machine verification label.
+    # CC BY-SA 4.0 (director decision, Scout C dossier). ASR readings
+    # «فف»/«قف» (ق→ف/خ near-confusion) -> partial machine verification.
     # Taa' (ar_name_16) stays the old TTS clip, pending Fariss's batch:
     # no candidate converges (ASR hears isolated طاء as «بو» from 3 voices).
     HUMAN_VOICE_OVERRIDES["ar_name_21"] = {
         "voice": "Mufti Mohammed Ghiyas Mohiuddin (Qaida Noorania, human reciter)",
         "source": "tahaaljabre/qaida-noorania-audio 01024.mp3 (CC BY-SA 4.0, Qamar Apps)",
-        "trialLabel": "تحقق آلي جزئي — اعتماد فارس النهائي عند عودته",
+        "trialLabel": "تحقق آلي جزئي — فشل تطابق ASR («فف»/«قف»)، اعتماد فارس النهائي عند عودته؛ لا يُدّعى تطابق ولا اعتماد",
         "rate": None,
     }
+    HUMAN_VOICE_OVERRIDES["ar_name_16"] = {
+        "source": "مقطع سابق لدمج المجموعة البشرية — مصدره غير موثّق بعد",
+        "trialLabel": "محجوب بانتظار فارس: سماعه واستبداله أو اعتماده — لا يُقدَّم كصوت بشري معتمد",
+    }
+    # Qaida 80 converged slices (754879f): human reciter slices, never
+    # the old TTS voice. Winners come from qaida-manifest.json.
+    _qaida_manifest = ROOT / "src" / "audio" / "qaida-manifest.json"
+    if _qaida_manifest.is_file():
+        try:
+            _qaida = json.loads(_qaida_manifest.read_text(encoding="utf-8"))
+            for _k, _w in (_qaida.get("winners") or {}).items():
+                HUMAN_VOICE_OVERRIDES[_k] = {
+                    "voice": "Mufti Mohammed Ghiyas Mohiuddin (Qaida Noorania, human reciter)",
+                    "source": f"tahaaljabre/qaida-noorania-audio {_w.get('source_file', '')} (CC BY-SA 4.0, Qamar Apps)",
+                    "trialLabel": "تحقق آلي — اعتماد فارس النهائي عند عودته",
+                    "rate": None,
+                }
+        except Exception:  # noqa: BLE001
+            pass
+    # Preserve curated clip texts that TEXT_TO_KEY does not carry
+    # (Quran ayah/basmala texts live in QURAN_AUDIO_MANIFEST.json):
+    # regenerating with "" would silently wipe them (2026-12-21).
+    _prior_meta = {}
+    _prior_path = ROOT / "src" / "audio" / "clip-meta.json"
+    if _prior_path.is_file():
+        try:
+            _prior_meta = {e.get("key"): e for e in json.loads(_prior_path.read_text(encoding="utf-8")).get("clips", [])}
+        except Exception:  # noqa: BLE001
+            _prior_meta = {}
     meta_clips = []
     for k in sorted(clips):
         lang, texts = text_index.get(k, ("ar", []))
+        if not texts and _prior_meta.get(k, {}).get("text"):
+            texts = _prior_meta[k].get("allTexts") or [_prior_meta[k]["text"]]
         cat, sub = category_of(k)
         r = results[k]
         entry = {
@@ -600,6 +649,19 @@ def main():
         }
         if k in HUMAN_VOICE_OVERRIDES:
             entry.update(HUMAN_VOICE_OVERRIDES[k])
+        # Machine-verified evidence note (bypass rule): mirror the
+        # review-status evidence into clip-meta so the convergence is
+        # visible wherever clip metadata surfaces. Never an approval.
+        if statuses.get(k) == "machine-verified" and not k.startswith("quran_"):
+            _ev = evidence.get(k) or {}
+            _asr = _ev.get("asr") or {}
+            _checks = _ev.get("checks") or {}
+            _heard = _asr.get("heard") or _checks.get("asr_heard") or ""
+            entry["machineVerified"] = (
+                f"{_ev.get('label', 'تحقق آلي — اعتماد فارس النهائي عند عودته')} "
+                f"(المصدر: {_ev.get('source', '')}؛ ASR: «{_heard}»؛ "
+                f"الأدلة الكاملة في review-status.json evidence[{k}]؛ السماع البشري لفارس)"
+            )
         # Quran reciter metadata (reciter/source/terms/machineVerified)
         # is authored by the verification pipeline, not derivable here —
         # carry it forward from the previous clip-meta so regeneration

@@ -6,12 +6,12 @@
 // Updates replace the shell cache only — localStorage / AsyncStorage /
 // IndexedDB (child progress, PIN, settings) are never touched.
 const BASE = "/Hero";
-const CACHE = "heroes-academy-3ce6d16c7c464d9c2fe919c010011e0e-a01541fd";
+const CACHE = "heroes-academy-6fed937fefe6e7ff6b808e4bd70eb5b0-c0bb46b6";
 const AUDIO_CACHE = 'heroes-academy-audio-v1';
 const APP_SHELL = [
   BASE + '/',
   BASE + '/index.html',
-  BASE + "/_expo/static/js/web/entry-3ce6d16c7c464d9c2fe919c010011e0e.js",
+  BASE + "/_expo/static/js/web/entry-6fed937fefe6e7ff6b808e4bd70eb5b0.js",
   BASE + '/manifest.webmanifest',
   BASE + '/favicon.ico',
   BASE + '/icons/icon-192.png',
@@ -23,68 +23,68 @@ const APP_SHELL = [
 // A route never visited online is unavailable offline until downloaded;
 // the app shell itself always loads offline.
 const ROUTE_CHUNKS = [
-  BASE + "/_expo/static/js/web/[id]-281c77ba5723f42fa13015082b2e64e6.js",
-  BASE + "/_expo/static/js/web/[id]-482bfd9b526ceba06416b35acac0e8bf.js",
-  BASE + "/_expo/static/js/web/[id]-e2c98323ada16183f8223fb6d1446124.js",
-  BASE + "/_expo/static/js/web/[lessonId]-dcce8fc81e274d66395baf95f3554f41.js",
-  BASE + "/_expo/static/js/web/[subject]-25d022630c6b5474c01c7c33c8cf0db0.js",
-  BASE + "/_expo/static/js/web/[subject]-a1ab502d24107418746f7347e763ef24.js",
-  BASE + "/_expo/static/js/web/_layout-ca45bca8960577efa4e08e187a224368.js",
-  BASE + "/_expo/static/js/web/assessment-d39bd488ec4ebe8e95bbb4f302e4c639.js",
+  BASE + "/_expo/static/js/web/[id]-34d58815c6911c93b9de8b7aee5db121.js",
+  BASE + "/_expo/static/js/web/[id]-83f49c3c9858faf396429da97f59166f.js",
+  BASE + "/_expo/static/js/web/[id]-c75fd0e1d21111bbac8e318bbeba4832.js",
+  BASE + "/_expo/static/js/web/[lessonId]-98741239205776633861ecf1b668f3ae.js",
+  BASE + "/_expo/static/js/web/[subject]-215ea90bfad927bba96b689bd16d6830.js",
+  BASE + "/_expo/static/js/web/[subject]-f6dc09f467c6258a9077af7578e170ab.js",
+  BASE + "/_expo/static/js/web/_layout-05edeb7a778edee6239a12c56eb72e91.js",
+  BASE + "/_expo/static/js/web/assessment-15c32333d64d2710f9616a0639eddc05.js",
   BASE + "/_expo/static/js/web/clips-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/connection-aad943e199539e58bcdb53beb42ea7ca.js",
-  BASE + "/_expo/static/js/web/count-17ef8c920b3e60d3c948989cba4b4391.js",
-  BASE + "/_expo/static/js/web/curriculum-arabic-0a5c37d0f4b51084ef6f70837b8e0c2c.js",
-  BASE + "/_expo/static/js/web/daily-d2cfa81845371cf9d22d6f28b1891ebe.js",
-  BASE + "/_expo/static/js/web/dialogues-2178f3872ab96ef8be2c8e81a8cca24a.js",
-  BASE + "/_expo/static/js/web/dictation-7fb9e4d6251dc4f1409ff17ce7ee9e89.js",
-  BASE + "/_expo/static/js/web/fluency-cae27c6aba0cbbee0529744c80b575f6.js",
-  BASE + "/_expo/static/js/web/harakat-a700f442e189be60825e9ecc5df142bf.js",
-  BASE + "/_expo/static/js/web/home-a179521af4219daac95e5288223047e3.js",
-  BASE + "/_expo/static/js/web/index-216da293b1d775b6fdb3db0cecbeece8.js",
-  BASE + "/_expo/static/js/web/index-690214cd3c75c9dcea885eeac498d393.js",
-  BASE + "/_expo/static/js/web/index-7f7723520e3b92e70ca0c7f4a743f0ea.js",
-  BASE + "/_expo/static/js/web/index-a81a6fb16e7be29bf03b6380365b86c5.js",
-  BASE + "/_expo/static/js/web/index-b6d67f8436d6a6b1854901a3bc435edb.js",
-  BASE + "/_expo/static/js/web/index-c4dd8947b7a428181c609532caa23e4d.js",
+  BASE + "/_expo/static/js/web/connection-f13e65b1dc541d4b15b1a6ce50396903.js",
+  BASE + "/_expo/static/js/web/count-fe4e8b72f789534be16e4c3917e38655.js",
+  BASE + "/_expo/static/js/web/curriculum-arabic-05dcb77c596b6c1af829dc43316c330a.js",
+  BASE + "/_expo/static/js/web/daily-d9208fab3dae50c61552380bb609b5fc.js",
+  BASE + "/_expo/static/js/web/dialogues-fd4868f8bf027e338eaff3e35d89435b.js",
+  BASE + "/_expo/static/js/web/dictation-20c63880080b86f490d8186177f6fa2e.js",
+  BASE + "/_expo/static/js/web/fluency-d25b92cc2348c25a358416ea650dbd36.js",
+  BASE + "/_expo/static/js/web/harakat-b54bf1aa50226123cd9ca108a99c84e3.js",
+  BASE + "/_expo/static/js/web/home-dbdcfb85d381352773e01caed0c6e134.js",
+  BASE + "/_expo/static/js/web/index-00e6f03690ffcd77fc3bc62140eccf19.js",
+  BASE + "/_expo/static/js/web/index-06921663163d6ecd33e867fafb396179.js",
+  BASE + "/_expo/static/js/web/index-091decc5c6652c8f4de22e8f9e0fa963.js",
+  BASE + "/_expo/static/js/web/index-202955b3568be94b37bde65c9489cdfc.js",
+  BASE + "/_expo/static/js/web/index-3267fcd145f02bc366ffb1ae819af1a0.js",
+  BASE + "/_expo/static/js/web/index-9374a80821df790db834553edda2a2df.js",
   BASE + "/_expo/static/js/web/index-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/letter-4d7195d2afb62e03a67593899b250cae.js",
-  BASE + "/_expo/static/js/web/letter-hunter-c600e66771f9eec72848da841dd540ce.js",
+  BASE + "/_expo/static/js/web/letter-281ef893f44f9cc23d50bb7d79aa55c0.js",
+  BASE + "/_expo/static/js/web/letter-hunter-59d370ef30a5719ed1efa0316e6ff2ec.js",
   BASE + "/_expo/static/js/web/loader-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/maze-42ba5060eeff9e3a8d1d3a79af4e6370.js",
-  BASE + "/_expo/static/js/web/memory-939ecfde8754a3965ad0d2dc6e94a822.js",
-  BASE + "/_expo/static/js/web/number-train-8e17f5c5c2229afeda31d7aefa041662.js",
-  BASE + "/_expo/static/js/web/parent-66b3dda895cd5aea837a9f92d3077443.js",
-  BASE + "/_expo/static/js/web/parent-audio-review-4f685a0bbe20f73a7e7a49f916c5fb69.js",
-  BASE + "/_expo/static/js/web/parent-field-test-c23152438c109242468de673ce7f0f68.js",
-  BASE + "/_expo/static/js/web/parent-studio-7717e967da3ec1bcc909726254d28f5e.js",
-  BASE + "/_expo/static/js/web/parent-studio-approvals-6091169b170b32dabf98ec7ec17f324a.js",
-  BASE + "/_expo/static/js/web/parent-studio-record-4e1b852c065baf749d28757afd72c74c.js",
-  BASE + "/_expo/static/js/web/parent-studio-timing-9f36f9c9ab8fd0b1785dc0ba67c58f68.js",
-  BASE + "/_expo/static/js/web/path-dd253cd1fe7e4407d76a89333953f031.js",
-  BASE + "/_expo/static/js/web/phonics-d5c2babe7502aaec2751121eada7593f.js",
-  BASE + "/_expo/static/js/web/phonics-e659f86e975b805b5f8f2d4eb1732a91.js",
-  BASE + "/_expo/static/js/web/playApprovedClip-40097bcb316bde22f4b54f4feab55dab.js",
-  BASE + "/_expo/static/js/web/profile-6dc37c9c220b4d2bb3d3e7a07a17e24b.js",
-  BASE + "/_expo/static/js/web/progress-2ebaacfbe4167b77ce268a67392bd082.js",
-  BASE + "/_expo/static/js/web/reading-97e755a9761b7be4e329b91a9d4ddf47.js",
-  BASE + "/_expo/static/js/web/review-f6e39dcd65ac47b2be43796f1fcf410e.js",
-  BASE + "/_expo/static/js/web/rewards-bf73a092420a0fb104220dc08a369283.js",
-  BASE + "/_expo/static/js/web/settings-60b2499fb4b8f0292a4cd986d2457822.js",
-  BASE + "/_expo/static/js/web/shop-b785ea88ed70f7d6591c08ef9d2416af.js",
-  BASE + "/_expo/static/js/web/speak-d41d8cd98f00b204e9800998ecf8427e.js",
-  BASE + "/_expo/static/js/web/stories-5ce1444538adce8da0b6325d5ff515d0.js",
-  BASE + "/_expo/static/js/web/timings-a14ea958326318accccb92db304c9d12.js",
-  BASE + "/_expo/static/js/web/word-builder-cacf4af9ab10046e0af97bbe36761642.js",
-  BASE + "/_expo/static/js/web/words-7ca7e2f78c219dff7207f6866195ed1b.js",
-  BASE + "/_expo/static/js/web/write-4120a9fd9f3a30b49060026301e1b759.js",
-  BASE + "/_expo/static/js/web/writing-f33ccef7e6d14be84b5b2766d6244ac1.js",
+  BASE + "/_expo/static/js/web/maze-c10b139929117b10329b8cba96c73c4b.js",
+  BASE + "/_expo/static/js/web/memory-cdaffdf603a609d2955b81a0fd8c9b11.js",
+  BASE + "/_expo/static/js/web/number-train-9cce93a141e499bccdba5a8929084cfa.js",
+  BASE + "/_expo/static/js/web/parent-53a9231d5a09886e9807446fee42ca58.js",
+  BASE + "/_expo/static/js/web/parent-audio-review-06a31590d5010d0a67da3d963141edf0.js",
+  BASE + "/_expo/static/js/web/parent-field-test-1664396ab56730d101c3bd9cf224e3e4.js",
+  BASE + "/_expo/static/js/web/parent-studio-3516c2f244e32c316ad45c955100ac7a.js",
+  BASE + "/_expo/static/js/web/parent-studio-approvals-fd206d051687cb09b6e4d26e58a9e0ea.js",
+  BASE + "/_expo/static/js/web/parent-studio-record-be1575a3ccc47c977f27eff56fed5d5e.js",
+  BASE + "/_expo/static/js/web/parent-studio-timing-8f8d49bdedced9bfa326d185aa490e2b.js",
+  BASE + "/_expo/static/js/web/path-18a67277a5297a1a3ff0352b74a081d5.js",
+  BASE + "/_expo/static/js/web/phonics-40cc95ff07cb1e616eab1baff406f865.js",
+  BASE + "/_expo/static/js/web/phonics-f9895070637b6f78eeac161f2f58be50.js",
+  BASE + "/_expo/static/js/web/profile-d1aff86245df58c563730b9f1d0657a7.js",
+  BASE + "/_expo/static/js/web/progress-c8ae0cf460b6819146c23a88d48d84c4.js",
+  BASE + "/_expo/static/js/web/reading-865e2341e8e04e835bf083f9056819fe.js",
+  BASE + "/_expo/static/js/web/review-e9655741e737529daba8416b10daa889.js",
+  BASE + "/_expo/static/js/web/rewards-b098c9d4aa11528ba63d797da1c9fb96.js",
+  BASE + "/_expo/static/js/web/settings-4be9cecc909987dd4d823a2e79564e4a.js",
+  BASE + "/_expo/static/js/web/shop-cf7e0e35c2575be4f34bc3ac8fadaea2.js",
+  BASE + "/_expo/static/js/web/stories-d6874da5c84149a7dba769444f6d3d4d.js",
+  BASE + "/_expo/static/js/web/timings-d41d8cd98f00b204e9800998ecf8427e.js",
+  BASE + "/_expo/static/js/web/word-builder-35b7f5f929ea9d19439198053e9ab5bf.js",
+  BASE + "/_expo/static/js/web/words-ba445b120157f34bb07eae469fbd2ac0.js",
+  BASE + "/_expo/static/js/web/write-56657d736c5c72df293a146c00fe011d.js",
+  BASE + "/_expo/static/js/web/writing-b06a86a6b60033d4aa38d2edd140b77d.js",
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(APP_SHELL);
+    // cache:'reload' bypasses the HTTP cache (GitHub Pages serves
+    // max-age=600) so a new shell is never precached from stale bytes.
+    await c.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' })));
     await self.skipWaiting();
   })());
 });
@@ -240,11 +240,12 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE + '/')) return;
 
-  // Navigations: network-first, offline fallback to the cached app shell.
+  // Navigations: network-first (revalidated, never HTTP-cache-stale),
+  // offline fallback to the cached app shell.
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req.url, { cache: 'no-cache' });
         if (res && res.status === 200) {
           const copy = res.clone();
           const c = await caches.open(CACHE);

@@ -610,8 +610,12 @@ export interface QuranGateInput {
  * human-approved by Fariss or machine-verified under the bypass rule
  * (trial playback with the pending-acceptance label). Anything else →
  * text-only state; TTS/synthetic Quran audio is banned absolutely.
- * Non-Quran content follows the plain approved-only gate — machine
- * verification never substitutes for Fariss's ear there.
+ * Non-Quran content follows the build-flag gate (input.clipApproved is
+ * the gate verdict under the current build mode): trial builds admit
+ * machine-verified human recordings labeled «تحقق آلي — اعتماد فارس
+ * النهائي عند عودته»; final builds keep approved-only. Machine
+ * verification never substitutes for Fariss's ear — it only admits a
+ * clip to trial playback pending his listening.
  */
 export function recoveryAudioAllowed(input: QuranGateInput): boolean {
   const isQuran = input.contentCategory === 'quran' || input.audioSource === 'quran-reciter';

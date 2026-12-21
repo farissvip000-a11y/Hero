@@ -10,7 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { colors, radii, spacing, MIN_TOUCH } from '../src/theme/colors';
 import { Card, PrimaryButton, ScreenHeader } from '../src/components/ui';
-import { useTextScale, loadSpeak } from '../src/components/hooks';
+import { useTextScale, loadSpeak, logSpeakFailure } from '../src/components/hooks';
 import ParentPinGate from '../src/components/ParentPinGate';
 import {
   approvalQueue,
@@ -71,7 +71,7 @@ function ApprovalsBody() {
 
   async function playCurrent(clip: StudioClip) {
     if (!clip.appKey) return;
-    const speak = await loadSpeak().catch(() => null);
+    const speak = await loadSpeak().catch((e) => { logSpeakFailure('studio speak load failed: ' + (e instanceof Error ? e.message : String(e))); return null; });
     if (speak) await speak.playClip(clip.appKey);
   }
 

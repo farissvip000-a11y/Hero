@@ -1,7 +1,23 @@
 import { Platform, Vibration } from 'react-native';
 import { Asset } from 'expo-asset';
-import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+
+// expo-speech is required lazily under a guard: its web module
+// registration has thrown in this build environment ("Module
+// implementation must be a class"), and a static import would take
+// down every route that statically imports speak (2026-12-21 audio
+// outage fix: hooks imports speak statically now). Speech is used
+// only to stop any stray device TTS before clip playback; child
+// paths never speak synthetically (M-E), so a missing Speech module
+// only loses that stop() call — logged, never silent.
+type SpeechModule = typeof import('expo-speech');
+let Speech: SpeechModule | null = null;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  Speech = require('expo-speech') as SpeechModule;
+} catch (e) {
+  console.error('[audio] expo-speech unavailable (stop() disabled):', e);
+}
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
 import { isBlockedClip, canUseInLesson } from './approval';
@@ -123,6 +139,19 @@ function recordFallback(event: Omit<AudioFallbackEvent, 'ts'>): void {
   persistFallbackLog();
 }
 
+/**
+ * Record an audio failure from outside speak.ts (module wiring, UI
+ * callers) into the same parent-visible fallback log + console.
+ * Failures must never be swallowed silently (2026-12-21 outage:
+ * a failed dynamic import died in .catch(()=>undefined) and every
+ * tap was silent with zero diagnostics).
+ */
+export function logAudioFailure(detail: string, key?: string): void {
+  console.error('[audio] failure:', detail, key ?? '');
+  recordFallback({ reason: 'playback-failed', key, text: detail, lang: key ? langOfKey(key) : 'ar' });
+  notifyAudioUnavailable();
+}
+
 // M-E honest notice: child surfaces show a brief "audio not available yet"
 // banner instead of silently doing nothing (and never TTS-substituting).
 // _layout subscribes once; speak* notifies on every unavailable clip.
@@ -188,7 +217,7 @@ export async function playClip(key: string): Promise<boolean> {
       try { current.pause(); current.remove(); } catch { /* already released */ }
       current = null;
     }
-    Speech.stop();
+    try { Speech?.stop(); } catch { /* stop is best-effort */ }
     current = createAudioPlayer(source);
     current.play();
     return true;
@@ -221,7 +250,9 @@ export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' 
 // ---------------------------------------------------------------------------
 // Published-lesson content speaks ONLY through recorded clips that pass
 // the lifecycle gate (engine/audioGate.ts):
-//   - 'approved-only' (Recovery Build lessons): approved clips only.
+//   - 'approved-only' (final Recovery lessons): approved clips only.
+//   - 'trial' (trial builds): approved + machine-verified clips
+//     (labeled «تحقق آلي — اعتماد فارس النهائي عند عودته»).
 //   - 'legacy-trial' (pre-MAX curriculum lessons during migration):
 //     pending clips may play, but a missing/blocked clip stays SILENT —
 //     device TTS never substitutes for lesson words, letters, dictation

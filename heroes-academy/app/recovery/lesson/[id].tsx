@@ -2,14 +2,16 @@
 // practice (6 activities, scaffold ladder) → Test A (10 questions).
 // Failure routes to focused remediation, never an instant retest.
 // Progress saves at every step; resume picks up mid-lesson. Audio only
-// via the approved-only gate; one lesson-start notice when pending.
+// via the build-flag gate (trial builds admit machine-verified clips,
+// labeled; final builds approved-only); one lesson-start notice when
+// pending.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { colors, radii, spacing, WORLD_THEMES } from '../../../src/theme/colors';
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton, isolate } from '../../../src/components/ui';
-import { AudioGateButton, BasmalaAudioButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
+import { AudioGateButton, BasmalaAudioButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepMachineVerifiedLabelAr, stepUsesMachineVerified, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
 import { RecoveryVisualView } from '../../../src/components/recovery/RecoveryVisual';
 import { PracticeView } from '../../../src/components/recovery/PracticeView';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
@@ -69,6 +71,17 @@ export default function RecoveryLessonScreen() {
   // trial audio — labeled on screen, recorded honestly in test records.
   const usesMachineVerifiedQuran = useMemo(
     () => stepInputs.some((inp) => stepUsesMachineVerifiedQuran(inp)),
+    [stepInputs],
+  );
+  // Any machine-verified playback (Quran reciter or non-Quran human
+  // recordings, 2026-12-21 gate fix): drives the honest audioMode and
+  // the trial banner on non-Quran lessons too.
+  const usesMachineVerifiedAudio = useMemo(
+    () => stepInputs.some((inp) => stepUsesMachineVerified(inp)),
+    [stepInputs],
+  );
+  const machineVerifiedLabel = useMemo(
+    () => stepInputs.map((inp) => stepMachineVerifiedLabelAr(inp)).find((l) => l) ?? null,
     [stepInputs],
   );
   const lessonReciter = useMemo(
@@ -168,7 +181,7 @@ export default function RecoveryLessonScreen() {
         answers,
         passScore: lesson.assessment.passScore,
         bankVersion: lesson.assessment.bankVersion,
-        audioMode: anyAudioPending ? 'visual-fallback' : usesMachineVerifiedQuran ? 'machine-verified-audio' : 'approved-audio',
+        audioMode: anyAudioPending ? 'visual-fallback' : usesMachineVerifiedAudio ? 'machine-verified-audio' : 'approved-audio',
         appVersion: APP_VERSION,
       },
       lesson.reward.stars,
@@ -254,6 +267,12 @@ export default function RecoveryLessonScreen() {
                   {quranAttributionAr(lessonReciter)}
                 </Text>
               ) : null}
+            </View>
+          ) : phase === 'teach' && stepIndex === 0 && machineVerifiedLabel ? (
+            <View style={s.trialBanner} accessibilityLabel={machineVerifiedLabel}>
+              <Text style={{ fontSize: 15 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+                🧪 {machineVerifiedLabel}
+              </Text>
             </View>
           ) : null}
           {phase === 'remediation-teach' && (

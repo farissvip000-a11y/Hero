@@ -160,9 +160,12 @@ for sp in sorted(SCRIPTS.glob("*.py")):
             violations.append(f"{sp.name}: TTS generation script lacks Quran guard")
 
 # 6) machine-verified status discipline (bypass-rule trial playback):
-#    'machine-verified' may exist ONLY on quran_* clips carrying reciter
-#    metadata AND a machineVerified evidence note in clip-meta. It is
-#    not human approval and must never appear on a non-Quran clip.
+#    'machine-verified' is never human approval. Quran clips require
+#    official-reciter metadata AND a machineVerified evidence note in
+#    clip-meta. Non-Quran clips (2026-12-21 gate fix) require a
+#    per-clip evidence entry in review-status.json (source + license/
+#    human evidence + ASR/checks + honest label) AND documented human
+#    source in clip-meta. Quran rules below stay strict.
 review = load_json(SRC / "audio" / "review-status.json")
 meta_by_key = {}
 _meta = load_json(SRC / "audio" / "clip-meta.json")
@@ -175,7 +178,33 @@ if isinstance(review, dict):
         if status != "machine-verified":
             continue
         if not k.startswith("quran_"):
-            violations.append(f"review-status[{k}]: machine-verified on a non-Quran clip — forbidden")
+            # Gate fix 2026-12-21: non-Quran machine-verified is allowed
+            # ONLY with recorded convergence evidence (review-status
+            # 'evidence') for a documented human recording. TTS or
+            # undocumented sources stay forbidden.
+            entry = meta_by_key.get(k)
+            voice = str((entry or {}).get("voice") or "")
+            source = str((entry or {}).get("source") or "")
+            if not entry or not ("human" in voice.lower() or "qaida" in (voice + source).lower() or "noorania" in (voice + source).lower()):
+                violations.append(f"review-status[{k}]: machine-verified on a non-Quran clip without documented human source — forbidden")
+            ev = (review.get("evidence") or {}).get(k)
+            if not ev:
+                violations.append(f"review-status[{k}]: machine-verified non-Quran clip without evidence entry")
+            else:
+                if not ev.get("source"):
+                    violations.append(f"review-status evidence[{k}]: missing source")
+                if not (ev.get("license") or ev.get("humanEvidence")):
+                    violations.append(f"review-status evidence[{k}]: missing license/human evidence")
+                if not (ev.get("asr") or ev.get("checks")):
+                    violations.append(f"review-status evidence[{k}]: missing ASR/checks")
+                if "اعتماد فارس النهائي" not in str(ev.get("label") or ""):
+                    violations.append(f"review-status evidence[{k}]: label must state Fariss's final acceptance is pending")
+                if ev.get("partial") and "جزئي" not in str(ev.get("label") or ""):
+                    violations.append(f"review-status evidence[{k}]: partial convergence must be labeled «جزئي»")
+            if entry and not entry.get("machineVerified"):
+                violations.append(f"clip-meta[{k}]: machine-verified without machineVerified evidence note")
+            if entry and entry.get("reviewStatus") != "machine-verified":
+                violations.append(f"clip-meta[{k}]: reviewStatus does not mirror machine-verified")
             continue
         entry = meta_by_key.get(k)
         if not entry:
