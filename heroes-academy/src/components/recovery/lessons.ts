@@ -2,7 +2,7 @@
 // Canonical fields only (ARCHITECTURE_01 §4.2): id / skillTag / bankVersion;
 // draw preference via poolHints + coreHints (§5.3 — engine draw is authority).
 import {
-  RECOVERY_LESSONS,
+  getRecoveryLessons as getRawLessons,
   getRecoveryLesson as getRawLesson,
   type RecoveryLesson as RawLesson,
   type RecoveryVisual,
@@ -199,19 +199,25 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
   };
 }
 
-const LESSONS: RecoveryLessonUI[] = RECOVERY_LESSONS.map(normalizeLesson);
+// Cycle 3: lessons arrive via the fetched recovery pack; build the UI
+// list lazily on first use (after bootstrap) and cache it.
+let lessonsCache: RecoveryLessonUI[] | null = null;
+function LESSONS(): RecoveryLessonUI[] {
+  if (!lessonsCache) lessonsCache = getRawLessons().map(normalizeLesson);
+  return lessonsCache;
+}
 
 export function getRecoveryLessons(): RecoveryLessonUI[] {
-  return LESSONS;
+  return LESSONS();
 }
 
 export function getRecoveryLesson(id: string): RecoveryLessonUI | undefined {
   void getRawLesson;
-  return LESSONS.find((l) => l.id === id);
+  return LESSONS().find((l) => l.id === id);
 }
 
 export function lessonsBySubject(subject: 'arabic' | 'math' | 'quran' | 'islamic'): RecoveryLessonUI[] {
-  return LESSONS.filter((l) => l.subject === subject);
+  return LESSONS().filter((l) => l.subject === subject);
 }
 
 export const SUBJECT_META: Record<'arabic' | 'math' | 'quran' | 'islamic', { titleAr: string; icon: string }> = {

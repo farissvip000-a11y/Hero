@@ -1,13 +1,9 @@
 // سجلّ دروس Recovery 0.1 — ملف JSON واحد لكل درس (PRODUCT_SPEC_01 §6).
 // إضافة درس: ملف جديد في lessons/ + سطر في lessons/index.json فقط (ARCHITECTURE_01 §4.3) — لا تعديل كود.
 // الصوت إعلاني فقط: audioKeys تشير إلى مقاطع في src/audio/clips.ts، ولا يُشغَّل إلا مقطع حالته approved في سجل الصوت.
-import lessonIndex from './lessons/index.json';
-
-interface RequireContext {
-  keys(): string[];
-  (key: string): unknown;
-}
-declare const require: { context: (dir: string, recursive: boolean, re: RegExp) => RequireContext };
+// Cycle 3: lesson JSONs ship in the fetched "recovery" content pack
+// (web) / bundled requires (native) via ../loader — see loader.web.ts.
+import { getRecoveryPack } from '../loader';
 
 export type RecoverySubject = 'arabic' | 'math' | 'quran' | 'islamic';
 
@@ -235,29 +231,29 @@ function withBank(lesson: unknown, bankDoc: unknown): RecoveryLesson {
   return { ...l, assessment: { ...l.assessment, bank } };
 }
 
-const lessonsCtx = require.context('./lessons', false, /\.json$/);
-const lessonDocs = new Map<string, unknown>();
-for (const key of lessonsCtx.keys()) {
-  const name = key.replace(/^\.\//, '').replace(/\.json$/, '');
-  lessonDocs.set(name, lessonsCtx(key));
+let cachedLessons: RecoveryLesson[] | null = null;
+
+export function getRecoveryLessons(): RecoveryLesson[] {
+  if (cachedLessons) return cachedLessons;
+  const pack = getRecoveryPack();
+  if (!pack) return [];
+  const lessons = pack.index.lessons
+    .map((id) => {
+      const doc = pack.docs[id] as RecoveryLesson | undefined;
+      if (!doc) return null;
+      const bankName = doc.assessment.bankFile.replace(/\.json$/, '');
+      const bankDoc = pack.docs[bankName];
+      return bankDoc ? withBank(doc, bankDoc) : null;
+    })
+    .filter((l): l is RecoveryLesson => l !== null);
+  cachedLessons = lessons;
+  return lessons;
 }
 
-export const RECOVERY_LESSONS: RecoveryLesson[] = (lessonIndex as { lessons: string[] }).lessons
-  .map((id) => {
-    const doc = lessonDocs.get(id) as RecoveryLesson | undefined;
-    if (!doc) return null;
-    const bankName = doc.assessment.bankFile.replace(/\.json$/, '');
-    const bankDoc = lessonDocs.get(bankName);
-    return bankDoc ? withBank(doc, bankDoc) : null;
-  })
-  .filter((l): l is RecoveryLesson => l !== null);
-
-export const RECOVERY_LESSON_IDS: string[] = (lessonIndex as { lessons: string[] }).lessons;
+export function getRecoveryLessonIds(): string[] {
+  return getRecoveryPack()?.index.lessons ?? [];
+}
 
 export function getRecoveryLesson(id: string): RecoveryLesson | undefined {
-  return RECOVERY_LESSONS.find((lesson) => lesson.id === id);
-}
-
-export function recoveryLessonsBySubject(subject: RecoverySubject): RecoveryLesson[] {
-  return RECOVERY_LESSONS.filter((lesson) => lesson.subject === subject);
+  return getRecoveryLessons().find((lesson) => lesson.id === id);
 }

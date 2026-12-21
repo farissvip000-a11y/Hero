@@ -29,7 +29,7 @@ ENTRY_JS_MAX = 4.5 * MIB
 # Cycle 2: initial-JS gzip ceiling (entry + initial chunks). Cycle 1
 # measured 751,328 gzip for the single entry; deputy target is 250,000.
 # Tightened after each measured cycle — never loosened to pass.
-INITIAL_JS_GZIP_MAX = 665_000  # Cycle 2 measured 655,919 (entry+initial chunks); tightened from 800,000
+INITIAL_JS_GZIP_MAX = 540_000  # Cycle 3 measured 522,064 (content packs fetched, out of JS); tightened from 665,000
 PRECACHE_MAX = 5 * MIB
 BASE = "/Hero"
 
@@ -107,6 +107,17 @@ def main() -> int:
     check("Content-Security-Policy" in html, "CSP meta in index.html (M8)")
     for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS"):
         check(needle in sw, f"SW cache-management API: {needle} (M9)")
+
+    # Cycle 3: content packs ship as fetched assets; every manifest pack
+    # must exist on disk, and bootstrap-fetched pack bytes count toward
+    # honest first-load reporting (precache + packs).
+    packs_dir = docs / "content"
+    pack_files = sorted(packs_dir.glob("*.json")) if packs_dir.is_dir() else []
+    check(len(pack_files) >= 6, f"content packs on disk ({len(pack_files)} files)")
+    packs_bytes = sum(p.stat().st_size for p in pack_files)
+    packs_gz = sum(len(gzip.compress(p.read_bytes(), 9)) for p in pack_files)
+    print(f"  [info] content packs: {len(pack_files)} files, {packs_bytes} raw, {packs_gz} gzip (fetched at bootstrap, SW runtime-cached)")
+    print(f"  [info] first-load incl. packs ≈ {precache_bytes + packs_bytes} raw ({precache_bytes} precache + {packs_bytes} packs)")
 
     oggs_on_disk = list(docs.rglob("*.ogg"))
     print(f"  [info] .ogg clips on server (runtime-cached, not precached): {len(oggs_on_disk)}")

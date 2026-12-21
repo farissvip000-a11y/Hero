@@ -17,6 +17,9 @@ APP_DIR="$(pwd)"
 DOCS_DIR="${HA_DOCS_DIR:-$(cd .. && pwd)/docs}"
 BASE="/Hero"
 
+echo "==> بناء حزم المحتوى (Cycle 3: JSON خارج حزمة JS)"
+python3 scripts/build-content-packs.py
+
 echo "==> تصدير نسخة الويب (expo export)"
 # Cycle 2 (A2): SDK 52 experimental tree-shaking, env-flagged.
 # HA_TREESHAKE=0 disables it (rollback) without code changes.
@@ -29,12 +32,14 @@ fi
 echo "==> نسخ ملفات dist إلى docs/"
 mkdir -p "$DOCS_DIR"
 # إزالة مخرجات Expo القديمة فقط (نحافظ على أي ملفات أخرى في docs)
-rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/icons" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest"
+rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/content" "$DOCS_DIR/icons" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/index.html"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/404.html"
 cp -r "$APP_DIR/dist/_expo" "$DOCS_DIR/_expo"
 [ -f "$APP_DIR/dist/metadata.json" ] && cp "$APP_DIR/dist/metadata.json" "$DOCS_DIR/metadata.json" || true
 [ -d "$APP_DIR/dist/assets" ] && cp -r "$APP_DIR/dist/assets" "$DOCS_DIR/assets" || true
+# Cycle 3: content packs (public/content -> dist/content) ship as fetched assets.
+[ -d "$APP_DIR/dist/content" ] && cp -r "$APP_DIR/dist/content" "$DOCS_DIR/content" || { echo "حزم المحتوى مفقودة في dist/content" >&2; exit 1; }
 [ -f "$APP_DIR/dist/favicon.ico" ] && cp "$APP_DIR/dist/favicon.ico" "$DOCS_DIR/favicon.ico" || true
 touch "$DOCS_DIR/.nojekyll"
 

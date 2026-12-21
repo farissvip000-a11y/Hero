@@ -23,6 +23,19 @@ export default function Layout() {
     }).catch(() => undefined);
     return () => { if (unsub) unsub(); if (noAudioTimer.current) clearTimeout(noAudioTimer.current); };
   }, []);
+  // Cycle 3 bootstrap: content packs must be loaded before any screen
+  // reads content (sync getters in src/content). The HTML splash covers
+  // first paint; on failure show an honest retry instead of empty screens.
+  const [contentReady, setContentReady] = useState(false);
+  const [contentError, setContentError] = useState(false);
+  const bootContent = () => {
+    setContentError(false);
+    void import('../src/content/loader')
+      .then((m) => m.loadContentPacks())
+      .then(() => setContentReady(true))
+      .catch(() => setContentError(true));
+  };
+  useEffect(() => { bootContent(); }, []);
   useEffect(() => { void migrateStorage(); void loadSettingsCache(); void loadSessionSettingsCache(); }, []);
   // Deferred, connection-gated warming of the tiny core phrase set only
   // (web; no bulk audio warming — clips cache on first play / lesson open).
@@ -35,6 +48,21 @@ export default function Layout() {
     }, 2500);
     return () => clearTimeout(t);
   }, []);
+  if (!contentReady) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF7E6', padding: 24 }}>
+        <Text style={{ fontSize: 26, fontWeight: '800', color: '#4C1D95', textAlign: 'center' }}>⭐ أكاديمية الأبطال</Text>
+        {contentError ? (
+          <>
+            <Text style={{ fontSize: 17, color: '#6D28D9', textAlign: 'center', marginTop: 12 }}>تعذّر تحميل المحتوى. تأكد من الإنترنت ثم حاول مرة أخرى.</Text>
+            <Text onPress={bootContent} accessibilityRole="button" style={{ fontSize: 18, fontWeight: '800', color: '#FFFFFF', backgroundColor: '#8B5CF6', paddingVertical: 12, paddingHorizontal: 28, borderRadius: 999, marginTop: 16, overflow: 'hidden' }}>حاول مرة أخرى</Text>
+          </>
+        ) : (
+          <Text style={{ fontSize: 17, color: '#6D28D9', textAlign: 'center', marginTop: 12 }}>جاري التحميل… استعد يا بطل 🦸</Text>
+        )}
+      </View>
+    );
+  }
   return (
     <View style={{ flex: 1 }}>
       <PreviewBanner />

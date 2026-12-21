@@ -1,26 +1,56 @@
 // سجل المحتوى المركزي: الشاشات تقرأ من هنا. إضافة عالم أو لعبة = سطر واحد هنا + شاشة.
+// Cycle 3: بيانات المحتوى تُجلب كحزم JSON منفصلة لكل مادة (loader.web.ts)
+// وتُقرأ هنا عبر getters بعد إقلاع التطبيق (bootstrap في _layout) —
+// الواجهة المتزامنة للشاشات لم تتغير، لكن JSON خرج من حزمة JS.
 import type { World, GameInfo } from './types';
-import arabicLetters from './arabic-letters.json';
-import englishLetters from './english-letters.json';
-import mathExercises from './math-exercises.json';
-import stories from './stories.json';
-import harakat from './harakat.json';
-import arabicWords from './arabic-words.json';
-import englishTopics from './english-topics.json';
-import skills from './skills.json';
-import arabicPhonics from './arabic-phonics.json';
-import similarLetters from './similar-letters.json';
-import dictation from './dictation.json';
-import wordProblems from './word-problems.json';
-import englishPhonics from './english-phonics.json';
-import englishReading from './english-reading.json';
-import englishWriting from './english-writing.json';
-import arabicFluency from './arabic-fluency.json';
-import englishDialogues from './english-dialogues.json';
-import englishProduction from './english-production.json';
-import curriculum from './curriculum.json';
+import { getContentKey } from './loader';
+// Type-only JSON imports: preserve the exact inferred shapes screens
+// relied on, without bundling the data (type imports are erased).
+import type arabicLettersJson from './arabic-letters.json';
+import type englishLettersJson from './english-letters.json';
+import type mathExercisesJson from './math-exercises.json';
+import type storiesJson from './stories.json';
+import type harakatJson from './harakat.json';
+import type arabicWordsJson from './arabic-words.json';
+import type englishTopicsJson from './english-topics.json';
+import type skillsJson from './skills.json';
+import type arabicPhonicsJson from './arabic-phonics.json';
+import type similarLettersJson from './similar-letters.json';
+import type dictationJson from './dictation.json';
+import type wordProblemsJson from './word-problems.json';
+import type englishPhonicsJson from './english-phonics.json';
+import type englishReadingJson from './english-reading.json';
+import type englishWritingJson from './english-writing.json';
+import type arabicFluencyJson from './arabic-fluency.json';
+import type englishDialoguesJson from './english-dialogues.json';
+import type englishProductionJson from './english-production.json';
+import type curriculumJson from './curriculum.json';
 
-export const content = { arabicLetters, englishLetters, mathExercises, stories, harakat, arabicWords, englishTopics, skills, arabicPhonics, similarLetters, dictation, wordProblems, englishPhonics, englishReading, englishWriting, arabicFluency, englishDialogues, englishProduction, curriculum };
+function key<T>(name: string): T {
+  return getContentKey<T>(name) as T;
+}
+
+export const content = {
+  get arabicLetters() { return key<typeof arabicLettersJson>('arabicLetters'); },
+  get englishLetters() { return key<typeof englishLettersJson>('englishLetters'); },
+  get mathExercises() { return key<typeof mathExercisesJson>('mathExercises'); },
+  get stories() { return key<typeof storiesJson>('stories'); },
+  get harakat() { return key<typeof harakatJson>('harakat'); },
+  get arabicWords() { return key<typeof arabicWordsJson>('arabicWords'); },
+  get englishTopics() { return key<typeof englishTopicsJson>('englishTopics'); },
+  get skills() { return key<typeof skillsJson>('skills'); },
+  get arabicPhonics() { return key<typeof arabicPhonicsJson>('arabicPhonics'); },
+  get similarLetters() { return key<typeof similarLettersJson>('similarLetters'); },
+  get dictation() { return key<typeof dictationJson>('dictation'); },
+  get wordProblems() { return key<typeof wordProblemsJson>('wordProblems'); },
+  get englishPhonics() { return key<typeof englishPhonicsJson>('englishPhonics'); },
+  get englishReading() { return key<typeof englishReadingJson>('englishReading'); },
+  get englishWriting() { return key<typeof englishWritingJson>('englishWriting'); },
+  get arabicFluency() { return key<typeof arabicFluencyJson>('arabicFluency'); },
+  get englishDialogues() { return key<typeof englishDialoguesJson>('englishDialogues'); },
+  get englishProduction() { return key<typeof englishProductionJson>('englishProduction'); },
+  get curriculum() { return key<typeof curriculumJson>('curriculum'); },
+};
 
 export const worlds: World[] = [
   { id: 'curriculum', route: '/curriculum', emoji: '📚', title: 'منهج الصف الرابع', desc: 'وحدات الكتاب: عربي ورياضيات' },

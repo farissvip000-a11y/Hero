@@ -1,0 +1,32 @@
+{
+ "arabic": {
+  "file": "arabic.58749849.json",
+  "bytes": 141586,
+  "sha256": "587498499a3e5fdf6e1e1413a1bcee0dd82692d8cc4083822068de218bc859b6"
+ },
+ "math": {
+  "file": "math.c3aa25db.json",
+  "bytes": 35354,
+  "sha256": "c3aa25db0795b04c391661a4bb24e8f99e5ea21184e480307bb6ba434840b7ae"
+ },
+ "english": {
+  "file": "english.2dde0cc5.json",
+  "bytes": 81944,
+  "sha256": "2dde0cc588a2eb51c157f343c3e7b12471031ea1ba1709d2a68505539cd96e7e"
+ },
+ "curriculum": {
+  "file": "curriculum.2eef6098.json",
+  "bytes": 623287,
+  "sha256": "2eef6098db8c01cad6c6d3d52e952d5186adf2d225aae5ac85264bcc2271e8db"
+ },
+ "misc": {
+  "file": "misc.d4cc2710.json",
+  "bytes": 70682,
+  "sha256": "d4cc2710f64f0390cf50eb132cc78dd9a0b852c0b6fa749105fa5606d3725e73"
+ },
+ "recovery": {
+  "file": "recovery.b21e8b8d.json",
+  "bytes": 213236,
+  "sha256": "b21e8b8de003acd762831fe911ab6661c6b795e457130f671ae4ca9cab25721c"
+ }
+}
