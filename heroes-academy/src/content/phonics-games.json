@@ -1,0 +1,1544 @@
+{
+ "direction": "rtl",
+ "minTapTargetDp": 56,
+ "generatedFrom": "scripts/decodability/decodable-words.json (CAMeL-checked, scout round 6)",
+ "letters": [
+  {
+   "id": "pg-ar-01",
+   "letter": "أ",
+   "nameAr": "ألف",
+   "sound": {
+    "clipKey": "ar_letter_01",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ع",
+    "ب",
+    "ت"
+   ]
+  },
+  {
+   "id": "pg-ar-02",
+   "letter": "ب",
+   "nameAr": "باء",
+   "sound": {
+    "clipKey": "ar_letter_02",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ت",
+    "ث",
+    "ن",
+    "ي"
+   ]
+  },
+  {
+   "id": "pg-ar-03",
+   "letter": "ت",
+   "nameAr": "تاء",
+   "sound": {
+    "clipKey": "ar_letter_03",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ب",
+    "ث",
+    "ن",
+    "ي"
+   ]
+  },
+  {
+   "id": "pg-ar-04",
+   "letter": "ث",
+   "nameAr": "ثاء",
+   "sound": {
+    "clipKey": "ar_letter_04",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ب",
+    "ت",
+    "ن",
+    "ي"
+   ]
+  },
+  {
+   "id": "pg-ar-05",
+   "letter": "ج",
+   "nameAr": "جيم",
+   "sound": {
+    "clipKey": "ar_letter_05",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ح",
+    "خ",
+    "د"
+   ]
+  },
+  {
+   "id": "pg-ar-06",
+   "letter": "ح",
+   "nameAr": "حاء",
+   "sound": {
+    "clipKey": "ar_letter_06",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ج",
+    "خ",
+    "ه"
+   ]
+  },
+  {
+   "id": "pg-ar-07",
+   "letter": "خ",
+   "nameAr": "خاء",
+   "sound": {
+    "clipKey": "ar_letter_07",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ج",
+    "ح",
+    "د"
+   ]
+  },
+  {
+   "id": "pg-ar-08",
+   "letter": "د",
+   "nameAr": "دال",
+   "sound": {
+    "clipKey": "ar_letter_08",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ذ",
+    "ض",
+    "ر"
+   ]
+  },
+  {
+   "id": "pg-ar-09",
+   "letter": "ذ",
+   "nameAr": "ذال",
+   "sound": {
+    "clipKey": "ar_letter_09",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "د",
+    "ز",
+    "ظ"
+   ]
+  },
+  {
+   "id": "pg-ar-10",
+   "letter": "ر",
+   "nameAr": "راء",
+   "sound": {
+    "clipKey": "ar_letter_10",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ز",
+    "س",
+    "ش"
+   ]
+  },
+  {
+   "id": "pg-ar-11",
+   "letter": "ز",
+   "nameAr": "زاي",
+   "sound": {
+    "clipKey": "ar_letter_11",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ر",
+    "ذ",
+    "ظ"
+   ]
+  },
+  {
+   "id": "pg-ar-12",
+   "letter": "س",
+   "nameAr": "سين",
+   "sound": {
+    "clipKey": "ar_letter_12",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ش",
+    "ص",
+    "ض"
+   ]
+  },
+  {
+   "id": "pg-ar-13",
+   "letter": "ش",
+   "nameAr": "شين",
+   "sound": {
+    "clipKey": "ar_letter_13",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "س",
+    "ص",
+    "ض"
+   ]
+  },
+  {
+   "id": "pg-ar-14",
+   "letter": "ص",
+   "nameAr": "صاد",
+   "sound": {
+    "clipKey": "ar_letter_14",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ض",
+    "س",
+    "ط"
+   ]
+  },
+  {
+   "id": "pg-ar-15",
+   "letter": "ض",
+   "nameAr": "ضاد",
+   "sound": {
+    "clipKey": "ar_letter_15",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ص",
+    "د",
+    "ط"
+   ]
+  },
+  {
+   "id": "pg-ar-16",
+   "letter": "ط",
+   "nameAr": "طاء",
+   "sound": {
+    "clipKey": "ar_letter_16",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ظ",
+    "ت",
+    "ع"
+   ]
+  },
+  {
+   "id": "pg-ar-17",
+   "letter": "ظ",
+   "nameAr": "ظاء",
+   "sound": {
+    "clipKey": "ar_letter_17",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ط",
+    "ذ",
+    "ز"
+   ]
+  },
+  {
+   "id": "pg-ar-18",
+   "letter": "ع",
+   "nameAr": "عين",
+   "sound": {
+    "clipKey": "ar_letter_18",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "غ",
+    "أ",
+    "ف"
+   ]
+  },
+  {
+   "id": "pg-ar-19",
+   "letter": "غ",
+   "nameAr": "غين",
+   "sound": {
+    "clipKey": "ar_letter_19",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ع",
+    "ف",
+    "ق"
+   ]
+  },
+  {
+   "id": "pg-ar-20",
+   "letter": "ف",
+   "nameAr": "فاء",
+   "sound": {
+    "clipKey": "ar_letter_20",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ق",
+    "ك",
+    "ل"
+   ]
+  },
+  {
+   "id": "pg-ar-21",
+   "letter": "ق",
+   "nameAr": "قاف",
+   "sound": {
+    "clipKey": "ar_letter_21",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ف",
+    "ك",
+    "ل"
+   ]
+  },
+  {
+   "id": "pg-ar-22",
+   "letter": "ك",
+   "nameAr": "كاف",
+   "sound": {
+    "clipKey": "ar_letter_22",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ق",
+    "ل",
+    "م"
+   ]
+  },
+  {
+   "id": "pg-ar-23",
+   "letter": "ل",
+   "nameAr": "لام",
+   "sound": {
+    "clipKey": "ar_letter_23",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "م",
+    "ن",
+    "هـ"
+   ]
+  },
+  {
+   "id": "pg-ar-24",
+   "letter": "م",
+   "nameAr": "ميم",
+   "sound": {
+    "clipKey": "ar_letter_24",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ن",
+    "هـ",
+    "و"
+   ]
+  },
+  {
+   "id": "pg-ar-25",
+   "letter": "ن",
+   "nameAr": "نون",
+   "sound": {
+    "clipKey": "ar_letter_25",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ب",
+    "ت",
+    "ث",
+    "ي"
+   ]
+  },
+  {
+   "id": "pg-ar-26",
+   "letter": "هـ",
+   "nameAr": "هاء",
+   "sound": {
+    "clipKey": "ar_letter_26",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ح",
+    "و",
+    "ي"
+   ]
+  },
+  {
+   "id": "pg-ar-27",
+   "letter": "و",
+   "nameAr": "واو",
+   "sound": {
+    "clipKey": "ar_letter_27",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ي",
+    "أ",
+    "ب"
+   ]
+  },
+  {
+   "id": "pg-ar-28",
+   "letter": "ي",
+   "nameAr": "ياء",
+   "sound": {
+    "clipKey": "ar_letter_28",
+    "audioState": "recording-pending",
+    "pendingLabelAr": "قيد التسجيل",
+    "tapTargetDp": 56
+   },
+   "distractors": [
+    "ب",
+    "ت",
+    "ث",
+    "ن"
+   ]
+  }
+ ],
+ "wordsByLevel": {
+  "1": [
+   {
+    "id": "pg-word-021",
+    "word": "أسد",
+    "vocalized": "أَسَد",
+    "syllables": [
+     "أَ",
+     "سَد"
+    ],
+    "emoji": "🦁",
+    "meaningAr": "ملك الغابة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-001",
+    "word": "باب",
+    "vocalized": "بَاب",
+    "syllables": [
+     "بَا",
+     "ب"
+    ],
+    "emoji": "🚪",
+    "meaningAr": "مدخل البيت",
+    "level": 1
+   },
+   {
+    "id": "pg-word-010",
+    "word": "بحر",
+    "vocalized": "بَحْر",
+    "syllables": [
+     "بَحْ",
+     "ر"
+    ],
+    "emoji": "🌊",
+    "meaningAr": "ماء واسع كبير",
+    "level": 1
+   },
+   {
+    "id": "pg-word-006",
+    "word": "بنت",
+    "vocalized": "بِنْت",
+    "syllables": [
+     "بِنْ",
+     "ت"
+    ],
+    "emoji": "👧",
+    "meaningAr": "طفلة أنثى",
+    "level": 1
+   },
+   {
+    "id": "pg-word-002",
+    "word": "بيت",
+    "vocalized": "بَيْت",
+    "syllables": [
+     "بَيْ",
+     "ت"
+    ],
+    "emoji": "🏠",
+    "meaningAr": "مكان نسكن فيه",
+    "level": 1
+   },
+   {
+    "id": "pg-word-019",
+    "word": "تمر",
+    "vocalized": "تَمْر",
+    "syllables": [
+     "تَمْ",
+     "ر"
+    ],
+    "emoji": "🌴",
+    "meaningAr": "فاكهة النخلة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-012",
+    "word": "جبل",
+    "vocalized": "جَبَل",
+    "syllables": [
+     "جَ",
+     "بَل"
+    ],
+    "emoji": "⛰️",
+    "meaningAr": "أرض عالية",
+    "level": 1
+   },
+   {
+    "id": "pg-word-022",
+    "word": "جمل",
+    "vocalized": "جَمَل",
+    "syllables": [
+     "جَ",
+     "مَل"
+    ],
+    "emoji": "🐪",
+    "meaningAr": "سفينة الصحراء",
+    "level": 1
+   },
+   {
+    "id": "pg-word-023",
+    "word": "حصان",
+    "vocalized": "حِصَان",
+    "syllables": [
+     "حِ",
+     "صَان"
+    ],
+    "emoji": "🐴",
+    "meaningAr": "حيوان سريع نركبه",
+    "level": 1
+   },
+   {
+    "id": "pg-word-016",
+    "word": "خبز",
+    "vocalized": "خُبْز",
+    "syllables": [
+     "خُبْ",
+     "ز"
+    ],
+    "emoji": "🍞",
+    "meaningAr": "نأكله ونقول له عيش",
+    "level": 1
+   },
+   {
+    "id": "pg-word-024",
+    "word": "سمك",
+    "vocalized": "سَمَك",
+    "syllables": [
+     "سَ",
+     "مَك"
+    ],
+    "emoji": "🐟",
+    "meaningAr": "يعيش في الماء",
+    "level": 1
+   },
+   {
+    "id": "pg-word-013",
+    "word": "شجر",
+    "vocalized": "شَجَر",
+    "syllables": [
+     "شَ",
+     "جَر"
+    ],
+    "emoji": "🌳",
+    "meaningAr": "نباتات خضراء كبيرة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-007",
+    "word": "شمس",
+    "vocalized": "شَمْس",
+    "syllables": [
+     "شَمْ",
+     "س"
+    ],
+    "emoji": "☀️",
+    "meaningAr": "تضيء النهار",
+    "level": 1
+   },
+   {
+    "id": "pg-word-025",
+    "word": "طير",
+    "vocalized": "طَيْر",
+    "syllables": [
+     "طَيْ",
+     "ر"
+    ],
+    "emoji": "🐦",
+    "meaningAr": "يطير في السماء",
+    "level": 1
+   },
+   {
+    "id": "pg-word-018",
+    "word": "عسل",
+    "vocalized": "عَسَل",
+    "syllables": [
+     "عَ",
+     "سَل"
+    ],
+    "emoji": "🍯",
+    "meaningAr": "حلو تصنعه النحلة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-020",
+    "word": "عنب",
+    "vocalized": "عِنَب",
+    "syllables": [
+     "عِ",
+     "نَب"
+    ],
+    "emoji": "🍇",
+    "meaningAr": "فاكهة حلوة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-003",
+    "word": "قلم",
+    "vocalized": "قَلَم",
+    "syllables": [
+     "قَ",
+     "لَم"
+    ],
+    "emoji": "✏️",
+    "meaningAr": "نكتب به",
+    "level": 1
+   },
+   {
+    "id": "pg-word-008",
+    "word": "قمر",
+    "vocalized": "قَمَر",
+    "syllables": [
+     "قَ",
+     "مَر"
+    ],
+    "emoji": "🌙",
+    "meaningAr": "يظهر في الليل",
+    "level": 1
+   },
+   {
+    "id": "pg-word-004",
+    "word": "كتب",
+    "vocalized": "كُتُب",
+    "syllables": [
+     "كُ",
+     "تُب"
+    ],
+    "emoji": "📚",
+    "meaningAr": "جمع كتاب نقرأها",
+    "level": 1
+   },
+   {
+    "id": "pg-word-017",
+    "word": "لبن",
+    "vocalized": "لَبَن",
+    "syllables": [
+     "لَ",
+     "بَن"
+    ],
+    "emoji": "🥛",
+    "meaningAr": "حليب نشربه",
+    "level": 1
+   },
+   {
+    "id": "pg-word-009",
+    "word": "نجم",
+    "vocalized": "نَجْم",
+    "syllables": [
+     "نَجْ",
+     "م"
+    ],
+    "emoji": "⭐",
+    "meaningAr": "نقطة مضيئة في السماء",
+    "level": 1
+   },
+   {
+    "id": "pg-word-011",
+    "word": "نهر",
+    "vocalized": "نَهْر",
+    "syllables": [
+     "نَهْ",
+     "ر"
+    ],
+    "emoji": "🏞️",
+    "meaningAr": "ماء يجري مثل النيل",
+    "level": 1
+   },
+   {
+    "id": "pg-word-014",
+    "word": "ورد",
+    "vocalized": "وَرْد",
+    "syllables": [
+     "وَرْ",
+     "د"
+    ],
+    "emoji": "🌹",
+    "meaningAr": "أزهار جميلة",
+    "level": 1
+   },
+   {
+    "id": "pg-word-005",
+    "word": "ولد",
+    "vocalized": "وَلَد",
+    "syllables": [
+     "وَ",
+     "لَد"
+    ],
+    "emoji": "👦",
+    "meaningAr": "طفل ذكر",
+    "level": 1
+   }
+  ],
+  "2": [
+   {
+    "id": "pg-word-042",
+    "word": "برتقال",
+    "vocalized": "بُرْتُقَال",
+    "syllables": [
+     "بُرْ",
+     "تُ",
+     "قَال"
+    ],
+    "emoji": "🍊",
+    "meaningAr": "فاكهة برتقالية اللون",
+    "level": 2
+   },
+   {
+    "id": "pg-word-043",
+    "word": "بطيخ",
+    "vocalized": "بَطِيخ",
+    "syllables": [
+     "بَ",
+     "طِيخ"
+    ],
+    "emoji": "🍉",
+    "meaningAr": "فاكهة كبيرة حمراء من الداخل",
+    "level": 2
+   },
+   {
+    "id": "pg-word-041",
+    "word": "تفاح",
+    "vocalized": "تُفْفَاح",
+    "syllables": [
+     "تُفْ",
+     "فَاح"
+    ],
+    "emoji": "🍎",
+    "meaningAr": "فاكهة حمراء أو خضراء",
+    "level": 2
+   },
+   {
+    "id": "pg-word-048",
+    "word": "خروف",
+    "vocalized": "خَرُوف",
+    "syllables": [
+     "خَ",
+     "رُوف"
+    ],
+    "emoji": "🐑",
+    "meaningAr": "حيوان له صوف",
+    "level": 2
+   },
+   {
+    "id": "pg-word-028",
+    "word": "دفتر",
+    "vocalized": "دَفْتَر",
+    "syllables": [
+     "دَفْ",
+     "تَر"
+    ],
+    "emoji": "📓",
+    "meaningAr": "نكتب فيه الدروس",
+    "level": 2
+   },
+   {
+    "id": "pg-word-033",
+    "word": "سوق",
+    "vocalized": "سُوق",
+    "syllables": [
+     "سُو",
+     "ق"
+    ],
+    "emoji": "🏪",
+    "meaningAr": "نشتري منه الحاجات",
+    "level": 2
+   },
+   {
+    "id": "pg-word-034",
+    "word": "طريق",
+    "vocalized": "طَرِيق",
+    "syllables": [
+     "طَ",
+     "رِيق"
+    ],
+    "emoji": "🛣️",
+    "meaningAr": "نمضي عليه",
+    "level": 2
+   },
+   {
+    "id": "pg-word-031",
+    "word": "فصل",
+    "vocalized": "فَصْل",
+    "syllables": [
+     "فَصْ",
+     "ل"
+    ],
+    "emoji": "🏫",
+    "meaningAr": "غرفة الدراسة",
+    "level": 2
+   },
+   {
+    "id": "pg-word-050",
+    "word": "فيل",
+    "vocalized": "فِيل",
+    "syllables": [
+     "فِي",
+     "ل"
+    ],
+    "emoji": "🐘",
+    "meaningAr": "أكبر حيوان بري",
+    "level": 2
+   },
+   {
+    "id": "pg-word-027",
+    "word": "كتاب",
+    "vocalized": "كِتَاب",
+    "syllables": [
+     "كِ",
+     "تَاب"
+    ],
+    "emoji": "📖",
+    "meaningAr": "نقرأ فيه",
+    "level": 2
+   },
+   {
+    "id": "pg-word-047",
+    "word": "كلب",
+    "vocalized": "كَلْب",
+    "syllables": [
+     "كَلْ",
+     "ب"
+    ],
+    "emoji": "🐶",
+    "meaningAr": "حيوان وفي يحرس البيت",
+    "level": 2
+   },
+   {
+    "id": "pg-word-039",
+    "word": "ليمون",
+    "vocalized": "لَيْمُون",
+    "syllables": [
+     "لَيْ",
+     "مُون"
+    ],
+    "emoji": "🍋",
+    "meaningAr": "فاكهة حامضة",
+    "level": 2
+   },
+   {
+    "id": "pg-word-030",
+    "word": "معلم",
+    "vocalized": "مُعَلْلِم",
+    "syllables": [
+     "مُ",
+     "عَلْ",
+     "لِم"
+    ],
+    "emoji": "👨‍🏫",
+    "meaningAr": "يعلمنا في المدرسة",
+    "level": 2
+   },
+   {
+    "id": "pg-word-040",
+    "word": "موز",
+    "vocalized": "مَوْز",
+    "syllables": [
+     "مَوْ",
+     "ز"
+    ],
+    "emoji": "🍌",
+    "meaningAr": "فاكهة صفراء",
+    "level": 2
+   }
+  ],
+  "3": [
+   {
+    "id": "pg-word-059",
+    "word": "أغنية",
+    "vocalized": "أُغْنِيَة",
+    "syllables": [
+     "أُغْ",
+     "نِيَة"
+    ],
+    "emoji": "🎵",
+    "meaningAr": "كلمات نغنيها",
+    "level": 3
+   },
+   {
+    "id": "pg-word-055",
+    "word": "ألوان",
+    "vocalized": "أَلْوَان",
+    "syllables": [
+     "أَلْ",
+     "وَان"
+    ],
+    "emoji": "🎨",
+    "meaningAr": "نلون بها الرسومات",
+    "level": 3
+   },
+   {
+    "id": "pg-word-069",
+    "word": "برج",
+    "vocalized": "بُرْج",
+    "syllables": [
+     "بُرْ",
+     "ج"
+    ],
+    "emoji": "🗼",
+    "meaningAr": "بناء عالٍ",
+    "level": 3
+   },
+   {
+    "id": "pg-word-068",
+    "word": "جسر",
+    "vocalized": "جِسْر",
+    "syllables": [
+     "جِسْ",
+     "ر"
+    ],
+    "emoji": "🌉",
+    "meaningAr": "نعبر به النهر",
+    "level": 3
+   },
+   {
+    "id": "pg-word-067",
+    "word": "حافلة",
+    "vocalized": "حَافِلَة",
+    "syllables": [
+     "حَا",
+     "فِ",
+     "لَة"
+    ],
+    "emoji": "🚌",
+    "meaningAr": "تنقل الناس",
+    "level": 3
+   },
+   {
+    "id": "pg-word-058",
+    "word": "حكاية",
+    "vocalized": "حِكَايَة",
+    "syllables": [
+     "حِ",
+     "كَايَة"
+    ],
+    "emoji": "📖",
+    "meaningAr": "قصة مسلية",
+    "level": 3
+   },
+   {
+    "id": "pg-word-062",
+    "word": "دراجة",
+    "vocalized": "دَرْرَاجَة",
+    "syllables": [
+     "دَرْ",
+     "رَا",
+     "جَة"
+    ],
+    "emoji": "🚲",
+    "meaningAr": "نركبها ونحركها بالقدم",
+    "level": 3
+   },
+   {
+    "id": "pg-word-056",
+    "word": "رسمة",
+    "vocalized": "رَسْمَة",
+    "syllables": [
+     "رَسْ",
+     "مَة"
+    ],
+    "emoji": "🖼️",
+    "meaningAr": "صورة نرسمها",
+    "level": 3
+   },
+   {
+    "id": "pg-word-052",
+    "word": "سبورة",
+    "vocalized": "سَبْبُورَة",
+    "syllables": [
+     "سَبْ",
+     "بُو",
+     "رَة"
+    ],
+    "emoji": "🧑‍🏫",
+    "meaningAr": "يكتب عليها المعلم",
+    "level": 3
+   },
+   {
+    "id": "pg-word-064",
+    "word": "سفينة",
+    "vocalized": "سَفِينَة",
+    "syllables": [
+     "سَ",
+     "فِي",
+     "نَة"
+    ],
+    "emoji": "🚢",
+    "meaningAr": "تسير في البحر",
+    "level": 3
+   },
+   {
+    "id": "pg-word-066",
+    "word": "سيارة",
+    "vocalized": "سَيَّارَة",
+    "syllables": [
+     "سَيَّا",
+     "رَة"
+    ],
+    "emoji": "🚗",
+    "meaningAr": "نركبها في الطريق",
+    "level": 3
+   },
+   {
+    "id": "pg-word-063",
+    "word": "طائرة",
+    "vocalized": "طَائِرَة",
+    "syllables": [
+     "طَا",
+     "ئِ",
+     "رَة"
+    ],
+    "emoji": "✈️",
+    "meaningAr": "تطير في السماء",
+    "level": 3
+   },
+   {
+    "id": "pg-word-057",
+    "word": "قصة",
+    "vocalized": "قِصْصَة",
+    "syllables": [
+     "قِصْ",
+     "صَة"
+    ],
+    "emoji": "📖",
+    "meaningAr": "حكاية نقرأها",
+    "level": 3
+   },
+   {
+    "id": "pg-word-065",
+    "word": "قطار",
+    "vocalized": "قِطَار",
+    "syllables": [
+     "قِ",
+     "طَار"
+    ],
+    "emoji": "🚆",
+    "meaningAr": "يسير على السكة",
+    "level": 3
+   },
+   {
+    "id": "pg-word-070",
+    "word": "قلعة",
+    "vocalized": "قَلْعَة",
+    "syllables": [
+     "قَلْ",
+     "عَة"
+    ],
+    "emoji": "🏰",
+    "meaningAr": "حصن قديم قوي",
+    "level": 3
+   },
+   {
+    "id": "pg-word-061",
+    "word": "كرة",
+    "vocalized": "كُرَة",
+    "syllables": [
+     "كُ",
+     "رَة"
+    ],
+    "emoji": "⚽",
+    "meaningAr": "نلعب بها كرة القدم",
+    "level": 3
+   },
+   {
+    "id": "pg-word-060",
+    "word": "لعبة",
+    "vocalized": "لُعْبَة",
+    "syllables": [
+     "لُعْ",
+     "بَة"
+    ],
+    "emoji": "🧸",
+    "meaningAr": "نلعب بها",
+    "level": 3
+   },
+   {
+    "id": "pg-word-072",
+    "word": "متحف",
+    "vocalized": "مَتْحَف",
+    "syllables": [
+     "مَتْ",
+     "حَف"
+    ],
+    "emoji": "🏛️",
+    "meaningAr": "نرى فيه أشياء قديمة",
+    "level": 3
+   },
+   {
+    "id": "pg-word-074",
+    "word": "مسبح",
+    "vocalized": "مَسْبَح",
+    "syllables": [
+     "مَسْ",
+     "بَح"
+    ],
+    "emoji": "🏊",
+    "meaningAr": "نسبح فيه",
+    "level": 3
+   },
+   {
+    "id": "pg-word-071",
+    "word": "مسرح",
+    "vocalized": "مَسْرَح",
+    "syllables": [
+     "مَسْ",
+     "رَح"
+    ],
+    "emoji": "🎭",
+    "meaningAr": "نرى فيه المسرحيات",
+    "level": 3
+   },
+   {
+    "id": "pg-word-053",
+    "word": "مسطرة",
+    "vocalized": "مِسْطَرَة",
+    "syllables": [
+     "مِسْ",
+     "طَ",
+     "رَة"
+    ],
+    "emoji": "📏",
+    "meaningAr": "نرسم بها خطًا مستقيمًا",
+    "level": 3
+   },
+   {
+    "id": "pg-word-075",
+    "word": "مطبخ",
+    "vocalized": "مَطْبَخ",
+    "syllables": [
+     "مَطْ",
+     "بَخ"
+    ],
+    "emoji": "🍳",
+    "meaningAr": "نطبخ فيه الطعام",
+    "level": 3
+   },
+   {
+    "id": "pg-word-051",
+    "word": "مكتبة",
+    "vocalized": "مَكْتَبَة",
+    "syllables": [
+     "مَكْ",
+     "تَ",
+     "بَة"
+    ],
+    "emoji": "📚",
+    "meaningAr": "مكان فيه كتب كثيرة",
+    "level": 3
+   },
+   {
+    "id": "pg-word-073",
+    "word": "ملعب",
+    "vocalized": "مَلْعَب",
+    "syllables": [
+     "مَلْ",
+     "عَب"
+    ],
+    "emoji": "🏟️",
+    "meaningAr": "نلعب فيه الرياضة",
+    "level": 3
+   },
+   {
+    "id": "pg-word-054",
+    "word": "ممحاة",
+    "vocalized": "مِمْحَاة",
+    "syllables": [
+     "مِمْ",
+     "حَاة"
+    ],
+    "emoji": "🧽",
+    "meaningAr": "نمسح بها الخطأ",
+    "level": 3
+   }
+  ],
+  "4": [
+   {
+    "id": "pg-word-085",
+    "word": "إطفائي",
+    "vocalized": "إِطْفَائِي",
+    "syllables": [
+     "إِطْ",
+     "فَا",
+     "ئِي"
+    ],
+    "emoji": "🧑‍🚒",
+    "meaningAr": "يطفئ الحريق",
+    "level": 4
+   },
+   {
+    "id": "pg-word-087",
+    "word": "بحار",
+    "vocalized": "بَحَّار",
+    "syllables": [
+     "بَحَّا",
+     "ر"
+    ],
+    "emoji": "⚓",
+    "meaningAr": "يعمل في البحر",
+    "level": 4
+   },
+   {
+    "id": "pg-word-092",
+    "word": "بطل",
+    "vocalized": "بَطَل",
+    "syllables": [
+     "بَ",
+     "طَل"
+    ],
+    "emoji": "🦸",
+    "meaningAr": "شخص شجاع قوي",
+    "level": 4
+   },
+   {
+    "id": "pg-word-095",
+    "word": "تعاون",
+    "vocalized": "تَعَاوُن",
+    "syllables": [
+     "تَ",
+     "عَا",
+     "وُن"
+    ],
+    "emoji": "🤝",
+    "meaningAr": "نساعد بعضنا",
+    "level": 4
+   },
+   {
+    "id": "pg-word-081",
+    "word": "خباز",
+    "vocalized": "خَبْبَاز",
+    "syllables": [
+     "خَبْ",
+     "بَاز"
+    ],
+    "emoji": "👨‍🍳",
+    "meaningAr": "يصنع العيش",
+    "level": 4
+   },
+   {
+    "id": "pg-word-099",
+    "word": "ذكاء",
+    "vocalized": "ذَكَاء",
+    "syllables": [
+     "ذَ",
+     "كَاء"
+    ],
+    "emoji": "🧠",
+    "meaningAr": "سرعة الفهم",
+    "level": 4
+   },
+   {
+    "id": "pg-word-083",
+    "word": "راعي",
+    "vocalized": "رَاعِي",
+    "syllables": [
+     "رَا",
+     "عِي"
+    ],
+    "emoji": "🐑",
+    "meaningAr": "يرعى الغنم",
+    "level": 4
+   },
+   {
+    "id": "pg-word-088",
+    "word": "رسام",
+    "vocalized": "رَسَّام",
+    "syllables": [
+     "رَسَّا",
+     "م"
+    ],
+    "emoji": "🎨",
+    "meaningAr": "يرسم الصور",
+    "level": 4
+   },
+   {
+    "id": "pg-word-090",
+    "word": "شاعر",
+    "vocalized": "شَاعِر",
+    "syllables": [
+     "شَا",
+     "عِر"
+    ],
+    "emoji": "📜",
+    "meaningAr": "يكتب الشعر",
+    "level": 4
+   },
+   {
+    "id": "pg-word-093",
+    "word": "شجاعة",
+    "vocalized": "شَجَاعَة",
+    "syllables": [
+     "شَ",
+     "جَا",
+     "عَة"
+    ],
+    "emoji": "💪",
+    "meaningAr": "لا نخاف ونقدم",
+    "level": 4
+   },
+   {
+    "id": "pg-word-084",
+    "word": "شرطي",
+    "vocalized": "شُرْطِي",
+    "syllables": [
+     "شُرْ",
+     "طِي"
+    ],
+    "emoji": "👮",
+    "meaningAr": "يحفظ الأمن",
+    "level": 4
+   },
+   {
+    "id": "pg-word-097",
+    "word": "صحة",
+    "vocalized": "صِحْحَة",
+    "syllables": [
+     "صِحْ",
+     "حَة"
+    ],
+    "emoji": "❤️",
+    "meaningAr": "أن يكون جسمنا سليمًا",
+    "level": 4
+   },
+   {
+    "id": "pg-word-094",
+    "word": "صداقة",
+    "vocalized": "صَدَاقَة",
+    "syllables": [
+     "صَ",
+     "دَا",
+     "قَة"
+    ],
+    "emoji": "🤝",
+    "meaningAr": "علاقة جميلة بين الأصدقاء",
+    "level": 4
+   },
+   {
+    "id": "pg-word-082",
+    "word": "صياد",
+    "vocalized": "صَيَّاد",
+    "syllables": [
+     "صَيَّا",
+     "د"
+    ],
+    "emoji": "🎣",
+    "meaningAr": "يصيد السمك",
+    "level": 4
+   },
+   {
+    "id": "pg-word-077",
+    "word": "طبيب",
+    "vocalized": "طَبِيب",
+    "syllables": [
+     "طَ",
+     "بِيب"
+    ],
+    "emoji": "👨‍⚕️",
+    "meaningAr": "يعالج المرضى",
+    "level": 4
+   },
+   {
+    "id": "pg-word-086",
+    "word": "طيار",
+    "vocalized": "طَيَّار",
+    "syllables": [
+     "طَيَّا",
+     "ر"
+    ],
+    "emoji": "🧑‍✈️",
+    "meaningAr": "يقود الطائرة",
+    "level": 4
+   },
+   {
+    "id": "pg-word-098",
+    "word": "قوة",
+    "vocalized": "قُوْوَة",
+    "syllables": [
+     "قُوْ",
+     "وَة"
+    ],
+    "emoji": "💪",
+    "meaningAr": "قدرة الجسم والعقل",
+    "level": 4
+   },
+   {
+    "id": "pg-word-089",
+    "word": "كاتب",
+    "vocalized": "كَاتِب",
+    "syllables": [
+     "كَ",
+     "اتِب"
+    ],
+    "emoji": "✍️",
+    "meaningAr": "يكتب القصص",
+    "level": 4
+   },
+   {
+    "id": "pg-word-091",
+    "word": "مخترع",
+    "vocalized": "مُخْتَرِع",
+    "syllables": [
+     "مُخْ",
+     "تَ",
+     "رِع"
+    ],
+    "emoji": "💡",
+    "meaningAr": "يخترع أشياء جديدة",
+    "level": 4
+   },
+   {
+    "id": "pg-word-079",
+    "word": "مزارع",
+    "vocalized": "مُزَارِع",
+    "syllables": [
+     "مُ",
+     "زَا",
+     "رِع"
+    ],
+    "emoji": "👨‍🌾",
+    "meaningAr": "يزرع الأرض",
+    "level": 4
+   },
+   {
+    "id": "pg-word-076",
+    "word": "مستشفى",
+    "vocalized": "مُسْتَشْفَى",
+    "syllables": [
+     "مُسْ",
+     "تَشْ",
+     "فَى"
+    ],
+    "emoji": "🏥",
+    "meaningAr": "يعالج فيه المرضى",
+    "level": 4
+   },
+   {
+    "id": "pg-word-078",
+    "word": "مهندس",
+    "vocalized": "مُهَنْدِس",
+    "syllables": [
+     "مُ",
+     "هَنْ",
+     "دِس"
+    ],
+    "emoji": "👷",
+    "meaningAr": "يبني البيوت والجسور",
+    "level": 4
+   },
+   {
+    "id": "pg-word-100",
+    "word": "نجاح",
+    "vocalized": "نَجَاح",
+    "syllables": [
+     "نَ",
+     "جَاح"
+    ],
+    "emoji": "🏆",
+    "meaningAr": "تحقيق الهدف",
+    "level": 4
+   },
+   {
+    "id": "pg-word-080",
+    "word": "نجار",
+    "vocalized": "نَجْجَار",
+    "syllables": [
+     "نَجْ",
+     "جَار"
+    ],
+    "emoji": "🪚",
+    "meaningAr": "يصنع الأشياء من الخشب",
+    "level": 4
+   },
+   {
+    "id": "pg-word-096",
+    "word": "نظافة",
+    "vocalized": "نَظَافَة",
+    "syllables": [
+     "نَ",
+     "ظَا",
+     "فَة"
+    ],
+    "emoji": "🧼",
+    "meaningAr": "نحافظ على نظافة أجسامنا وبيوتنا",
+    "level": 4
+   }
+  ]
+ }
+}

@@ -670,7 +670,7 @@ ok(breakMessageAr().bodyAr.length > 10, 'break message has Arabic body');
 eq(shouldSuggestBreak('not-a-date', '2026-01-01T10:00:00Z', DEFAULT_SESSION_SETTINGS), false, 'invalid start never suggests break');
 
 // ---- 2) games transfer ----
-eq(GAME_IDS.length, 7, 'seven games registered');
+eq(GAME_IDS.length, 8, 'eight games registered (R6 phonics-feed added)');
 for (const gameId of GAME_IDS) {
   const binding = GAME_SKILLS[gameId];
   ok(binding.skillIds.length >= 1, `${gameId}: bound to measurable skills`);
@@ -2132,6 +2132,152 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
       }
     }
   }
+}
+
+
+// ---- Scout Round 6: phonics games (decodability-checked config) ----
+{
+  const shared = require('/tmp/ha-test/phonicsGamesShared.js');
+  const hunt = require('/tmp/ha-test/audioLetterHunt.js');
+  const feed = require('/tmp/ha-test/syllableFeed.js');
+  const streak = require('/tmp/ha-test/decodableStreak.js');
+  const fsR6 = require('fs');
+  const pathR6 = require('path');
+  const repoR6 = pathR6.join(__dirname, '..');
+  const cfg = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'src/content/phonics-games.json'), 'utf8'));
+  const decodable = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'scripts/decodability/decodable-words.json'), 'utf8'));
+  const review = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'src/audio/review-status.json'), 'utf8'));
+  const approvedKeys = new Set(Object.entries(review.statuses).filter(([, v]) => v === 'approved').map(([k]) => k));
+  const decodableByLevel = {};
+  for (const lv of ['1', '2', '3', '4']) decodableByLevel[lv] = (decodable[`words:${lv}`] || []).map((r) => r.word);
+// ---- config gate: RTL, tap targets, honest audio, decodable-only words ----
+const problems = shared.validateGamesConfig(cfg, decodableByLevel, approvedKeys);
+eq(problems.length, 0, `config problems: ${JSON.stringify(problems.slice(0, 5))}`);
+eq(cfg.direction, 'rtl');
+ok(cfg.minTapTargetDp >= 48, 'tap targets >= 48dp');
+ok(cfg.letters.every((l) => l.sound.tapTargetDp >= 48), 'sound buttons >= 48dp');
+const pendingLetters = cfg.letters.filter((l) => l.sound.audioState === 'recording-pending');
+ok(pendingLetters.every((l) => l.sound.pendingLabelAr === 'قيد التسجيل'), 'pending clips honestly labeled');
+ok(cfg.letters.every((l) => l.sound.audioState !== 'approved' || approvedKeys.has(l.sound.clipKey)),
+  'no clip claims approval it does not have');
+for (const [lv, words] of Object.entries(cfg.wordsByLevel)) {
+  const allowed = new Set(decodableByLevel[lv]);
+  ok(words.every((w) => allowed.has(w.word)), `level ${lv} words all decodability-checked`);
+  ok(words.length >= 6, `level ${lv} has a full round of words`);
+}
+
+// ---- syllable join normalization (shadda split) ----
+eq(shared.normalizeSyllableJoin('بَطْطَة'), 'بَطَّة');
+eq(shared.normalizeSyllableJoin('بَاب'), 'بَاب');
+
+// ---- Game 1: letter hunt ----
+const huntRound = hunt.buildHuntRound(cfg, 42);
+eq(huntRound.length, 6, 'hunt round has 6 items');
+ok(huntRound.every((i) => i.options.length === 4), 'hunt: 4 options each');
+ok(huntRound.every((i) => i.options.filter((o) => o.id === i.correctId).length === 1), 'hunt: exactly one correct');
+ok(huntRound.every((i) => i.options.every((o) => o.tapTargetDp >= 48)), 'hunt: options >= 48dp');
+ok(huntRound.every((i) => i.mode === 'visual' || shared.soundPlayable(i.sound)),
+  'hunt: audio mode only with an approved clip');
+ok(huntRound.every((i) => i.visualPrompt.length > 0), 'hunt: no-audio completion path always present');
+const huntRound2 = hunt.buildHuntRound(cfg, 42);
+eq(JSON.stringify(huntRound.map((i) => i.itemKey)), JSON.stringify(huntRound2.map((i) => i.itemKey)),
+  'hunt: seeded rounds are deterministic');
+{ // position balance over many rounds
+  const counts = [0, 0, 0, 0];
+  for (let seed = 1; seed <= 60; seed++) {
+    for (const item of hunt.buildHuntRound(cfg, seed)) {
+      counts[item.options.findIndex((o) => o.id === item.correctId)]++;
+    }
+  }
+  const total = counts.reduce((a, b) => a + b, 0);
+  ok(counts.every((c) => c / total <= 0.4), `hunt: correct-position balance <=40% (${counts})`);
+}
+{ // perfect player earns the star; random player does not
+  const ev = [];
+  for (const item of hunt.buildHuntRound(cfg, 7)) {
+    const st = hunt.newHuntState(item);
+    ev.push(hunt.tapHunt(st, item.correctId));
+  }
+  ok(ev.every((e) => e && e.firstTapCorrect), 'hunt: perfect taps recorded');
+  eq(shared.scoreRound(ev).star, true, 'hunt: perfect round earns star');
+  // Random-player simulation over 300 seeded rounds: stars must stay rare
+  // (chance first-touch is 1/4 per item; P(star) by luck is ~4%).
+  let randomStars = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const rand = shared.mulberry32(seed * 7919);
+    const evR = [];
+    for (const item of hunt.buildHuntRound(cfg, seed)) {
+      const st = hunt.newHuntState(item);
+      let e = null;
+      while (!e) e = hunt.tapHunt(st, item.options[Math.floor(rand() * item.options.length)].id);
+      evR.push(e);
+    }
+    if (shared.scoreRound(evR).star) randomStars++;
+  }
+  ok(randomStars / 300 <= 0.08, `hunt: random player star rate ${randomStars}/300 <= 8%`);
+  const st = hunt.newHuntState(huntRound[0]);
+  eq(hunt.tapHunt(st, 'd0'), null, 'hunt: wrong tap retries, no evidence yet');
+  const e2 = hunt.tapHunt(st, huntRound[0].correctId);
+  eq(e2.firstTapCorrect, false, 'hunt: retry is not first-touch');
+}
+
+// ---- Game 2: syllable feed ----
+for (const level of [1, 2, 3, 4]) {
+  const round = feed.buildFeedRound(cfg, 11, level);
+  eq(round.length, 6, `feed L${level}: 6 items`);
+  for (const item of round) {
+    ok(item.solution.length >= 2, `feed L${level}: multi-syllable words`);
+    ok(item.tiles.every((t) => t.tapTargetDp >= 48), `feed L${level}: tiles >= 48dp`);
+    const st = feed.newFeedState(item);
+    let ev = null;
+    for (const id of item.solution) ev = feed.tapTile(st, id);
+    ok(ev && ev.firstTapCorrect, `feed L${level}: clean build of «${item.word.word}»`);
+    eq(shared.normalizeSyllableJoin(feed.builtSoFar(st)),
+      shared.normalizeSyllableJoin(item.word.vocalized), `feed L${level}: tiles rebuild the word`);
+  }
+}
+{ // wrong tile first: mistake counted, word still completable
+  const item = feed.buildFeedRound(cfg, 3, 1)[0];
+  const st = feed.newFeedState(item);
+  const wrong = item.tiles.find((t) => t.id !== item.solution[0]);
+  eq(feed.tapTile(st, wrong.id), null, 'feed: wrong tile does not place');
+  let ev = null;
+  for (const id of item.solution) ev = feed.tapTile(st, id);
+  eq(ev.firstTapCorrect, false, 'feed: mistake breaks first-touch');
+  eq(ev.retries, 1, 'feed: mistake counted once');
+}
+
+// ---- Game 3: decodable streak ----
+for (const level of [1, 2, 3, 4]) {
+  const round = streak.buildStreakRound(cfg, 5, level);
+  eq(round.length, 6, `streak L${level}: 6 items`);
+  ok(round.every((i) => /[\u064B-\u0652]/.test(i.vocalized)), `streak L${level}: words shown vocalized`);
+  const allowed = new Set(decodableByLevel[String(level)]);
+  ok(round.every((i) => allowed.has(i.plain)), `streak L${level}: only decodable words`);
+}
+{
+  const st = streak.newStreakState(streak.buildStreakRound(cfg, 5, 1));
+  while (!streak.streakRoundDone(st)) streak.tapStreak(st, st.items[st.index].correctId);
+  eq(st.bestStreak, 6, 'streak: perfect run reaches 6');
+  ok(st.milestones.includes(3) && st.milestones.includes(6), 'streak: milestones fire');
+  eq(shared.scoreRound(st.evidence).star, true, 'streak: perfect round earns star');
+  const st2 = streak.newStreakState(streak.buildStreakRound(cfg, 5, 1));
+  streak.tapStreak(st2, st2.items[0].correctId);
+  const wrong = st2.items[1].options.find((o) => o.id !== st2.items[1].correctId);
+  streak.tapStreak(st2, wrong.id);
+  eq(st2.streak, 0, 'streak: wrong tap breaks the streak');
+  streak.tapStreak(st2, st2.items[1].correctId);
+  eq(st2.evidence[1].firstTapCorrect, false, 'streak: recovered item is not first-touch');
+}
+
+
+
+  // transfer binding: phonics-feed is measurable (games never grant mastery)
+  const gt = require('/tmp/ha-test/gameTransfer.js');
+  ok(gt.GAME_SKILLS['phonics-feed'], 'R6: phonics-feed bound to measurable skills');
+  eq(gt.GAME_SKILLS['phonics-feed'].transferSkillId, 'ar-blending');
+  const tt = gt.buildTransferTest('phonics-feed', 42);
+  ok(tt.pre.length >= 3 && tt.post.length >= 3, 'R6: transfer pre/post items build');
 }
 
 console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

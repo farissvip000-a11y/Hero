@@ -119,6 +119,7 @@ export const GAME_THEMES: Record<string, WorldTheme & { decor: string }> = {
   shop: { accent: '#B45309', soft: '#FEF3C7', banner: '#FDE68A', art: '🏪 🍎', decor: '🏪' },
   maze: { accent: '#15803D', soft: '#DCFCE7', banner: '#BBF7D0', art: '🌀 🦸', decor: '🌀' },
   daily: { accent: '#C2410C', soft: '#FFEDD5', banner: '#FED7AA', art: '📅 🌞', decor: '🌞' },
+  'phonics-feed': { accent: '#0F766E', soft: '#CCFBF1', banner: '#99F6E4', art: '🦸 🍎', decor: '🦸' },
 };
 
 export const radii = { card: 24, button: 20, chip: 999 } as const;

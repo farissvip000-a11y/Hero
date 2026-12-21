@@ -1,0 +1,730 @@
+{
+ "camelTools": true,
+ "lessons": [
+  {
+   "id": "ar-01",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-02",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-03",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-04",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-05",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-06",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-07",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-08",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-09",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-10",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-11",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-12",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-13",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-14",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-15",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-16",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-17",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-18",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-19",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-20",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-21",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-22",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-23",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-24",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-25",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-26",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-27",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 0,
+   "scorePct": 0.0
+  },
+  {
+   "id": "ar-28",
+   "collection": "arabic-letters",
+   "wordsChecked": 1,
+   "decodable": 1,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-1",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-2",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-3",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-4",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-5",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-6",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-7",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-8",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "haraka-9",
+   "collection": "harakat",
+   "wordsChecked": 4,
+   "decodable": 4,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-sound-awareness",
+   "collection": "arabic-phonics",
+   "wordsChecked": 18,
+   "decodable": 16,
+   "scorePct": 88.9
+  },
+  {
+   "id": "phstage-discrimination",
+   "collection": "arabic-phonics",
+   "wordsChecked": 17,
+   "decodable": 15,
+   "scorePct": 88.2
+  },
+  {
+   "id": "phstage-analysis",
+   "collection": "arabic-phonics",
+   "wordsChecked": 23,
+   "decodable": 12,
+   "scorePct": 52.2
+  },
+  {
+   "id": "phstage-short-vowels",
+   "collection": "arabic-phonics",
+   "wordsChecked": 21,
+   "decodable": 21,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-long-vowels",
+   "collection": "arabic-phonics",
+   "wordsChecked": 18,
+   "decodable": 18,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-sukoon",
+   "collection": "arabic-phonics",
+   "wordsChecked": 20,
+   "decodable": 20,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-shadda",
+   "collection": "arabic-phonics",
+   "wordsChecked": 20,
+   "decodable": 11,
+   "scorePct": 55.0
+  },
+  {
+   "id": "phstage-tanween",
+   "collection": "arabic-phonics",
+   "wordsChecked": 21,
+   "decodable": 18,
+   "scorePct": 85.7
+  },
+  {
+   "id": "phstage-syllables",
+   "collection": "arabic-phonics",
+   "wordsChecked": 29,
+   "decodable": 29,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-blending",
+   "collection": "arabic-phonics",
+   "wordsChecked": 18,
+   "decodable": 18,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-decode-unseen",
+   "collection": "arabic-phonics",
+   "wordsChecked": 27,
+   "decodable": 27,
+   "scorePct": 100.0
+  },
+  {
+   "id": "phstage-sentences",
+   "collection": "arabic-phonics",
+   "wordsChecked": 37,
+   "decodable": 37,
+   "scorePct": 100.0
+  },
+  {
+   "id": "words-level-1",
+   "collection": "arabic-words",
+   "wordsChecked": 25,
+   "decodable": 24,
+   "scorePct": 96.0
+  },
+  {
+   "id": "words-level-2",
+   "collection": "arabic-words",
+   "wordsChecked": 25,
+   "decodable": 14,
+   "scorePct": 56.0
+  },
+  {
+   "id": "words-level-3",
+   "collection": "arabic-words",
+   "wordsChecked": 25,
+   "decodable": 25,
+   "scorePct": 100.0
+  },
+  {
+   "id": "words-level-4",
+   "collection": "arabic-words",
+   "wordsChecked": 25,
+   "decodable": 25,
+   "scorePct": 100.0
+  },
+  {
+   "id": "dictation-level-1",
+   "collection": "dictation",
+   "wordsChecked": 18,
+   "decodable": 16,
+   "scorePct": 88.9
+  },
+  {
+   "id": "dictation-level-2",
+   "collection": "dictation",
+   "wordsChecked": 18,
+   "decodable": 15,
+   "scorePct": 83.3
+  },
+  {
+   "id": "dictation-level-3",
+   "collection": "dictation",
+   "wordsChecked": 18,
+   "decodable": 18,
+   "scorePct": 100.0
+  },
+  {
+   "id": "similar-letters",
+   "collection": "similar-letters",
+   "wordsChecked": 70,
+   "decodable": 39,
+   "scorePct": 55.7
+  },
+  {
+   "id": "ar-f01",
+   "collection": "recovery-foundation",
+   "wordsChecked": 7,
+   "decodable": 6,
+   "scorePct": 85.7
+  },
+  {
+   "id": "ar-f01-distractors",
+   "collection": "recovery-foundation",
+   "wordsChecked": 27,
+   "decodable": 5,
+   "scorePct": 18.5
+  },
+  {
+   "id": "ar-f02",
+   "collection": "recovery-foundation",
+   "wordsChecked": 5,
+   "decodable": 5,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-f02-distractors",
+   "collection": "recovery-foundation",
+   "wordsChecked": 11,
+   "decodable": 6,
+   "scorePct": 54.5
+  },
+  {
+   "id": "fluency-level-1",
+   "collection": "arabic-fluency",
+   "wordsChecked": 75,
+   "decodable": 75,
+   "scorePct": 100.0
+  },
+  {
+   "id": "fluency-level-2",
+   "collection": "arabic-fluency",
+   "wordsChecked": 119,
+   "decodable": 119,
+   "scorePct": 100.0
+  },
+  {
+   "id": "fluency-level-3",
+   "collection": "arabic-fluency",
+   "wordsChecked": 193,
+   "decodable": 193,
+   "scorePct": 100.0
+  },
+  {
+   "id": "stories-level-1",
+   "collection": "stories",
+   "wordsChecked": 79,
+   "decodable": 79,
+   "scorePct": 100.0
+  },
+  {
+   "id": "stories-level-2",
+   "collection": "stories",
+   "wordsChecked": 87,
+   "decodable": 87,
+   "scorePct": 100.0
+  },
+  {
+   "id": "stories-level-3",
+   "collection": "stories",
+   "wordsChecked": 91,
+   "decodable": 91,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u1-l1",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 57,
+   "decodable": 57,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u1-l2",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 36,
+   "decodable": 36,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u1-l3",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 40,
+   "decodable": 40,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u1-l4",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 41,
+   "decodable": 41,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u1-l5",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 61,
+   "decodable": 61,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u2-l1",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 42,
+   "decodable": 42,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u2-l2",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 44,
+   "decodable": 44,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u2-l3",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 33,
+   "decodable": 33,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u2-l4",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 102,
+   "decodable": 102,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u2-l5",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 34,
+   "decodable": 34,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u3-l1",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 36,
+   "decodable": 36,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u3-l2",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 36,
+   "decodable": 36,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u3-l3",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 41,
+   "decodable": 41,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u3-l4",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 39,
+   "decodable": 39,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u3-l5",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 42,
+   "decodable": 42,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u4-l1",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 38,
+   "decodable": 38,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u4-l2",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 38,
+   "decodable": 38,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u4-l3",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 41,
+   "decodable": 41,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u4-l4",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 38,
+   "decodable": 38,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u4-l5",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 41,
+   "decodable": 41,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u5-l1",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 34,
+   "decodable": 34,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u5-l2",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 36,
+   "decodable": 36,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u5-l3",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 77,
+   "decodable": 77,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u5-l4",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 34,
+   "decodable": 34,
+   "scorePct": 100.0
+  },
+  {
+   "id": "ar-u5-l5",
+   "collection": "curriculum-arabic",
+   "wordsChecked": 37,
+   "decodable": 37,
+   "scorePct": 100.0
+  }
+ ],
+ "totals": {
+  "lessonsChecked": 92,
+  "wordsChecked": 2349,
+  "decodable": 2219,
+  "violations": 184,
+  "bySeverity": {
+   "exposure": 152,
+   "decode": 30,
+   "info": 2
+  },
+  "byCollection": {
+   "arabic-letters": 53,
+   "arabic-phonics": 30,
+   "arabic-words": 14,
+   "dictation": 5,
+   "similar-letters": 40,
+   "recovery-foundation": 42
+  },
+  "topUntaught": [
+   [
+    "feature:taMarbuta",
+    47
+   ],
+   [
+    "feature:maddAlif",
+    44
+   ],
+   [
+    "feature:hamzaForm",
+    12
+   ],
+   [
+    "letter:ن",
+    11
+   ],
+   [
+    "letter:ي",
+    9
+   ],
+   [
+    "letter:م",
+    8
+   ],
+   [
+    "letter:ل",
+    6
+   ],
+   [
+    "letter:ت",
+    6
+   ],
+   [
+    "feature:fatha",
+    5
+   ],
+   [
+    "letter:ث",
+    4
+   ],
+   [
+    "letter:ح",
+    3
+   ],
+   [
+    "letter:ف",
+    3
+   ],
+   [
+    "letter:ع",
+    3
+   ],
+   [
+    "letter:ك",
+    3
+   ],
+   [
+    "letter:ط",
+    2
+   ]
+  ]
+ }
+}
