@@ -86,6 +86,29 @@ export function touchSession(state: ParentSessionState, nowMs: number): ParentSe
   return { ...state, lastActivityAt: nowMs };
 }
 
+/** Activity touches are throttled so scroll/touch storms cannot thrash renders. */
+export const TOUCH_THROTTLE_MS = 5000;
+
+/**
+ * Should an activity event refresh the idle clock now? (Re-audit M-C:
+ * touch() existed but was never wired, so the 120s relock was absolute
+ * from unlock instead of idle-based.) Locked sessions never touch.
+ */
+export function shouldTouchSession(state: ParentSessionState, nowMs: number): boolean {
+  if (state.unlockedAt === null) return false;
+  if (state.lastActivityAt === null) return true;
+  return nowMs - state.lastActivityAt >= TOUCH_THROTTLE_MS;
+}
+
+/**
+ * Attribution for parent-observed measurements (re-audit M-D): a record
+ * may claim `observedBy: 'parent'` ONLY while a parent PIN session is
+ * actually unlocked. Derived from the session — never hardcoded.
+ */
+export function parentObservedBy(state: ParentSessionState): 'parent' | null {
+  return state.unlockedAt !== null ? 'parent' : null;
+}
+
 export type RelockReason = 'background' | 'idle' | 'left-parent-area' | 'explicit' | null;
 
 /**
@@ -119,4 +142,19 @@ export function lockoutCountdownSec(lockedUntil: number, nowMs: number): number 
 /** Forgot-PIN wipe confirmation: the parent must type «مسح» exactly. */
 export function isWipeConfirmText(text: string): boolean {
   return text.trim() === 'مسح';
+}
+
+export type ForgotWipeStep = 'export' | 'wipe';
+
+/**
+ * Forgot-PIN commit plan (re-audit M-A): the backup export exists ONLY
+ * as the first step of one atomic commit that ends in the wipe. No
+ * steps are authorized until the «مسح» confirmation is typed, so
+ * cancelling before the commit exports nothing, and once the commit
+ * starts there is no cancellable state between export and wipe —
+ * the unauthenticated export-then-cancel path is closed.
+ */
+export function forgotWipeSteps(wipeText: string, wantExport: boolean): ForgotWipeStep[] {
+  if (!isWipeConfirmText(wipeText)) return [];
+  return wantExport ? ['export', 'wipe'] : ['wipe'];
 }

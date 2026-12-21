@@ -184,7 +184,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
       if (!parsed || typeof parsed !== 'object' || !parsed.data) { setImportPreview(''); setMsg('النص الملصق ليس نسخة احتياطية صالحة'); return; }
       const skills = parsed.data.mastery ? Object.keys(parsed.data.mastery).length : 0;
       const attempts = Array.isArray(parsed.data.attemptLog) ? parsed.data.attemptLog.length : 0;
-      setImportPreview(`معاينة النسخة: إصدار ${parsed.version ?? '؟'} — مهارات: ${skills} — محاولات مسجلة: ${attempts}. الاستعادة ستستبدل التقدم الحالي كاملًا.`);
+      setImportPreview(`معاينة النسخة: إصدار ${parsed.version ?? '؟'} — مهارات: ${skills} — محاولات مسجلة: ${attempts}. الاستعادة استبدال كامل: ستُحذف أي بيانات حالية غير موجودة في هذه النسخة (كتابات وتقدم وقياسات)، وستُصدَّر نسختك الحالية أولًا احتياطًا.`);
       setMsg('');
     } catch { setImportPreview(''); setMsg('النص الملصق ليس نسخة احتياطية صالحة'); }
   }
@@ -194,7 +194,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
     const current = await exportBackup();
     setBackupText(current); setShowBackup(true);
     const res = await importBackup(importText);
-    if (res.ok) { setMsg('✅ تمت استعادة النسخة الاحتياطية — نسختك السابقة معروضة في النافذة احتياطًا'); setImportPreview(''); await load(); }
+    if (res.ok) { setMsg(`✅ تمت استعادة النسخة الاحتياطية باستبدال كامل${res.clearedCount ? ` — حُذفت ${res.clearedCount} بيانات قديمة غير موجودة في النسخة` : ''} — نسختك السابقة معروضة في النافذة احتياطًا`); setImportPreview(''); await load(); }
     else setMsg(`تعذّرت الاستعادة: ${res.error ?? 'خطأ غير معروف'}`);
   }
 
@@ -409,7 +409,8 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
         <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>📜 مصادر الأصوات والنصوص ونسبتها</Text>
         <Text style={{ fontSize: 13 * scale, color: colors.muted, lineHeight: 20 * scale }}>
           أسماء الحروف (٢٦): تسجيل بشري من مستودع razunatmohammed88-cyber/arabic-alphabet-audio برخصة MIT ©2025.{'\n'}
-          اسم حرف القاف: من «القاعدة النورانية» بصوت المفتي محمد غياث محيي الدين (Mufti Mohammed Ghiyas Mohiuddin)، المصدر Qamar Apps عبر مستودع tahaaljabre/qaida-noorania-audio، برخصة CC BY-SA 4.0 — يُشارك أي عمل مشتق منه بالرخصة نفسها.{'\n'}
+          اسم حرف القاف (ar_name_21): مقطع سابق محجوب بانتظار تسجيل فارس — مرشح من «القاعدة النورانية» رُفض لعدم تطابق التحقق الآلي ولم يُنشر، فلا يُنسب أي صوت منشور إليها حاليًا.{'\n'}
+          اسم حرف الطاء (ar_name_16): مقطع سابق لدمج المجموعة البشرية، ليس من مجموعة MIT ومصدره غير موثّق بعد — بانتظار فارس: سماعه واستبداله أو اعتماده، ولا يُقدَّم كصوت بشري معتمد. وكل مقاطع أسماء الحروف بانتظار اعتماد فارس بالسماع قبل أن تُعدّ أصواتًا معتمدة.{'\n'}
           نصوص الآيات: Tanzil Quran Text (Uthmani v1.1) برخصة CC BY 3.0 — Tanzil Project (tanzil.net).{'\n'}
           تلاوة الآيات (عند إضافتها): بصوت مشاري راشد العفاسي عبر AlQuran Cloud / Islamic Network، وتظل حقوق التلاوة لصاحبها.
         </Text>

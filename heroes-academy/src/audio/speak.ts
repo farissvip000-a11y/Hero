@@ -6,9 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
 import { isBlockedClip, canUseInLesson } from './approval';
 
-// أولوية الصوت: مقطع مسجّل (assets/audio) ثم نطق الجهاز احتياطيًا فقط عند غياب المقطع.
+// أولوية الصوت: مقطع مسجّل فقط (assets/audio). لا بديل بنطق الجهاز (TTS)
+// في أي مسار طفل (M-E): المقطع المفقود/المحجوب = صمت + إشعار صادق +
+// سجل تشخيص لولي الأمر، لأن نطقًا آليًا خاطئًا يعلّم نطقًا خاطئًا.
 // لتسجيلات بشرية حقيقية لاحقًا: استبدل ملفات .ogg بنفس المفاتيح (انظر AUDIO.md).
-// Round 2: every fallback to device TTS is logged (in-memory ring buffer +
+// Every unavailable-audio event is logged (in-memory ring buffer +
 // AsyncStorage 'audioFallbackLog', capped at 100) so the parent dashboard can
 // show exactly which clips are missing/failing. See getAudioFallbackLog().
 
@@ -121,6 +123,18 @@ function recordFallback(event: Omit<AudioFallbackEvent, 'ts'>): void {
   persistFallbackLog();
 }
 
+// M-E honest notice: child surfaces show a brief "audio not available yet"
+// banner instead of silently doing nothing (and never TTS-substituting).
+// _layout subscribes once; speak* notifies on every unavailable clip.
+const noAudioListeners = new Set<() => void>();
+export function onAudioUnavailable(cb: () => void): () => void {
+  noAudioListeners.add(cb);
+  return () => { noAudioListeners.delete(cb); };
+}
+function notifyAudioUnavailable(): void {
+  for (const cb of [...noAudioListeners]) { try { cb(); } catch { /* notice only */ } }
+}
+
 /** Recent TTS-fallback events, oldest first (max 100). For parent diagnostics. */
 export function getAudioFallbackLog(): AudioFallbackEvent[] {
   void loadAudioFallbackLog();
@@ -190,16 +204,16 @@ export async function playClip(key: string): Promise<boolean> {
   }
 }
 
-function tts(text: string, lang: 'ar' | 'en'): void {
-  Speech.speak(text, { language: lang, rate: 0.9 });
-}
-
-/** Play the recorded clip for `key`; fall back to device TTS of `fallbackText` only if missing. */
+/**
+ * Play the recorded clip for `key`. M-E: NO device-TTS substitution in any
+ * child path — a missing/blocked/failed clip stays silent, logs a fallback
+ * event for the parent dashboard, and raises the honest "audio not
+ * available yet" notice. `fallbackText`/`lang` are kept for call-site
+ * compatibility and diagnostics only; they are never spoken synthetically.
+ */
 export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' = 'ar'): void {
-  // Blocked clips get NO device-TTS substitution (charter: recorded,
-  // human-approved audio only for these lessons).
-  if (isBlockedClip(resolveKey(key))) { void playClip(key); return; }
-  void playClip(key).then((ok) => { if (!ok) tts(fallbackText, lang); });
+  void fallbackText; void lang;
+  void playClip(key).then((ok) => { if (!ok) notifyAudioUnavailable(); });
 }
 
 // ---------------------------------------------------------------------------
@@ -212,10 +226,11 @@ export function speakByKey(key: string, fallbackText: string, lang: 'ar' | 'en' 
 //     pending clips may play, but a missing/blocked clip stays SILENT —
 //     device TTS never substitutes for lesson words, letters, dictation
 //     or reading texts (a wrong synthetic pronunciation teaches wrong).
-// Boundary: non-lesson UI prompts (success/gentle feedback phrases and
-// legacy practice surfaces not yet migrated) keep the logged TTS
-// fallback in speakArabic/speakEnglish/speakByKey above until their
-// migration; every fallback is recorded in the fallback log.
+// Boundary (M-E, closed): legacy practice surfaces (dictation, harakat,
+// games, assessment, stories, English) go through speakArabic/
+// speakEnglish/speakByKey above, which are now clip-only too — approved/
+// recorded clips or honest silence+notice, never device TTS. Every
+// unavailable-audio event is recorded in the fallback log.
 
 export type LessonAudioMode = 'approved-only' | 'legacy-trial';
 export type LessonSpeakResult = 'played' | 'gate-blocked' | 'no-clip';
@@ -231,9 +246,11 @@ export async function playLessonClip(key: string, mode: LessonAudioMode): Promis
       text: getClipText(resolved),
       lang: langOfKey(resolved),
     });
+    notifyAudioUnavailable();
     return 'gate-blocked';
   }
   const ok = await playClip(key);
+  if (!ok) notifyAudioUnavailable();
   return ok ? 'played' : 'no-clip';
 }
 
@@ -261,8 +278,9 @@ export function speakArabic(text: string): void {
   const key = TEXT_TO_KEY.ar[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'ar');
   else {
+    // M-E: no recorded clip for this text — honest silence + notice, no TTS.
     recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
-    tts(text, 'ar');
+    notifyAudioUnavailable();
   }
 }
 
@@ -271,7 +289,7 @@ export function speakEnglish(text: string): void {
   if (key) speakByKey(key, text, 'en');
   else {
     recordFallback({ reason: 'no-text-match', text, lang: 'en' });
-    tts(text, 'en');
+    notifyAudioUnavailable();
   }
 }
 

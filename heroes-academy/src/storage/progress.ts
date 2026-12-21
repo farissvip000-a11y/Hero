@@ -334,16 +334,25 @@ export async function exportBackup(): Promise<string> {
   return exportChildBackup(core);
 }
 
-/** Validates app/version/checksum + M4 sanitization first; corrupt backups change nothing. */
-export async function importBackup(json: string): Promise<{ ok: boolean; error?: string }> {
+/**
+ * Validates app/version/checksum + M4 sanitization first; corrupt
+ * backups change nothing. True full replace (re-audit M-B): core
+ * fields absent from the backup are REMOVED (not left stale), and
+ * importChildBackup clears backup-covered registry keys the file
+ * does not contain. Returns how many stale keys were cleared.
+ */
+export async function importBackup(json: string): Promise<{ ok: boolean; error?: string; clearedCount?: number }> {
   const outcome = await importChildBackup(json, async (restored) => {
     if (restored.profile) await writeJson('profile', restored.profile);
+    else await AsyncStorage.removeItem('profile');
     await writeJson('rewards', restored.rewards);
     await writeJson('mastery', restored.mastery);
     if (restored.settings) await writeJson('settings', { ...DEFAULT_SETTINGS, ...(restored.settings as Partial<AppSettings>) });
+    else await AsyncStorage.removeItem('settings');
     await writeJson('attemptLog', restored.attemptLog);
     await writeJson('grantedAchievements', restored.grantedAchievements);
     if (restored.sessionSettings) await writeJson('sessionSettings', normalizeSessionSettings(restored.sessionSettings as Partial<SessionSettings>));
+    else await AsyncStorage.removeItem('sessionSettings');
     for (const d of PLACEMENT_DOMAINS) {
       const placed = restored.placements?.[d];
       if (placed) await AsyncStorage.setItem(`placement:${d}`, placed);
@@ -351,7 +360,9 @@ export async function importBackup(json: string): Promise<{ ok: boolean; error?:
     }
     await AsyncStorage.setItem('storageVersion', String(STORAGE_VERSION));
   });
-  return outcome.ok ? { ok: true } : { ok: false, error: outcome.error };
+  return outcome.ok
+    ? { ok: true, clearedCount: outcome.clearedKeys?.length ?? 0 }
+    : { ok: false, error: outcome.error };
 }
 
 // ---------------------------------------------------------------------------

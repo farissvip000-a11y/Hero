@@ -1,7 +1,13 @@
-// Human-observed fluency measurement UI (round 2). A parent (or the child
-// self-timing) watches the child read aloud, taps words to mark errors, and
-// the app computes WCPM, accuracy and comprehension SEPARATELY via the
-// fluency engine. The app never claims to score speech automatically.
+// Human-observed fluency measurement UI (round 2). A parent watches the
+// child read aloud, taps words to mark errors, and the app computes
+// WCPM, accuracy and comprehension SEPARATELY via the fluency engine.
+// The app never claims to score speech automatically.
+//
+// Re-audit M-D: this observer is a PARENT tool. It renders only behind
+// ParentPinGate, and every saved record's `observedBy` is derived from
+// the live parent PIN session (session.observedBy()) — never a
+// hardcoded 'parent' a child could stamp on a self-made measurement.
+// If the session relocks before saving, nothing is recorded.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
@@ -12,6 +18,8 @@ import {
   type FluencyErrors, type FluencyRecord, type ReadingLanguage, type ReadingMode,
 } from './engineAdapter';
 import Celebration from './Celebration';
+import ParentPinGate from './ParentPinGate';
+import { useParentSession } from './ParentSession';
 
 export type WordMark = 'correct' | 'omission' | 'substitution' | 'misread' | 'selfCorrected';
 const MARK_CYCLE: WordMark[] = ['correct', 'omission', 'substitution', 'misread', 'selfCorrected'];
@@ -24,7 +32,7 @@ const MARK_COLORS: Record<WordMark, string> = {
 
 export interface FluencyQuestionItem { id: string; promptAr: string; options: string[]; answer: string }
 
-export function FluencyObserver({ language, level, textId, title, words, questions, audioText, skillId, onClose }: {
+export interface FluencyObserverProps {
   language: ReadingLanguage;
   level: 1 | 2 | 3;
   textId: string;
@@ -34,7 +42,24 @@ export function FluencyObserver({ language, level, textId, title, words, questio
   audioText: string;
   skillId: string;
   onClose: () => void;
-}) {
+}
+
+/**
+ * Parent-gated entry (M-D): the measurement itself — timer, word
+ * marking, saving — exists only inside an unlocked parent PIN
+ * session. A child reaching /arabic/fluency or /english/reading sees
+ * the PIN gate here, not a recordable observer.
+ */
+export function FluencyObserver(props: FluencyObserverProps) {
+  return (
+    <ParentPinGate title="📈 قياس الطلاقة — لولي الأمر">
+      <FluencyObserverInner {...props} />
+    </ParentPinGate>
+  );
+}
+
+function FluencyObserverInner({ language, level, textId, title, words, questions, audioText, skillId, onClose }: FluencyObserverProps) {
+  const session = useParentSession();
   const scale = useTextScale();
   const speak = useSpeak();
   const [mode, setMode] = useState<ReadingMode>('independent');
@@ -48,6 +73,7 @@ export function FluencyObserver({ language, level, textId, title, words, questio
   const [compCorrect, setCompCorrect] = useState(0);
   const [saved, setSaved] = useState<FluencyRecord | null>(null);
   const [scheduled, setScheduled] = useState(false);
+  const [saveBlocked, setSaveBlocked] = useState('');
 
   useEffect(() => { setMarks(words.map(() => 'correct')); }, [words]);
   useEffect(() => {
@@ -94,6 +120,16 @@ export function FluencyObserver({ language, level, textId, title, words, questio
     setQIdx(qIdx + 1); setQPicked(null);
   }
   async function save(comp: number) {
+    // M-D: attribution comes from the live PIN session at save time.
+    // A relocked session records nothing — no parent claim without a
+    // parent session to back it.
+    const observedBy = session.observedBy();
+    if (!observedBy) {
+      setSaveBlocked('أُقفلت جلسة ولي الأمر قبل الحفظ، فلم يُسجَّل القياس. افتح بالرقم السري ثم أعد القياس.');
+      setPhase('read');
+      return;
+    }
+    setSaveBlocked('');
     const seconds = Math.max(1, elapsed);
     const input = {
       language, level, textId,
@@ -104,7 +140,7 @@ export function FluencyObserver({ language, level, textId, title, words, questio
       comprehensionCorrect: comp,
       comprehensionTotal: questions.length,
       mode,
-      observedBy: 'parent' as const,
+      observedBy,
     };
     const preview = computeFluency(input);
     const record = await saveFluencyRecord(input);
@@ -164,6 +200,7 @@ export function FluencyObserver({ language, level, textId, title, words, questio
     <Card>
       <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{title}</Text>
       <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>قياس بملاحظة ولي الأمر: يقرأ الطفل بصوت عالٍ، وولي الأمر يضغط الكلمات الخاطئة</Text>
+      {saveBlocked ? <Text accessibilityRole="alert" style={{ fontSize: 14 * scale, color: colors.danger, textAlign: 'center' }}>{saveBlocked}</Text> : null}
       <View style={s.row}>
         <ChoiceButton label="📖 قراءة مستقلة" state={mode === 'independent' ? 'selected' : 'idle'} onPress={() => setMode('independent')} />
         <ChoiceButton label="🤝 قراءة بمساعدة" state={mode === 'assisted' ? 'selected' : 'idle'} onPress={() => setMode('assisted')} />

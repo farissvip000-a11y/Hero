@@ -6,11 +6,17 @@
 //  - Shared lock-session: background / 120s idle / leaving the parent
 //    area relocks everywhere at once (H3).
 //  - 5 failures → 60s lockout with a visible countdown.
-//  - Forgot PIN: export-first, then type «مسح» + long-press wipe.
+//  - Forgot PIN (re-audit M-A): export exists ONLY inside one atomic
+//    commit — type «مسح» first, then a single long-press exports and
+//    immediately wipes. There is no standalone export and no
+//    cancellable state after an export, so holding the device can
+//    never yield a backup without paying the wipe.
+//  - Activity (re-audit M-C): touches inside the unlocked parent area
+//    refresh the idle clock via session.touch().
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { View, Text, TextInput, StyleSheet, ScrollView, Platform, Share } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
-import { ScreenHeader, PrimaryButton, Card } from './ui';
+import { ScreenHeader, PrimaryButton, Card, ChoiceButton } from './ui';
 import { useTextScale } from './hooks';
 import {
   hasParentPin,
@@ -22,6 +28,7 @@ import {
 import { useParentSession, RelockOnLeave } from './ParentSession';
 import {
   ADULT_LONG_PRESS_MS,
+  forgotWipeSteps,
   isWipeConfirmText,
   sanitizePinInput,
   validatePinSetup,
@@ -47,7 +54,8 @@ export default function ParentPinGate({
   const [msg, setMsg] = useState('');
   const [lockoutSec, setLockoutSec] = useState(0);
   const [wipeText, setWipeText] = useState('');
-  const [exported, setExported] = useState(false);
+  const [wantExport, setWantExport] = useState(true);
+  const [committing, setCommitting] = useState(false);
   const lockoutTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const refreshMode = useCallback(async () => {
@@ -58,6 +66,19 @@ export default function ParentPinGate({
   useEffect(() => {
     void refreshMode();
   }, [refreshMode]);
+
+  // Re-derive the gate mode whenever the session (re)locks: after PIN
+  // setup + unlock, `mode` still says 'setup', so a later lock would
+  // otherwise show the setup form again and let anyone overwrite the
+  // PIN without knowing the current one. A locked gate with an
+  // existing PIN must always present the unlock form.
+  useEffect(() => {
+    if (!session.unlocked) {
+      setPin('');
+      setConfirmPin('');
+      void refreshMode();
+    }
+  }, [session.unlocked, refreshMode]);
 
   useEffect(() => {
     return () => {
@@ -119,9 +140,8 @@ export default function ParentPinGate({
     }
   }
 
-  async function doExportFirst() {
-    const json = await exportBackup();
-    setExported(true);
+  /** Delivers the backup file (web download or native share sheet). */
+  async function deliverExport(json: string): Promise<void> {
     if (Platform.OS === 'web') {
       try {
         const doc = (globalThis as { document?: { createElement: (t: string) => { href: string; download: string; click: () => void } } }).document;
@@ -133,26 +153,52 @@ export default function ParentPinGate({
         a.download = 'heroes-academy-backup.json';
         a.click();
         URL.revokeObjectURL(url);
-        setMsg('تم تنزيل النسخة الاحتياطية — احفظها في مكان آمن');
         return;
       } catch {
         /* fall through to share */
       }
     }
     await Share.share({ message: json });
-    setMsg('تمت مشاركة النسخة الاحتياطية — احفظها في مكان آمن');
   }
 
-  async function doWipe() {
-    if (!isWipeConfirmText(wipeText)) {
+  /**
+   * M-A atomic commit: the ONLY path that can produce a forgot-PIN
+   * export. Requires the typed «مسح» confirmation (forgotWipeSteps
+   * authorizes nothing before it), then — in one uncancellable run —
+   * exports (when chosen) and immediately wipes. Even if delivering
+   * the export fails or the share sheet is dismissed, the wipe still
+   * completes: no usable export-without-wipe state can remain.
+   */
+  async function doForgotCommit() {
+    const steps = forgotWipeSteps(wipeText, wantExport);
+    if (steps.length === 0) {
       setMsg('اكتب كلمة «مسح» أولًا للتأكيد');
       return;
     }
+    if (committing) return;
+    setCommitting(true);
+    setMsg(wantExport ? 'جارٍ التصدير ثم المسح…' : 'جارٍ المسح…');
+    let exportNote = '';
+    try {
+      if (steps.includes('export')) {
+        const json = await exportBackup();
+        try {
+          await deliverExport(json);
+          exportNote = 'تم تصدير النسخة الاحتياطية. ';
+        } catch {
+          exportNote = 'تعذّر تسليم النسخة الاحتياطية. ';
+        }
+      }
+    } catch {
+      exportNote = 'تعذّر إنشاء النسخة الاحتياطية. ';
+    }
+    // The wipe is part of the same commit — it runs unconditionally.
     await wipeForPinReset();
     session.lock();
     setWipeText('');
-    setExported(false);
-    setMsg('تم المسح. أنشئ رقمًا سريًا جديدًا للبدء من جديد');
+    setWantExport(true);
+    setCommitting(false);
+    setMsg(`${exportNote}تم المسح. أنشئ رقمًا سريًا جديدًا للبدء من جديد`);
     await refreshMode();
   }
 
@@ -162,7 +208,11 @@ export default function ParentPinGate({
     return (
       <>
         <RelockOnLeave />
-        {children}
+        {/* M-C: any touch inside the unlocked parent area is activity —
+            the 120s relock is idle-based, not absolute from unlock. */}
+        <View style={{ flex: 1 }} onTouchStart={session.touch} onTouchMove={session.touch}>
+          {children}
+        </View>
       </>
     );
   }
@@ -261,14 +311,18 @@ export default function ParentPinGate({
         {mode === 'forgot' && (
           <>
             <Text style={[s.body, { fontSize: 15 * scale }]}>
-              ⚠️ لا يمكن استرجاع الرقم نفسه. الاستعادة تمسح الرقم السري وكل تقدم الطفل على هذا الجهاز. صدّر نسخة احتياطية أولًا إن أردت الاحتفاظ بالتقدم.
+              ⚠️ لا يمكن استرجاع الرقم نفسه. الاستعادة تمسح الرقم السري وكل تقدم الطفل على هذا الجهاز. التصدير والمسح إجراء واحد لا ينفصل: اكتب «مسح» أولًا، ثم اضغط مطوّلًا — عندها تُصدَّر النسخة ويُمسح الجهاز فورًا دون إمكانية إلغاء بينهما. الإلغاء قبل ذلك لا يُصدّر شيئًا.
             </Text>
-            <PrimaryButton label="📤 صدّر نسخة احتياطية أولًا" color={colors.sky} onPress={() => void doExportFirst()} />
-            {exported && (
-              <Text style={[s.body, { fontSize: 14 * scale, color: colors.success }]}>
-                ✅ تم تصدير النسخة. بعد المسح يمكنك استعادتها من لوحة ولي الأمر.
-              </Text>
-            )}
+            <ChoiceButton
+              label="📤 تصدير نسخة احتياطية ثم مسح"
+              state={wantExport ? 'selected' : 'idle'}
+              onPress={() => setWantExport(true)}
+            />
+            <ChoiceButton
+              label="🗑️ مسح دون تصدير"
+              state={!wantExport ? 'selected' : 'idle'}
+              onPress={() => setWantExport(false)}
+            />
             <TextInput
               accessibilityLabel="اكتب كلمة مسح للتأكيد"
               style={[s.input, { fontSize: 18 * scale }]}
@@ -276,21 +330,32 @@ export default function ParentPinGate({
               onChangeText={setWipeText}
               placeholder="اكتب: مسح"
               placeholderTextColor={colors.muted}
+              editable={!committing}
             />
-            <LongPressBarrier
-              scale={scale}
-              label="اضغط مطوّلًا للمسح والبدء من جديد"
-              danger
-              onPass={() => void doWipe()}
-            />
-            <PrimaryButton
-              label="إلغاء"
-              color={colors.muted}
-              onPress={() => {
-                setMode('locked');
-                setMsg('');
-              }}
-            />
+            {isWipeConfirmText(wipeText) && !committing ? (
+              <LongPressBarrier
+                scale={scale}
+                label={wantExport ? 'اضغط مطوّلًا: تصدير ثم مسح فورًا' : 'اضغط مطوّلًا للمسح والبدء من جديد'}
+                danger
+                onPass={() => void doForgotCommit()}
+              />
+            ) : (
+              <Text style={[s.body, { fontSize: 14 * scale, color: colors.muted }]}>
+                {committing ? '⏳ جارٍ التنفيذ — لا يمكن الإلغاء الآن…' : 'اكتب «مسح» لتفعيل زر التنفيذ.'}
+              </Text>
+            )}
+            {!committing && (
+              <PrimaryButton
+                label="إلغاء (دون أي تصدير أو مسح)"
+                color={colors.muted}
+                onPress={() => {
+                  setMode('locked');
+                  setWipeText('');
+                  setWantExport(true);
+                  setMsg('');
+                }}
+              />
+            )}
           </>
         )}
 
