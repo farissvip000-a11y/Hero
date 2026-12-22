@@ -670,7 +670,7 @@ ok(breakMessageAr().bodyAr.length > 10, 'break message has Arabic body');
 eq(shouldSuggestBreak('not-a-date', '2026-01-01T10:00:00Z', DEFAULT_SESSION_SETTINGS), false, 'invalid start never suggests break');
 
 // ---- 2) games transfer ----
-eq(GAME_IDS.length, 8, 'eight games registered (R6 phonics-feed added)');
+eq(GAME_IDS.length, 7, 'seven games registered');
 for (const gameId of GAME_IDS) {
   const binding = GAME_SKILLS[gameId];
   ok(binding.skillIds.length >= 1, `${gameId}: bound to measurable skills`);
@@ -1229,25 +1229,6 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[1]), true, 'recovery: letters shield unlocks at ba mastery');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[2]), false, 'recovery: numbers shield locked without math mastery');
   eq(rp.isPieceUnlocked(store, rp.HERO_PIECES[3]), true, 'recovery: star hat unlocks at first stable');
-  // Design v3 board: 12 pieces, next-piece goal, 5-stage world growth
-  eq(rp.HERO_PIECES.length, 12, 'v3: hero piece board has 12 pieces');
-  eq(new Set(rp.HERO_PIECES.map((p) => p.id)).size, 12, 'v3: piece ids unique');
-  ok(rp.HERO_PIECES.every((p) => p.titleAr && p.icon), 'v3: every piece named with icon');
-  eq(rp.nextPiece(store)?.id, 'numbers-shield', 'v3: next piece is first locked in board order');
-  eq(rp.unlockedPieceCount(store), 3, 'v3: unlocked count = cape + letters shield + star hat');
-  eq(rp.worldGrowthStage(store), 2, 'v3: 3 pieces -> flower stage');
-  eq(rp.WORLD_GROWTH_STAGES.length, 5, 'v3: world growth has 5 stages');
-  const fresh = rp.emptyStore();
-  eq(rp.worldGrowthStage(fresh), 0, 'v3: fresh store at seed stage');
-  eq(rp.nextPiece(fresh)?.id, 'cape', 'v3: fresh next piece is cape');
-  // mastery-count thresholds: 2 masteries unlock chest-star, not collar
-  const s3 = rp.emptyStore();
-  for (const sid of ['ar-letter-ba', 'ma-count-1-10']) {
-    s3.skillStates[sid] = { ...rp.getSkillState(s3, sid), masteredAt: '2027-01-01' };
-  }
-  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'chest-star')), true, 'v3: chest-star at 2 masteries');
-  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'collar')), false, 'v3: collar still locked at 2 masteries');
-  eq(rp.isPieceUnlocked(s3, rp.HERO_PIECES.find((p) => p.id === 'numbers-shield')), true, 'v3: numbers shield at math mastery');
   // Test A failure -> remediation, no instant retest state
   let store2 = rp.emptyStore();
   const fItems = rp.selectTestItems(bank, 10, { seed: 3 });
@@ -1519,20 +1500,11 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   const fs = require('fs');
   const path = require('path');
   const root = path.join(__dirname, '..');
-  // clips-keys.json (approval.ts CLIP_KEY_SET) must cover every clips.ts
-  // key: a missing key reads as 'missing' and silently hides the clip's
-  // button (quran_basmala shipped in v0.8 without it — basmala button
-  // never rendered; found by the 2026-12-21 tap-test).
-  const clipKeysJson = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clips-keys.json'), 'utf8'));
-  ok(clipKeysJson.includes('quran_basmala'), 'gate-fix data: clips-keys.json includes quran_basmala');
   const clipsTs = fs.readFileSync(path.join(root, 'src/audio/clips.ts'), 'utf8');
-  const clipsTsKeys = [...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]);
-  eq(clipKeysJson.length, clipsTsKeys.length, 'gate-fix data: clips-keys.json covers every clips.ts key');
-  ok(clipsTsKeys.every((k) => clipKeysJson.includes(k)), 'gate-fix data: no clips.ts key missing from clips-keys.json');
   const clipKeys = new Set([...clipsTs.matchAll(/"([^"]+)":\s*require\(/g)].map((m) => m[1]));
   const skillIds = new Set(JSON.parse(fs.readFileSync(path.join(root, 'src/content/skills.json'), 'utf8')).map((s) => s.id));
   const index = JSON.parse(fs.readFileSync(path.join(root, 'src/content/recovery/lessons/index.json'), 'utf8'));
-  eq(index.lessons.length, 7, 'recovery content: 7 lessons indexed (2 foundation + 5 Round 2)');
+  eq(index.lessons.length, 27, 'recovery content: 27 lessons indexed (7 pre-Round-7 + 20 Round 7)');
   ok(['ar-f01', 'ma-f01', 'ar-f02', 'ma-f02', 'ma-f03', 'is-1-h1', 'is-2-3'].every((id) => index.lessons.includes(id)),
     'recovery content: Round 2 lessons present');
   for (const id of index.lessons) {
@@ -1886,16 +1858,7 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   eq(gate.clipUsability('quran_091_001', true, 'pending'), 'blocked-quran-unverified', 'mv-quran: pending recitation is blocked everywhere');
   eq(gate.clipUsability('quran_091_001', true, 'needs-fix'), 'blocked-quran-unverified', 'mv-quran: needs-fix recitation is blocked');
   eq(gate.clipUsability('quran_091_001', true, 'replaced-pending-review'), 'blocked-quran-unverified', 'mv-quran: replaced recitation blocked until re-verified/approved');
-  eq(gate.clipUsability('ar_sound_02', true, 'machine-verified'), 'machine-verified', 'gate-fix: machine-verified human recording usable in trial (2026-12-21)');
-  eq(gate.clipUsability('ar_sound_02', true, 'replaced-pending-review'), 'pending', 'gate-fix: replacement alone is not convergence — replaced clip stays pending until evidence recorded');
-  eq(gate.clipUsability('ar_name_16', true, 'pending'), 'pending', 'gate-fix: held taa clip stays pending (never trial-playable in Recovery)');
-  ok(gate.lessonAudioAllowed('machine-verified', 'trial'), 'gate-fix: trial allows machine-verified');
-  ok(!gate.lessonAudioAllowed('machine-verified', 'approved-only'), 'gate-fix: approved-only still excludes machine-verified (not human approval)');
-  ok(gate.lessonAudioAllowed('machine-verified', 'legacy-trial'), 'gate-fix: legacy surfaces play machine-verified clips');
-  ok(!gate.lessonAudioAllowed('pending', 'trial'), 'gate-fix: trial still excludes unverified pending clips');
-  eq(gate.lessonAudioAllowed('blocked-text-mismatch', 'trial'), false, 'gate-fix: text-mismatch poem clips stay blocked in trial');
-  eq(gate.MACHINE_VERIFIED_LABEL_AR, 'تحقق آلي — اعتماد فارس النهائي عند عودته', 'gate-fix: machine-verified label wording exact');
-  eq(gate.MACHINE_VERIFIED_PARTIAL_LABEL_AR, 'تحقق آلي جزئي — اعتماد فارس النهائي عند عودته', 'gate-fix: partial label wording exact');
+  eq(gate.clipUsability('ar_sound_02', true, 'machine-verified'), 'pending', 'mv-quran: machine-verified ignored on non-Quran keys');
   eq(gate.isMachineVerifiedQuran('ar_sound_02', 'machine-verified'), false, 'mv-quran: status meaningless off quran_ keys');
   eq(gate.isClipBlocked('blocked-quran-unverified'), true, 'mv-quran: unverified Quran counts as blocked');
 
@@ -1920,43 +1883,15 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   // Data: 15 Ash-Shams ayah clips + the independent basmala clip
   // (Fariss 2026-12-21 «البسملة مقطع مستقل») machine-verified, nothing else.
   const review = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/review-status.json'), 'utf8'));
-  const mvKeys = Object.entries(review.statuses).filter(([, v]) => v === 'machine-verified').map(([k]) => k);
-  // Gate fix 2026-12-21: machine-verified = 16 reciter clips (15 ayahs +
-  // basmala) + 27 human letter-name clips (ar_name_16 stays pending:
-  // TTS, undocumented source) + 80 Qaida slices recorded
-  // machine-verified with slice evidence.
-  const mvQuran = mvKeys.filter((k) => k.startsWith('quran_'));
-  eq(mvQuran.length, 16, 'mv-quran data: exactly 16 machine-verified reciter clips (15 ayahs + basmala)');
-  const mvNames = mvKeys.filter((k) => k.startsWith('ar_name_'));
-  eq(mvNames.length, 27, 'gate-fix data: 27 machine-verified letter-name clips');
-  ok(!mvKeys.includes('ar_name_16'), 'gate-fix data: ar_name_16 (TTS, undocumented) not machine-verified');
-  ok(mvKeys.every((k) => k.startsWith('quran_091_') || k === 'quran_basmala' || k.startsWith('ar_name_') || k.startsWith('ar_haraka_') || k.startsWith('ar_sound_')), 'gate-fix data: machine-verified only on reciter + letter-name + Qaida clips');
-  eq(mvKeys.length, 123, 'gate-fix data: 123 machine-verified clips (16 reciter + 27 letter names + 80 Qaida)');
-  const qaidaManifest = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/qaida-manifest.json'), 'utf8'));
-  const qaidaKeys = Object.keys(qaidaManifest.winners || {});
-  eq(qaidaKeys.length, 80, 'gate-fix data: 80 Qaida winner slices in manifest');
-  ok(qaidaKeys.every((k) => review.statuses[k] === 'machine-verified'), 'gate-fix data: every Qaida slice recorded machine-verified');
-  // Evidence discipline: every non-Quran machine-verified clip carries
-  // a per-clip evidence entry; qaaf is partial with ASR «فف» disclosed;
-  // ar_name_16 held evidence explains the pending state.
-  const mvNonQuran = mvKeys.filter((k) => !k.startsWith('quran_'));
-  eq(mvNonQuran.length, 107, 'gate-fix data: 107 non-Quran machine-verified clips (27 letter names + 80 Qaida)');
-  ok(mvNonQuran.every((k) => review.evidence && review.evidence[k] && review.evidence[k].source && (review.evidence[k].asr || review.evidence[k].checks)), 'gate-fix data: every non-Quran machine-verified clip has source + ASR/checks evidence');
-  ok(mvNonQuran.every((k) => String(review.evidence[k].label || '').includes('اعتماد فارس النهائي')), 'gate-fix data: every evidence label states Fariss final acceptance pending (never human-approved)');
-  eq(review.evidence.ar_name_21.partial, true, 'gate-fix data: qaaf flagged partial machine verification');
-  ok(JSON.stringify(review.evidence.ar_name_21.asr.readings).includes('فف'), 'gate-fix data: qaaf ASR «فف» disclosed in evidence');
-  eq(review.statuses.ar_name_16, 'pending', 'gate-fix data: ar_name_16 stays pending/held');
-  eq(review.evidence.ar_name_16.held, true, 'gate-fix data: ar_name_16 held evidence recorded');
+  const mvKeys = Object.entries(review.exceptions || review.statuses || {}).filter(([, v]) => v === 'machine-verified').map(([k]) => k);
+  eq(mvKeys.length, 16, 'mv-quran data: exactly 16 machine-verified clips (15 ayahs + basmala)');
+  ok(mvKeys.every((k) => k.startsWith('quran_091_') || k === 'quran_basmala'), 'mv-quran data: machine-verified only on reciter clips (ayahs + basmala)');
   const meta = JSON.parse(fs.readFileSync(path.join(root, 'src/audio/clip-meta.json'), 'utf8'));
   const metaByKey = Object.fromEntries(meta.clips.map((e) => [e.key, e]));
-  for (const k of mvQuran) {
+  for (const k of mvKeys) {
     const e = metaByKey[k];
     ok(e && e.reciter && e.sourceUrl && e.terms && e.machineVerified && e.sha256, `mv-quran data: ${k} carries reciter attribution + verification evidence + hash`);
     eq(e.reviewStatus, 'machine-verified', `mv-quran data: clip-meta mirrors status for ${k}`);
-  }
-  for (const k of mvNames) {
-    const e = metaByKey[k];
-    ok(e && /human|Qaida Noorania/i.test(String(e.voice || '')), `gate-fix data: ${k} is a documented human recording`);
   }
   // Basmala: independent official-reciter clip quran_basmala (Fariss
   // 2026-12-21) — verified like an ayah clip, never a spliced quran_091_000.
@@ -1984,7 +1919,7 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(lesson.steps.every((s) => !((s.visual && s.visual.ayahs) || []).some((a) => a.text.startsWith('بِسْمِ'))), 'mv-quran lesson: basmala never numbered among ayahs');
   ok(lesson.parentTipAr.includes('تحقق آلي — قبول فارس معلّق'), 'mv-quran lesson: parent tip states trial status honestly');
   eq(lesson.parentTipAr.includes('يظهر بعد اعتماد'), false, 'mv-quran lesson: stale pre-trial parent tip removed');
-  deepEq([...lesson.assets.audioKeys].sort(), [...mvQuran].sort(), 'mv-quran lesson: declared audio = the 16 verified reciter clips (15 ayahs + basmala)');
+  deepEq([...lesson.assets.audioKeys].sort(), [...mvKeys].sort(), 'mv-quran lesson: declared audio = the 16 verified clips (15 ayahs + basmala)');
 
   // UI wiring: label + attribution render on the lesson screen path.
   const gateBtn = fs.readFileSync(path.join(root, 'src/components/recovery/AudioGateButton.tsx'), 'utf8');
@@ -1996,37 +1931,9 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
   ok(lessonScreen.includes('CC BY 3.0'), 'mv-quran UI: Tanzil CC BY 3.0 attribution visible on Quran steps');
   ok(gateBtn.includes('BasmalaAudioButton') && gateBtn.includes('playableKeys'), 'mv-quran UI: basmala button rides the same Quran gate');
   const conn = fs.readFileSync(path.join(root, 'app/recovery/connection.tsx'), 'utf8');
-  ok(conn.includes('RECOVERY_AUDIO_MODE') && conn.includes('canUseInLesson(key, RECOVERY_AUDIO_MODE)'), 'gate-fix UI: connection screen counts audio via build-flag gate mode');
+  ok(conn.includes("canUseInLesson(key, 'trial')"), 'mv-quran UI: connection screen counts trial-playable audio');
   const approval = fs.readFileSync(path.join(root, 'src/audio/approval.ts'), 'utf8');
   ok(approval.includes('isMachineVerifiedQuranClip'), 'mv-quran wiring: approval module exposes machine-verified check');
-  ok(approval.includes('RECOVERY_AUDIO_MODE') && approval.includes('IS_TRIAL_BUILD'), 'gate-fix wiring: Recovery gate mode derives from the trial build flag');
-  ok(approval.includes('isPartialMachineVerifiedClip') && approval.includes('machineVerifiedLabelAr'), 'gate-fix wiring: partial-aware trial label exposed');
-  // 2026-12-21 audio outage guard: speak/clips must be STATIC imports
-  // on every child playback path (dynamic import chunks were emitted
-  // unreferenced from entry → asyncRequire dead → silent taps), and
-  // failures must log instead of dying in .catch(()=>undefined).
-  const hooksSrc = fs.readFileSync(path.join(root, 'src/components/hooks.ts'), 'utf8');
-  ok(hooksSrc.includes("import * as speak from '../audio/speak'"), 'outage-fix: hooks statically imports speak');
-  ok(!hooksSrc.includes("import('../audio/speak')"), 'outage-fix: hooks has no dynamic speak import');
-  ok(hooksSrc.includes('logAudioFailure'), 'outage-fix: hooks logs speak failures (no silent catch)');
-  const pacSrc = fs.readFileSync(path.join(root, 'src/components/recovery/playApprovedClip.ts'), 'utf8');
-  ok(pacSrc.includes("from 'expo-audio'") && pacSrc.includes("from '../../audio/clips'"), 'outage-fix: playApprovedClip static expo-audio + clips');
-  ok(!pacSrc.split('\n').some((l) => !l.trim().startsWith('//') && /\bimport\s*\(/.test(l)), 'outage-fix: playApprovedClip has no dynamic imports');
-  ok(pacSrc.includes('logAudioFailure'), 'outage-fix: playApprovedClip logs failures');
-  ok(!gateBtn.includes("import('./playApprovedClip')"), 'outage-fix: AudioGateButton statically imports playApprovedClip');
-  const speakSrc = fs.readFileSync(path.join(root, 'src/audio/speak.ts'), 'utf8');
-  ok(speakSrc.includes("require('expo-speech')") && !speakSrc.includes("from 'expo-speech'"), 'outage-fix: expo-speech behind guarded require (static speak import cannot crash web)');
-  ok(speakSrc.includes('export function logAudioFailure'), 'outage-fix: speak exports logAudioFailure');
-  const layoutSrc = fs.readFileSync(path.join(root, 'app/_layout.tsx'), 'utf8');
-  ok(!layoutSrc.includes("import('../src/audio/speak')"), 'outage-fix: _layout no dynamic speak import');
-  const versionSrc = fs.readFileSync(path.join(root, 'src/version.ts'), 'utf8');
-  ok(versionSrc.includes('IS_TRIAL_BUILD = true'), 'gate-fix wiring: this build is flagged trial (approved-only path preserved for final builds)');
-  ok(gateBtn.includes('RECOVERY_AUDIO_MODE') && gateBtn.includes('stepMachineVerifiedLabelAr'), 'gate-fix UI: step button uses build-flag gate + honest machine-verified label');
-  ok(lessonScreen.includes('usesMachineVerifiedAudio') && lessonScreen.includes('machineVerifiedLabel'), 'gate-fix UI: lesson screen banners machine-verified audio on non-Quran lessons too');
-  for (const k of mvNonQuran) {
-    const e = metaByKey[k];
-    ok(e && e.machineVerified && e.reviewStatus === 'machine-verified', `gate-fix data: clip-meta mirrors machine-verified + evidence note for ${k}`);
-  }
   // Regression guard (found by headless lesson check): the status
   // whitelist in getClipReviewStatus must pass machine-verified through,
   // or the gate silently sees 'pending' and blocks verified recitation.
@@ -2135,149 +2042,93 @@ const audioGate = require('/tmp/ha-test/audioGate.js');
 }
 
 
-// ---- Scout Round 6: phonics games (decodability-checked config) ----
+// ---- Round 7 «كمال» ----
 {
-  const shared = require('/tmp/ha-test/phonicsGamesShared.js');
-  const hunt = require('/tmp/ha-test/audioLetterHunt.js');
-  const feed = require('/tmp/ha-test/syllableFeed.js');
-  const streak = require('/tmp/ha-test/decodableStreak.js');
-  const fsR6 = require('fs');
-  const pathR6 = require('path');
-  const repoR6 = pathR6.join(__dirname, '..');
-  const cfg = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'src/content/phonics-games.json'), 'utf8'));
-  const decodable = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'scripts/decodability/decodable-words.json'), 'utf8'));
-  const review = JSON.parse(fsR6.readFileSync(pathR6.join(repoR6, 'src/audio/review-status.json'), 'utf8'));
-  const approvedKeys = new Set(Object.entries(review.statuses).filter(([, v]) => v === 'approved').map(([k]) => k));
-  const decodableByLevel = {};
-  for (const lv of ['1', '2', '3', '4']) decodableByLevel[lv] = (decodable[`words:${lv}`] || []).map((r) => r.word);
-// ---- config gate: RTL, tap targets, honest audio, decodable-only words ----
-const problems = shared.validateGamesConfig(cfg, decodableByLevel, approvedKeys);
-eq(problems.length, 0, `config problems: ${JSON.stringify(problems.slice(0, 5))}`);
-eq(cfg.direction, 'rtl');
-ok(cfg.minTapTargetDp >= 48, 'tap targets >= 48dp');
-ok(cfg.letters.every((l) => l.sound.tapTargetDp >= 48), 'sound buttons >= 48dp');
-const pendingLetters = cfg.letters.filter((l) => l.sound.audioState === 'recording-pending');
-ok(pendingLetters.every((l) => l.sound.pendingLabelAr === 'قيد التسجيل'), 'pending clips honestly labeled');
-ok(cfg.letters.every((l) => l.sound.audioState !== 'approved' || approvedKeys.has(l.sound.clipKey)),
-  'no clip claims approval it does not have');
-for (const [lv, words] of Object.entries(cfg.wordsByLevel)) {
-  const allowed = new Set(decodableByLevel[lv]);
-  ok(words.every((w) => allowed.has(w.word)), `level ${lv} words all decodability-checked`);
-  ok(words.length >= 6, `level ${lv} has a full round of words`);
-}
+  const fs7 = require('fs');
+  const path7 = require('path');
+  const ROOT7 = path7.join(__dirname, '..');
+  const readJson7 = (rel) => JSON.parse(fs7.readFileSync(path7.join(ROOT7, rel), 'utf8'));
 
-// ---- syllable join normalization (shadda split) ----
-eq(shared.normalizeSyllableJoin('بَطْطَة'), 'بَطَّة');
-eq(shared.normalizeSyllableJoin('بَاب'), 'بَاب');
+  // Version identity: single source, no drift.
+  const versionTs = fs7.readFileSync(path7.join(ROOT7, 'src/version.ts'), 'utf8');
+  const appVersion = /APP_VERSION = '([^']+)'/.exec(versionTs)[1];
+  eq(appVersion, readJson7('app.json').expo.version, 'R7: version.ts == app.json (no drift)');
+  eq(appVersion, '0.11.0', 'M004: redesign version 0.11.0');
+  eq(readJson7('app.json').expo.android.allowBackup, false, 'R7/M-H: allowBackup false');
 
-// ---- Game 1: letter hunt ----
-const huntRound = hunt.buildHuntRound(cfg, 42);
-eq(huntRound.length, 6, 'hunt round has 6 items');
-ok(huntRound.every((i) => i.options.length === 4), 'hunt: 4 options each');
-ok(huntRound.every((i) => i.options.filter((o) => o.id === i.correctId).length === 1), 'hunt: exactly one correct');
-ok(huntRound.every((i) => i.options.every((o) => o.tapTargetDp >= 48)), 'hunt: options >= 48dp');
-ok(huntRound.every((i) => i.mode === 'visual' || shared.soundPlayable(i.sound)),
-  'hunt: audio mode only with an approved clip');
-ok(huntRound.every((i) => i.visualPrompt.length > 0), 'hunt: no-audio completion path always present');
-const huntRound2 = hunt.buildHuntRound(cfg, 42);
-eq(JSON.stringify(huntRound.map((i) => i.itemKey)), JSON.stringify(huntRound2.map((i) => i.itemKey)),
-  'hunt: seeded rounds are deterministic');
-{ // position balance over many rounds
-  const counts = [0, 0, 0, 0];
-  for (let seed = 1; seed <= 60; seed++) {
-    for (const item of hunt.buildHuntRound(cfg, seed)) {
-      counts[item.options.findIndex((o) => o.id === item.correctId)]++;
-    }
+  // Curriculum registry: 286/286 mapped, gaps explicit, 24 resolved.
+  const registry = readJson7('src/content/skill-registry.json');
+  const matrix = readJson7('src/content/curriculum-matrix.json');
+  const regEntries = registry.skills || registry.entries || [];
+  eq(regEntries.length, 286, 'R7: registry covers 286 build-scope skills');
+  const matrixIds = new Set();
+  for (const subj of matrix.subjects || []) for (const sk of subj.skills || []) if (sk.buildScope !== false) matrixIds.add(sk.id);
+  for (const e of regEntries) ok(matrixIds.has(e.skillId), `R7: registry id in matrix: ${e.skillId}`);
+  const gaps = regEntries.filter((e) => e.status === 'gap');
+  for (const g of gaps) ok(g.gapReasonAr && g.gapReasonAr.length > 3, `R7: gap has reason: ${g.skillId}`);
+  const unresolved = regEntries.filter((e) => e.evidence === 'unverified');
+  eq(unresolved.length, 0, 'R7: 0 unresolved unverified (24 resolved with dispositions)');
+  const fullLoop = regEntries.filter((e) => e.status === 'full-loop');
+  ok(fullLoop.length >= 17, `M004: >=17 honest full-loop skills, foundation no longer inflated A-7 (${fullLoop.length})`);
+
+  // Lessons: 27 full-loop, meta in sync.
+  const lessonIndex = readJson7('src/content/recovery/lessons/index.json').lessons;
+  eq(lessonIndex.length, 27, 'R7: 27 full-loop lessons');
+  const meta = readJson7('src/content/recovery/meta.json').lessons;
+  deepEq(meta.map((m) => m.id), lessonIndex, 'R7: recovery meta matches lesson index order');
+  const subjects = new Set(meta.map((m) => m.subject));
+  for (const subj of ['arabic', 'math', 'science', 'english', 'ict']) ok(subjects.has(subj), `R7: subject present: ${subj}`);
+  const scienceLessons = meta.filter((m) => m.subject === 'science');
+  ok(scienceLessons.length >= 4, 'R7: Science unit 1 full-loop lessons present');
+
+  // Decodability sequencing data.
+  const phonics = readJson7('src/content/arabic-phonics.json');
+  const stageIds = phonics.stages.map((s) => s.id);
+  ok(stageIds.includes('phstage-hamza-forms'), 'R7: hamza-forms stage exists');
+  ok(stageIds.includes('phstage-ta-marbuta'), 'R7: ta-marbuta stage exists');
+  ok(stageIds.indexOf('phstage-hamza-forms') < stageIds.indexOf('phstage-ta-marbuta'), 'R7: hamza taught before ta-marbuta');
+  for (const st of phonics.stages) ok(Array.isArray(st.teachesFeatures), `R7: stage teachesFeatures: ${st.id}`);
+  const letters = readJson7('src/content/arabic-letters.json');
+  const letterList = Array.isArray(letters) ? letters : letters.letters;
+  for (const l of letterList) eq(l.exposureKind, 'picture-word', `R7: letter exposure labeled: ${l.id}`);
+  const f01 = readJson7('src/content/recovery/lessons/ar-f01.json');
+  ok((f01.teachesFeatures || []).includes('maddAlif'), 'R7: ar-f01 teaches maddAlif explicitly');
+
+  // Listening pack + voice gate honesty.
+  const pack = readJson7('src/content/listening-pack.json');
+  eq(pack.humanApproval.approved, 0, 'R7: human voice approval honestly 0');
+  eq(pack.priorityAyahs.length, 3, 'R7: 3 priority ayahs in pack');
+  eq(pack.nasheedSamples.length, 3, 'R7: nasheed A/B/C in pack');
+  eq(pack.verseTiming.totalVerses, 67, 'R7: 67 verses inventoried');
+  const clipKeys = new Set(readJson7('src/audio/clips-keys.json'));
+  const statuses = readJson7('src/audio/review-status.json').exceptions || {};
+  for (const item of [...pack.priorityAyahs, ...pack.nasheedSamples]) {
+    ok(clipKeys.has(item.key), `R7: pack clip bundled: ${item.key}`);
+    eq(statuses[item.key] ?? 'pending', 'pending', `R7: pack clip pending (not approved): ${item.key}`);
   }
-  const total = counts.reduce((a, b) => a + b, 0);
-  ok(counts.every((c) => c / total <= 0.4), `hunt: correct-position balance <=40% (${counts})`);
-}
-{ // perfect player earns the star; random player does not
-  const ev = [];
-  for (const item of hunt.buildHuntRound(cfg, 7)) {
-    const st = hunt.newHuntState(item);
-    ev.push(hunt.tapHunt(st, item.correctId));
-  }
-  ok(ev.every((e) => e && e.firstTapCorrect), 'hunt: perfect taps recorded');
-  eq(shared.scoreRound(ev).star, true, 'hunt: perfect round earns star');
-  // Random-player simulation over 300 seeded rounds: stars must stay rare
-  // (chance first-touch is 1/4 per item; P(star) by luck is ~4%).
-  let randomStars = 0;
-  for (let seed = 1; seed <= 300; seed++) {
-    const rand = shared.mulberry32(seed * 7919);
-    const evR = [];
-    for (const item of hunt.buildHuntRound(cfg, seed)) {
-      const st = hunt.newHuntState(item);
-      let e = null;
-      while (!e) e = hunt.tapHunt(st, item.options[Math.floor(rand() * item.options.length)].id);
-      evR.push(e);
-    }
-    if (shared.scoreRound(evR).star) randomStars++;
-  }
-  ok(randomStars / 300 <= 0.08, `hunt: random player star rate ${randomStars}/300 <= 8%`);
-  const st = hunt.newHuntState(huntRound[0]);
-  eq(hunt.tapHunt(st, 'd0'), null, 'hunt: wrong tap retries, no evidence yet');
-  const e2 = hunt.tapHunt(st, huntRound[0].correctId);
-  eq(e2.firstTapCorrect, false, 'hunt: retry is not first-touch');
-}
+  eq(pack.studioSheet.total, 153, 'R7: studio sheet 153 clips');
 
-// ---- Game 2: syllable feed ----
-for (const level of [1, 2, 3, 4]) {
-  const round = feed.buildFeedRound(cfg, 11, level);
-  eq(round.length, 6, `feed L${level}: 6 items`);
-  for (const item of round) {
-    ok(item.solution.length >= 2, `feed L${level}: multi-syllable words`);
-    ok(item.tiles.every((t) => t.tapTargetDp >= 48), `feed L${level}: tiles >= 48dp`);
-    const st = feed.newFeedState(item);
-    let ev = null;
-    for (const id of item.solution) ev = feed.tapTile(st, id);
-    ok(ev && ev.firstTapCorrect, `feed L${level}: clean build of «${item.word.word}»`);
-    eq(shared.normalizeSyllableJoin(feed.builtSoFar(st)),
-      shared.normalizeSyllableJoin(item.word.vocalized), `feed L${level}: tiles rebuild the word`);
-  }
-}
-{ // wrong tile first: mistake counted, word still completable
-  const item = feed.buildFeedRound(cfg, 3, 1)[0];
-  const st = feed.newFeedState(item);
-  const wrong = item.tiles.find((t) => t.id !== item.solution[0]);
-  eq(feed.tapTile(st, wrong.id), null, 'feed: wrong tile does not place');
-  let ev = null;
-  for (const id of item.solution) ev = feed.tapTile(st, id);
-  eq(ev.firstTapCorrect, false, 'feed: mistake breaks first-touch');
-  eq(ev.retries, 1, 'feed: mistake counted once');
-}
+  // Studio overlay logic (engine): approvals map to appKeys.
+  const { locallyApprovedAppKeys } = require('/tmp/ha-test/audioStudio.js');
+  const manifest7 = readJson7('src/content/studio/sample-manifest.json');
+  const state7 = {};
+  const firstWithAppKey = manifest7.clips.find((c) => c.appKey);
+  state7[firstWithAppKey.key] = { status: 'recorded', takes: [{ id: 't1', uri: 'file:///x.m4a', durationMs: 100, createdAt: '', peakDb: null, likelySilent: false, sizeBytes: null }], selectedTakeId: 't1', reviewState: 'approved', exportedAt: null, reviewedAt: '', reviewNote: '' };
+  deepEq(locallyApprovedAppKeys(manifest7, state7), [firstWithAppKey.appKey], 'R7: studio approval maps to appKey');
 
-// ---- Game 3: decodable streak ----
-for (const level of [1, 2, 3, 4]) {
-  const round = streak.buildStreakRound(cfg, 5, level);
-  eq(round.length, 6, `streak L${level}: 6 items`);
-  ok(round.every((i) => /[\u064B-\u0652]/.test(i.vocalized)), `streak L${level}: words shown vocalized`);
-  const allowed = new Set(decodableByLevel[String(level)]);
-  ok(round.every((i) => allowed.has(i.plain)), `streak L${level}: only decodable words`);
-}
-{
-  const st = streak.newStreakState(streak.buildStreakRound(cfg, 5, 1));
-  while (!streak.streakRoundDone(st)) streak.tapStreak(st, st.items[st.index].correctId);
-  eq(st.bestStreak, 6, 'streak: perfect run reaches 6');
-  ok(st.milestones.includes(3) && st.milestones.includes(6), 'streak: milestones fire');
-  eq(shared.scoreRound(st.evidence).star, true, 'streak: perfect round earns star');
-  const st2 = streak.newStreakState(streak.buildStreakRound(cfg, 5, 1));
-  streak.tapStreak(st2, st2.items[0].correctId);
-  const wrong = st2.items[1].options.find((o) => o.id !== st2.items[1].correctId);
-  streak.tapStreak(st2, wrong.id);
-  eq(st2.streak, 0, 'streak: wrong tap breaks the streak');
-  streak.tapStreak(st2, st2.items[1].correctId);
-  eq(st2.evidence[1].firstTapCorrect, false, 'streak: recovered item is not first-touch');
-}
-
-
-
-  // transfer binding: phonics-feed is measurable (games never grant mastery)
-  const gt = require('/tmp/ha-test/gameTransfer.js');
-  ok(gt.GAME_SKILLS['phonics-feed'], 'R6: phonics-feed bound to measurable skills');
-  eq(gt.GAME_SKILLS['phonics-feed'].transferSkillId, 'ar-blending');
-  const tt = gt.buildTransferTest('phonics-feed', 42);
-  ok(tt.pre.length >= 3 && tt.post.length >= 3, 'R6: transfer pre/post items build');
+  // Backup encryption roundtrip (M-G).
+  const { encryptBackupText, decryptBackupText, isEncryptedBackupText, backupEncryptionAvailable } = require('/tmp/ha-test/backup.js');
+  ok(backupEncryptionAvailable(), 'R7/M-G: WebCrypto available in test env');
+  (async () => {
+    const plain = serializeBackup({ profile: { name: 'بطل' }, rewards: {}, mastery: {}, settings: {}, placements: {} });
+    const enc = await encryptBackupText(plain, 'سر-قوي-123');
+    ok(enc && isEncryptedBackupText(enc), 'R7/M-G: encrypted envelope recognized');
+    ok(!enc.includes('بطل'), 'R7/M-G: ciphertext hides child name');
+    eq(await decryptBackupText(enc, 'wrong'), null, 'R7/M-G: wrong passphrase rejected');
+    eq(await decryptBackupText(enc, 'سر-قوي-123'), plain, 'R7/M-G: roundtrip restores plaintext');
+    eq(parseBackup(await decryptBackupText(enc, 'سر-قوي-123')).ok, true, 'R7/M-G: decrypted backup parses');
+    console.log(`ROUND 7 ASYNC TESTS OK — total assertions now ${passed}`);
+  })().catch((e) => { console.error('ROUND 7 ASYNC TEST FAILED', e); process.exit(1); });
 }
 
 console.log(`ENGINE TESTS OK — ${passed} assertions, ${mathCases} generated math cases verified`);

@@ -47,7 +47,7 @@ export function RecoveryGameShell({
           accessibilityRole="button"
           accessibilityLabel="الخروج إلى البيت"
           style={s.iconBtn}
-          onPress={() => router.replace('/recovery')}
+          onPress={() => router.replace('/home')}
         >
           <Text style={{ fontSize: 24 * scale }}>🏠</Text>
         </Pressable>
@@ -185,7 +185,7 @@ export function GameEndScreen({
         accessibilityRole="button"
         accessibilityLabel="العودة إلى البيت"
         style={[s.endBtn, { backgroundColor: colors.violet }]}
-        onPress={() => router.replace('/recovery')}
+        onPress={() => router.replace('/home')}
       >
         <Text style={{ fontSize: 20 * scale, fontWeight: '900', color: '#fff' }}>🏠 البيت</Text>
       </Pressable>
@@ -197,8 +197,8 @@ const s = StyleSheet.create({
   shell: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconBtn: {
-    minHeight: 56,
-    minWidth: 56,
+    minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.button,

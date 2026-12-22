@@ -1,0 +1,2026 @@
+{
+  "_meta": {
+    "date": "2026-12-20",
+    "rule": "عناوين الوحدات والدروس مسجلة حرفيًا كما هي مطبوعة في الكتب (قاعدة فارس: ما تحرف نهائي). verified_from_book = قُرئ من فهرس/عناوين الكتاب نفسه بصريًا أو من طبقة نصه مع تحقق بصري. snippet_claim = ادعاء من نتائج بحث لم يُتحقق منه من الكتاب.",
+    "publisher": "المركز القومي للمناهج والبحث التربوي – بخت الرضا، وزارة التربية والتعليم، جمهورية السودان",
+    "scopeNote2026_12_20_2053": "قرار فارس «احذف التاريخ لحدي ما تصدر طبعة جديدة»: هياكل التاريخ مؤرشفة هنا خارج نطاق البناء (انظر build_scope في مادة history)؛ بقية المواد داخل النطاق، وSMILE استثناء وحيد موسوم لقاعدة نفس سنة الإصدار (سلسلة 2016، لا طبعة 2021، كتاب الإنجليزية الرسمي)"
+  },
+  "subjects": [
+    {
+      "id": "arabic",
+      "name": "اللغة العربية",
+      "book_title_as_printed": "اللغة العربية",
+      "grade_as_printed": "الصف الرابع – المرحلة الابتدائية",
+      "edition": "غير مذكور في الكتاب",
+      "pages_pdf": 104,
+      "file": "~/workspace/user/files/arb4.pdf",
+      "sha256": "31b96e6267708b0d23eb0163c2f0c086defe5773d6a56b94a883d52bc075aaf5",
+      "source": "نسخة فارس (arb4.pdf)؛ مطابق لنسخة qiraya.sd الرسمية",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "قيم وآداب",
+          "page": 5,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "ابتهالات",
+              "page": 6
+            },
+            {
+              "n": 2,
+              "title": "الصداقة كنز لا يفنى",
+              "page": 9
+            },
+            {
+              "n": 3,
+              "title": "شجاعة ونبل",
+              "page": 16
+            },
+            {
+              "n": 4,
+              "title": "حُرّية سَلام وعَدَالَة",
+              "page": 21
+            },
+            {
+              "n": 5,
+              "title": "نَصِيحَةُ أُمٍّ لابْنَتِها",
+              "page": 25
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "البيئة",
+          "page": 28,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الْمَاءُ فِي حَيَاتِنا",
+              "page": 29
+            },
+            {
+              "n": 2,
+              "title": "الْمَطَر",
+              "page": 31
+            },
+            {
+              "n": 3,
+              "title": "غابات السودان",
+              "page": 34
+            },
+            {
+              "n": 4,
+              "title": "التينة الحمقاء",
+              "page": 38
+            },
+            {
+              "n": 5,
+              "title": "تَلَوُّثُ الْمَاءِ والهَوَاء",
+              "page": 41
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "عظماء من بلادي",
+          "page": 45,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "بابكر بدري (رائد تعليم المرأة في السودان)",
+              "page": 46
+            },
+            {
+              "n": 2,
+              "title": "إسماعيل الأزهري",
+              "page": 50
+            },
+            {
+              "n": 3,
+              "title": "عبد القادر أوكير",
+              "page": 54
+            },
+            {
+              "n": 4,
+              "title": "الشَّيْخَةُ أَمُّونَةَ تُعَلّم القرآن، وتُطْعِمُ الطَّعَام",
+              "page": 57
+            },
+            {
+              "n": 5,
+              "title": "خَلِيل فَرَح (الْمُغَنّي الثَّائِر)",
+              "page": 60
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "من قصص الحيوان",
+          "page": 63,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "لغة الحيوان",
+              "page": 64
+            },
+            {
+              "n": 2,
+              "title": "من وفاء الحيوان",
+              "page": 67
+            },
+            {
+              "n": 3,
+              "title": "الْحَمَامَةُ الْمُطَوَّقَة",
+              "page": 73
+            },
+            {
+              "n": 4,
+              "title": "أُكِلْتُ يَوْمَ أُكِلَ الثَّوْرُ الأَبْيَض",
+              "page": 76
+            },
+            {
+              "n": 5,
+              "title": "مَنْ يُعَلّق الْجَرَسَ؟",
+              "page": 80
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "موضوعات متنوعة",
+          "page": 85,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "نُورُ الْقَمَر",
+              "page": 86
+            },
+            {
+              "n": 2,
+              "title": "الصَّيَّادُ والْجُمْجُمَة",
+              "page": 89
+            },
+            {
+              "n": 3,
+              "title": "الْعَلَم",
+              "page": 93
+            },
+            {
+              "n": 4,
+              "title": "حقوق الطّفل",
+              "page": 99
+            },
+            {
+              "n": 5,
+              "title": "بِلَادِي",
+              "page": 103
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "الرياضيات",
+      "book_title_as_printed": "الرياضيات",
+      "grade_as_printed": "الصف الرابع – المرحلة الابتدائية",
+      "edition": "الطبعة الثانية ٢٠٢١م",
+      "pages_pdf": 119,
+      "file": "~/workspace/user/files/math4.pdf",
+      "sha256": "a20bd3ebd69e94846559769492617403b41ac6c8a97e82936e5f632136b7f4cf",
+      "source": "نسخة فارس (math4.pdf)",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "مجموعة الأعداد الكلية",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الأعداد ضمن عشرات الألوف",
+              "page": 3
+            },
+            {
+              "n": 2,
+              "title": "الأعداد ضمن مئات الألوف",
+              "page": 7
+            },
+            {
+              "n": 3,
+              "title": "الأعداد ضمن الملايين",
+              "page": 9
+            },
+            {
+              "n": 4,
+              "title": "مقارنة الأعداد",
+              "page": 11
+            },
+            {
+              "n": 5,
+              "title": "الأعداد الأولية",
+              "page": 13
+            },
+            {
+              "n": 6,
+              "title": "الأعداد الزوجية والأعداد الفردية",
+              "page": 16
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "العمليات على الأعداد الكلية",
+          "page": 20,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "ضرب عدد مكون من ثلاثة أرقام في عدد من ثلاثة أرقام",
+              "page": 23
+            },
+            {
+              "n": 2,
+              "title": "قابلية القسمة",
+              "page": 25
+            },
+            {
+              "n": 3,
+              "title": "قابلية القسمة على 2",
+              "page": 28
+            },
+            {
+              "n": 4,
+              "title": "قابلية القسمة على ٣",
+              "page": 30
+            },
+            {
+              "n": 5,
+              "title": "قابلية القسمة على 5",
+              "page": 32
+            },
+            {
+              "n": 6,
+              "title": "قابلية القسمة على 10",
+              "page": 33
+            },
+            {
+              "n": 7,
+              "title": "تحليل العدد إلى عوامله الأولية",
+              "page": 35
+            },
+            {
+              "n": 8,
+              "title": "القاسم المشترك الأكبر (ق . م . أ)",
+              "page": 37
+            },
+            {
+              "n": 9,
+              "title": "المضاعف المشترك الأصغر",
+              "page": 40
+            },
+            {
+              "n": 10,
+              "title": "قسمة عدد على عدد مكون من رقمين",
+              "page": 42
+            },
+            {
+              "n": 11,
+              "title": "قسمة عدد على عدد مكّون من ثلاثة أرقام",
+              "page": 45
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "القياس",
+          "page": 48,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "السعة",
+              "page": 49
+            },
+            {
+              "n": 2,
+              "title": "المكاييل",
+              "page": 53
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "الكسور العادية",
+          "page": 55,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "مراجعة",
+              "page": 56
+            },
+            {
+              "n": 2,
+              "title": "تمثيل الكسور على الخط العددي",
+              "page": 58
+            },
+            {
+              "n": 3,
+              "title": "جمع الكسور",
+              "page": 60
+            },
+            {
+              "n": 4,
+              "title": "طرح الكسور",
+              "page": 63
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "النسبة",
+          "page": 66,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "مفهوم النسبة",
+              "page": 67
+            },
+            {
+              "n": 2,
+              "title": "طريقة كتابة النسبة",
+              "page": 72
+            },
+            {
+              "n": 3,
+              "title": "مقدم النسبة وتالي النسبة",
+              "page": 75
+            },
+            {
+              "n": 4,
+              "title": "مسائل في النسبة",
+              "page": 77
+            },
+            {
+              "n": 5,
+              "title": "تمرين عام",
+              "page": 79
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "الهندسة",
+          "page": 81,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "مراجعة",
+              "page": 82
+            },
+            {
+              "n": 2,
+              "title": "الشعاع والمستقيم",
+              "page": 83
+            },
+            {
+              "n": 3,
+              "title": "الزاوية",
+              "page": 86
+            },
+            {
+              "n": 4,
+              "title": "قياس الزاوية ورسمها",
+              "page": 88
+            },
+            {
+              "n": 5,
+              "title": "أنواع الزوايا",
+              "page": 92
+            },
+            {
+              "n": 6,
+              "title": "المستقيمات المتعامدة",
+              "page": 96
+            },
+            {
+              "n": 7,
+              "title": "المستقيمات المتوازية",
+              "page": 98
+            },
+            {
+              "n": 8,
+              "title": "رسم المثلث",
+              "page": 100
+            },
+            {
+              "n": 9,
+              "title": "رسم متوازي الأضلاع",
+              "page": 102
+            },
+            {
+              "n": 10,
+              "title": "رسم المستطيل",
+              "page": 105
+            },
+            {
+              "n": 11,
+              "title": "رسم المربع",
+              "page": 107
+            },
+            {
+              "n": 12,
+              "title": "الدائرة",
+              "page": 109
+            },
+            {
+              "n": 13,
+              "title": "رسم الدائرة",
+              "page": 111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "العلوم الطبيعية",
+      "book_title_as_printed": "العلوم الطبيعية (غلاف) / العلوم (صفحة العنوان)",
+      "grade_as_printed": "الصف الرابع – المرحلة الإبتدائية",
+      "edition": "الطبعة الأولى ٢٠٢١م",
+      "pages_pdf": 97,
+      "file": "g4-science.pdf",
+      "sha256": "626caa50d295233434a053bb7fbb27107e02984ccb9a9d3df3839151988fe43b",
+      "source": "wraq2.com/2025/08/grade4.html → Google Drive 1nMaB7AnD6ZhcT85EaxXgYlYl-v1CQaNr",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "الجهاز الحركي في الإنسان",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الهيكل العظمي",
+              "page": 2
+            },
+            {
+              "n": 2,
+              "title": "وظائف الهيكل العظمي",
+              "page": 6
+            },
+            {
+              "n": 3,
+              "title": "العضلات",
+              "page": 10
+            },
+            {
+              "n": 4,
+              "title": "تدريب عام على الوحدة الأولى",
+              "page": 14
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "النباتات",
+          "page": 15,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "أجزاء النبات",
+              "page": 15
+            },
+            {
+              "n": 2,
+              "title": "وظائف أجزاء النبات",
+              "page": 16
+            },
+            {
+              "n": 3,
+              "title": "النبات يصنع غذاءه",
+              "page": 18
+            },
+            {
+              "n": 4,
+              "title": "تدريب عام على الوحدة الثانية",
+              "page": 24
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "الحيوانات",
+          "page": 26,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الحركة في الحيوانات",
+              "page": 26
+            },
+            {
+              "n": 2,
+              "title": "التغذية في الحيوانات",
+              "page": 30
+            },
+            {
+              "n": 3,
+              "title": "غطاء الحيوانات",
+              "page": 32
+            },
+            {
+              "n": 4,
+              "title": "تدريب عام على الوحدة الثالثة",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "بيئات الكائنات الحية",
+          "page": 37,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "تكيف الكائنات الحية للعيش في البيئة اليابسة",
+              "page": 37
+            },
+            {
+              "n": 2,
+              "title": "تكيف الكائنات الحية للعيش في البيئة المائية",
+              "page": 40
+            },
+            {
+              "n": 3,
+              "title": "حماية بيئة الكائنات الحية",
+              "page": 41
+            },
+            {
+              "n": 4,
+              "title": "تدريب عام على الوحدة الرابعة",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "المواد",
+          "page": 44,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "خواص المواد",
+              "page": 44
+            },
+            {
+              "n": 2,
+              "title": "حالات المادة",
+              "page": 47
+            },
+            {
+              "n": 3,
+              "title": "تغير المواد",
+              "page": 50
+            },
+            {
+              "n": 4,
+              "title": "استخدام المواد",
+              "page": 53
+            },
+            {
+              "n": 5,
+              "title": "تمرين عام على الوحدة الخامسة",
+              "page": 55
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "الهواء",
+          "page": 57,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "وجود الهواء",
+              "page": 57
+            },
+            {
+              "n": 2,
+              "title": "الغازات المكونة للهواء الجوي",
+              "page": 59
+            },
+            {
+              "n": 3,
+              "title": "خواص الهواء",
+              "page": 62
+            },
+            {
+              "n": 4,
+              "title": "فوائد الهواء",
+              "page": 64
+            },
+            {
+              "n": 5,
+              "title": "تمرين عام على الوحدة السادسة",
+              "page": 69
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "الصوت",
+          "page": 71,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "إصدار الصوت",
+              "page": 71
+            },
+            {
+              "n": 2,
+              "title": "خواص الصوت",
+              "page": 74
+            },
+            {
+              "n": 3,
+              "title": "انتقال الصوت",
+              "page": 75
+            },
+            {
+              "n": 4,
+              "title": "كيف نسمع الأصوات",
+              "page": 76
+            },
+            {
+              "n": 5,
+              "title": "الصدى",
+              "page": 78
+            },
+            {
+              "n": 6,
+              "title": "الضوضاء",
+              "page": 79
+            },
+            {
+              "n": 7,
+              "title": "تمرين عام على الوحدة السابعة",
+              "page": 80
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "الحرارة",
+          "page": 83,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الطاقة الحرارية",
+              "page": 83
+            },
+            {
+              "n": 2,
+              "title": "الموصلات والعوازل",
+              "page": 87
+            },
+            {
+              "n": 3,
+              "title": "تمرين عام على الوحدة الثامنة",
+              "page": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "islamic",
+      "name": "التربية الإسلامية",
+      "book_title_as_printed": "التربية الإسلامية",
+      "grade_as_printed": "الصف الرابع – المرحلة الابتدائية",
+      "edition": "الطبعة الأولى ٢٠٢١م",
+      "pages_pdf": 81,
+      "file": "g4-islamic.pdf",
+      "sha256": "fdf4e03b71812a4ccf8f99b5c8557852222e249d0986cc2f1247e9e2506352dd",
+      "source": "wraq2.com/2025/08/grade4.html → Google Drive 14rai9_lzbY8E3D1fhDtsTTP1-SnDER-K",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "سور من القرآن الكريم",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "سور الحفظ: سورة الشمس، سورة الانشقاق، سورة التكوير، سورة المطففين، سورة عبس",
+              "page": 2
+            },
+            {
+              "n": 2,
+              "title": "سور التلاوة: سورة النبأ، سورة النازعات، سورة المرسلات",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "أحاديث من الحديث النبوي الشريف",
+          "page": 13,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الحديث الأول: الحسد خلق سيئ",
+              "page": 14
+            },
+            {
+              "n": 2,
+              "title": "الحديث الثاني: الرفق بالحيوان",
+              "page": 16
+            },
+            {
+              "n": 3,
+              "title": "الحديث الثالث: من غشنا فليس منا",
+              "page": 18
+            },
+            {
+              "n": 4,
+              "title": "الحديث الرابع: من صفات المؤمن",
+              "page": 20
+            },
+            {
+              "n": 5,
+              "title": "الحديث الخامس: من صفات المنافق",
+              "page": 22
+            },
+            {
+              "n": 6,
+              "title": "الحديث السادس: بر الرحم",
+              "page": 24
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "من أركان الإيمان",
+          "page": 26,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "أسماء الله وصفاته في آية الكرسي",
+              "page": 27
+            },
+            {
+              "n": 2,
+              "title": "الإيمان بالكتب السماوية",
+              "page": 30
+            },
+            {
+              "n": 3,
+              "title": "من أسماء الله الحسنى (١)",
+              "page": 34
+            },
+            {
+              "n": 4,
+              "title": "من أسماء الله الحسنى (٢)",
+              "page": 36
+            },
+            {
+              "n": 5,
+              "title": "من أسماء الله الحسنى (٣)",
+              "page": 38
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "الفقه",
+          "page": 40,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "التشهد",
+              "page": 41
+            },
+            {
+              "n": 2,
+              "title": "الأذان",
+              "page": 43
+            },
+            {
+              "n": 3,
+              "title": "الإقامة",
+              "page": 45
+            },
+            {
+              "n": 4,
+              "title": "من أذكار الصلاة بعد السلام",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "من مكارم الأخلاق",
+          "page": 49,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الأمانة",
+              "page": 50
+            },
+            {
+              "n": 2,
+              "title": "الصدق منجاة",
+              "page": 54
+            },
+            {
+              "n": 3,
+              "title": "حرية ..عدالة",
+              "page": 56
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "من السيرة النبوية الشريفة",
+          "page": 59,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "هجرة الصحابة رضي الله عنهم إلى الحبشة الأولى والثانية",
+              "page": 60
+            },
+            {
+              "n": 2,
+              "title": "الشدة في التعذيب ومحاولة القضاء على رسول الله صلى الله عليه وسلم",
+              "page": 62
+            },
+            {
+              "n": 3,
+              "title": "إسلام عمر بن الخطاب رضي الله عنه",
+              "page": 65
+            },
+            {
+              "n": 4,
+              "title": "مفوضات ومساومات قريش لرسول الله صلى الله عليه وسلم",
+              "page": 68
+            },
+            {
+              "n": 5,
+              "title": "المقاطعة العامة الجائرة لجميع بني هاشم وبني المطلب",
+              "page": 71
+            },
+            {
+              "n": 6,
+              "title": "عام الحزن",
+              "page": 74
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "الدرس الرابع من الوحدة السادسة مطبوع في الكتاب بصيغة «مفوضات» (سُجّلت حرفيًا كما هي).",
+        "الدرس الثالث من الوحدة الخامسة مطبوع «حرية ..عدالة» عنوانًا واحدًا."
+      ]
+    },
+    {
+      "id": "english",
+      "name": "اللغة الإنجليزية SMILE",
+      "book_title_as_printed": "SMILE Series — Pupil's Book 2, Grade 4, Basic Level (Sudan Modern Integrated Learning of English)",
+      "grade_as_printed": "Grade 4 — Basic Level",
+      "edition": "غير مذكور رقم طبعة في الكتاب؛ خطاب رئيس قسم اللغة الإنجليزية مؤرخ November 2016",
+      "pages_pdf": 127,
+      "file": "g4-english-smile-pupil.pdf",
+      "sha256": "f90b0e5385d5e8a8231014e4109d882fb3e5316e80910205c8e6a44f578fa52d",
+      "source": "sd-edu-sooq SMILE 4 → Google Drive 1nIk16qwM-6yFLXU1v6uQqm_bTmawxl-p",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "Welcome Back to English",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "introductions: introduce people",
+              "page": 1
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: talk about the days of the week",
+              "page": 2
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "instructions: give and follow simple instructions",
+              "page": 3
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about common activities",
+              "page": 4
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "ability: talk about what you can and can’t do",
+              "page": 5
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: express wants; make polite requests",
+              "page": 6
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: express likes and dislikes",
+              "page": 7
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Family and Community",
+          "page": 9,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "personal information: talk about the people in your family Pupil’s Book 2 98",
+              "page": 9
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 10
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 11
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "possession: identify family members; identify and name common animals",
+              "page": 12
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 13
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "locations: ask and answer about where things are",
+              "page": 14
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common jobs",
+              "page": 15
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 16
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "People, Plants and Numbers",
+          "page": 17,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count by tens to one hundred (10-100)",
+              "page": 17
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "instructions: give and follow simple instructions",
+              "page": 18
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: talk about the seasons Pupil’s Book 2 99",
+              "page": 19
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "describe physical appearance: describe things by their height and weight; numbers: count 1-100",
+              "page": 20
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 21
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "instructions: give and follow simple instructions",
+              "page": 22
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about the past",
+              "page": 23
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 24
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Sports and Games",
+          "page": 25,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: express likes and dislikes",
+              "page": 25
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "locations: ask and answer about where things are",
+              "page": 26
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: ask and answer about amount",
+              "page": 27
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: describe the frequency of actions",
+              "page": 28
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count 1-30 Pupil’s Book 2 100",
+              "page": 29
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about activities now and in the past; describe the frequency of actions",
+              "page": 30
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name some common activities",
+              "page": 31
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Places in Sudan",
+          "page": 33,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "locations: ask and answer about where things are",
+              "page": 33
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 34
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about facts",
+              "page": 35
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "describe physical appearance: use common adjectives to describe objects and animals",
+              "page": 36
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about the past",
+              "page": 37
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: talk about quantity",
+              "page": 38
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: talk about quantity",
+              "page": 39
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 40
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Amazing Animals",
+          "page": 41,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities",
+              "page": 41
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "describe physical appearance: describe common animals",
+              "page": 42
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count 1-59",
+              "page": 43
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: make simple suggestions",
+              "page": 44
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 45
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: make simple suggestions",
+              "page": 46
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "ability: talk about what people and animals can and can’t do; describe physical appearance: describe common animals",
+              "page": 47
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Time and Weather",
+          "page": 49,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)",
+              "page": 49
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)",
+              "page": 50
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common jobs Pupil’s Book 2 102",
+              "page": 51
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about the weather",
+              "page": 52
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "possession: say who something belongs to; date and time: tell and say the time",
+              "page": 53
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: talk about the months of the year and seasons",
+              "page": 54
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 55
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 56
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Money and Home",
+          "page": 57,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count ordinal numbers 1st – 3rd",
+              "page": 57
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count ordinal numbers 1st – 5th",
+              "page": 58
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: ask and answer about price",
+              "page": 59
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: make simple requests; numbers: count 1 – 100 Pupil’s Book 2 103",
+              "page": 60
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: ask and answer about frequency",
+              "page": 61
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about the past",
+              "page": 62
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 63
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 64
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Here to There",
+          "page": 65,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "ability: talk about what people can and can’t do",
+              "page": 65
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count ordinal numbers 1st – 10th",
+              "page": 66
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "describe physical appearance: describe things by their size and weight",
+              "page": 67
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities",
+              "page": 68
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 69
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common jobs",
+              "page": 70
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "personal information: describe yourself; describe physical appearance: describe people and places",
+              "page": 71
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 72
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Machines",
+          "page": 73,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common household objects",
+              "page": 73
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities",
+              "page": 74
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about the past",
+              "page": 75
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "ability: talk about what people can and can’t do",
+              "page": 76
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: make requests for things you want or need",
+              "page": 77
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities Pupil’s Book 2 105",
+              "page": 78
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about dates using year",
+              "page": 79
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 80
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "Free Time Fun",
+          "page": 81,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "preferences: express likes and dislikes, make requests for things you want or need",
+              "page": 81
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about things happening at the time of speaking",
+              "page": 82
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: make simple suggestions",
+              "page": 83
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "personal information: talk about hobbies",
+              "page": 84
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "instructions: give and follow simple instructions",
+              "page": 85
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities Pupil’s Book 2 106",
+              "page": 86
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "identify and name common objects and activities",
+              "page": 87
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 88
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "A Second Look",
+          "page": 89,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)",
+              "page": 89
+            },
+            {
+              "n": 2,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about places in a town",
+              "page": 90
+            },
+            {
+              "n": 3,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "actions and events: talk about past and present activities",
+              "page": 91
+            },
+            {
+              "n": 4,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "numbers: count ordinal numbers",
+              "page": 92
+            },
+            {
+              "n": 5,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "describe physical appearance: describe the features of animals",
+              "page": 93
+            },
+            {
+              "n": 6,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "talk about the weather",
+              "page": 94
+            },
+            {
+              "n": 7,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 95
+            },
+            {
+              "n": 8,
+              "title": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+              "function_bookmap": "غير مذكور في Book Map",
+              "page": 96
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "كل وحدة 8 دروس؛ الدرس الثامن مراجعة (مذكور في مقدمة الكتاب).",
+        "Book Map ص97–106 يعطي لكل درس: Grammar وNew language وFunctions — الوظائف مسجلة هنا من Book Map.",
+        "كتاب النشاط المرافق: SMILE Series Book 2 Activity Book, Grade 4 (200 صفحة PDF، sha256 e2102b6de4ed75bf07eef9e5cc71b0228a707a6bc818d4cf5bec5ffdd1909010) — بنفس الوحدات الاثنتي عشرة."
+      ]
+    },
+    {
+      "id": "ict",
+      "name": "تكنولوجيا المعلومات والاتصالات",
+      "book_title_as_printed": "تكنولوجيا المعلومات والإتصالات (غلاف) / تكنولوجيا المعلومات والاتصالات (صفحة العنوان)",
+      "grade_as_printed": "الصف الرابع – المرحلة الابتدائية",
+      "edition": "الطبعة الأولى ٢٠٢١م",
+      "pages_pdf": 68,
+      "file": "g4-ict.pdf",
+      "sha256": "4f5805bc6a0da10e90f1b8afd6bf70ee8b1fc24cdd121c8a53d59b2119c5cb42",
+      "source": "wraq2.com/2025/08/grade4.html → Google Drive 1MMTthYU5Va47I-lXP2RU_pnBNvN9NEli",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "مدخل إلى تكنولوجيا المعلومات",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "مفهوم تكنولوجيا المعلومات والاتصالات",
+              "page": 2
+            },
+            {
+              "n": 2,
+              "title": "انتقال المعلومات",
+              "page": 4
+            },
+            {
+              "n": 3,
+              "title": "أهمية استخدام تطبيقات تكنولوجيا المعلومات",
+              "page": 9
+            },
+            {
+              "n": 4,
+              "title": "تطبيقات تكنولوجيا المعلومات في حياتنا",
+              "page": 10
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "الحاسوب من حولنا",
+          "page": 16,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الحاسوب في المنزل",
+              "page": 17
+            },
+            {
+              "n": 2,
+              "title": "الحاسوب في المدرسة",
+              "page": 18
+            },
+            {
+              "n": 3,
+              "title": "الحاسوب في المستشفى",
+              "page": 19
+            },
+            {
+              "n": 4,
+              "title": "الحاسوب في الأعمال المختلفة",
+              "page": 21
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "أساسيات الحاسوب",
+          "page": 24,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "مفهوم الحاسوب",
+              "page": 25
+            },
+            {
+              "n": 2,
+              "title": "مكونات الحاسوب",
+              "page": 28
+            },
+            {
+              "n": 3,
+              "title": "وحدات الإدخال",
+              "page": 30
+            },
+            {
+              "n": 4,
+              "title": "وحدات الإخراج",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "الأمان في استخدام الحاسوب",
+          "page": 36,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "كيف أفتح جهاز الحاسوب",
+              "page": 37
+            },
+            {
+              "n": 2,
+              "title": "الجلسة الصحيحة",
+              "page": 40
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "شبكات الحاسوب والإنترنت",
+          "page": 42,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الشبكات",
+              "page": 45
+            },
+            {
+              "n": 2,
+              "title": "الإنترنت",
+              "page": 47
+            },
+            {
+              "n": 3,
+              "title": "البحث عن المعلومات",
+              "page": 49
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "التعامل مع لوحة المفاتيح والفأرة",
+          "page": 49,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "نظام التشغيل ويندوز",
+              "page": 50
+            },
+            {
+              "n": 2,
+              "title": "الفأرة",
+              "page": 53
+            },
+            {
+              "n": 3,
+              "title": "لوحة المفاتيح",
+              "page": 54
+            },
+            {
+              "n": 4,
+              "title": "برنامج المفكرة",
+              "page": 58
+            },
+            {
+              "n": 5,
+              "title": "أساسيات الطباعة البسيطة",
+              "page": 60
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "ترقيم فهرس الكتاب يقفز من ١٦ إلى ١٨ (الرقم ١٧ غير موجود في الفهرس كما هو مطبوع).",
+        "عنوان الوحدة الأولى في الفهرس «مدخل إلى تكنولوجيا المعلومات» وفي صفحة الوحدة «مدخل إلى تكنولوجيا المعلومات والاتصالات»."
+      ]
+    },
+    {
+      "id": "art",
+      "name": "التربية الفنية",
+      "book_title_as_printed": "التربية الفنية",
+      "grade_as_printed": "الصف الرابع – المرحلة الابتدائية",
+      "edition": "غير مذكور في الكتاب",
+      "pages_pdf": 52,
+      "file": "g4-art.pdf",
+      "sha256": "91c5b26068ad98f47167f7402b4900b9f4ee97a9054357a7a3347294814696ce",
+      "source": "wraq2.com/2025/08/grade4.html → Google Drive 1wJQhXAUrkurNkonq04ESWmreywCJyoIm",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "المجال الأول: الرسم",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: دراسة الأشكال البسيطة",
+              "page": 2
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: الضوء والظلال",
+              "page": 5
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: رسم النبات",
+              "page": 7
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: التكوين الفني",
+              "page": 9
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "المجال الثاني: التصميم والزخرفة",
+          "page": 11,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: عناصر التصميم الفني",
+              "page": 13
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: أسس التصميم الفني",
+              "page": 18
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: التراث الفني السوداني",
+              "page": 20
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: الزخرفة — أ- العنصر الهندسي، ب- العنصر الكتابي",
+              "page": 21
+            },
+            {
+              "n": 5,
+              "title": "الدرس الخامس: الخط العربي — أ- أنواع الخط العربي: أ- خط النسخ، ب- خط الرقعة",
+              "page": 25
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "المجال الثالث: التشكيل والتركيب",
+          "page": 30,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: التشكيل بأعمال الطين والخزف",
+              "page": 30
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: أعمال المخلفات المنزلية",
+              "page": 34
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: الطباعة اليدوية",
+              "page": 36
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: النسيج والأعمال الورقية",
+              "page": 40
+            },
+            {
+              "n": 5,
+              "title": "الدرس الخامس: التشكيل بالورق",
+              "page": 42
+            },
+            {
+              "n": 6,
+              "title": "نماذج من الصور",
+              "page": null
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "كل مجال يبدأ بصفحة «مكونات المجال».",
+        "صفحة «نماذج من الصور» بلا رقم صفحة في الفهرس كما هو مطبوع."
+      ]
+    },
+    {
+      "id": "history",
+      "name": "التاريخ والتربية الوطنية",
+      "book_title_as_printed": "التاريخ والتربية الوطنية",
+      "grade_as_printed": "الصف الرابع",
+      "edition": "الطبعة الأولى ٢٠١٨م",
+      "pages_pdf": 75,
+      "file": "g4-history.pdf",
+      "sha256": "73861c787f13b39eaedae3f8617a8db15932c9edf668b7eb6b4a2940803b7cfb",
+      "source": "alktab24.com صفحة كتاب التاريخ الرابع أساسي السودان → Google Drive 1l9P02ZF2TjgiAoQhqq4PbOkTRb9p0kgc",
+      "verification": "verified_from_book",
+      "units": [
+        {
+          "n": 1,
+          "title": "وطننا السودان",
+          "page": 1,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: التقويم",
+              "page": 2
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: حضارة العصور الحجرية في السودان",
+              "page": 4
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: حضارة كرمة",
+              "page": 7
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: حضارة كوش",
+              "page": 9
+            },
+            {
+              "n": 5,
+              "title": "الدرس الخامس: ممالك النوبة المسيحية",
+              "page": 14
+            },
+            {
+              "n": 6,
+              "title": "الدرس السادس: حضارة المدن الحجرية في دارفور",
+              "page": 17
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "دولتنا الإسلامية",
+          "page": 22,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: الخلفاء الراشدون",
+              "page": 22
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: خلافة سيدنا أبي بكر الصديق ١١-١٣هـ",
+              "page": 24
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: خلافة سيدنا عمر بن الخطاب ١٣-٢٣هـ",
+              "page": 26
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: خلافة سيدنا عثمان بن عفان ٢٤-٣٥هـ",
+              "page": 28
+            },
+            {
+              "n": 5,
+              "title": "الدرس الخامس: خلافة سيدنا علي بن أبي طالب ٣٥-٤٠هـ",
+              "page": 30
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "قارتنا إفريقيا",
+          "page": 32,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: موقع إفريقيا وسكانها",
+              "page": 32
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: نماذج من حضارات إفريقيا القديمة",
+              "page": 37
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: دخول المسيحية إلى إفريقيا",
+              "page": 40
+            },
+            {
+              "n": 4,
+              "title": "الدرس الرابع: إنتشار الإسلام في إفريقيا",
+              "page": 43
+            },
+            {
+              "n": 5,
+              "title": "الدرس الخامس: دخول الإسلام إلى السودان",
+              "page": 45
+            },
+            {
+              "n": 6,
+              "title": "الدرس السادس: علاقة السودان بإفريقيا",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "نحن سودانيون",
+          "page": 53,
+          "lessons": [
+            {
+              "n": 1,
+              "title": "الدرس الأول: خصائص الإنسان السوداني",
+              "page": 53
+            },
+            {
+              "n": 2,
+              "title": "الدرس الثاني: خصائص المجتمع السوداني",
+              "page": 59
+            },
+            {
+              "n": 3,
+              "title": "الدرس الثالث: ميزات الأرض السودانية",
+              "page": 64
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "الكتاب من الطبعة الأولى ٢٠١٨م (أقدم من كتب ٢٠٢١م) — لم يُعثر على طبعة أحدث في المصادر المفحوصة."
+      ],
+      "build_scope": {
+        "status": "archived-out-of-build",
+        "label": "محذوف بقرار فارس حتى طبعة جديدة",
+        "decision": {
+          "date": "2026-12-20 20:53 CAT",
+          "quote": "احذف التاريخ لحدي ما تصدر طبعة جديدة"
+        },
+        "note": "هياكل الكتاب محفوظة هنا كأرشيف مصدر فقط — التاريخ خارج نطاق بناء التطبيق حتى تصدر طبعة من مجموعة 2021؛ لا تُبنى دروسه ولا تدخل في عدّ مهارات البناء",
+        "evidence": "stage-check-2026-12-20.md"
+      }
+    },
+    {
+      "id": "quran",
+      "name": "القرآن الكريم (كتاب منفصل)",
+      "status": "not_found",
+      "verification": "searched_not_found",
+      "notes": [
+        "لم يُعثر على PDF لكتاب قرآن منفصل للصف الرابع في المصادر المفحوصة (alktab24، almualm، al-amgaad، Scribd، wraq2، مجلد almasarplus).",
+        "أدلة وجود كتاب منفصل في منهج ٢٠١٨م: مقال الراكوبة يناقش كتاب القرآن الكريم وعلومه (جمع القرآن، عدد الآيات)؛ منشورات مدارس/أمهات تطلب نسخته.",
+        "في مجموعة ٢٠٢١م الرسمية الحالية لا كتاب قرآن منفصل؛ القرآن داخل كتاب التربية الإسلامية (الوحدة الأولى: سور من القرآن الكريم — حفظ: الشمس، الانشقاق، التكوير، المطففين، عبس؛ تلاوة: النبأ، النازعات، المرسلات) — موثق من الكتاب نفسه.",
+        "هيكل كتاب القرآن المنفصل (طبعة ٢٠١٨م): غير مذكور — لم يُخترع."
+      ]
+    },
+    {
+      "id": "pe",
+      "name": "التربية البدنية",
+      "status": "no_pupil_book",
+      "verification": "evidence_based_verdict",
+      "notes": [
+        "لا كتاب تلميذ للتربية البدنية في أي قائمة رسمية مفحوصة لكتب الصف الرابع: wraq2 (٨ كتب)، مجلد almasarplus (٨ ملفات)، فئة alktab24 (٧ كتب)، قوائم sd-edu-sooq وalmualm — كلها بلا تربية بدنية.",
+        "التقليد التاريخي لبخت الرضا (الموسوعة السودانية): التربية البدنية تُدرَّس بدليل معلم وأنشطة (كتاب الألعاب الرياضية ١٩٤٢م للمعلم، الرياضة الصباحية ١٩٥٧م للمعلم، حصتان أسبوعيًا في الجدول) — لا كتاب تلميذ.",
+        "الحكم: المادة نشاط عملي بإرشاد المعلم، لا كتاب تلميذ رسمي في المنهج الحالي. أي هيكل دروس لها في التطبيق يُعلَّم: غير متحقق من كتاب رسمي."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3907 @@
+{
+ "generatedFrom": "structures.json@sha256:ebb0c1ab96234c2249e977719f2772119f2da5ef7a7ac249c8e1ba3c446b75b5",
+ "noteAr": "مولَّد آليًا — لا يُحرَّر يدويًا. العناوين مطبوعة حرفيًا من الكتاب. التاريخ خارج النطاق بقرار فارس، والبدنية معلّقة تأكيده فلا تُعرض.",
+ "totalEntries": 261,
+ "builtEntries": 75,
+ "subjects": [
+  {
+   "id": "arabic",
+   "titleAr": "اللغة العربية",
+   "icon": "🔤",
+   "color": "#6D28D9",
+   "bookOrder": 1,
+   "scope": "in",
+   "editionAr": "غير مذكور في الكتاب",
+   "lessonCount": 25,
+   "builtCount": 25,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "قيم وآداب",
+     "page": 5,
+     "lessons": [
+      {
+       "id": "ar-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "ابتهالات",
+       "page": 6,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u1-l1",
+       "aliases": [
+        "ar-u1-l1",
+        "ar-u1l1"
+       ]
+      },
+      {
+       "id": "ar-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "الصداقة كنز لا يفنى",
+       "page": 9,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u1-l2",
+       "aliases": [
+        "ar-u1-l2",
+        "ar-u1l2"
+       ]
+      },
+      {
+       "id": "ar-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "شجاعة ونبل",
+       "page": 16,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u1-l3",
+       "aliases": [
+        "ar-u1-l3",
+        "ar-u1l3"
+       ]
+      },
+      {
+       "id": "ar-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "حُرّية سَلام وعَدَالَة",
+       "page": 21,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u1-l4",
+       "aliases": [
+        "ar-u1-l4",
+        "ar-u1l4"
+       ]
+      },
+      {
+       "id": "ar-1-5",
+       "unit": 1,
+       "n": 5,
+       "bookOrder": 5,
+       "titleAsPrinted": "نَصِيحَةُ أُمٍّ لابْنَتِها",
+       "page": 25,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u1-l5",
+       "aliases": [
+        "ar-u1-l5",
+        "ar-u1l5"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "البيئة",
+     "page": 28,
+     "lessons": [
+      {
+       "id": "ar-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 6,
+       "titleAsPrinted": "الْمَاءُ فِي حَيَاتِنا",
+       "page": 29,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u2-l1",
+       "aliases": [
+        "ar-u2-l1",
+        "ar-u2l1"
+       ]
+      },
+      {
+       "id": "ar-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 7,
+       "titleAsPrinted": "الْمَطَر",
+       "page": 31,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u2-l2",
+       "aliases": [
+        "ar-u2-l2",
+        "ar-u2l2"
+       ]
+      },
+      {
+       "id": "ar-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 8,
+       "titleAsPrinted": "غابات السودان",
+       "page": 34,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u2-l3",
+       "aliases": [
+        "ar-u2-l3",
+        "ar-u2l3"
+       ]
+      },
+      {
+       "id": "ar-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 9,
+       "titleAsPrinted": "التينة الحمقاء",
+       "page": 38,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u2-l4",
+       "aliases": [
+        "ar-u2-l4",
+        "ar-u2l4"
+       ]
+      },
+      {
+       "id": "ar-2-5",
+       "unit": 2,
+       "n": 5,
+       "bookOrder": 10,
+       "titleAsPrinted": "تَلَوُّثُ الْمَاءِ والهَوَاء",
+       "page": 41,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u2-l5",
+       "aliases": [
+        "ar-u2-l5",
+        "ar-u2l5"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "عظماء من بلادي",
+     "page": 45,
+     "lessons": [
+      {
+       "id": "ar-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 11,
+       "titleAsPrinted": "بابكر بدري (رائد تعليم المرأة في السودان)",
+       "page": 46,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u3-l1",
+       "aliases": [
+        "ar-u3-l1",
+        "ar-u3l1"
+       ]
+      },
+      {
+       "id": "ar-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 12,
+       "titleAsPrinted": "إسماعيل الأزهري",
+       "page": 50,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u3-l2",
+       "aliases": [
+        "ar-u3-l2",
+        "ar-u3l2"
+       ]
+      },
+      {
+       "id": "ar-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 13,
+       "titleAsPrinted": "عبد القادر أوكير",
+       "page": 54,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u3-l3",
+       "aliases": [
+        "ar-u3-l3",
+        "ar-u3l3"
+       ]
+      },
+      {
+       "id": "ar-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 14,
+       "titleAsPrinted": "الشَّيْخَةُ أَمُّونَةَ تُعَلّم القرآن، وتُطْعِمُ الطَّعَام",
+       "page": 57,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u3-l4",
+       "aliases": [
+        "ar-u3-l4",
+        "ar-u3l4"
+       ]
+      },
+      {
+       "id": "ar-3-5",
+       "unit": 3,
+       "n": 5,
+       "bookOrder": 15,
+       "titleAsPrinted": "خَلِيل فَرَح (الْمُغَنّي الثَّائِر)",
+       "page": 60,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u3-l5",
+       "aliases": [
+        "ar-u3-l5",
+        "ar-u3l5"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "من قصص الحيوان",
+     "page": 63,
+     "lessons": [
+      {
+       "id": "ar-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 16,
+       "titleAsPrinted": "لغة الحيوان",
+       "page": 64,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u4-l1",
+       "aliases": [
+        "ar-u4-l1",
+        "ar-u4l1"
+       ]
+      },
+      {
+       "id": "ar-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 17,
+       "titleAsPrinted": "من وفاء الحيوان",
+       "page": 67,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u4-l2",
+       "aliases": [
+        "ar-u4-l2",
+        "ar-u4l2"
+       ]
+      },
+      {
+       "id": "ar-4-3",
+       "unit": 4,
+       "n": 3,
+       "bookOrder": 18,
+       "titleAsPrinted": "الْحَمَامَةُ الْمُطَوَّقَة",
+       "page": 73,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u4-l3",
+       "aliases": [
+        "ar-u4-l3",
+        "ar-u4l3"
+       ]
+      },
+      {
+       "id": "ar-4-4",
+       "unit": 4,
+       "n": 4,
+       "bookOrder": 19,
+       "titleAsPrinted": "أُكِلْتُ يَوْمَ أُكِلَ الثَّوْرُ الأَبْيَض",
+       "page": 76,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u4-l4",
+       "aliases": [
+        "ar-u4-l4",
+        "ar-u4l4"
+       ]
+      },
+      {
+       "id": "ar-4-5",
+       "unit": 4,
+       "n": 5,
+       "bookOrder": 20,
+       "titleAsPrinted": "مَنْ يُعَلّق الْجَرَسَ؟",
+       "page": 80,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u4-l5",
+       "aliases": [
+        "ar-u4-l5",
+        "ar-u4l5"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "موضوعات متنوعة",
+     "page": 85,
+     "lessons": [
+      {
+       "id": "ar-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 21,
+       "titleAsPrinted": "نُورُ الْقَمَر",
+       "page": 86,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u5-l1",
+       "aliases": [
+        "ar-u5-l1",
+        "ar-u5l1"
+       ]
+      },
+      {
+       "id": "ar-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 22,
+       "titleAsPrinted": "الصَّيَّادُ والْجُمْجُمَة",
+       "page": 89,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u5-l2",
+       "aliases": [
+        "ar-u5-l2",
+        "ar-u5l2"
+       ]
+      },
+      {
+       "id": "ar-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 23,
+       "titleAsPrinted": "الْعَلَم",
+       "page": 93,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u5-l3",
+       "aliases": [
+        "ar-u5-l3",
+        "ar-u5l3"
+       ]
+      },
+      {
+       "id": "ar-5-4",
+       "unit": 5,
+       "n": 4,
+       "bookOrder": 24,
+       "titleAsPrinted": "حقوق الطّفل",
+       "page": 99,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u5-l4",
+       "aliases": [
+        "ar-u5-l4",
+        "ar-u5l4"
+       ]
+      },
+      {
+       "id": "ar-5-5",
+       "unit": 5,
+       "n": 5,
+       "bookOrder": 25,
+       "titleAsPrinted": "بِلَادِي",
+       "page": 103,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/ar-u5-l5",
+       "aliases": [
+        "ar-u5-l5",
+        "ar-u5l5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "titleAr": "الرياضيات",
+   "icon": "🔢",
+   "color": "#92400E",
+   "bookOrder": 2,
+   "scope": "in",
+   "editionAr": "الطبعة الثانية ٢٠٢١م",
+   "lessonCount": 41,
+   "builtCount": 40,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "مجموعة الأعداد الكلية",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "ma-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "الأعداد ضمن عشرات الألوف",
+       "page": 3,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-1",
+       "aliases": [
+        "m1-1",
+        "m-u1l1"
+       ]
+      },
+      {
+       "id": "ma-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "الأعداد ضمن مئات الألوف",
+       "page": 7,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-2",
+       "aliases": [
+        "m1-2",
+        "m-u1l2"
+       ]
+      },
+      {
+       "id": "ma-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "الأعداد ضمن الملايين",
+       "page": 9,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-3",
+       "aliases": [
+        "m1-3",
+        "m-u1l3"
+       ]
+      },
+      {
+       "id": "ma-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "مقارنة الأعداد",
+       "page": 11,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-4",
+       "aliases": [
+        "m1-4",
+        "m-u1l4"
+       ]
+      },
+      {
+       "id": "ma-1-5",
+       "unit": 1,
+       "n": 5,
+       "bookOrder": 5,
+       "titleAsPrinted": "الأعداد الأولية",
+       "page": 13,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-5",
+       "aliases": [
+        "m1-5",
+        "m-u1l5"
+       ]
+      },
+      {
+       "id": "ma-1-6",
+       "unit": 1,
+       "n": 6,
+       "bookOrder": 6,
+       "titleAsPrinted": "الأعداد الزوجية والأعداد الفردية",
+       "page": 16,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m1-6",
+       "aliases": [
+        "m1-6",
+        "m-u1l6"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "العمليات على الأعداد الكلية",
+     "page": 20,
+     "lessons": [
+      {
+       "id": "ma-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 7,
+       "titleAsPrinted": "ضرب عدد مكون من ثلاثة أرقام في عدد من ثلاثة أرقام",
+       "page": 23,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-1",
+       "aliases": [
+        "m2-1",
+        "m-u2l1"
+       ]
+      },
+      {
+       "id": "ma-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 8,
+       "titleAsPrinted": "قابلية القسمة",
+       "page": 25,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-2",
+       "aliases": [
+        "m2-2",
+        "m-u2l2"
+       ]
+      },
+      {
+       "id": "ma-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 9,
+       "titleAsPrinted": "قابلية القسمة على 2",
+       "page": 28,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-3",
+       "aliases": [
+        "m2-3",
+        "m-u2l3"
+       ]
+      },
+      {
+       "id": "ma-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 10,
+       "titleAsPrinted": "قابلية القسمة على ٣",
+       "page": 30,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-4",
+       "aliases": [
+        "m2-4",
+        "m-u2l4"
+       ]
+      },
+      {
+       "id": "ma-2-5",
+       "unit": 2,
+       "n": 5,
+       "bookOrder": 11,
+       "titleAsPrinted": "قابلية القسمة على 5",
+       "page": 32,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-5",
+       "aliases": [
+        "m2-5",
+        "m-u2l5"
+       ]
+      },
+      {
+       "id": "ma-2-6",
+       "unit": 2,
+       "n": 6,
+       "bookOrder": 12,
+       "titleAsPrinted": "قابلية القسمة على 10",
+       "page": 33,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-6",
+       "aliases": [
+        "m2-6",
+        "m-u2l6"
+       ]
+      },
+      {
+       "id": "ma-2-7",
+       "unit": 2,
+       "n": 7,
+       "bookOrder": 13,
+       "titleAsPrinted": "تحليل العدد إلى عوامله الأولية",
+       "page": 35,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-7",
+       "aliases": [
+        "m2-7",
+        "m-u2l7"
+       ]
+      },
+      {
+       "id": "ma-2-8",
+       "unit": 2,
+       "n": 8,
+       "bookOrder": 14,
+       "titleAsPrinted": "القاسم المشترك الأكبر (ق . م . أ)",
+       "page": 37,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-8",
+       "aliases": [
+        "m2-8",
+        "m-u2l8"
+       ]
+      },
+      {
+       "id": "ma-2-9",
+       "unit": 2,
+       "n": 9,
+       "bookOrder": 15,
+       "titleAsPrinted": "المضاعف المشترك الأصغر",
+       "page": 40,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-9",
+       "aliases": [
+        "m2-9",
+        "m-u2l9"
+       ]
+      },
+      {
+       "id": "ma-2-10",
+       "unit": 2,
+       "n": 10,
+       "bookOrder": 16,
+       "titleAsPrinted": "قسمة عدد على عدد مكون من رقمين",
+       "page": 42,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-10",
+       "aliases": [
+        "m2-10",
+        "m-u2l10"
+       ]
+      },
+      {
+       "id": "ma-2-11",
+       "unit": 2,
+       "n": 11,
+       "bookOrder": 17,
+       "titleAsPrinted": "قسمة عدد على عدد مكّون من ثلاثة أرقام",
+       "page": 45,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m2-11",
+       "aliases": [
+        "m2-11",
+        "m-u2l11"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "القياس",
+     "page": 48,
+     "lessons": [
+      {
+       "id": "ma-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 18,
+       "titleAsPrinted": "السعة",
+       "page": 49,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m3-1",
+       "aliases": [
+        "m3-1",
+        "m-u3l1"
+       ]
+      },
+      {
+       "id": "ma-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 19,
+       "titleAsPrinted": "المكاييل",
+       "page": 53,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m3-2",
+       "aliases": [
+        "m3-2",
+        "m-u3l2"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "الكسور العادية",
+     "page": 55,
+     "lessons": [
+      {
+       "id": "ma-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 20,
+       "titleAsPrinted": "مراجعة",
+       "page": 56,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m4-1",
+       "aliases": [
+        "m4-1",
+        "m-u4l1"
+       ]
+      },
+      {
+       "id": "ma-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 21,
+       "titleAsPrinted": "تمثيل الكسور على الخط العددي",
+       "page": 58,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m4-2",
+       "aliases": [
+        "m4-2",
+        "m-u4l2"
+       ]
+      },
+      {
+       "id": "ma-4-3",
+       "unit": 4,
+       "n": 3,
+       "bookOrder": 22,
+       "titleAsPrinted": "جمع الكسور",
+       "page": 60,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m4-3",
+       "aliases": [
+        "m4-3",
+        "m-u4l3"
+       ]
+      },
+      {
+       "id": "ma-4-4",
+       "unit": 4,
+       "n": 4,
+       "bookOrder": 23,
+       "titleAsPrinted": "طرح الكسور",
+       "page": 63,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m4-4",
+       "aliases": [
+        "m4-4",
+        "m-u4l4"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "النسبة",
+     "page": 66,
+     "lessons": [
+      {
+       "id": "ma-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 24,
+       "titleAsPrinted": "مفهوم النسبة",
+       "page": 67,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m5-1",
+       "aliases": [
+        "m5-1",
+        "m-u5l1"
+       ]
+      },
+      {
+       "id": "ma-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 25,
+       "titleAsPrinted": "طريقة كتابة النسبة",
+       "page": 72,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m5-2",
+       "aliases": [
+        "m5-2",
+        "m-u5l2"
+       ]
+      },
+      {
+       "id": "ma-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 26,
+       "titleAsPrinted": "مقدم النسبة وتالي النسبة",
+       "page": 75,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m5-3",
+       "aliases": [
+        "m5-3",
+        "m-u5l3"
+       ]
+      },
+      {
+       "id": "ma-5-4",
+       "unit": 5,
+       "n": 4,
+       "bookOrder": 27,
+       "titleAsPrinted": "مسائل في النسبة",
+       "page": 77,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m5-4",
+       "aliases": [
+        "m5-4",
+        "m-u5l4"
+       ]
+      },
+      {
+       "id": "ma-5-5",
+       "unit": 5,
+       "n": 5,
+       "bookOrder": 28,
+       "titleAsPrinted": "تمرين عام",
+       "page": 79,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [
+        "m5-5",
+        "m-u5l5"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titleAsPrinted": "الهندسة",
+     "page": 81,
+     "lessons": [
+      {
+       "id": "ma-6-1",
+       "unit": 6,
+       "n": 1,
+       "bookOrder": 29,
+       "titleAsPrinted": "مراجعة",
+       "page": 82,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-1",
+       "aliases": [
+        "m6-1",
+        "m-u6l1"
+       ]
+      },
+      {
+       "id": "ma-6-2",
+       "unit": 6,
+       "n": 2,
+       "bookOrder": 30,
+       "titleAsPrinted": "الشعاع والمستقيم",
+       "page": 83,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-2",
+       "aliases": [
+        "m6-2",
+        "m-u6l2"
+       ]
+      },
+      {
+       "id": "ma-6-3",
+       "unit": 6,
+       "n": 3,
+       "bookOrder": 31,
+       "titleAsPrinted": "الزاوية",
+       "page": 86,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-3",
+       "aliases": [
+        "m6-3",
+        "m-u6l3"
+       ]
+      },
+      {
+       "id": "ma-6-4",
+       "unit": 6,
+       "n": 4,
+       "bookOrder": 32,
+       "titleAsPrinted": "قياس الزاوية ورسمها",
+       "page": 88,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-4",
+       "aliases": [
+        "m6-4",
+        "m-u6l4"
+       ]
+      },
+      {
+       "id": "ma-6-5",
+       "unit": 6,
+       "n": 5,
+       "bookOrder": 33,
+       "titleAsPrinted": "أنواع الزوايا",
+       "page": 92,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-5",
+       "aliases": [
+        "m6-5",
+        "m-u6l5"
+       ]
+      },
+      {
+       "id": "ma-6-6",
+       "unit": 6,
+       "n": 6,
+       "bookOrder": 34,
+       "titleAsPrinted": "المستقيمات المتعامدة",
+       "page": 96,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-6",
+       "aliases": [
+        "m6-6",
+        "m-u6l6"
+       ]
+      },
+      {
+       "id": "ma-6-7",
+       "unit": 6,
+       "n": 7,
+       "bookOrder": 35,
+       "titleAsPrinted": "المستقيمات المتوازية",
+       "page": 98,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-7",
+       "aliases": [
+        "m6-7",
+        "m-u6l7"
+       ]
+      },
+      {
+       "id": "ma-6-8",
+       "unit": 6,
+       "n": 8,
+       "bookOrder": 36,
+       "titleAsPrinted": "رسم المثلث",
+       "page": 100,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-8",
+       "aliases": [
+        "m6-8",
+        "m-u6l8"
+       ]
+      },
+      {
+       "id": "ma-6-9",
+       "unit": 6,
+       "n": 9,
+       "bookOrder": 37,
+       "titleAsPrinted": "رسم متوازي الأضلاع",
+       "page": 102,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-9",
+       "aliases": [
+        "m6-9",
+        "m-u6l9"
+       ]
+      },
+      {
+       "id": "ma-6-10",
+       "unit": 6,
+       "n": 10,
+       "bookOrder": 38,
+       "titleAsPrinted": "رسم المستطيل",
+       "page": 105,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-10",
+       "aliases": [
+        "m6-10",
+        "m-u6l10"
+       ]
+      },
+      {
+       "id": "ma-6-11",
+       "unit": 6,
+       "n": 11,
+       "bookOrder": 39,
+       "titleAsPrinted": "رسم المربع",
+       "page": 107,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-11",
+       "aliases": [
+        "m6-11",
+        "m-u6l11"
+       ]
+      },
+      {
+       "id": "ma-6-12",
+       "unit": 6,
+       "n": 12,
+       "bookOrder": 40,
+       "titleAsPrinted": "الدائرة",
+       "page": 109,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-12",
+       "aliases": [
+        "m6-12",
+        "m-u6l12"
+       ]
+      },
+      {
+       "id": "ma-6-13",
+       "unit": 6,
+       "n": 13,
+       "bookOrder": 41,
+       "titleAsPrinted": "رسم الدائرة",
+       "page": 111,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/curriculum/m6-13",
+       "aliases": [
+        "m6-13",
+        "m-u6l13"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "titleAr": "اللغة الإنجليزية SMILE",
+   "icon": "🌍",
+   "color": "#0369A1",
+   "bookOrder": 3,
+   "scope": "in",
+   "editionAr": "غير مذكور رقم طبعة في الكتاب؛ خطاب رئيس قسم اللغة الإنجليزية مؤرخ November 2016",
+   "lessonCount": 96,
+   "builtCount": 0,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "Welcome Back to English",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "en-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 1,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "introductions: introduce people"
+      },
+      {
+       "id": "en-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 2,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: talk about the days of the week"
+      },
+      {
+       "id": "en-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 3,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "instructions: give and follow simple instructions"
+      },
+      {
+       "id": "en-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 4,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about common activities"
+      },
+      {
+       "id": "en-1-5",
+       "unit": 1,
+       "n": 5,
+       "bookOrder": 5,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 5,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "ability: talk about what you can and can’t do"
+      },
+      {
+       "id": "en-1-6",
+       "unit": 1,
+       "n": 6,
+       "bookOrder": 6,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 6,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: express wants; make polite requests"
+      },
+      {
+       "id": "en-1-7",
+       "unit": 1,
+       "n": 7,
+       "bookOrder": 7,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 7,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: express likes and dislikes"
+      },
+      {
+       "id": "en-1-8",
+       "unit": 1,
+       "n": 8,
+       "bookOrder": 8,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 8,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "Family and Community",
+     "page": 9,
+     "lessons": [
+      {
+       "id": "en-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 9,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 9,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "personal information: talk about the people in your family Pupil’s Book 2 98"
+      },
+      {
+       "id": "en-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 10,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 10,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 11,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 11,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 12,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 12,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "possession: identify family members; identify and name common animals"
+      },
+      {
+       "id": "en-2-5",
+       "unit": 2,
+       "n": 5,
+       "bookOrder": 13,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 13,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-2-6",
+       "unit": 2,
+       "n": 6,
+       "bookOrder": 14,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 14,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "locations: ask and answer about where things are"
+      },
+      {
+       "id": "en-2-7",
+       "unit": 2,
+       "n": 7,
+       "bookOrder": 15,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 15,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common jobs"
+      },
+      {
+       "id": "en-2-8",
+       "unit": 2,
+       "n": 8,
+       "bookOrder": 16,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 16,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "People, Plants and Numbers",
+     "page": 17,
+     "lessons": [
+      {
+       "id": "en-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 17,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 17,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count by tens to one hundred (10-100)"
+      },
+      {
+       "id": "en-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 18,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 18,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "instructions: give and follow simple instructions"
+      },
+      {
+       "id": "en-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 19,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 19,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: talk about the seasons Pupil’s Book 2 99"
+      },
+      {
+       "id": "en-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 20,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 20,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "describe physical appearance: describe things by their height and weight; numbers: count 1-100"
+      },
+      {
+       "id": "en-3-5",
+       "unit": 3,
+       "n": 5,
+       "bookOrder": 21,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 21,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-3-6",
+       "unit": 3,
+       "n": 6,
+       "bookOrder": 22,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 22,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "instructions: give and follow simple instructions"
+      },
+      {
+       "id": "en-3-7",
+       "unit": 3,
+       "n": 7,
+       "bookOrder": 23,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 23,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about the past"
+      },
+      {
+       "id": "en-3-8",
+       "unit": 3,
+       "n": 8,
+       "bookOrder": 24,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 24,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "Sports and Games",
+     "page": 25,
+     "lessons": [
+      {
+       "id": "en-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 25,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 25,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: express likes and dislikes"
+      },
+      {
+       "id": "en-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 26,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 26,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "locations: ask and answer about where things are"
+      },
+      {
+       "id": "en-4-3",
+       "unit": 4,
+       "n": 3,
+       "bookOrder": 27,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 27,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: ask and answer about amount"
+      },
+      {
+       "id": "en-4-4",
+       "unit": 4,
+       "n": 4,
+       "bookOrder": 28,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 28,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: describe the frequency of actions"
+      },
+      {
+       "id": "en-4-5",
+       "unit": 4,
+       "n": 5,
+       "bookOrder": 29,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 29,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count 1-30 Pupil’s Book 2 100"
+      },
+      {
+       "id": "en-4-6",
+       "unit": 4,
+       "n": 6,
+       "bookOrder": 30,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 30,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about activities now and in the past; describe the frequency of actions"
+      },
+      {
+       "id": "en-4-7",
+       "unit": 4,
+       "n": 7,
+       "bookOrder": 31,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 31,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name some common activities"
+      },
+      {
+       "id": "en-4-8",
+       "unit": 4,
+       "n": 8,
+       "bookOrder": 32,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 32,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "Places in Sudan",
+     "page": 33,
+     "lessons": [
+      {
+       "id": "en-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 33,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 33,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "locations: ask and answer about where things are"
+      },
+      {
+       "id": "en-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 34,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 34,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 35,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 35,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about facts"
+      },
+      {
+       "id": "en-5-4",
+       "unit": 5,
+       "n": 4,
+       "bookOrder": 36,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 36,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "describe physical appearance: use common adjectives to describe objects and animals"
+      },
+      {
+       "id": "en-5-5",
+       "unit": 5,
+       "n": 5,
+       "bookOrder": 37,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 37,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about the past"
+      },
+      {
+       "id": "en-5-6",
+       "unit": 5,
+       "n": 6,
+       "bookOrder": 38,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 38,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: talk about quantity"
+      },
+      {
+       "id": "en-5-7",
+       "unit": 5,
+       "n": 7,
+       "bookOrder": 39,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 39,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: talk about quantity"
+      },
+      {
+       "id": "en-5-8",
+       "unit": 5,
+       "n": 8,
+       "bookOrder": 40,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 40,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titleAsPrinted": "Amazing Animals",
+     "page": 41,
+     "lessons": [
+      {
+       "id": "en-6-1",
+       "unit": 6,
+       "n": 1,
+       "bookOrder": 41,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 41,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities"
+      },
+      {
+       "id": "en-6-2",
+       "unit": 6,
+       "n": 2,
+       "bookOrder": 42,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 42,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "describe physical appearance: describe common animals"
+      },
+      {
+       "id": "en-6-3",
+       "unit": 6,
+       "n": 3,
+       "bookOrder": 43,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 43,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count 1-59"
+      },
+      {
+       "id": "en-6-4",
+       "unit": 6,
+       "n": 4,
+       "bookOrder": 44,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 44,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: make simple suggestions"
+      },
+      {
+       "id": "en-6-5",
+       "unit": 6,
+       "n": 5,
+       "bookOrder": 45,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 45,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      },
+      {
+       "id": "en-6-6",
+       "unit": 6,
+       "n": 6,
+       "bookOrder": 46,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 46,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: make simple suggestions"
+      },
+      {
+       "id": "en-6-7",
+       "unit": 6,
+       "n": 7,
+       "bookOrder": 47,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 47,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "ability: talk about what people and animals can and can’t do; describe physical appearance: describe common animals"
+      },
+      {
+       "id": "en-6-8",
+       "unit": 6,
+       "n": 8,
+       "bookOrder": 48,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 48,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "titleAsPrinted": "Time and Weather",
+     "page": 49,
+     "lessons": [
+      {
+       "id": "en-7-1",
+       "unit": 7,
+       "n": 1,
+       "bookOrder": 49,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 49,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)"
+      },
+      {
+       "id": "en-7-2",
+       "unit": 7,
+       "n": 2,
+       "bookOrder": 50,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 50,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)"
+      },
+      {
+       "id": "en-7-3",
+       "unit": 7,
+       "n": 3,
+       "bookOrder": 51,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 51,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common jobs Pupil’s Book 2 102"
+      },
+      {
+       "id": "en-7-4",
+       "unit": 7,
+       "n": 4,
+       "bookOrder": 52,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 52,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about the weather"
+      },
+      {
+       "id": "en-7-5",
+       "unit": 7,
+       "n": 5,
+       "bookOrder": 53,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 53,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "possession: say who something belongs to; date and time: tell and say the time"
+      },
+      {
+       "id": "en-7-6",
+       "unit": 7,
+       "n": 6,
+       "bookOrder": 54,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 54,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: talk about the months of the year and seasons"
+      },
+      {
+       "id": "en-7-7",
+       "unit": 7,
+       "n": 7,
+       "bookOrder": 55,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 55,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      },
+      {
+       "id": "en-7-8",
+       "unit": 7,
+       "n": 8,
+       "bookOrder": 56,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 56,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "titleAsPrinted": "Money and Home",
+     "page": 57,
+     "lessons": [
+      {
+       "id": "en-8-1",
+       "unit": 8,
+       "n": 1,
+       "bookOrder": 57,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 57,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count ordinal numbers 1st – 3rd"
+      },
+      {
+       "id": "en-8-2",
+       "unit": 8,
+       "n": 2,
+       "bookOrder": 58,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 58,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count ordinal numbers 1st – 5th"
+      },
+      {
+       "id": "en-8-3",
+       "unit": 8,
+       "n": 3,
+       "bookOrder": 59,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 59,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: ask and answer about price"
+      },
+      {
+       "id": "en-8-4",
+       "unit": 8,
+       "n": 4,
+       "bookOrder": 60,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 60,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: make simple requests; numbers: count 1 – 100 Pupil’s Book 2 103"
+      },
+      {
+       "id": "en-8-5",
+       "unit": 8,
+       "n": 5,
+       "bookOrder": 61,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 61,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: ask and answer about frequency"
+      },
+      {
+       "id": "en-8-6",
+       "unit": 8,
+       "n": 6,
+       "bookOrder": 62,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 62,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about the past"
+      },
+      {
+       "id": "en-8-7",
+       "unit": 8,
+       "n": 7,
+       "bookOrder": 63,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 63,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-8-8",
+       "unit": 8,
+       "n": 8,
+       "bookOrder": 64,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 64,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "titleAsPrinted": "Here to There",
+     "page": 65,
+     "lessons": [
+      {
+       "id": "en-9-1",
+       "unit": 9,
+       "n": 1,
+       "bookOrder": 65,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 65,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "ability: talk about what people can and can’t do"
+      },
+      {
+       "id": "en-9-2",
+       "unit": 9,
+       "n": 2,
+       "bookOrder": 66,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 66,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count ordinal numbers 1st – 10th"
+      },
+      {
+       "id": "en-9-3",
+       "unit": 9,
+       "n": 3,
+       "bookOrder": 67,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 67,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "describe physical appearance: describe things by their size and weight"
+      },
+      {
+       "id": "en-9-4",
+       "unit": 9,
+       "n": 4,
+       "bookOrder": 68,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 68,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities"
+      },
+      {
+       "id": "en-9-5",
+       "unit": 9,
+       "n": 5,
+       "bookOrder": 69,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 69,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      },
+      {
+       "id": "en-9-6",
+       "unit": 9,
+       "n": 6,
+       "bookOrder": 70,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 70,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common jobs"
+      },
+      {
+       "id": "en-9-7",
+       "unit": 9,
+       "n": 7,
+       "bookOrder": 71,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 71,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "personal information: describe yourself; describe physical appearance: describe people and places"
+      },
+      {
+       "id": "en-9-8",
+       "unit": 9,
+       "n": 8,
+       "bookOrder": 72,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 72,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "titleAsPrinted": "Machines",
+     "page": 73,
+     "lessons": [
+      {
+       "id": "en-10-1",
+       "unit": 10,
+       "n": 1,
+       "bookOrder": 73,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 73,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common household objects"
+      },
+      {
+       "id": "en-10-2",
+       "unit": 10,
+       "n": 2,
+       "bookOrder": 74,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 74,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities"
+      },
+      {
+       "id": "en-10-3",
+       "unit": 10,
+       "n": 3,
+       "bookOrder": 75,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 75,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about the past"
+      },
+      {
+       "id": "en-10-4",
+       "unit": 10,
+       "n": 4,
+       "bookOrder": 76,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 76,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "ability: talk about what people can and can’t do"
+      },
+      {
+       "id": "en-10-5",
+       "unit": 10,
+       "n": 5,
+       "bookOrder": 77,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 77,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: make requests for things you want or need"
+      },
+      {
+       "id": "en-10-6",
+       "unit": 10,
+       "n": 6,
+       "bookOrder": 78,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 78,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities Pupil’s Book 2 105"
+      },
+      {
+       "id": "en-10-7",
+       "unit": 10,
+       "n": 7,
+       "bookOrder": 79,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 79,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about dates using year"
+      },
+      {
+       "id": "en-10-8",
+       "unit": 10,
+       "n": 8,
+       "bookOrder": 80,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 80,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "titleAsPrinted": "Free Time Fun",
+     "page": 81,
+     "lessons": [
+      {
+       "id": "en-11-1",
+       "unit": 11,
+       "n": 1,
+       "bookOrder": 81,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 81,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "preferences: express likes and dislikes, make requests for things you want or need"
+      },
+      {
+       "id": "en-11-2",
+       "unit": 11,
+       "n": 2,
+       "bookOrder": 82,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 82,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about things happening at the time of speaking"
+      },
+      {
+       "id": "en-11-3",
+       "unit": 11,
+       "n": 3,
+       "bookOrder": 83,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 83,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: make simple suggestions"
+      },
+      {
+       "id": "en-11-4",
+       "unit": 11,
+       "n": 4,
+       "bookOrder": 84,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 84,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "personal information: talk about hobbies"
+      },
+      {
+       "id": "en-11-5",
+       "unit": 11,
+       "n": 5,
+       "bookOrder": 85,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 85,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "instructions: give and follow simple instructions"
+      },
+      {
+       "id": "en-11-6",
+       "unit": 11,
+       "n": 6,
+       "bookOrder": 86,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 86,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities Pupil’s Book 2 106"
+      },
+      {
+       "id": "en-11-7",
+       "unit": 11,
+       "n": 7,
+       "bookOrder": 87,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 87,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "identify and name common objects and activities"
+      },
+      {
+       "id": "en-11-8",
+       "unit": 11,
+       "n": 8,
+       "bookOrder": 88,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 88,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "titleAsPrinted": "A Second Look",
+     "page": 89,
+     "lessons": [
+      {
+       "id": "en-12-1",
+       "unit": 12,
+       "n": 1,
+       "bookOrder": 89,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 89,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "date and time: tell and say the time (o’clock, half and quarter hour only)"
+      },
+      {
+       "id": "en-12-2",
+       "unit": 12,
+       "n": 2,
+       "bookOrder": 90,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 90,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about places in a town"
+      },
+      {
+       "id": "en-12-3",
+       "unit": 12,
+       "n": 3,
+       "bookOrder": 91,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 91,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "actions and events: talk about past and present activities"
+      },
+      {
+       "id": "en-12-4",
+       "unit": 12,
+       "n": 4,
+       "bookOrder": 92,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 92,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "numbers: count ordinal numbers"
+      },
+      {
+       "id": "en-12-5",
+       "unit": 12,
+       "n": 5,
+       "bookOrder": 93,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 93,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "describe physical appearance: describe the features of animals"
+      },
+      {
+       "id": "en-12-6",
+       "unit": 12,
+       "n": 6,
+       "bookOrder": 94,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 94,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "talk about the weather"
+      },
+      {
+       "id": "en-12-7",
+       "unit": 12,
+       "n": 7,
+       "bookOrder": 95,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 95,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      },
+      {
+       "id": "en-12-8",
+       "unit": 12,
+       "n": 8,
+       "bookOrder": 96,
+       "titleAsPrinted": "غير مذكور في الفهرس — دروس SMILE بلا عناوين، تُعرَّف برقمها ووظيفتها في Book Map",
+       "page": 96,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "functionBookmap": "غير مذكور في Book Map"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "titleAr": "العلوم الطبيعية",
+   "icon": "🔬",
+   "color": "#047857",
+   "bookOrder": 4,
+   "scope": "in",
+   "editionAr": "الطبعة الأولى ٢٠٢١م",
+   "lessonCount": 36,
+   "builtCount": 6,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "الجهاز الحركي في الإنسان",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "sc-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "الهيكل العظمي",
+       "page": 2,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-1-1",
+       "aliases": []
+      },
+      {
+       "id": "sc-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "وظائف الهيكل العظمي",
+       "page": 6,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-1-2",
+       "aliases": []
+      },
+      {
+       "id": "sc-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "العضلات",
+       "page": 10,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-1-3",
+       "aliases": []
+      },
+      {
+       "id": "sc-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "تدريب عام على الوحدة الأولى",
+       "page": 14,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-1-4",
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "النباتات",
+     "page": 15,
+     "lessons": [
+      {
+       "id": "sc-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 5,
+       "titleAsPrinted": "أجزاء النبات",
+       "page": 15,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-2-1",
+       "aliases": []
+      },
+      {
+       "id": "sc-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 6,
+       "titleAsPrinted": "وظائف أجزاء النبات",
+       "page": 16,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/sc-2-2",
+       "aliases": []
+      },
+      {
+       "id": "sc-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 7,
+       "titleAsPrinted": "النبات يصنع غذاءه",
+       "page": 18,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 8,
+       "titleAsPrinted": "تدريب عام على الوحدة الثانية",
+       "page": 24,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "الحيوانات",
+     "page": 26,
+     "lessons": [
+      {
+       "id": "sc-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 9,
+       "titleAsPrinted": "الحركة في الحيوانات",
+       "page": 26,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 10,
+       "titleAsPrinted": "التغذية في الحيوانات",
+       "page": 30,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 11,
+       "titleAsPrinted": "غطاء الحيوانات",
+       "page": 32,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 12,
+       "titleAsPrinted": "تدريب عام على الوحدة الثالثة",
+       "page": 35,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "بيئات الكائنات الحية",
+     "page": 37,
+     "lessons": [
+      {
+       "id": "sc-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 13,
+       "titleAsPrinted": "تكيف الكائنات الحية للعيش في البيئة اليابسة",
+       "page": 37,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 14,
+       "titleAsPrinted": "تكيف الكائنات الحية للعيش في البيئة المائية",
+       "page": 40,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-4-3",
+       "unit": 4,
+       "n": 3,
+       "bookOrder": 15,
+       "titleAsPrinted": "حماية بيئة الكائنات الحية",
+       "page": 41,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-4-4",
+       "unit": 4,
+       "n": 4,
+       "bookOrder": 16,
+       "titleAsPrinted": "تدريب عام على الوحدة الرابعة",
+       "page": 42,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "المواد",
+     "page": 44,
+     "lessons": [
+      {
+       "id": "sc-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 17,
+       "titleAsPrinted": "خواص المواد",
+       "page": 44,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 18,
+       "titleAsPrinted": "حالات المادة",
+       "page": 47,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 19,
+       "titleAsPrinted": "تغير المواد",
+       "page": 50,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-5-4",
+       "unit": 5,
+       "n": 4,
+       "bookOrder": 20,
+       "titleAsPrinted": "استخدام المواد",
+       "page": 53,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-5-5",
+       "unit": 5,
+       "n": 5,
+       "bookOrder": 21,
+       "titleAsPrinted": "تمرين عام على الوحدة الخامسة",
+       "page": 55,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titleAsPrinted": "الهواء",
+     "page": 57,
+     "lessons": [
+      {
+       "id": "sc-6-1",
+       "unit": 6,
+       "n": 1,
+       "bookOrder": 22,
+       "titleAsPrinted": "وجود الهواء",
+       "page": 57,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-6-2",
+       "unit": 6,
+       "n": 2,
+       "bookOrder": 23,
+       "titleAsPrinted": "الغازات المكونة للهواء الجوي",
+       "page": 59,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-6-3",
+       "unit": 6,
+       "n": 3,
+       "bookOrder": 24,
+       "titleAsPrinted": "خواص الهواء",
+       "page": 62,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-6-4",
+       "unit": 6,
+       "n": 4,
+       "bookOrder": 25,
+       "titleAsPrinted": "فوائد الهواء",
+       "page": 64,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-6-5",
+       "unit": 6,
+       "n": 5,
+       "bookOrder": 26,
+       "titleAsPrinted": "تمرين عام على الوحدة السادسة",
+       "page": 69,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "titleAsPrinted": "الصوت",
+     "page": 71,
+     "lessons": [
+      {
+       "id": "sc-7-1",
+       "unit": 7,
+       "n": 1,
+       "bookOrder": 27,
+       "titleAsPrinted": "إصدار الصوت",
+       "page": 71,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-2",
+       "unit": 7,
+       "n": 2,
+       "bookOrder": 28,
+       "titleAsPrinted": "خواص الصوت",
+       "page": 74,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-3",
+       "unit": 7,
+       "n": 3,
+       "bookOrder": 29,
+       "titleAsPrinted": "انتقال الصوت",
+       "page": 75,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-4",
+       "unit": 7,
+       "n": 4,
+       "bookOrder": 30,
+       "titleAsPrinted": "كيف نسمع الأصوات",
+       "page": 76,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-5",
+       "unit": 7,
+       "n": 5,
+       "bookOrder": 31,
+       "titleAsPrinted": "الصدى",
+       "page": 78,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-6",
+       "unit": 7,
+       "n": 6,
+       "bookOrder": 32,
+       "titleAsPrinted": "الضوضاء",
+       "page": 79,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-7-7",
+       "unit": 7,
+       "n": 7,
+       "bookOrder": 33,
+       "titleAsPrinted": "تمرين عام على الوحدة السابعة",
+       "page": 80,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "titleAsPrinted": "الحرارة",
+     "page": 83,
+     "lessons": [
+      {
+       "id": "sc-8-1",
+       "unit": 8,
+       "n": 1,
+       "bookOrder": 34,
+       "titleAsPrinted": "الطاقة الحرارية",
+       "page": 83,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-8-2",
+       "unit": 8,
+       "n": 2,
+       "bookOrder": 35,
+       "titleAsPrinted": "الموصلات والعوازل",
+       "page": 87,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "sc-8-3",
+       "unit": 8,
+       "n": 3,
+       "bookOrder": 36,
+       "titleAsPrinted": "تمرين عام على الوحدة الثامنة",
+       "page": 90,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "islamic",
+   "titleAr": "التربية الإسلامية",
+   "icon": "🕌",
+   "color": "#065F46",
+   "bookOrder": 5,
+   "scope": "in",
+   "editionAr": "الطبعة الأولى ٢٠٢١م",
+   "lessonCount": 26,
+   "builtCount": 2,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "سور من القرآن الكريم",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "is-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "سور الحفظ: سورة الشمس، سورة الانشقاق، سورة التكوير، سورة المطففين، سورة عبس",
+       "page": 2,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/is-1-h1",
+       "aliases": [],
+       "children": [
+        {
+         "id": "is-1-h1",
+         "titleAr": "حفظ سورة الشمس",
+         "kind": "quran-memorize",
+         "status": "built",
+         "route": "/recovery/lesson/is-1-h1"
+        },
+        {
+         "id": "is-1-h2",
+         "titleAr": "حفظ سورة الانشقاق",
+         "kind": "quran-memorize",
+         "status": "coming",
+         "route": null
+        },
+        {
+         "id": "is-1-h3",
+         "titleAr": "حفظ سورة التكوير",
+         "kind": "quran-memorize",
+         "status": "coming",
+         "route": null
+        },
+        {
+         "id": "is-1-h4",
+         "titleAr": "حفظ سورة المطففين",
+         "kind": "quran-memorize",
+         "status": "coming",
+         "route": null
+        },
+        {
+         "id": "is-1-h5",
+         "titleAr": "حفظ سورة عبس",
+         "kind": "quran-memorize",
+         "status": "coming",
+         "route": null
+        }
+       ]
+      },
+      {
+       "id": "is-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "سور التلاوة: سورة النبأ، سورة النازعات، سورة المرسلات",
+       "page": 2,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": [],
+       "children": [
+        {
+         "id": "is-1-t1",
+         "titleAr": "تلاوة سورة النبأ",
+         "kind": "quran-recite",
+         "status": "coming",
+         "route": null
+        },
+        {
+         "id": "is-1-t2",
+         "titleAr": "تلاوة سورة النازعات",
+         "kind": "quran-recite",
+         "status": "coming",
+         "route": null
+        },
+        {
+         "id": "is-1-t3",
+         "titleAr": "تلاوة سورة المرسلات",
+         "kind": "quran-recite",
+         "status": "coming",
+         "route": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "أحاديث من الحديث النبوي الشريف",
+     "page": 13,
+     "lessons": [
+      {
+       "id": "is-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 3,
+       "titleAsPrinted": "الحديث الأول: الحسد خلق سيئ",
+       "page": 14,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 4,
+       "titleAsPrinted": "الحديث الثاني: الرفق بالحيوان",
+       "page": 16,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 5,
+       "titleAsPrinted": "الحديث الثالث: من غشنا فليس منا",
+       "page": 18,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/is-2-3",
+       "aliases": []
+      },
+      {
+       "id": "is-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 6,
+       "titleAsPrinted": "الحديث الرابع: من صفات المؤمن",
+       "page": 20,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-2-5",
+       "unit": 2,
+       "n": 5,
+       "bookOrder": 7,
+       "titleAsPrinted": "الحديث الخامس: من صفات المنافق",
+       "page": 22,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-2-6",
+       "unit": 2,
+       "n": 6,
+       "bookOrder": 8,
+       "titleAsPrinted": "الحديث السادس: بر الرحم",
+       "page": 24,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "من أركان الإيمان",
+     "page": 26,
+     "lessons": [
+      {
+       "id": "is-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 9,
+       "titleAsPrinted": "أسماء الله وصفاته في آية الكرسي",
+       "page": 27,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 10,
+       "titleAsPrinted": "الإيمان بالكتب السماوية",
+       "page": 30,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 11,
+       "titleAsPrinted": "من أسماء الله الحسنى (١)",
+       "page": 34,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 12,
+       "titleAsPrinted": "من أسماء الله الحسنى (٢)",
+       "page": 36,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-3-5",
+       "unit": 3,
+       "n": 5,
+       "bookOrder": 13,
+       "titleAsPrinted": "من أسماء الله الحسنى (٣)",
+       "page": 38,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "الفقه",
+     "page": 40,
+     "lessons": [
+      {
+       "id": "is-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 14,
+       "titleAsPrinted": "التشهد",
+       "page": 41,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 15,
+       "titleAsPrinted": "الأذان",
+       "page": 43,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-4-3",
+       "unit": 4,
+       "n": 3,
+       "bookOrder": 16,
+       "titleAsPrinted": "الإقامة",
+       "page": 45,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-4-4",
+       "unit": 4,
+       "n": 4,
+       "bookOrder": 17,
+       "titleAsPrinted": "من أذكار الصلاة بعد السلام",
+       "page": 47,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "من مكارم الأخلاق",
+     "page": 49,
+     "lessons": [
+      {
+       "id": "is-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 18,
+       "titleAsPrinted": "الأمانة",
+       "page": 50,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 19,
+       "titleAsPrinted": "الصدق منجاة",
+       "page": 54,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 20,
+       "titleAsPrinted": "حرية ..عدالة",
+       "page": 56,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titleAsPrinted": "من السيرة النبوية الشريفة",
+     "page": 59,
+     "lessons": [
+      {
+       "id": "is-6-1",
+       "unit": 6,
+       "n": 1,
+       "bookOrder": 21,
+       "titleAsPrinted": "هجرة الصحابة رضي الله عنهم إلى الحبشة الأولى والثانية",
+       "page": 60,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-6-2",
+       "unit": 6,
+       "n": 2,
+       "bookOrder": 22,
+       "titleAsPrinted": "الشدة في التعذيب ومحاولة القضاء على رسول الله صلى الله عليه وسلم",
+       "page": 62,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-6-3",
+       "unit": 6,
+       "n": 3,
+       "bookOrder": 23,
+       "titleAsPrinted": "إسلام عمر بن الخطاب رضي الله عنه",
+       "page": 65,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-6-4",
+       "unit": 6,
+       "n": 4,
+       "bookOrder": 24,
+       "titleAsPrinted": "مفوضات ومساومات قريش لرسول الله صلى الله عليه وسلم",
+       "page": 68,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-6-5",
+       "unit": 6,
+       "n": 5,
+       "bookOrder": 25,
+       "titleAsPrinted": "المقاطعة العامة الجائرة لجميع بني هاشم وبني المطلب",
+       "page": 71,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "is-6-6",
+       "unit": 6,
+       "n": 6,
+       "bookOrder": 26,
+       "titleAsPrinted": "عام الحزن",
+       "page": 74,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ict",
+   "titleAr": "تكنولوجيا المعلومات والاتصالات",
+   "icon": "💻",
+   "color": "#1D4ED8",
+   "bookOrder": 6,
+   "scope": "in",
+   "editionAr": "الطبعة الأولى ٢٠٢١م",
+   "lessonCount": 22,
+   "builtCount": 2,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "مدخل إلى تكنولوجيا المعلومات",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "ict-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "مفهوم تكنولوجيا المعلومات والاتصالات",
+       "page": 2,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/ict-1-1",
+       "aliases": []
+      },
+      {
+       "id": "ict-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "انتقال المعلومات",
+       "page": 4,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "أهمية استخدام تطبيقات تكنولوجيا المعلومات",
+       "page": 9,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "تطبيقات تكنولوجيا المعلومات في حياتنا",
+       "page": 10,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "الحاسوب من حولنا",
+     "page": 16,
+     "lessons": [
+      {
+       "id": "ict-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 5,
+       "titleAsPrinted": "الحاسوب في المنزل",
+       "page": 17,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 6,
+       "titleAsPrinted": "الحاسوب في المدرسة",
+       "page": 18,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 7,
+       "titleAsPrinted": "الحاسوب في المستشفى",
+       "page": 19,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 8,
+       "titleAsPrinted": "الحاسوب في الأعمال المختلفة",
+       "page": 21,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "أساسيات الحاسوب",
+     "page": 24,
+     "lessons": [
+      {
+       "id": "ict-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 9,
+       "titleAsPrinted": "مفهوم الحاسوب",
+       "page": 25,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 10,
+       "titleAsPrinted": "مكونات الحاسوب",
+       "page": 28,
+       "kind": "lesson",
+       "status": "built",
+       "route": "/recovery/lesson/ict-3-2",
+       "aliases": []
+      },
+      {
+       "id": "ict-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 11,
+       "titleAsPrinted": "وحدات الإدخال",
+       "page": 30,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 12,
+       "titleAsPrinted": "وحدات الإخراج",
+       "page": 32,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "titleAsPrinted": "الأمان في استخدام الحاسوب",
+     "page": 36,
+     "lessons": [
+      {
+       "id": "ict-4-1",
+       "unit": 4,
+       "n": 1,
+       "bookOrder": 13,
+       "titleAsPrinted": "كيف أفتح جهاز الحاسوب",
+       "page": 37,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-4-2",
+       "unit": 4,
+       "n": 2,
+       "bookOrder": 14,
+       "titleAsPrinted": "الجلسة الصحيحة",
+       "page": 40,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "titleAsPrinted": "شبكات الحاسوب والإنترنت",
+     "page": 42,
+     "lessons": [
+      {
+       "id": "ict-5-1",
+       "unit": 5,
+       "n": 1,
+       "bookOrder": 15,
+       "titleAsPrinted": "الشبكات",
+       "page": 45,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-5-2",
+       "unit": 5,
+       "n": 2,
+       "bookOrder": 16,
+       "titleAsPrinted": "الإنترنت",
+       "page": 47,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-5-3",
+       "unit": 5,
+       "n": 3,
+       "bookOrder": 17,
+       "titleAsPrinted": "البحث عن المعلومات",
+       "page": 49,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "titleAsPrinted": "التعامل مع لوحة المفاتيح والفأرة",
+     "page": 49,
+     "lessons": [
+      {
+       "id": "ict-6-1",
+       "unit": 6,
+       "n": 1,
+       "bookOrder": 18,
+       "titleAsPrinted": "نظام التشغيل ويندوز",
+       "page": 50,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-6-2",
+       "unit": 6,
+       "n": 2,
+       "bookOrder": 19,
+       "titleAsPrinted": "الفأرة",
+       "page": 53,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-6-3",
+       "unit": 6,
+       "n": 3,
+       "bookOrder": 20,
+       "titleAsPrinted": "لوحة المفاتيح",
+       "page": 54,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-6-4",
+       "unit": 6,
+       "n": 4,
+       "bookOrder": 21,
+       "titleAsPrinted": "برنامج المفكرة",
+       "page": 58,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "ict-6-5",
+       "unit": 6,
+       "n": 5,
+       "bookOrder": 22,
+       "titleAsPrinted": "أساسيات الطباعة البسيطة",
+       "page": 60,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "art",
+   "titleAr": "التربية الفنية",
+   "icon": "🎨",
+   "color": "#BE185D",
+   "bookOrder": 7,
+   "scope": "in",
+   "editionAr": "غير مذكور في الكتاب",
+   "lessonCount": 15,
+   "builtCount": 0,
+   "units": [
+    {
+     "n": 1,
+     "titleAsPrinted": "المجال الأول: الرسم",
+     "page": 1,
+     "lessons": [
+      {
+       "id": "art-1-1",
+       "unit": 1,
+       "n": 1,
+       "bookOrder": 1,
+       "titleAsPrinted": "الدرس الأول: دراسة الأشكال البسيطة",
+       "page": 2,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-1-2",
+       "unit": 1,
+       "n": 2,
+       "bookOrder": 2,
+       "titleAsPrinted": "الدرس الثاني: الضوء والظلال",
+       "page": 5,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-1-3",
+       "unit": 1,
+       "n": 3,
+       "bookOrder": 3,
+       "titleAsPrinted": "الدرس الثالث: رسم النبات",
+       "page": 7,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-1-4",
+       "unit": 1,
+       "n": 4,
+       "bookOrder": 4,
+       "titleAsPrinted": "الدرس الرابع: التكوين الفني",
+       "page": 9,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "titleAsPrinted": "المجال الثاني: التصميم والزخرفة",
+     "page": 11,
+     "lessons": [
+      {
+       "id": "art-2-1",
+       "unit": 2,
+       "n": 1,
+       "bookOrder": 5,
+       "titleAsPrinted": "الدرس الأول: عناصر التصميم الفني",
+       "page": 13,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-2-2",
+       "unit": 2,
+       "n": 2,
+       "bookOrder": 6,
+       "titleAsPrinted": "الدرس الثاني: أسس التصميم الفني",
+       "page": 18,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-2-3",
+       "unit": 2,
+       "n": 3,
+       "bookOrder": 7,
+       "titleAsPrinted": "الدرس الثالث: التراث الفني السوداني",
+       "page": 20,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-2-4",
+       "unit": 2,
+       "n": 4,
+       "bookOrder": 8,
+       "titleAsPrinted": "الدرس الرابع: الزخرفة — أ- العنصر الهندسي، ب- العنصر الكتابي",
+       "page": 21,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-2-5",
+       "unit": 2,
+       "n": 5,
+       "bookOrder": 9,
+       "titleAsPrinted": "الدرس الخامس: الخط العربي — أ- أنواع الخط العربي: أ- خط النسخ، ب- خط الرقعة",
+       "page": 25,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "titleAsPrinted": "المجال الثالث: التشكيل والتركيب",
+     "page": 30,
+     "lessons": [
+      {
+       "id": "art-3-1",
+       "unit": 3,
+       "n": 1,
+       "bookOrder": 10,
+       "titleAsPrinted": "الدرس الأول: التشكيل بأعمال الطين والخزف",
+       "page": 30,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-3-2",
+       "unit": 3,
+       "n": 2,
+       "bookOrder": 11,
+       "titleAsPrinted": "الدرس الثاني: أعمال المخلفات المنزلية",
+       "page": 34,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-3-3",
+       "unit": 3,
+       "n": 3,
+       "bookOrder": 12,
+       "titleAsPrinted": "الدرس الثالث: الطباعة اليدوية",
+       "page": 36,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-3-4",
+       "unit": 3,
+       "n": 4,
+       "bookOrder": 13,
+       "titleAsPrinted": "الدرس الرابع: النسيج والأعمال الورقية",
+       "page": 40,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-3-5",
+       "unit": 3,
+       "n": 5,
+       "bookOrder": 14,
+       "titleAsPrinted": "الدرس الخامس: التشكيل بالورق",
+       "page": 42,
+       "kind": "lesson",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      },
+      {
+       "id": "art-3-6",
+       "unit": 3,
+       "n": 6,
+       "bookOrder": 15,
+       "titleAsPrinted": "نماذج من الصور",
+       "page": null,
+       "kind": "appendix",
+       "status": "coming",
+       "route": null,
+       "aliases": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

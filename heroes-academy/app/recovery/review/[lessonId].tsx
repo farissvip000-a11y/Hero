@@ -8,9 +8,8 @@ import { colors, radii, spacing, WORLD_THEMES } from '../../../src/theme/colors'
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton } from '../../../src/components/ui';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
-import { LessonCompleteSequence } from '../../../src/components/recovery/LessonCompleteSequence';
-import { getRecoveryLesson,
-  hintSeenIds, type LessonBankItem } from '../../../src/components/recovery/lessons';
+import { loadRecoveryLesson,
+  hintSeenIds, type LessonBankItem, type RecoveryLessonUI } from '../../../src/components/recovery/lessons';
 import {
   APP_VERSION,
   HERO_PIECES,
@@ -25,9 +24,7 @@ import {
   seenItemIds,
   selectTestItems,
   toEasternDigits,
-  worldGrowthStage,
   type AnsweredItem,
-  type HeroPiece,
   type RecordTestOutcome,
   type RecoveryStore,
 } from '../../../src/recovery/progress';
@@ -38,7 +35,8 @@ type Phase = 'loading' | 'locked' | 'test' | 'result' | 'nothing-due';
 export default function RecoveryReview() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const scale = useTextScale();
-  const lesson = lessonId ? getRecoveryLesson(lessonId) : undefined;
+  const [lesson, setLesson] = useState<RecoveryLessonUI | undefined>(undefined);
+  useEffect(() => { let live = true; if (lessonId) void loadRecoveryLesson(lessonId).then((l) => { if (live) setLesson(l); }); return () => { live = false; }; }, [lessonId]);
 
   const [store, setStore] = useState<RecoveryStore>(emptyStore());
   const [phase, setPhase] = useState<Phase>('loading');
@@ -47,9 +45,6 @@ export default function RecoveryReview() {
   const [run, setRun] = useState(0);
   const [outcome, setOutcome] = useState<RecordTestOutcome | null>(null);
   const [newPieces, setNewPieces] = useState<string[]>([]);
-  const [newPieceObj, setNewPieceObj] = useState<HeroPiece | null>(null);
-  const [growthGrew, setGrowthGrew] = useState(false);
-  const [seqDone, setSeqDone] = useState(false);
   const loadedRef = useRef(false);
   const storeRef = useRef(store);
   storeRef.current = store;
@@ -72,12 +67,12 @@ export default function RecoveryReview() {
         <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
           هذا الدرس غير موجود
         </Text>
-        <PrimaryButton label="العودة إلى البيت" onPress={() => router.replace('/recovery')} />
+        <PrimaryButton label="العودة إلى البيت" onPress={() => router.replace('/home')} />
       </View>
     );
   }
 
-  const theme = WORLD_THEMES[lesson.subject];
+  const theme = (WORLD_THEMES[lesson.subject] ?? WORLD_THEMES.home);
 
   function begin(fromStore: RecoveryStore) {
     if (!lesson) return;
@@ -114,7 +109,6 @@ export default function RecoveryReview() {
     if (!lesson) return;
     const s = storeRef.current;
     const before = HERO_PIECES.filter((p) => isPieceUnlocked(s, p)).map((p) => p.id);
-    const stageBefore = worldGrowthStage(s);
     const result = recordTest(
       s,
       {
@@ -130,9 +124,6 @@ export default function RecoveryReview() {
     );
     const after = HERO_PIECES.filter((p) => isPieceUnlocked(s, p) && !before.includes(p.id));
     setNewPieces(after.map((p) => `${p.icon} ${p.titleAr}`));
-    setNewPieceObj(after[0] ?? null);
-    setGrowthGrew(worldGrowthStage(s) > stageBefore);
-    setSeqDone(false);
     setOutcome(result);
     setStore({ ...s });
     storeRef.current = s;
@@ -172,7 +163,7 @@ export default function RecoveryReview() {
             نجحت في اللعبة الأولى! النوم يساعد عقلك على التذكر. عد غدًا للعبة أسئلة جديدة بأسئلة مختلفة.
           </Text>
           <PrimaryButton label="العب وتدرّب الآن 🎮" color={theme.accent} onPress={() => router.push(`/recovery/lesson/${lesson.id}`)} />
-          <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/recovery')} />
+          <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/home')} />
         </View>
       )}
 
@@ -210,53 +201,30 @@ export default function RecoveryReview() {
             </>
           ) : outcome.masteredNow ? (
             <>
-              <LessonCompleteSequence
-                tier="mastery"
-                starsEarned={lesson.reward.stars}
-                newPiece={newPieceObj}
-                growthStage={worldGrowthStage(store)}
-                growthGrew={growthGrew}
-                messageAr={`أتقنت «${lesson.titleAr}» يا بطل!`}
-                onDone={() => setSeqDone(true)}
-              />
+              <Text style={{ fontSize: 48 * scale, textAlign: 'center' }}>🏆🦸🏆</Text>
+              <Text style={{ fontSize: 23 * scale, fontWeight: '900', color: colors.text, textAlign: 'center', lineHeight: 32 * scale }}>
+                أتقنت «{lesson.titleAr}» يا بطل!
+              </Text>
               <Text style={{ fontSize: 16 * scale, color: colors.muted, textAlign: 'center', lineHeight: 25 * scale }}>
                 نجحت في لعبتي أسئلة مختلفتين في يومين مختلفين — هذا إتقان حقيقي.
               </Text>
-              {newPieces.slice(1).map((p) => (
+              {newPieces.map((p) => (
                 <Text key={p} style={{ fontSize: 20 * scale, fontWeight: '900', color: colors.orange, textAlign: 'center' }}>
                   🎁 قطعة بطل جديدة: {p}
                 </Text>
               ))}
-              {seqDone ? (
-                <>
-                  <PrimaryButton label="الدرس التالي ⬅️" color={theme.accent} onPress={() => router.replace('/recovery')} />
-                  <PrimaryButton
-                    label="العودة إلى البيت 🏠"
-                    color={colors.violet}
-                    onPress={() =>
-                      router.replace(newPieceObj ? `/recovery?highlight=${newPieceObj.id}` : '/recovery')
-                    }
-                  />
-                </>
-              ) : null}
+              <PrimaryButton label="العودة إلى البيت 🏠" color={theme.accent} onPress={() => router.replace('/home')} />
             </>
           ) : outcome.passed ? (
             <>
-              <LessonCompleteSequence
-                tier="lesson"
-                starsEarned={lesson.reward.stars}
-                newPiece={newPieceObj}
-                growthStage={worldGrowthStage(store)}
-                growthGrew={growthGrew}
-                messageAr={outcome.stableNow ? 'إتقان ثابت! ذاكرتك قوية يا بطل 💎' : 'أحسنت! ما زلت تتذكر كل شيء'}
-                onDone={() => setSeqDone(true)}
-              />
+              <Text style={{ fontSize: 44 * scale, textAlign: 'center' }}>🎉⭐</Text>
+              <Text style={{ fontSize: 21 * scale, fontWeight: '900', color: colors.text, textAlign: 'center' }}>
+                {outcome.stableNow ? 'إتقان ثابت! ذاكرتك قوية يا بطل 💎' : 'أحسنت! ما زلت تتذكر كل شيء'}
+              </Text>
               <Text style={{ fontSize: 16 * scale, color: colors.muted, textAlign: 'center' }}>
                 المراجعة القادمة: {outcome.state.nextReviewAt ? toEasternDigits(outcome.state.nextReviewAt) : 'قريبًا'}
               </Text>
-              {seqDone ? (
-                <PrimaryButton label="العودة إلى البيت 🏠" color={theme.accent} onPress={() => router.replace('/recovery')} />
-              ) : null}
+              <PrimaryButton label="العودة إلى البيت 🏠" color={theme.accent} onPress={() => router.replace('/home')} />
             </>
           ) : (
             <>
@@ -270,7 +238,7 @@ export default function RecoveryReview() {
                   : 'لنتدرب قليلًا، وستعود المراجعة قريبًا.'}
               </Text>
               <PrimaryButton label="اذهب إلى الدرس 🌿" color={theme.accent} onPress={() => router.push(`/recovery/lesson/${lesson.id}`)} />
-              <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/recovery')} />
+              <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/home')} />
             </>
           )}
         </View>
@@ -285,8 +253,8 @@ const s = StyleSheet.create({
   center: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   backBtn: {
-    minHeight: 56,
-    minWidth: 84,
+    minHeight: 48,
+    minWidth: 72,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: radii.button,

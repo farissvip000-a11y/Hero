@@ -1,0 +1,4859 @@
+{
+ "title": "سجل ربط المهارة بالدرس — أكاديمية الأبطال (جولة 7)",
+ "date": "2026-12-21",
+ "totalSkills": 286,
+ "mapped": 286,
+ "counts": {
+  "full-loop": 17,
+  "curriculum-built": 65,
+  "practice-only": 102,
+  "gap": 102
+ },
+ "evidenceCounts": {
+  "labeled-app-foundation": 6,
+  "verified-structure": 271,
+  "labeled-bookmap-unstated": 4,
+  "labeled-no-pupil-book": 5
+ },
+ "fullLoopPct": 5.9,
+ "builtPct": 28.7,
+ "entries": [
+  {
+   "skillId": "ar-f01",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "تمييز الحروف العربية الثمانية والعشرين",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f01"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-f02",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الحركات القصيرة والمدود والشدة والسكون",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f02",
+    "ar-ta-marbuta"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-f03",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "دمج الأصوات وبناء المقاطع والكلمات",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f03-blending"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-f04",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قراءة كلمات شائعة وفهم معناها",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f04-words"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-f05",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الطلاقة في قراءة جمل ونصوص قصيرة",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f05-sentences"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-f06",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الإملاء وكتابة الكلمات والجمل",
+   "unitAr": "تأسيس القراءة والكتابة",
+   "evidence": "labeled-app-foundation",
+   "evidenceNoteAr": "مهارة تأسيس تطبيقية قبل-منهجية (قراءة وكتابة) — ليست درس فهرس في كتاب arb4.pdf؛ موسومة كذلك نهائيًا ولا تُحسب هيكل كتاب.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-f06-dictation"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u1-l1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "ابتهالات",
+   "unitAr": "الوحدة الأولى: قيم وآداب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u1-l1"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u1-l2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الصداقة كنز لا يفنى",
+   "unitAr": "الوحدة الأولى: قيم وآداب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u1-l2"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u1-l3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "شجاعة ونبل",
+   "unitAr": "الوحدة الأولى: قيم وآداب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u1-l3"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u1-l4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "حُرّية سَلام وعَدَالَة",
+   "unitAr": "الوحدة الأولى: قيم وآداب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u1-l4"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u1-l5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "نَصِيحَةُ أُمٍّ لابْنَتِها",
+   "unitAr": "الوحدة الأولى: قيم وآداب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u1-l5"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u2-l1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الْمَاءُ فِي حَيَاتِنا",
+   "unitAr": "الوحدة الثانية: البيئة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u2-l1"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u2-l2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الْمَطَر",
+   "unitAr": "الوحدة الثانية: البيئة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u2-l2"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u2-l3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "غابات السودان",
+   "unitAr": "الوحدة الثانية: البيئة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u2-l3"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u2-l4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "التينة الحمقاء",
+   "unitAr": "الوحدة الثانية: البيئة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u2-l4"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u2-l5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "تَلَوُّثُ الْمَاءِ والهَوَاء",
+   "unitAr": "الوحدة الثانية: البيئة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u2-l5"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u3-l1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "بابكر بدري (رائد تعليم المرأة في السودان)",
+   "unitAr": "الوحدة الثالثة: عظماء من بلادي",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u3-l1"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u3-l2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "إسماعيل الأزهري",
+   "unitAr": "الوحدة الثالثة: عظماء من بلادي",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u3-l2"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u3-l3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "عبد القادر أوكير",
+   "unitAr": "الوحدة الثالثة: عظماء من بلادي",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u3-l3"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u3-l4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الشَّيْخَةُ أَمُّونَةَ تُعَلّم القرآن، وتُطْعِمُ الطَّعَام",
+   "unitAr": "الوحدة الثالثة: عظماء من بلادي",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u3-l4"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u3-l5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "خَلِيل فَرَح (الْمُغَنّي الثَّائِر)",
+   "unitAr": "الوحدة الثالثة: عظماء من بلادي",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u3-l5"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u4-l1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "لغة الحيوان",
+   "unitAr": "الوحدة الرابعة: من قصص الحيوان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u4-l1"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u4-l2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "من وفاء الحيوان",
+   "unitAr": "الوحدة الرابعة: من قصص الحيوان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u4-l2"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u4-l3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الْحَمَامَةُ الْمُطَوَّقَة",
+   "unitAr": "الوحدة الرابعة: من قصص الحيوان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u4-l3"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u4-l4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "أُكِلْتُ يَوْمَ أُكِلَ الثَّوْرُ الأَبْيَض",
+   "unitAr": "الوحدة الرابعة: من قصص الحيوان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u4-l4"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u4-l5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "مَنْ يُعَلّق الْجَرَسَ؟",
+   "unitAr": "الوحدة الرابعة: من قصص الحيوان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u4-l5"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u5-l1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "نُورُ الْقَمَر",
+   "unitAr": "الوحدة الخامسة: موضوعات متنوعة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u5-l1"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u5-l2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الصَّيَّادُ والْجُمْجُمَة",
+   "unitAr": "الوحدة الخامسة: موضوعات متنوعة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u5-l2"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u5-l3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "الْعَلَم",
+   "unitAr": "الوحدة الخامسة: موضوعات متنوعة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u5-l3"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u5-l4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "حقوق الطّفل",
+   "unitAr": "الوحدة الخامسة: موضوعات متنوعة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u5-l4"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-u5-l5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "بِلَادِي",
+   "unitAr": "الوحدة الخامسة: موضوعات متنوعة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ar-u5-l5"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-gr-1",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الاسم المذكر والمؤنث",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-2",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: المفرد والمثنى والجمع",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-3",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الضمائر المنفصلة",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-4",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الضمير المتصل",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-5",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الضمير المستتر",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-6",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: أسماء الإشارة",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-7",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الأسماء الموصولة",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ar-gr-8",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: الهمزة: وصل وقطع ومواضعها",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "full-loop",
+   "lessonIds": [
+    "ar-hamza-forms"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ar-gr-9",
+   "subjectId": "AR",
+   "subjectAr": "اللغة العربية",
+   "titleAr": "قواعد: فعل الأمر",
+   "unitAr": "القواعد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "متحقق من كتاب اللغة العربية (arb4.pdf): أقسام «القاعدة» في الدروس (المذكر والمؤنث، المفرد والمثنى والجمع، الضمائر المنفصلة/المتصلة/المستتر، أسماء الإشارة، الأسماء الموصولة، الهمزة وصلًا وقطعًا ومواضعها، فعل الأمر) — فُحصت طبقة نص الكتاب 2026-12-21.",
+   "status": "practice-only",
+   "lessonIds": [
+    "curriculum-arabic grammar sections"
+   ],
+   "gameIds": [
+    "letter-hunter",
+    "word-builder",
+    "memory"
+   ],
+   "gapReasonAr": "قواعد الكتاب موجودة في دروس المنهج؛ درس حلقة كاملة لكل قاعدة لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ma-1-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الأعداد ضمن عشرات الألوف",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": "",
+   "foundationLessonIds": [
+    "ma-f01",
+    "ma-f02",
+    "ma-f06-place-value"
+   ],
+   "lessonIds": [
+    "m1-1"
+   ]
+  },
+  {
+   "skillId": "ma-1-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الأعداد ضمن مئات الألوف",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-1-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-1-3",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الأعداد ضمن الملايين",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-1-3"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-1-4",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مقارنة الأعداد",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": "",
+   "foundationLessonIds": [
+    "ma-f03",
+    "ma-f05-compare-100"
+   ],
+   "lessonIds": [
+    "m1-4"
+   ]
+  },
+  {
+   "skillId": "ma-1-5",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الأعداد الأولية",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-1-5"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-1-6",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الأعداد الزوجية والأعداد الفردية",
+   "unitAr": "الوحدة الأولى: مجموعة الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": "",
+   "foundationLessonIds": [
+    "ma-f04-even-odd"
+   ],
+   "lessonIds": [
+    "m1-6"
+   ]
+  },
+  {
+   "skillId": "ma-2-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "ضرب عدد مكون من ثلاثة أرقام في عدد من ثلاثة أرقام",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-1"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قابلية القسمة",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-3",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قابلية القسمة على 2",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-3"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-4",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قابلية القسمة على ٣",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-4"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-5",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قابلية القسمة على 5",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-5"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-6",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قابلية القسمة على 10",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-6"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-7",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "تحليل العدد إلى عوامله الأولية",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-7"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-8",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "القاسم المشترك الأكبر (ق . م . أ)",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-8"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-9",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "المضاعف المشترك الأصغر",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-9"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-10",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قسمة عدد على عدد مكون من رقمين",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-10"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-2-11",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قسمة عدد على عدد مكّون من ثلاثة أرقام",
+   "unitAr": "الوحدة الثانية: العمليات على الأعداد الكلية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-2-11"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-3-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "السعة",
+   "unitAr": "الوحدة الثالثة: القياس",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-3-1"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-3-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "المكاييل",
+   "unitAr": "الوحدة الثالثة: القياس",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-3-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-4-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مراجعة",
+   "unitAr": "الوحدة الرابعة: الكسور العادية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-4-1"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-4-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "تمثيل الكسور على الخط العددي",
+   "unitAr": "الوحدة الرابعة: الكسور العادية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-4-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-4-3",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "جمع الكسور",
+   "unitAr": "الوحدة الرابعة: الكسور العادية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-4-3"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-4-4",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "طرح الكسور",
+   "unitAr": "الوحدة الرابعة: الكسور العادية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-4-4"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-5-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مفهوم النسبة",
+   "unitAr": "الوحدة الخامسة: النسبة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-5-1"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-5-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "طريقة كتابة النسبة",
+   "unitAr": "الوحدة الخامسة: النسبة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-5-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-5-3",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مقدم النسبة وتالي النسبة",
+   "unitAr": "الوحدة الخامسة: النسبة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-5-3"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-5-4",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مسائل في النسبة",
+   "unitAr": "الوحدة الخامسة: النسبة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-5-4"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-5-5",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "تمرين عام",
+   "unitAr": "الوحدة الخامسة: النسبة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ma-6-1",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "مراجعة",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": "",
+   "foundationLessonIds": [
+    "ma-f07-shapes"
+   ],
+   "lessonIds": [
+    "m6-1"
+   ]
+  },
+  {
+   "skillId": "ma-6-2",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الشعاع والمستقيم",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-2"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-3",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الزاوية",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-3"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-4",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "قياس الزاوية ورسمها",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-4"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-5",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "أنواع الزوايا",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-5"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-6",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "المستقيمات المتعامدة",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-6"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-7",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "المستقيمات المتوازية",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-7"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-8",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "رسم المثلث",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-8"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-9",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "رسم متوازي الأضلاع",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-9"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-10",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "رسم المستطيل",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-10"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-11",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "رسم المربع",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-11"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-12",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "الدائرة",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-12"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ma-6-13",
+   "subjectId": "MA",
+   "subjectAr": "الرياضيات",
+   "titleAr": "رسم الدائرة",
+   "unitAr": "الوحدة السادسة: الهندسة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "curriculum-built",
+   "lessonIds": [
+    "ma-6-13"
+   ],
+   "gameIds": [
+    "number-train",
+    "shop"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-1-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الهيكل العظمي",
+   "unitAr": "الوحدة الأولى: الجهاز الحركي في الإنسان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-1-1"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-1-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "وظائف الهيكل العظمي",
+   "unitAr": "الوحدة الأولى: الجهاز الحركي في الإنسان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-1-2"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-1-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "العضلات",
+   "unitAr": "الوحدة الأولى: الجهاز الحركي في الإنسان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-1-3"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-1-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تدريب عام على الوحدة الأولى",
+   "unitAr": "الوحدة الأولى: الجهاز الحركي في الإنسان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-1-4"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-2-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "أجزاء النبات",
+   "unitAr": "الوحدة الثانية: النباتات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-2-1"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-2-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "وظائف أجزاء النبات",
+   "unitAr": "الوحدة الثانية: النباتات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "sc-2-2"
+   ],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "sc-2-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "النبات يصنع غذاءه",
+   "unitAr": "الوحدة الثانية: النباتات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-2-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تدريب عام على الوحدة الثانية",
+   "unitAr": "الوحدة الثانية: النباتات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-3-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الحركة في الحيوانات",
+   "unitAr": "الوحدة الثالثة: الحيوانات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-3-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "التغذية في الحيوانات",
+   "unitAr": "الوحدة الثالثة: الحيوانات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-3-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "غطاء الحيوانات",
+   "unitAr": "الوحدة الثالثة: الحيوانات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-3-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تدريب عام على الوحدة الثالثة",
+   "unitAr": "الوحدة الثالثة: الحيوانات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-4-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تكيف الكائنات الحية للعيش في البيئة اليابسة",
+   "unitAr": "الوحدة الرابعة: بيئات الكائنات الحية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-4-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تكيف الكائنات الحية للعيش في البيئة المائية",
+   "unitAr": "الوحدة الرابعة: بيئات الكائنات الحية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-4-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "حماية بيئة الكائنات الحية",
+   "unitAr": "الوحدة الرابعة: بيئات الكائنات الحية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-4-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تدريب عام على الوحدة الرابعة",
+   "unitAr": "الوحدة الرابعة: بيئات الكائنات الحية",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-5-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "خواص المواد",
+   "unitAr": "الوحدة الخامسة: المواد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-5-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "حالات المادة",
+   "unitAr": "الوحدة الخامسة: المواد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-5-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تغير المواد",
+   "unitAr": "الوحدة الخامسة: المواد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-5-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "استخدام المواد",
+   "unitAr": "الوحدة الخامسة: المواد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-5-5",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تمرين عام على الوحدة الخامسة",
+   "unitAr": "الوحدة الخامسة: المواد",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-6-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "وجود الهواء",
+   "unitAr": "الوحدة السادسة: الهواء",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-6-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الغازات المكونة للهواء الجوي",
+   "unitAr": "الوحدة السادسة: الهواء",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-6-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "خواص الهواء",
+   "unitAr": "الوحدة السادسة: الهواء",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-6-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "فوائد الهواء",
+   "unitAr": "الوحدة السادسة: الهواء",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-6-5",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تمرين عام على الوحدة السادسة",
+   "unitAr": "الوحدة السادسة: الهواء",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "إصدار الصوت",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "خواص الصوت",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "انتقال الصوت",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-4",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "كيف نسمع الأصوات",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-5",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الصدى",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-6",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الضوضاء",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-7-7",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تمرين عام على الوحدة السابعة",
+   "unitAr": "الوحدة السابعة: الصوت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-8-1",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الطاقة الحرارية",
+   "unitAr": "الوحدة الثامنة: الحرارة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-8-2",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "الموصلات والعوازل",
+   "unitAr": "الوحدة الثامنة: الحرارة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "sc-8-3",
+   "subjectId": "SC",
+   "subjectAr": "العلوم الطبيعية",
+   "titleAr": "تمرين عام على الوحدة الثامنة",
+   "unitAr": "الوحدة الثامنة: الحرارة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "maze",
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-h1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حفظ سورة الشمس",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-h1"
+   ],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "is-1-h2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حفظ سورة الانشقاق",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-h3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حفظ سورة التكوير",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-h4",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حفظ سورة المطففين",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-h5",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حفظ سورة عبس",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-t1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "تلاوة سورة النبأ",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-t2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "تلاوة سورة النازعات",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-1-t3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "تلاوة سورة المرسلات",
+   "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-2-1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث الأول: الحسد خلق سيئ",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-2-2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث الثاني: الرفق بالحيوان",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-2-3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث الثالث: من غشنا فليس منا",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "is-2-3"
+   ],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "is-2-4",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث الرابع: من صفات المؤمن",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-2-5",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث الخامس: من صفات المنافق",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-2-6",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الحديث السادس: بر الرحم",
+   "unitAr": "الوحدة الثانية: أحاديث من الحديث النبوي الشريف",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-3-1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "أسماء الله وصفاته في آية الكرسي",
+   "unitAr": "الوحدة الثالثة: من أركان الإيمان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-3-2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الإيمان بالكتب السماوية",
+   "unitAr": "الوحدة الثالثة: من أركان الإيمان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-3-3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "من أسماء الله الحسنى (١)",
+   "unitAr": "الوحدة الثالثة: من أركان الإيمان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-3-4",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "من أسماء الله الحسنى (٢)",
+   "unitAr": "الوحدة الثالثة: من أركان الإيمان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-3-5",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "من أسماء الله الحسنى (٣)",
+   "unitAr": "الوحدة الثالثة: من أركان الإيمان",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-4-1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "التشهد",
+   "unitAr": "الوحدة الرابعة: الفقه",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-4-2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الأذان",
+   "unitAr": "الوحدة الرابعة: الفقه",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-4-3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الإقامة",
+   "unitAr": "الوحدة الرابعة: الفقه",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-4-4",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "من أذكار الصلاة بعد السلام",
+   "unitAr": "الوحدة الرابعة: الفقه",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-5-1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الأمانة",
+   "unitAr": "الوحدة الخامسة: من مكارم الأخلاق",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-5-2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الصدق منجاة",
+   "unitAr": "الوحدة الخامسة: من مكارم الأخلاق",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-5-3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "حرية ..عدالة",
+   "unitAr": "الوحدة الخامسة: من مكارم الأخلاق",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-1",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "هجرة الصحابة رضي الله عنهم إلى الحبشة الأولى والثانية",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-2",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "الشدة في التعذيب ومحاولة القضاء على رسول الله صلى الله عليه وسلم",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-3",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "إسلام عمر بن الخطاب رضي الله عنه",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-4",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "مفوضات ومساومات قريش لرسول الله صلى الله عليه وسلم",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-5",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "المقاطعة العامة الجائرة لجميع بني هاشم وبني المطلب",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "is-6-6",
+   "subjectId": "IS",
+   "subjectAr": "التربية الإسلامية والقرآن",
+   "titleAr": "عام الحزن",
+   "unitAr": "الوحدة السادسة: من السيرة النبوية الشريفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "en-1-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 1: تقديم الناس والتعريف بهم",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "درس كتاب SMILE غير مبني بعد — درس التأسيس يهيئ له ولا يغطيه (إصلاح A-7 اجتماع 004).",
+   "foundationLessonIds": [
+    "en-f01-letters"
+   ],
+   "lessonIds": []
+  },
+  {
+   "skillId": "en-1-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 2: الحديث عن أيام الأسبوع",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-1-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 3: إعطاء تعليمات بسيطة واتباعها",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "درس كتاب SMILE غير مبني بعد — درس التأسيس يهيئ له ولا يغطيه (إصلاح A-7 اجتماع 004).",
+   "foundationLessonIds": [
+    "en-f02-cvc"
+   ],
+   "lessonIds": []
+  },
+  {
+   "skillId": "en-1-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 4: الحديث عن الأنشطة الشائعة",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-1-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 5: الحديث عما تستطيع وما لا تستطيع فعله",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-1-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 6: التعبير عن الرغبات وتقديم طلبات مهذبة",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-1-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 7: التعبير عن الإعجاب وعدمه",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-1-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Welcome Back to English — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 1: Welcome Back to English",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 1: الحديث عن أفراد أسرتك",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 2: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 3: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 4: تحديد أفراد الأسرة وتسمية الحيوانات الشائعة",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 5: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 6: السؤال والإجابة عن أماكن الأشياء",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 7: تسمية الوظائف الشائعة",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-2-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Family and Community — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 2: Family and Community",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 1: العد بالعشرات حتى مئة (10-100)",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 2: إعطاء تعليمات بسيطة واتباعها",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 3: الحديث عن الفصول",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 4: وصف الأشياء بطولها ووزنها والعد 1-100",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 5: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 6: إعطاء تعليمات بسيطة واتباعها",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 7: الحديث عن الماضي",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-3-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "People, Plants and Numbers — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 3: People, Plants and Numbers",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 1: التعبير عن الإعجاب وعدمه",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 2: السؤال والإجابة عن أماكن الأشياء",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 3: السؤال والإجابة عن المقدار",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 4: وصف تكرار الأفعال",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 5: العد 1-30",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 6: الحديث عن الأنشطة الآن وفي الماضي ووصف تكرارها",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 7: تسمية بعض الأنشطة الشائعة",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-4-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Sports and Games — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 4: Sports and Games",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 1: السؤال والإجابة عن أماكن الأشياء",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 2: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 3: الحديث عن الحقائق",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 4: وصف الأشياء والحيوانات بصفات شائعة",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 5: الحديث عن الماضي",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 6: الحديث عن الكمية",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 7: الحديث عن الكمية",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-5-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Places in Sudan — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 5: Places in Sudan",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 1: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 2: وصف الحيوانات الشائعة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 3: العد 1-59",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 4: تقديم اقتراحات بسيطة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 5: وظيفته غير مذكورة في Book Map ⚠️",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "labeled-bookmap-unstated",
+   "evidenceNoteAr": "وجود الدرس متحقق من كتاب SMILE Pupil's Book 2 (ص45، structures.json verified_from_book)؛ وظيفته غير مذكورة في Book Map — موسومة بذلك دائمًا ولا تُخترع وظيفة.",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 6: تقديم اقتراحات بسيطة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 7: الحديث عما يستطيع الناس والحيوانات وما لا يستطيعون ووصف الحيوانات الشائعة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-6-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Amazing Animals — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 6: Amazing Animals",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 1: قول الوقت (الساعة والنصف والربع فقط)",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 2: قول الوقت (الساعة والنصف والربع فقط)",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 3: تسمية الوظائف الشائعة",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 4: الحديث عن الطقس",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 5: قول لمن ينتمي الشيء وقول الوقت",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 6: الحديث عن شهور السنة والفصول",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 7: وظيفته غير مذكورة في Book Map ⚠️",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "labeled-bookmap-unstated",
+   "evidenceNoteAr": "وجود الدرس متحقق من كتاب SMILE Pupil's Book 2 (ص55، structures.json verified_from_book)؛ وظيفته غير مذكورة في Book Map — موسومة بذلك دائمًا ولا تُخترع وظيفة.",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-7-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Time and Weather — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 7: Time and Weather",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 1: العد بالأعداد الترتيبية 1st–3rd",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 2: العد بالأعداد الترتيبية 1st–5th",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 3: السؤال والإجابة عن السعر",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 4: تقديم طلبات بسيطة والعد 1–100",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 5: السؤال والإجابة عن التكرار",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 6: الحديث عن الماضي",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 7: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-8-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Money and Home — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 8: Money and Home",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 1: الحديث عما يستطيع الناس وما لا يستطيعون",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 2: العد بالأعداد الترتيبية 1st–10th",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 3: وصف الأشياء بحجمها ووزنها",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 4: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 5: وظيفته غير مذكورة في Book Map ⚠️",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "labeled-bookmap-unstated",
+   "evidenceNoteAr": "وجود الدرس متحقق من كتاب SMILE Pupil's Book 2 (ص69، structures.json verified_from_book)؛ وظيفته غير مذكورة في Book Map — موسومة بذلك دائمًا ولا تُخترع وظيفة.",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 6: تسمية الوظائف الشائعة",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 7: وصف نفسك ووصف الناس والأماكن",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-9-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Here to There — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 9: Here to There",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 1: تسمية الأدوات المنزلية الشائعة",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 2: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 3: الحديث عن الماضي",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 4: الحديث عما يستطيع الناس وما لا يستطيعون",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 5: تقديم طلبات لما تريده أو تحتاجه",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 6: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 7: الحديث عن التواريخ باستخدام السنة",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-10-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Machines — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 10: Machines",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 1: التعبير عن الإعجاب وعدمه وتقديم طلبات لما تريده أو تحتاجه",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 2: الحديث عما يحدث وقت الكلام",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 3: تقديم اقتراحات بسيطة",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 4: الحديث عن الهوايات",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 5: إعطاء تعليمات بسيطة واتباعها",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 6: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 7: تسمية أشياء وأنشطة شائعة",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-11-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "Free Time Fun — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 11: Free Time Fun",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-1",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 1: قول الوقت (الساعة والنصف والربع فقط)",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-2",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 2: الحديث عن أماكن في بلدة",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-3",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 3: الحديث عن أنشطة الماضي والحاضر",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-4",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 4: العد بالأعداد الترتيبية",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-5",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 5: وصف سمات الحيوانات",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-6",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 6: الحديث عن الطقس",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-7",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 7: وظيفته غير مذكورة في Book Map ⚠️",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "labeled-bookmap-unstated",
+   "evidenceNoteAr": "وجود الدرس متحقق من كتاب SMILE Pupil's Book 2 (ص95، structures.json verified_from_book)؛ وظيفته غير مذكورة في Book Map — موسومة بذلك دائمًا ولا تُخترع وظيفة.",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "en-12-8",
+   "subjectId": "EN",
+   "subjectAr": "اللغة الإنجليزية SMILE Book 2",
+   "titleAr": "A Second Look — الدرس 8: مراجعة الوحدة",
+   "unitAr": "Unit 12: A Second Look",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "practice-only",
+   "lessonIds": [
+    "english packs (letters/phonics/reading/topics)"
+   ],
+   "gameIds": [
+    "memory"
+   ],
+   "gapReasonAr": "حزم إنجليزية عامة موجودة؛ درس حلقة كاملة لكل درس SMILE لم يُبنَ بعد."
+  },
+  {
+   "skillId": "ict-1-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "مفهوم تكنولوجيا المعلومات والاتصالات",
+   "unitAr": "الوحدة الأولى: مدخل إلى تكنولوجيا المعلومات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "ict-1-1"
+   ],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ict-1-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "انتقال المعلومات",
+   "unitAr": "الوحدة الأولى: مدخل إلى تكنولوجيا المعلومات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-1-3",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "أهمية استخدام تطبيقات تكنولوجيا المعلومات",
+   "unitAr": "الوحدة الأولى: مدخل إلى تكنولوجيا المعلومات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-1-4",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "تطبيقات تكنولوجيا المعلومات في حياتنا",
+   "unitAr": "الوحدة الأولى: مدخل إلى تكنولوجيا المعلومات",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-2-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الحاسوب في المنزل",
+   "unitAr": "الوحدة الثانية: الحاسوب من حولنا",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-2-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الحاسوب في المدرسة",
+   "unitAr": "الوحدة الثانية: الحاسوب من حولنا",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-2-3",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الحاسوب في المستشفى",
+   "unitAr": "الوحدة الثانية: الحاسوب من حولنا",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-2-4",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الحاسوب في الأعمال المختلفة",
+   "unitAr": "الوحدة الثانية: الحاسوب من حولنا",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-3-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "مفهوم الحاسوب",
+   "unitAr": "الوحدة الثالثة: أساسيات الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-3-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "مكونات الحاسوب",
+   "unitAr": "الوحدة الثالثة: أساسيات الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "full-loop",
+   "lessonIds": [
+    "ict-3-2"
+   ],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": ""
+  },
+  {
+   "skillId": "ict-3-3",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "وحدات الإدخال",
+   "unitAr": "الوحدة الثالثة: أساسيات الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-3-4",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "وحدات الإخراج",
+   "unitAr": "الوحدة الثالثة: أساسيات الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-4-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "كيف أفتح جهاز الحاسوب",
+   "unitAr": "الوحدة الرابعة: الأمان في استخدام الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-4-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الجلسة الصحيحة",
+   "unitAr": "الوحدة الرابعة: الأمان في استخدام الحاسوب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-5-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الشبكات",
+   "unitAr": "الوحدة الخامسة: شبكات الحاسوب والإنترنت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-5-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الإنترنت",
+   "unitAr": "الوحدة الخامسة: شبكات الحاسوب والإنترنت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-5-3",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "البحث عن المعلومات",
+   "unitAr": "الوحدة الخامسة: شبكات الحاسوب والإنترنت",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-6-1",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "نظام التشغيل ويندوز",
+   "unitAr": "الوحدة السادسة: التعامل مع لوحة المفاتيح والفأرة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-6-2",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "الفأرة",
+   "unitAr": "الوحدة السادسة: التعامل مع لوحة المفاتيح والفأرة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-6-3",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "لوحة المفاتيح",
+   "unitAr": "الوحدة السادسة: التعامل مع لوحة المفاتيح والفأرة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-6-4",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "برنامج المفكرة",
+   "unitAr": "الوحدة السادسة: التعامل مع لوحة المفاتيح والفأرة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "ict-6-5",
+   "subjectId": "ICT",
+   "subjectAr": "تكنولوجيا المعلومات والاتصالات",
+   "titleAr": "أساسيات الطباعة البسيطة",
+   "unitAr": "الوحدة السادسة: التعامل مع لوحة المفاتيح والفأرة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-1-1",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الأول: دراسة الأشكال البسيطة",
+   "unitAr": "المجال الأول: الرسم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-1-2",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثاني: الضوء والظلال",
+   "unitAr": "المجال الأول: الرسم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-1-3",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثالث: رسم النبات",
+   "unitAr": "المجال الأول: الرسم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-1-4",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الرابع: التكوين الفني",
+   "unitAr": "المجال الأول: الرسم",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-2-1",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الأول: عناصر التصميم الفني",
+   "unitAr": "المجال الثاني: التصميم والزخرفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-2-2",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثاني: أسس التصميم الفني",
+   "unitAr": "المجال الثاني: التصميم والزخرفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-2-3",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثالث: التراث الفني السوداني",
+   "unitAr": "المجال الثاني: التصميم والزخرفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-2-4",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الرابع: الزخرفة — أ- العنصر الهندسي، ب- العنصر الكتابي",
+   "unitAr": "المجال الثاني: التصميم والزخرفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-2-5",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الخامس: الخط العربي — أ- أنواع الخط العربي: أ- خط النسخ، ب- خط الرقعة",
+   "unitAr": "المجال الثاني: التصميم والزخرفة",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-3-1",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الأول: التشكيل بأعمال الطين والخزف",
+   "unitAr": "المجال الثالث: التشكيل والتركيب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-3-2",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثاني: أعمال المخلفات المنزلية",
+   "unitAr": "المجال الثالث: التشكيل والتركيب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-3-3",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الثالث: الطباعة اليدوية",
+   "unitAr": "المجال الثالث: التشكيل والتركيب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-3-4",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الرابع: النسيج والأعمال الورقية",
+   "unitAr": "المجال الثالث: التشكيل والتركيب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "art-3-5",
+   "subjectId": "ART",
+   "subjectAr": "التربية الفنية",
+   "titleAr": "الدرس الخامس: التشكيل بالورق",
+   "unitAr": "المجال الثالث: التشكيل والتركيب",
+   "evidence": "verified-structure",
+   "evidenceNoteAr": "",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "pe-1",
+   "subjectId": "PE",
+   "subjectAr": "التربية البدنية",
+   "titleAr": "الإحماء والتمدد الآمن ⚠️",
+   "unitAr": "نتائج نشاط مقترحة ⚠️ — مادة نشاط بإرشاد المعلم (لا كتاب تلميذ)",
+   "evidence": "labeled-no-pupil-book",
+   "evidenceNoteAr": "لا كتاب تلميذ للتربية البدنية في مجموعة إصدار 2021 (structures.json: no_pupil_book) — مهارات حركية عامة موسومة غير متحقق من كتاب؛ تأكيد وضع المادة في مدرسة الأخ بوابة فارس.",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "pe-2",
+   "subjectId": "PE",
+   "subjectAr": "التربية البدنية",
+   "titleAr": "المهارات الحركية الأساسية: جري وقفز ورمي وتوازن ⚠️",
+   "unitAr": "نتائج نشاط مقترحة ⚠️ — مادة نشاط بإرشاد المعلم (لا كتاب تلميذ)",
+   "evidence": "labeled-no-pupil-book",
+   "evidenceNoteAr": "لا كتاب تلميذ للتربية البدنية في مجموعة إصدار 2021 (structures.json: no_pupil_book) — مهارات حركية عامة موسومة غير متحقق من كتاب؛ تأكيد وضع المادة في مدرسة الأخ بوابة فارس.",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "pe-3",
+   "subjectId": "PE",
+   "subjectAr": "التربية البدنية",
+   "titleAr": "ألعاب جماعية مبسطة ⚠️",
+   "unitAr": "نتائج نشاط مقترحة ⚠️ — مادة نشاط بإرشاد المعلم (لا كتاب تلميذ)",
+   "evidence": "labeled-no-pupil-book",
+   "evidenceNoteAr": "لا كتاب تلميذ للتربية البدنية في مجموعة إصدار 2021 (structures.json: no_pupil_book) — مهارات حركية عامة موسومة غير متحقق من كتاب؛ تأكيد وضع المادة في مدرسة الأخ بوابة فارس.",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "pe-4",
+   "subjectId": "PE",
+   "subjectAr": "التربية البدنية",
+   "titleAr": "النظافة والسلامة الرياضية والتغذية ⚠️",
+   "unitAr": "نتائج نشاط مقترحة ⚠️ — مادة نشاط بإرشاد المعلم (لا كتاب تلميذ)",
+   "evidence": "labeled-no-pupil-book",
+   "evidenceNoteAr": "لا كتاب تلميذ للتربية البدنية في مجموعة إصدار 2021 (structures.json: no_pupil_book) — مهارات حركية عامة موسومة غير متحقق من كتاب؛ تأكيد وضع المادة في مدرسة الأخ بوابة فارس.",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  },
+  {
+   "skillId": "pe-5",
+   "subjectId": "PE",
+   "subjectAr": "التربية البدنية",
+   "titleAr": "تحديات حركة يومية داخل البيت ⚠️",
+   "unitAr": "نتائج نشاط مقترحة ⚠️ — مادة نشاط بإرشاد المعلم (لا كتاب تلميذ)",
+   "evidence": "labeled-no-pupil-book",
+   "evidenceNoteAr": "لا كتاب تلميذ للتربية البدنية في مجموعة إصدار 2021 (structures.json: no_pupil_book) — مهارات حركية عامة موسومة غير متحقق من كتاب؛ تأكيد وضع المادة في مدرسة الأخ بوابة فارس.",
+   "status": "gap",
+   "lessonIds": [],
+   "gameIds": [
+    "daily"
+   ],
+   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+  }
+ ]
+}
