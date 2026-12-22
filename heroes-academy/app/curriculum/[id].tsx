@@ -3,40 +3,42 @@ import { View, Text, Pressable, ScrollView, StyleSheet, TextInput } from 'react-
 import { useLocalSearchParams, router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { content } from '../../src/content';
-import { curriculumContent } from '../../src/content/curriculumContent';
+import { useCurriculum } from '../../src/components/useCurriculum';
 import { colors, radii, spacing, MIN_TOUCH, WORLD_THEMES } from '../../src/theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card } from '../../src/components/ui';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
-import { hasClipForText } from '../../src/audio/speak';
 import { recordAttempt, computeReward, grantReward, getAllMastery, getMasteryState, type MasteryStateName } from '../../src/components/engineAdapter';
 import SyncReader, { type SyncLine } from '../../src/components/SyncReader';
 import { AUDIO_PENDING_NOTICE_AR, isBlockedClip } from '../../src/audio/approval';
 import { lessonGate } from '../../src/engine/mathLadder';
 import { markLessonDone } from './index';
 import Celebration from '../../src/components/Celebration';
+import { Breadcrumb, LessonEnd } from '../../src/components/Chrome';
+import bookLookupDoc from '../../src/content/book/book-lookup.json';
+const bookLookup = (id: string) => { const d = bookLookupDoc as { e: { c: string; n: string; l: boolean }[]; k: Record<string, number> }; const i = d.k[id]; return i === undefined ? undefined : d.e[i]; };
 
-const ar = curriculumContent.curriculumArabic as any;
-const ma = curriculumContent.curriculumMath as any;
-
-function findArabicLesson(id: string) {
-  for (const u of ar.units) { const l = u.lessons.find((x: any) => x.id === id); if (l) return { unit: u, lesson: l }; }
+function findArabicLesson(ar: any, id: string) {
+  for (const u of ar?.units ?? []) { const l = u.lessons.find((x: any) => x.id === id); if (l) return { unit: u, lesson: l }; }
   return null;
 }
-function findMathLesson(id: string) {
-  for (const u of ma.units) { const l = u.lessons.find((x: any) => x.id === id); if (l) return { unit: u, lesson: l }; }
+function findMathLesson(ma: any, id: string) {
+  for (const u of ma?.units ?? []) { const l = u.lessons.find((x: any) => x.id === id); if (l) return { unit: u, lesson: l }; }
   return null;
 }
 
 export default function CurriculumLesson() {
+  const curriculumContent = useCurriculum();
+  const ar = curriculumContent?.curriculumArabic as any;
+  const ma = curriculumContent?.curriculumMath as any;
   const { id } = useLocalSearchParams<{ id: string }>();
   const scale = useTextScale();
   const speak = useSpeak();
   const [celebrate, setCelebrate] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const arFound = useMemo(() => (id ? findArabicLesson(id) : null), [id]);
-  const maFound = useMemo(() => (id ? findMathLesson(id) : null), [id]);
-  const grammar = useMemo(() => ar.grammar.find((g: any) => g.id === id), [id]);
+  const arFound = useMemo(() => (id ? findArabicLesson(ar, id) : null), [id, ar]);
+  const maFound = useMemo(() => (id ? findMathLesson(ma, id) : null), [id, ma]);
+  const grammar = useMemo(() => ar?.grammar?.find((g: any) => g.id === id), [id, ar]);
 
   async function complete(lessonId: string, skillId: string, okRatio: number) {
     await markLessonDone(lessonId);
@@ -46,10 +48,27 @@ export default function CurriculumLesson() {
     setFinished(true); setCelebrate(true);
   }
 
-  if (id === 'word-problems') return <WordProblems scale={scale} onDone={() => { setCelebrate(true); }} celebrate={celebrate} />;
-  if (grammar) return <GrammarLesson g={grammar} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(grammar.id, 'ar-grammar', ratio)} />;
-  if (maFound) return <MathLesson unit={maFound.unit} lesson={maFound.lesson} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(maFound.lesson.id, maFound.lesson.skillId, ratio)} />;
-  if (arFound) return <ArabicLesson unit={arFound.unit} lesson={arFound.lesson} scale={scale} speak={speak} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(arFound.lesson.id, 'ar-curriculum-reading', ratio)} />;
+  if (!curriculumContent) return (<View style={s.wrap}><ScreenHeader title="الدرس" instructionAr="جاري التحميل…" /></View>);
+  const book = id ? bookLookup(id) : undefined;
+  const crumb = book?.c
+    ?? (grammar ? `اللغة العربية ← قواعد: ${grammar.title}` : 'الرياضيات ← مسائل لفظية');
+  const next = book?.l ? book : null;
+  const nextRoute = book?.n ?? '/subject/math';
+  const wrapLesson = (node: React.ReactNode) => (
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <Breadcrumb text={crumb} />
+      <View style={{ flex: 1 }}>{node}</View>
+      {finished ? (
+        <View style={{ padding: spacing.md }}>
+          <LessonEnd nextRoute={nextRoute} nextLabel={next ? 'الدرس التالي ▶️' : 'خريطة المادة 🗺️'} />
+        </View>
+      ) : null}
+    </View>
+  );
+  if (id === 'word-problems') return wrapLesson(<WordProblems scale={scale} onDone={() => { setCelebrate(true); setFinished(true); }} celebrate={celebrate} />);
+  if (grammar) return wrapLesson(<GrammarLesson g={grammar} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(grammar.id, 'ar-grammar', ratio)} />);
+  if (maFound) return wrapLesson(<MathLesson unit={maFound.unit} lesson={maFound.lesson} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(maFound.lesson.id, maFound.lesson.skillId, ratio)} />);
+  if (arFound) return wrapLesson(<ArabicLesson unit={arFound.unit} lesson={arFound.lesson} scale={scale} speak={speak} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(arFound.lesson.id, 'ar-curriculum-reading', ratio)} />);
   return (
     <View style={s.wrap}><ScreenHeader title="الدرس" theme={WORLD_THEMES.curriculum} />
       <Text style={{ fontSize: 16 * scale, color: colors.text }}>لم نجد هذا الدرس.</Text></View>
@@ -96,7 +115,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   const [masteryMsg, setMasteryMsg] = useState<string | null>(null);
   const [dictPicked, setDictPicked] = useState<string | null>(null);
   const [dictClipMissing, setDictClipMissing] = useState(false);
-  useEffect(() => { setDictClipMissing(!hasClipForText(lesson.dictation.audioText)); }, [lesson.dictation.audioText]);
+  useEffect(() => { let live = true; void import('../../src/audio/speak').then((sp) => { if (live) setDictClipMissing(!sp.hasClipForText(lesson.dictation.audioText)); }).catch(() => undefined); return () => { live = false; }; }, [lesson.dictation.audioText]);
   const [expression, setExpression] = useState('');
   const [savedExpr, setSavedExpr] = useState(false);
 
@@ -191,7 +210,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>✍️ إملاء الدرس</Text>
         <Text style={{ fontSize: 15 * scale, color: colors.muted }}>استمع إلى الجملة ثم اختر كتابتها الصحيحة.</Text>
-        <PrimaryButton label={dictClipMissing ? "🔇 الصوت قيد التسجيل" : "🔊 اسمع الجملة"} disabled={dictClipMissing} onPress={() => speak.speakLessonArabic(lesson.dictation.audioText)} />
+        <PrimaryButton label="🔊 اسمع الجملة" onPress={() => speak.speakLessonArabic(lesson.dictation.audioText)} />
         {dictClipMissing ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
         {dictOptions.map((o: string) => (
           <ChoiceButton key={o} label={o} state={dictPicked === o ? (o === lesson.dictation.sentence ? 'correct' : 'wrong') : dictPicked && o === lesson.dictation.sentence ? 'correct' : 'idle'} onPress={() => answerDict(o)} />
@@ -204,7 +223,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
           placeholder="اكتب هنا..." style={s.input} />
         <PrimaryButton label={savedExpr ? 'حُفظ تعبيرك ✓' : 'احفظ التعبير'} onPress={saveExpression} />
       </Card>
-      {finished ? <Text style={[s.done, { fontSize: 17 * scale }]}>🎉 أتقنت الدرس! عد إلى قائمة الوحدات لاختيار الدرس التالي.</Text> : null}
+      {finished ? <Text style={[s.done, { fontSize: 17 * scale }]}>🎉 أتقنت الدرس يا بطل!</Text> : null}
       <Celebration show={celebrate} />
     </ScrollView>
   );
@@ -330,10 +349,12 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
 }
 
 function WordProblems({ scale, onDone, celebrate }: any) {
+  const curriculumContent = useCurriculum();
+  const ma = curriculumContent?.curriculumMath as any;
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-  const wps = ma.wordProblems;
+  const wps = ma?.wordProblems ?? [];
   const w = wps[idx];
   async function answer(v: number) {
     if (picked !== null) return;

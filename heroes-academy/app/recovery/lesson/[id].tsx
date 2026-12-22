@@ -2,50 +2,48 @@
 // practice (6 activities, scaffold ladder) → Test A (10 questions).
 // Failure routes to focused remediation, never an instant retest.
 // Progress saves at every step; resume picks up mid-lesson. Audio only
-// via the build-flag gate (trial builds admit machine-verified clips,
-// labeled; final builds approved-only); one lesson-start notice when
-// pending.
+// via the approved-only gate; one lesson-start notice when pending.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { colors, radii, spacing, WORLD_THEMES } from '../../../src/theme/colors';
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton, isolate } from '../../../src/components/ui';
-import { AudioGateButton, BasmalaAudioButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepMachineVerifiedLabelAr, stepUsesMachineVerified, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
+import { AudioGateButton, BasmalaAudioButton, LessonAudioNotice, playableKeys, quranAttributionAr, stepUsesMachineVerifiedQuran } from '../../../src/components/recovery/AudioGateButton';
 import { RecoveryVisualView } from '../../../src/components/recovery/RecoveryVisual';
 import { PracticeView } from '../../../src/components/recovery/PracticeView';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
 import { ReadToChildEntry } from '../../../src/components/recovery/ReadToChild';
 import { HeroMascotV2 } from '../../../src/components/recovery/HeroMascotV2';
-import { LessonCompleteSequence } from '../../../src/components/recovery/LessonCompleteSequence';
-import { getRecoveryLesson, getRecoveryLessons, hintSeenIds, type LessonBankItem } from '../../../src/components/recovery/lessons';
+import { loadRecoveryLesson, hintSeenIds, type LessonBankItem, type RecoveryLessonUI } from '../../../src/components/recovery/lessons';
 import {
   APP_VERSION,
   buildRemediation,
   getSkillState,
-  HERO_PIECES,
-  isPieceUnlocked,
   loadRecoveryStore,
   recordPractice,
   recordTest,
   saveRecoveryStore,
   seenItemIds,
   selectTestItems,
-  worldGrowthStage,
   type AnsweredItem,
-  type HeroPiece,
   type LessonProgress,
   type RecordTestOutcome,
   type RecoveryStore,
 } from '../../../src/recovery/progress';
 import { emptyStore } from '../../../src/engine/recoveryProgress';
+import { Breadcrumb, LessonEnd } from '../../../src/components/Chrome';
+import bookLookupDoc from '../../../src/content/book/book-lookup.json';
+const bookLookup = (id: string) => { const d = bookLookupDoc as { e: { c: string; n: string; l: boolean }[]; k: Record<string, number> }; const i = d.k[id]; return i === undefined ? undefined : d.e[i]; };
+import recoveryMeta from '../../../src/content/recovery/meta.json';
 
 type Phase = 'loading' | 'teach' | 'practice' | 'test-a' | 'remediation-teach' | 'remediation-practice' | 'result';
 
 export default function RecoveryLessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const scale = useTextScale();
-  const lesson = id ? getRecoveryLesson(id) : undefined;
+  const [lesson, setLesson] = useState<RecoveryLessonUI | undefined>(undefined);
+  useEffect(() => { let live = true; if (id) void loadRecoveryLesson(id).then((l) => { if (live) setLesson(l); }); return () => { live = false; }; }, [id]);
 
   const [store, setStore] = useState<RecoveryStore>(emptyStore());
   const [phase, setPhase] = useState<Phase>('loading');
@@ -53,9 +51,6 @@ export default function RecoveryLessonScreen() {
   const [testItems, setTestItems] = useState<LessonBankItem[]>([]);
   const [testRun, setTestRun] = useState(0);
   const [outcome, setOutcome] = useState<RecordTestOutcome | null>(null);
-  const [newPiece, setNewPiece] = useState<HeroPiece | null>(null);
-  const [growthGrew, setGrowthGrew] = useState(false);
-  const [seqDone, setSeqDone] = useState(false);
   const [remedTeach, setRemedTeach] = useState<string[]>([]);
   const [remedPractice, setRemedPractice] = useState<string[]>([]);
   const loadedRef = useRef(false);
@@ -79,17 +74,6 @@ export default function RecoveryLessonScreen() {
   // trial audio — labeled on screen, recorded honestly in test records.
   const usesMachineVerifiedQuran = useMemo(
     () => stepInputs.some((inp) => stepUsesMachineVerifiedQuran(inp)),
-    [stepInputs],
-  );
-  // Any machine-verified playback (Quran reciter or non-Quran human
-  // recordings, 2026-12-21 gate fix): drives the honest audioMode and
-  // the trial banner on non-Quran lessons too.
-  const usesMachineVerifiedAudio = useMemo(
-    () => stepInputs.some((inp) => stepUsesMachineVerified(inp)),
-    [stepInputs],
-  );
-  const machineVerifiedLabel = useMemo(
-    () => stepInputs.map((inp) => stepMachineVerifiedLabelAr(inp)).find((l) => l) ?? null,
     [stepInputs],
   );
   const lessonReciter = useMemo(
@@ -141,12 +125,19 @@ export default function RecoveryLessonScreen() {
         <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
           هذا الدرس غير موجود
         </Text>
-        <PrimaryButton label="العودة إلى الدروس" onPress={() => router.replace('/recovery')} />
+        <PrimaryButton label="العودة إلى الدروس" onPress={() => router.replace('/home')} />
       </View>
     );
   }
 
-  const theme = WORLD_THEMES[lesson.subject];
+  const theme = (WORLD_THEMES[lesson.subject] ?? WORLD_THEMES.home);
+  const book = bookLookup(lesson.id);
+  const metaIds = (recoveryMeta as { lessons: { id: string }[] }).lessons.map((l) => l.id);
+  const metaIdx = metaIds.indexOf(lesson.id);
+  const nextRoute = book?.l ? book.n
+    : (metaIdx >= 0 && metaIdx + 1 < metaIds.length ? `/recovery/lesson/${metaIds[metaIdx + 1]}` : '/home');
+  const nextLabel = 'الدرس التالي ▶️';
+  const crumb = book?.c ?? `تأسيس ← ${lesson.titleAr}`;
   const skillState = getSkillState(store, lesson.skillId);
 
   async function persist(next: RecoveryStore, lp?: Partial<LessonProgress>) {
@@ -181,8 +172,6 @@ export default function RecoveryLessonScreen() {
   async function finishTestA(answers: AnsweredItem[]) {
     if (!lesson) return;
     const s = storeRef.current;
-    const piecesBefore = new Set(HERO_PIECES.filter((p) => isPieceUnlocked(s, p)).map((p) => p.id));
-    const stageBefore = worldGrowthStage(s);
     const result = recordTest(
       s,
       {
@@ -191,15 +180,12 @@ export default function RecoveryLessonScreen() {
         answers,
         passScore: lesson.assessment.passScore,
         bankVersion: lesson.assessment.bankVersion,
-        audioMode: anyAudioPending ? 'visual-fallback' : usesMachineVerifiedAudio ? 'machine-verified-audio' : 'approved-audio',
+        audioMode: anyAudioPending ? 'visual-fallback' : usesMachineVerifiedQuran ? 'machine-verified-audio' : 'approved-audio',
         appVersion: APP_VERSION,
       },
       lesson.reward.stars,
     );
     setOutcome(result);
-    setNewPiece(HERO_PIECES.find((p) => isPieceUnlocked(s, p) && !piecesBefore.has(p.id)) ?? null);
-    setGrowthGrew(worldGrowthStage(s) > stageBefore);
-    setSeqDone(false);
     if (result.unreliable) {
       await persist(s, { phase: 'test-a', stepIndex: 0 });
     } else if (result.passed) {
@@ -238,6 +224,8 @@ export default function RecoveryLessonScreen() {
             : 0;
 
   return (
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <Breadcrumb text={crumb} />
     <ScrollView style={s.screen} contentContainerStyle={s.content}>
       <View style={s.topRow}>
         <Pressable
@@ -280,12 +268,6 @@ export default function RecoveryLessonScreen() {
                   {quranAttributionAr(lessonReciter)}
                 </Text>
               ) : null}
-            </View>
-          ) : phase === 'teach' && stepIndex === 0 && machineVerifiedLabel ? (
-            <View style={s.trialBanner} accessibilityLabel={machineVerifiedLabel}>
-              <Text style={{ fontSize: 15 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
-                🧪 {machineVerifiedLabel}
-              </Text>
             </View>
           ) : null}
           {phase === 'remediation-teach' && (
@@ -346,7 +328,7 @@ export default function RecoveryLessonScreen() {
                 <ReadToChildEntry step={step} />
                 <PrimaryButton
                   label="التالي ▶️"
-                  color={colors.violet}
+                  color={theme.accent}
                   onPress={async () => {
                     const s2 = storeRef.current;
                     if (phase === 'teach') {
@@ -429,46 +411,15 @@ export default function RecoveryLessonScreen() {
             </>
           ) : outcome.passed ? (
             <>
-              <LessonCompleteSequence
-                tier={outcome.masteredNow ? 'mastery' : 'lesson'}
-                starsEarned={lesson.reward.stars}
-                newPiece={newPiece}
-                growthStage={worldGrowthStage(store)}
-                growthGrew={growthGrew}
-                messageAr={lesson.reward.messageAr}
-                onDone={() => setSeqDone(true)}
-              />
+              <HeroMascotV2 expression="celebrating" size={150} labelAr="البطل يحتفل بنجاحك" />
+              <Text style={{ fontSize: 30 * scale, textAlign: 'center' }}>🎉⭐🎉</Text>
+              <Text style={{ fontSize: 22 * scale, fontWeight: '900', color: colors.text, textAlign: 'center', lineHeight: 31 * scale }}>
+                {lesson.reward.messageAr}
+              </Text>
               <Text style={{ fontSize: 17 * scale, color: colors.text, textAlign: 'center', lineHeight: 26 * scale }}>
                 نجحت في لعبة الأسئلة الأولى! غدًا تنتظرك لعبة أسئلة جديدة بأسئلة مختلفة لتكسب قطعة البطل.
               </Text>
-              {seqDone ? (
-                <>
-                  <PrimaryButton
-                    label="الدرس التالي ▶️"
-                    color={colors.violet}
-                    onPress={() => {
-                      const next = getRecoveryLessons().find(
-                        (l) => l.id !== lesson.id && getSkillState(storeRef.current, l.skillId).masteredAt === null,
-                      );
-                      if (next) router.replace(`/recovery/lesson/${next.id}`);
-                      else router.replace('/recovery');
-                    }}
-                  />
-                  <PrimaryButton
-                    label="العب مجددًا ↻"
-                    color={colors.sky}
-                    onPress={() => {
-                      setStepIndex(0);
-                      setPhase('teach');
-                    }}
-                  />
-                  <PrimaryButton
-                    label="العودة إلى البيت 🏠"
-                    color={colors.violet}
-                    onPress={() => router.replace(newPiece ? `/recovery?highlight=${newPiece.id}` : '/recovery')}
-                  />
-                </>
-              ) : null}
+              <LessonEnd nextRoute={nextRoute} nextLabel={nextLabel} />
             </>
           ) : (
             <>
@@ -487,7 +438,7 @@ export default function RecoveryLessonScreen() {
                   setPhase('remediation-teach');
                 }}
               />
-              <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/recovery')} />
+              <PrimaryButton label="العودة إلى البيت 🏠" color={colors.sky} onPress={() => router.replace('/home')} />
             </>
           )}
           <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>
@@ -496,6 +447,7 @@ export default function RecoveryLessonScreen() {
         </View>
       )}
     </ScrollView>
+    </View>
   );
 }
 
@@ -514,8 +466,8 @@ const s = StyleSheet.create({
   center: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   backBtn: {
-    minHeight: 56,
-    minWidth: 84,
+    minHeight: 48,
+    minWidth: 72,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: radii.button,

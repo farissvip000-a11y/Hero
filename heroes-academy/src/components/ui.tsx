@@ -111,6 +111,8 @@ export function HomeButton() {
   );
 }
 
+// Meeting 004: home lives in the persistent BottomBar, so the header
+// keeps only Back + title + audio (no clipped title on phones).
 export function ScreenHeader({ title, instructionAr, onBack, showBack = true, speakEnglishText, theme }: { title: string; instructionAr?: string; onBack?: () => void; showBack?: boolean; speakEnglishText?: string; theme?: WorldTheme }) {
   const scale = useTextScale();
   const speak = useSpeak();
@@ -118,12 +120,9 @@ export function ScreenHeader({ title, instructionAr, onBack, showBack = true, sp
     <View>
     <View style={s.header}>
       {showBack ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-          <BackButton onPress={onBack} />
-          <HomeButton />
-        </View>
+        <BackButton onPress={onBack} />
       ) : <View style={{ width: MIN_TOUCH }} />}
-      <Text accessibilityRole="header" style={{ flex: 1, textAlign: 'center', fontSize: 22 * scale, fontWeight: '800', color: colors.text }}>{title}</Text>
+      <Text accessibilityRole="header" numberOfLines={1} style={{ flex: 1, flexShrink: 1, textAlign: 'center', fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>{title}</Text>
       {instructionAr ? (
         <Pressable focusable accessibilityLabel="اسمع التعليمات" accessibilityRole="button" style={s.audioBtn}
           onPress={() => (speakEnglishText ? speak.speakEnglish(speakEnglishText) : speak.speakArabic(instructionAr))}>
@@ -332,7 +331,7 @@ export function Card({ children, animateIndex }: { children: ReactNode; animateI
 
 const s = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH },
-  backBtn: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radii.button, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
+  backBtn: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, justifyContent: 'center', paddingHorizontal: spacing.xs, borderRadius: radii.button, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   audioBtn: { minHeight: MIN_TOUCH, minWidth: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', borderRadius: radii.button, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
   choice: { minHeight: MIN_TOUCH, minWidth: 64, backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
   choiceCorrect: { backgroundColor: colors.correctBg, borderColor: colors.success },

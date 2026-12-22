@@ -1,0 +1,113 @@
+{
+ "noteAr": "تأسيس قبل الكتاب — يهيئ للدروس ولا يغطي درس كتاب بعينه.",
+ "subjects": {
+  "arabic": [
+   {
+    "id": "ar-f01",
+    "titleAr": "حَرْفُ ٱلْبَاءِ",
+    "route": "/recovery/lesson/ar-f01",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-f02",
+    "titleAr": "عَائِلَةُ ٱلنُّقَطِ: ب ت ث",
+    "route": "/recovery/lesson/ar-f02",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-hamza-forms",
+    "titleAr": "ٱلْهَمْزَاتُ",
+    "route": "/recovery/lesson/ar-hamza-forms",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-ta-marbuta",
+    "titleAr": "ٱلتَّاءُ ٱلْمَرْبُوطَةُ",
+    "route": "/recovery/lesson/ar-ta-marbuta",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-f03-blending",
+    "titleAr": "أَدْمِجُ ٱلْمَقَاطِعَ",
+    "route": "/recovery/lesson/ar-f03-blending",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-f04-words",
+    "titleAr": "كَلِمَاتٌ شَائِعَةٌ",
+    "route": "/recovery/lesson/ar-f04-words",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-f05-sentences",
+    "titleAr": "أَقْرَأُ جُمَلًا",
+    "route": "/recovery/lesson/ar-f05-sentences",
+    "foundationFor": "arabic"
+   },
+   {
+    "id": "ar-f06-dictation",
+    "titleAr": "إِمْلَاءٌ تَمْهِيدِيٌّ",
+    "route": "/recovery/lesson/ar-f06-dictation",
+    "foundationFor": "arabic"
+   }
+  ],
+  "math": [
+   {
+    "id": "ma-f01",
+    "titleAr": "أَعُدُّ مِنْ ١ إِلَى ١٠",
+    "route": "/recovery/lesson/ma-f01",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f02",
+    "titleAr": "ٱلصِّفْرُ وَٱلْأَعْدَادُ ١١–٢٠",
+    "route": "/recovery/lesson/ma-f02",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f03",
+    "titleAr": "أُقَارِنُ وَأُرَتِّبُ حَتَّى ٢٠",
+    "route": "/recovery/lesson/ma-f03",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f04-even-odd",
+    "titleAr": "ٱلْأَعْدَادُ ٱلزَّوْجِيَّةُ وَٱلْفَرْدِيَّةُ",
+    "route": "/recovery/lesson/ma-f04-even-odd",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f05-compare-100",
+    "titleAr": "أُقَارِنُ ٱلْأَعْدَادَ حَتَّى ١٠٠",
+    "route": "/recovery/lesson/ma-f05-compare-100",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f06-place-value",
+    "titleAr": "ٱلْآحَادُ وَٱلْعَشَرَاتُ",
+    "route": "/recovery/lesson/ma-f06-place-value",
+    "foundationFor": "math"
+   },
+   {
+    "id": "ma-f07-shapes",
+    "titleAr": "أَشْكالٌ هَنْدَسِيَّةٌ",
+    "route": "/recovery/lesson/ma-f07-shapes",
+    "foundationFor": "math"
+   }
+  ],
+  "english": [
+   {
+    "id": "en-f01-letters",
+    "titleAr": "حُرُوفُ ٱلْإِنْجِلِيزِيَّةِ A–H",
+    "route": "/recovery/lesson/en-f01-letters",
+    "foundationFor": "english"
+   },
+   {
+    "id": "en-f02-cvc",
+    "titleAr": "كَلِمَاتٌ قَصِيرَةٌ CVC",
+    "route": "/recovery/lesson/en-f02-cvc",
+    "foundationFor": "english"
+   }
+  ]
+ }
+}

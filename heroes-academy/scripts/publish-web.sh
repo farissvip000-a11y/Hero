@@ -17,6 +17,29 @@ APP_DIR="$(pwd)"
 DOCS_DIR="${HA_DOCS_DIR:-$(cd .. && pwd)/docs}"
 BASE="/Hero"
 
+echo "==> بوابة هوية النسخة (مصدر واحد: src/version.ts)"
+APP_VERSION="$(sed -n "s/.*APP_VERSION = '\([^']*\)'.*/\1/p" src/version.ts | head -1)"
+JSON_VERSION="$(python3 -c "import json; print(json.load(open('app.json'))['expo']['version'])")"
+if [ "$APP_VERSION" != "$JSON_VERSION" ]; then
+  echo "انحراف نسخة: src/version.ts=$APP_VERSION مقابل app.json=$JSON_VERSION — أصلح قبل النشر" >&2; exit 1
+fi
+echo "    النسخة: $APP_VERSION"
+
+echo "==> بوابة قابلية الفك (جولة 7: تفشل النشر تحت 99.5٪)"
+DECOD_PY="${HA_CAMEL_PYTHON:-$HOME/workspace/.camel-venv/bin/python}"
+[ -x "$DECOD_PY" ] || DECOD_PY=python3
+"$DECOD_PY" scripts/check-decodability.py --gate
+
+echo "==> بوابات إعادة التصميم (اجتماع 004): ترتيب الكتاب + عدم الفقدان + صحة المحتوى"
+python3 scripts/build-book-index.py
+python3 scripts/check-book-order.py
+python3 scripts/check-no-loss.py
+python3 scripts/validate-content.py > /dev/null && echo "    validate-content OK"
+
+echo "==> بوابة بيان أندرويد (M-H) وتحديث فهرس الدروس الخفيف"
+python3 scripts/check-android-manifest.py
+python3 scripts/build-recovery-meta.py
+
 echo "==> تصدير نسخة الويب (expo export)"
 # Cycle 2 (A2): SDK 52 experimental tree-shaking, env-flagged.
 # HA_TREESHAKE=0 disables it (rollback) without code changes.
@@ -82,7 +105,7 @@ cat > "$DOCS_DIR/manifest.webmanifest" <<EOF
 EOF
 
 echo "==> توليد sw.js (Service Worker)"
-BASE="$BASE" JS_BUNDLE="$JS_BUNDLE" CACHE_VERSION="$CACHE_VERSION" CHUNK_LIST="$CHUNK_LIST" DOCS_DIR="$DOCS_DIR" python3 <<'PYEOF'
+BASE="$BASE" JS_BUNDLE="$JS_BUNDLE" CACHE_VERSION="$CACHE_VERSION" CHUNK_LIST="$CHUNK_LIST" DOCS_DIR="$DOCS_DIR" APP_VERSION="$APP_VERSION" python3 <<'PYEOF'
 import json, os
 from pathlib import Path
 
@@ -347,8 +370,8 @@ PYEOF
 
 echo "==> حقن تسجيل Service Worker وروابط manifest/الأيقونات في index.html و404.html"
 for f in "$DOCS_DIR/index.html" "$DOCS_DIR/404.html"; do
-  python3 - "$f" "$BASE" "$CACHE_VERSION" <<'PYEOF'
-import sys
+  APP_VERSION="$APP_VERSION" python3 - "$f" "$BASE" "$CACHE_VERSION" <<'PYEOF'
+import os, sys
 path, base = sys.argv[1], sys.argv[2]
 build = sys.argv[3] if len(sys.argv) > 3 else ""
 html = open(path, encoding='utf-8').read()
@@ -404,7 +427,7 @@ if 'ha-loading' not in html:
         '<div id="ha-loading" dir="rtl" lang="ar"><div class="ha-star">⭐</div>'
         '<div class="ha-title">أكاديمية الأبطال</div>'
         '<div class="ha-msg" id="ha-loading-msg">جاري التحميل… استعد يا بطل 🦸</div>'
-        f'<div style="font-size:12px;color:#9CA3AF">إصدار {build[:8]}</div>'
+        f'<div style="font-size:12px;color:#9CA3AF">إصدار {os.environ.get("APP_VERSION","")} (تجريبي) — بناء {build[:8]}</div>'
         '<div id="ha-loading-retry" style="display:none"><div class="ha-msg">يبدو أن التحميل بطيء. تأكد من الإنترنت ثم حاول مرة أخرى.</div>'
         '<p><button onclick="location.reload()">حاول مرة أخرى</button></p></div></div>'
         '<noscript><div dir="rtl" lang="ar" style="text-align:center;padding:24px">هذا التطبيق يحتاج تفعيل JavaScript ليعمل.</div></noscript>'

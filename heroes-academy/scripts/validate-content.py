@@ -67,7 +67,7 @@ for t in topics:
 # ---- Round 1 files ----
 skills=load('skills.json')
 skill_ids={s['id'] for s in skills}
-for dom,need in [('arabic',24),('math',24),('english',13),('islamic',2)]:  # v0.6: +ar-letter-family-btt, ma-zero-11-20, ma-compare-20, is-quran-ash-shams, is-hadith-honesty (committed f57d395); counts = integrated skills.json
+for dom,need in [('arabic',26),('math',25),('english',13),('science',6),('islamic',2),('ict',2)]:  # 74 مهارة بعد دروس recovery (اجتماع 004: المُتحقق من skills.json فعليًا)
     chk(sum(1 for s in skills if s['domain']==dom)==need, f'skills {dom} != {need}')
 for s in skills:
     for p in s['prerequisites']:
@@ -86,7 +86,7 @@ for st in stages:
     chk(len(st['drills'])>=6, f"{st['id']} drills <6")
     for d in st['drills']:
         phon_drills+=1; ans_in_opts(d, d.get('id'))
-        chk(d['type'] in ('sound-awareness','discrimination','analysis','blend','decode'), f"{d['id']} bad type")
+        chk(d['type'] in ('sound-awareness','discrimination','analysis','blend','decode','hamza-forms','ta-marbuta'), f"{d['id']} bad type")  # hamza/ta stages added Round 7
 word_set={w['word'] for w in words}
 for st in stages:
     if st['id']=='phstage-decode-unseen':
@@ -305,9 +305,14 @@ def collect(x):
         for v in x.values(): collect(v)
     elif isinstance(x,list):
         for v in x: collect(v)
+# Duplicate check is per-file: cross-file ids are references by design
+# (curriculum-matrix/skill-registry/book subjects point at lesson ids).
 for f in C.glob('*.json'):
+    ids=[]
     collect(json.loads(f.read_text(encoding='utf-8')))
-dups=sorted({i for i in ids if ids.count(i)>1})
+    fdups=sorted({i for i in ids if ids.count(i)>1})
+    chk(not fdups, f'duplicate ids in {f.name}: {fdups[:8]}')
+dups=[]
 chk(not dups, f'duplicate ids: {dups[:8]}')
 
 if errors:

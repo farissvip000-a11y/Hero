@@ -18,7 +18,7 @@
         "android.permission.VIBRATE"
       ],
       "supportsTablet": true,
-      "versionCode": 3,
+      "versionCode": 4,
       "allowBackup": false
     },
     "experiments": {
@@ -52,7 +52,7 @@
     "scheme": "heroes-academy",
     "slug": "heroes-academy",
     "userInterfaceStyle": "light",
-    "version": "0.3.0",
+    "version": "0.11.0",
     "web": {
       "backgroundColor": "#FFF7E6",
       "bundler": "metro",
