@@ -1,0 +1,643 @@
+{
+ "id": "ma-f07-shapes",
+ "subject": "math",
+ "titleAr": "أَشْكالٌ هَنْدَسِيَّةٌ",
+ "objectiveAr": "يَتَعَرَّفُ ٱلطِّفْلُ عَلَى ٱلْمُثَلَّثِ وَٱلْمُرَبَّعِ وَٱلْمُسْتَطِيلِ وَٱلدَّائِرَةِ وَيَعُدُّ أَضْلَاعَهَا.",
+ "skillId": "math-geometry",
+ "matrixSkillId": "ma-6-1",
+ "sourceAr": "رياضيات الصف الرابع — هيكل الوحدة من كتاب الرياضيات والتمارين أصلية بأرقام مشرقية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "interactionContract": {
+  "assessmentMarking": {
+   "tapToMark": true,
+   "ordinalTags": false
+  },
+  "tenFrameFill": "rtl-top-then-bottom"
+ },
+ "numberRangeMax": 100,
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "ٱلْمُثَلَّثُ",
+   "bodyAr": "ٱلْمُثَلَّثُ لَهُ ٣ أَضْلَاعٍ وَ ٣ زَوَايَا. عُدَّ ٱلْأَضْلَاعَ مَعِي: ١، ٢، ٣.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🔺",
+    "count": 3,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.25,
+      0.35
+     ],
+     [
+      0.6,
+      0.6
+     ],
+     [
+      0.8,
+      0.3
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_651ab67eb1",
+    "gen_ar_25e2070848"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "ٱلْمُرَبَّعُ",
+   "bodyAr": "ٱلْمُرَبَّعُ لَهُ ٤ أَضْلَاعٍ مُتَسَاوِيَةٍ. كُلُّ ضِلْعٍ بِطُولِ ٱلْآخَرِ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🟦",
+    "count": 4,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.55,
+      0.55
+     ],
+     [
+      0.8,
+      0.35
+     ],
+     [
+      0.4,
+      0.8
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_bc7b0cedc7",
+    "gen_ar_f4fe015811"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْمُسْتَطِيلُ",
+   "bodyAr": "ٱلْمُسْتَطِيلُ لَهُ ٤ أَضْلَاعٍ: ضِلْعَانِ طَوِيلَانِ وَضِلْعَانِ قَصِيرَانِ. ٱلْبَابُ مُسْتَطِيلٌ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🟩",
+    "count": 4,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.55,
+      0.55
+     ],
+     [
+      0.8,
+      0.35
+     ],
+     [
+      0.4,
+      0.8
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_380a16ebc4",
+    "gen_ar_f2aedaaf6e"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "ٱلدَّائِرَةُ",
+   "bodyAr": "ٱلدَّائِرَةُ لَيْسَ لَهَا أَضْلَاعٌ وَلَا زَوَايَا. ٱلْعَجَلَةُ دَائِرَةٌ، وَٱلشَّمْسُ تُشْبِهُ ٱلدَّائِرَةَ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "⭕",
+    "count": 5,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.29,
+      0.5
+     ],
+     [
+      0.23,
+      0.74
+     ],
+     [
+      0.84,
+      0.42
+     ],
+     [
+      0.87,
+      0.68
+     ],
+     [
+      0.54,
+      0.6
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_666a4ec930",
+    "gen_ar_e03050f3dc"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "count-select",
+   "promptAr": "عُدَّ ٱلْمُثَلَّثَاتِ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "double-count"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٣",
+     "value": 3,
+     "errorTag": "stop-early"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٤",
+     "value": 4,
+     "errorTag": "skip-one"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٥",
+     "value": 5
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "عدّ",
+   "explanationAr": "عِنْدَنَا ٥ مُثَلَّثَاتٍ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🔺",
+    "count": 5,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.29,
+      0.5
+     ],
+     [
+      0.23,
+      0.74
+     ],
+     [
+      0.84,
+      0.42
+     ],
+     [
+      0.87,
+      0.68
+     ],
+     [
+      0.54,
+      0.6
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "count-select",
+   "promptAr": "عُدَّ ٱلْمُثَلَّثَاتِ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٦",
+     "value": 6
+    },
+    {
+     "id": "o2",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "skip-one"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٧",
+     "value": 7,
+     "errorTag": "double-count"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٤",
+     "value": 4,
+     "errorTag": "stop-early"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "عدّ",
+   "explanationAr": "عِنْدَنَا ٦ مُثَلَّثَاتٍ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🔺",
+    "count": 6,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.43,
+      0.34
+     ],
+     [
+      0.78,
+      0.46
+     ],
+     [
+      0.52,
+      0.54
+     ],
+     [
+      0.82,
+      0.17
+     ],
+     [
+      0.14,
+      0.21
+     ],
+     [
+      0.52,
+      0.77
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "count-select",
+   "promptAr": "عُدَّ ٱلْمُثَلَّثَاتِ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٨",
+     "value": 8,
+     "errorTag": "double-count"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٧",
+     "value": 7
+    },
+    {
+     "id": "o3",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "stop-early"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "skip-one"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "عدّ",
+   "explanationAr": "عِنْدَنَا ٧ مُثَلَّثَاتٍ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "🔺",
+    "count": 7,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.45,
+      0.55
+     ],
+     [
+      0.7,
+      0.25
+     ],
+     [
+      0.85,
+      0.6
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.6,
+      0.85
+     ],
+     [
+      0.15,
+      0.6
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "كَمْ ضِلْعًا لِلشَّكْلِ 🔺؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٣",
+     "value": 3
+    },
+    {
+     "id": "o3",
+     "labelAr": "٤",
+     "value": 4,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "perception-only"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "ٱلْمُثَلَّثُ لَهُ ٣ أَضْلَاعٍ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t4",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "كَمْ ضِلْعًا لِلشَّكْلِ 🟦؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٧",
+     "value": 7,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٤",
+     "value": 4
+    },
+    {
+     "id": "o4",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "perception-only"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "مقارنة",
+   "explanationAr": "ٱلْمُرَبَّعُ لَهُ ٤ أَضْلَاعٍ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "كَمْ ضِلْعًا لِلشَّكْلِ 🟩؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٧",
+     "value": 7,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٤",
+     "value": 4
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "ٱلْمُسْتَطِيلُ لَهُ ٤ أَضْلَاعٍ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ma-f07-shapes-A-C0",
+    "ma-f07-shapes-A-C1",
+    "ma-f07-shapes-A-C2",
+    "ma-f07-shapes-A-C3",
+    "ma-f07-shapes-A-C4",
+    "ma-f07-shapes-A-M0",
+    "ma-f07-shapes-A-M1",
+    "ma-f07-shapes-A-M2",
+    "ma-f07-shapes-A-M3",
+    "ma-f07-shapes-A-M4",
+    "ma-f07-shapes-A-P0",
+    "ma-f07-shapes-A-P1",
+    "ma-f07-shapes-A-X0",
+    "ma-f07-shapes-A-X1",
+    "ma-f07-shapes-A-Y0",
+    "ma-f07-shapes-A-Y1"
+   ],
+   "b": [
+    "ma-f07-shapes-B-C0",
+    "ma-f07-shapes-B-C1",
+    "ma-f07-shapes-B-C2",
+    "ma-f07-shapes-B-C3",
+    "ma-f07-shapes-B-C4",
+    "ma-f07-shapes-B-M0",
+    "ma-f07-shapes-B-M1",
+    "ma-f07-shapes-B-M2",
+    "ma-f07-shapes-B-M3",
+    "ma-f07-shapes-B-M4",
+    "ma-f07-shapes-B-P0",
+    "ma-f07-shapes-B-P1",
+    "ma-f07-shapes-B-X0",
+    "ma-f07-shapes-B-X1",
+    "ma-f07-shapes-B-Y0",
+    "ma-f07-shapes-B-Y1"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ma-f07-shapes-A-C0",
+    "ma-f07-shapes-A-C1",
+    "ma-f07-shapes-A-C2",
+    "ma-f07-shapes-A-M0",
+    "ma-f07-shapes-A-M1",
+    "ma-f07-shapes-A-M2",
+    "ma-f07-shapes-A-P0",
+    "ma-f07-shapes-A-P1",
+    "ma-f07-shapes-A-Y0",
+    "ma-f07-shapes-A-C3"
+   ],
+   "b": [
+    "ma-f07-shapes-B-C0",
+    "ma-f07-shapes-B-C1",
+    "ma-f07-shapes-B-C2",
+    "ma-f07-shapes-B-M0",
+    "ma-f07-shapes-B-M1",
+    "ma-f07-shapes-B-M2",
+    "ma-f07-shapes-B-P0",
+    "ma-f07-shapes-B-P1",
+    "ma-f07-shapes-B-Y0",
+    "ma-f07-shapes-B-C3"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ma-f07-shapes.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "ابحثوا مع الطفل عن مثلثات ومربعات ودوائر في البيت والشارع وعدّوا أضلاعها.",
+ "assets": {
+  "images": [
+   "star",
+   "apple",
+   "dates",
+   "mango",
+   "pencil"
+  ],
+  "audioKeys": [
+   "gen_ar_651ab67eb1",
+   "gen_ar_25e2070848",
+   "gen_ar_bc7b0cedc7",
+   "gen_ar_f4fe015811",
+   "gen_ar_380a16ebc4",
+   "gen_ar_f2aedaaf6e",
+   "gen_ar_666a4ec930",
+   "gen_ar_e03050f3dc"
+  ]
+ }
+}

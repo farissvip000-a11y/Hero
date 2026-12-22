@@ -11,6 +11,7 @@ import {
   type RecordingOptions,
 } from 'expo-audio';
 import manifestData from '../../content/studio/sample-manifest.json';
+import { refreshStudioOverlay } from '../../audio/studioOverlay';
 import {
   validateStudioManifest,
   type StudioManifest,
@@ -114,7 +115,8 @@ export function useStudioStore(): StudioStore {
 
   const update = useCallback((next: StudioState) => {
     setState(next);
-    void saveStudioState(next);
+    // Round 7: a fresh approval unlocks lesson audio instantly.
+    void saveStudioState(next).then(() => refreshStudioOverlay());
   }, []);
 
   const updateOverrides = useCallback((next: TimingOverrides) => {

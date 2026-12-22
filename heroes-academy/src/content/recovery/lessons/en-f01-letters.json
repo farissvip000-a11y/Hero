@@ -1,0 +1,408 @@
+{
+ "id": "en-f01-letters",
+ "subject": "english",
+ "titleAr": "حُرُوفُ ٱلْإِنْجِلِيزِيَّةِ A–H",
+ "objectiveAr": "يَتَعَرَّفُ ٱلطِّفْلُ عَلَى أَسْمَاءِ ٱلْحُرُوفِ ٱلْإِنْجِلِيزِيَّةِ مِنْ A إِلَى H وَأَشْكالِهَا.",
+ "skillId": "en-letter-names",
+ "matrixSkillId": "en-1-1",
+ "sourceAr": "تأسيس إنجليزية قبل وحدات SMILE — حروف وأسماؤها بمقاطع مسجلة موجودة (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "حَرْفُ A",
+   "bodyAr": "هَذَا حَرْفُ A. ٱسْمُهُ «A». كَلِمَةُ Apple تَبْدَأُ بِحَرْفِ A. ٱلْمِسْ حَرْفَ A.",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "A"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "big-letter"
+   },
+   "audioKeys": [
+    "en_name_A"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "حَرْفَا B وَ C",
+   "bodyAr": "هَذَا حَرْفُ B وَهَذَا حَرْفُ C. كَلِمَةُ Ball تَبْدَأُ بِـ B، وَكَلِمَةُ Cat تَبْدَأُ بِـ C.",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "B"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "big-letter"
+   },
+   "audioKeys": [
+    "en_name_B",
+    "en_name_C"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "حُرُوفُ D وَ E وَ F",
+   "bodyAr": "حَرْفُ D فِي كَلِمَةِ Dog، وَحَرْفُ E فِي كَلِمَةِ Egg، وَحَرْفُ F فِي كَلِمَةِ Fish.",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "D"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "big-letter"
+   },
+   "audioKeys": [
+    "en_name_D",
+    "en_name_E",
+    "en_name_F"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "حَرْفَا G وَ H",
+   "bodyAr": "حَرْفُ G فِي كَلِمَةِ Goat، وَحَرْفُ H فِي كَلِمَةِ Hat. ٱلْآنَ أَعْرِفُ ثَمَانِيَةَ حُرُوفٍ!",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "G"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "big-letter"
+   },
+   "audioKeys": [
+    "en_name_G",
+    "en_name_H"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «A».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o2",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "B",
+     "emoji": "⚽"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «A»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Cat"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Apple"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Ball"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Dog"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «B».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o3",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o4",
+     "labelAr": "D",
+     "emoji": "🐶"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «B»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Dog"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Egg"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Cat"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Ball"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «C».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o4",
+     "labelAr": "B",
+     "emoji": "⚽"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «C»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Fish"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Cat"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Egg"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Dog"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "en-f01-letters-A-00",
+    "en-f01-letters-A-01",
+    "en-f01-letters-A-02",
+    "en-f01-letters-A-03",
+    "en-f01-letters-A-04",
+    "en-f01-letters-A-05",
+    "en-f01-letters-A-06",
+    "en-f01-letters-A-07",
+    "en-f01-letters-A-10",
+    "en-f01-letters-A-11",
+    "en-f01-letters-A-12",
+    "en-f01-letters-A-13",
+    "en-f01-letters-A-14",
+    "en-f01-letters-A-15",
+    "en-f01-letters-A-16"
+   ],
+   "b": [
+    "en-f01-letters-B-00",
+    "en-f01-letters-B-01",
+    "en-f01-letters-B-02",
+    "en-f01-letters-B-03",
+    "en-f01-letters-B-04",
+    "en-f01-letters-B-05",
+    "en-f01-letters-B-06",
+    "en-f01-letters-B-17",
+    "en-f01-letters-B-10",
+    "en-f01-letters-B-11",
+    "en-f01-letters-B-12",
+    "en-f01-letters-B-13",
+    "en-f01-letters-B-14",
+    "en-f01-letters-B-15",
+    "en-f01-letters-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "en-f01-letters-A-00",
+    "en-f01-letters-A-01",
+    "en-f01-letters-A-02",
+    "en-f01-letters-A-03",
+    "en-f01-letters-A-04",
+    "en-f01-letters-A-10",
+    "en-f01-letters-A-11",
+    "en-f01-letters-A-12",
+    "en-f01-letters-A-13",
+    "en-f01-letters-A-14"
+   ],
+   "b": [
+    "en-f01-letters-B-00",
+    "en-f01-letters-B-01",
+    "en-f01-letters-B-02",
+    "en-f01-letters-B-03",
+    "en-f01-letters-B-04",
+    "en-f01-letters-B-17",
+    "en-f01-letters-B-10",
+    "en-f01-letters-B-11",
+    "en-f01-letters-B-12",
+    "en-f01-letters-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "en-f01-letters.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "غنّوا أسماء الحروف مع الطفل واشيروا إلى الحرف في الكتب واللافتات.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "en_name_A",
+   "en_name_B",
+   "en_name_C",
+   "en_name_D",
+   "en_name_E",
+   "en_name_F",
+   "en_name_G",
+   "en_name_H"
+  ]
+ }
+}

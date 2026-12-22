@@ -1,71 +1,89 @@
 import { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
+import { router } from 'expo-router';
 import { content } from '../../src/content';
-import { recordAttempt, addXp } from '../../src/storage/progress';
-import { speakEnglish } from '../../src/audio/speak';
-import { colors, radii, spacing } from '../../src/theme/colors';
+import { colors, radii, spacing, MIN_TOUCH, WORLD_THEMES } from '../../src/theme/colors';
+import { ScreenHeader, ChoiceButton, PrimaryButton, Card } from '../../src/components/ui';
+import { useTextScale, useSpeak } from '../../src/components/hooks';
+import { recordAttempt, computeReward, grantReward } from '../../src/components/engineAdapter';
+import Celebration from '../../src/components/Celebration';
+import { useHeavyContent } from '../../src/components/useHeavy';
+
 export default function EnglishWorld() {
+  const heavy = useHeavyContent();
+  const englishTopics = heavy?.getEnglishTopics() ?? [];
+  const scale = useTextScale();
+  const speak = useSpeak();
   const [topic, setTopic] = useState<string | null>(null);
-  const [quizFor, setQuizFor] = useState<string | null>(null); const [picked, setPicked] = useState<string | null>(null);
+  const [quizFor, setQuizFor] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const letter = content.englishLetters.find((l) => l.id === quizFor);
   async function answer(v: string) {
-    if (!letter || picked) return; setPicked(v);
-    const ok = v === letter.word; await recordAttempt(letter.id, ok); if (ok) await addXp(10);
+    if (!letter || picked) return;
+    setPicked(v);
+    const ok = v === letter.word;
+    await recordAttempt('en-letter-names', ok, { independent: true, hintLevel: 0 });
+    if (ok) { const r = computeReward({ base: 10, independent: true, hintLevel: 0 }); await grantReward(r); }
   }
   if (letter) {
+    const raw = letter as unknown as Record<string, unknown>;
     const options = [letter, ...content.englishLetters.filter((l) => l.id !== letter.id).slice(0, 3)];
     return (
       <ScrollView contentContainerStyle={s.wrap}>
-        <Text style={s.big}>{letter.upper}{letter.lower}</Text>
-        <Text style={s.word}>{letter.emoji} {letter.word}</Text>
-        <Text style={s.sub}>{letter.sentence} — sound: {letter.phonics}</Text>
-        <Pressable style={s.speak} onPress={() => speakEnglish(`${letter.upper}. ${letter.word}. ${letter.sentence}`)}><Text style={s.speakText}>🔊 Listen and repeat</Text></Pressable>
-        <Text style={s.q}>Which word starts with {letter.upper}?</Text>
+        <ScreenHeader title={`Letter ${letter.upper}`} instructionAr="اسمع الحرف وكرر، ثم اختر الكلمة التي تبدأ به" onBack={() => { setQuizFor(null); setPicked(null); }} />
+        <Text style={{ fontSize: 84 * scale, fontWeight: '900', color: colors.sky, textAlign: 'center' }}>{letter.upper}{letter.lower}</Text>
+        <Text style={{ fontSize: 26 * scale, fontWeight: '700', color: colors.text, textAlign: 'center' }}>{letter.emoji} {letter.word}</Text>
+        <Text style={{ fontSize: 15 * scale, color: colors.muted, textAlign: 'center' }}>{(raw.sentence as string) ?? ''} — sound: {(raw.phonics as string) ?? letter.sound ?? ''}</Text>
+        <PrimaryButton label="🔊 Listen and repeat" color={colors.sky} onPress={() => speak.speakEnglish(`${letter.upper}. ${letter.word}. ${(raw.sentence as string) ?? ''}`)} />
+        <Text style={{ fontSize: 19 * scale, fontWeight: '800', color: colors.text }}>Which word starts with {letter.upper}?</Text>
         <View style={s.row}>{options.map((o) => (
-          <Pressable key={o.id} onPress={() => answer(o.word)} style={[s.choice, picked === o.word && (o.word === letter.word ? s.good : s.bad)]}><Text style={s.choiceText}>{o.word}</Text></Pressable>))}
+          <ChoiceButton key={o.id} label={o.word} state={picked === o.word ? (o.word === letter.word ? 'correct' : 'wrong') : picked && o.word === letter.word ? 'correct' : 'idle'} onPress={() => answer(o.word)} />))}
         </View>
-        {picked && <Text style={s.fb}>{picked === letter.word ? '🎉 Great job!' : '💪 Try again'}</Text>}
-        <Pressable onPress={() => { setQuizFor(null); setPicked(null); }}><Text style={s.back}>All letters</Text></Pressable>
-      </ScrollView>);
+        {picked && <><Celebration show={picked === letter.word} /><Text style={{ fontSize: 17 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{picked === letter.word ? '🎉 Great job!' : '💪 Try again — you can do it'}</Text></>}
+      </ScrollView>
+    );
   }
-  const currentTopic = content.englishTopics.find((t) => t.id === topic);
+  const currentTopic = englishTopics.find((t) => t.id === topic);
   return (
     <ScrollView contentContainerStyle={s.wrap}>
-      <Text style={s.title}>🌍 English Adventure</Text>
+      <ScreenHeader title="🌍 English Adventure" instructionAr="اختر حرفًا أو نشاطًا وابدأ" theme={WORLD_THEMES.english} />
       <View style={s.row}>
-        <Pressable style={[s.chip, !topic && s.chipOn]} onPress={() => setTopic(null)}><Text style={s.chipText}>Letters A-Z</Text></Pressable>
-        {content.englishTopics.map((t) => (
-          <Pressable key={t.id} style={[s.chip, topic === t.id && s.chipOn]} onPress={() => setTopic(t.id)}><Text style={s.chipText}>{t.title}</Text></Pressable>))}
+        <ChoiceButton label="🔊 Phonics الصوتيات" onPress={() => router.push('/english/phonics' as never)} />
+        <ChoiceButton label="📖 Reading القراءة" onPress={() => router.push('/english/reading' as never)} />
+        <ChoiceButton label="💬 Dialogues الحوارات" onPress={() => router.push('/english/dialogues' as never)} />
+        <ChoiceButton label="✍️ Writing الكتابة" onPress={() => router.push('/english/writing' as never)} />
+      </View>
+      <View style={s.row}>
+        <ChoiceButton label="Letters A-Z" state={!topic ? 'selected' : 'idle'} onPress={() => setTopic(null)} />
+        {englishTopics.map((t) => (
+          <ChoiceButton key={t.id} label={t.title} state={topic === t.id ? 'selected' : 'idle'} onPress={() => setTopic(t.id)} />))}
       </View>
       {currentTopic ? (
-        <View style={s.row}>{currentTopic.items.map((it) => (
-          <Pressable key={it.word} style={s.cell} onPress={() => speakEnglish(it.word)}><Text style={s.wordSmall}>{it.emoji} {it.word}</Text><Text style={s.sub}>{it.arabic}</Text></Pressable>))}
+        <View style={s.row}>{currentTopic.items.map((it) => {
+          const ex = (it as unknown as Record<string, unknown>).example as string | undefined;
+          return (
+            <Pressable key={it.word} accessibilityLabel={`${it.word} تعني ${it.arabic}`} accessibilityRole="button" style={s.cell} onPress={() => speak.speakEnglish(ex ?? it.word)}>
+              <Text style={{ fontSize: 17 * scale, color: colors.text }}>{it.emoji} {it.word}</Text>
+              <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{it.arabic}</Text>
+              {ex ? <Text style={{ fontSize: 13 * scale, color: colors.muted }}>{ex}</Text> : null}
+            </Pressable>);
+        })}
         </View>
       ) : (
         <View style={s.row}>{content.englishLetters.map((item) => (
-          <Pressable key={item.id} style={s.cell} onPress={() => setQuizFor(item.id)}><Text style={s.letter}>{item.upper}{item.lower}</Text><Text style={s.wordSmall}>{item.emoji} {item.word}</Text></Pressable>))}
+          <Pressable key={item.id} accessibilityLabel={`Letter ${item.upper}`} accessibilityRole="button" style={s.cell} onPress={() => setQuizFor(item.id)}>
+            <Text style={{ fontSize: 25 * scale, fontWeight: '800', color: colors.sky }}>{item.upper}{item.lower}</Text>
+            <Text style={{ fontSize: 14 * scale, color: colors.text }}>{item.emoji} {item.word}</Text>
+          </Pressable>))}
         </View>)}
-    </ScrollView>);
+      <Card>
+        <Text style={{ fontSize: 15 * scale, color: colors.muted }}>نصيحة: اسمع الكلمة، كررها بصوتك، ثم اقرأها بنفسك دون صوت لتثبت في ذاكرتك.</Text>
+      </Card>
+    </ScrollView>
+  );
 }
 const s = StyleSheet.create({
-  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, alignItems: 'center' },
-  title: { fontSize: 26, fontWeight: '800', color: colors.text },
-  big: { fontSize: 90, fontWeight: '900', color: colors.sky },
-  word: { fontSize: 28, fontWeight: '700', color: colors.text },
-  sub: { fontSize: 15, color: colors.muted, textAlign: 'center' },
-  speak: { backgroundColor: colors.sky, borderRadius: radii.button, paddingVertical: 12, paddingHorizontal: 26 },
-  speakText: { color: '#fff', fontSize: 17, fontWeight: '700' },
-  q: { fontSize: 19, fontWeight: '800', color: colors.text },
+  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1, alignItems: 'center' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  chip: { backgroundColor: colors.card, borderRadius: radii.chip, paddingVertical: 8, paddingHorizontal: 14 },
-  chipOn: { backgroundColor: colors.gold },
-  chipText: { fontSize: 14, fontWeight: '700', color: colors.text },
-  cell: { backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 14, alignItems: 'center', minWidth: 100 },
-  letter: { fontSize: 26, fontWeight: '800', color: colors.sky },
-  wordSmall: { fontSize: 15, color: colors.text },
-  choice: { backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 18 },
-  good: { backgroundColor: '#BBF7D0' }, bad: { backgroundColor: '#FDE68A' },
-  choiceText: { fontSize: 20, fontWeight: '800', color: colors.text },
-  fb: { fontSize: 18, fontWeight: '700', color: colors.text },
-  back: { color: colors.muted, fontSize: 16 },
+  cell: { backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, paddingHorizontal: 14, alignItems: 'center', minWidth: 100, minHeight: MIN_TOUCH },
 });

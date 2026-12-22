@@ -1,0 +1,715 @@
+{
+ "stats": {
+  "clips": 298,
+  "approved": 106,
+  "needsReview": 192,
+  "missingAudio": 0,
+  "wordsTotal": 1706,
+  "wordsMatched": 1646,
+  "lowConfWords": 249
+ },
+ "sample100": [
+  {
+   "key": "ar_storysen_10_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.671
+  },
+  {
+   "key": "ar_storysen_10_1",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.709
+  },
+  {
+   "key": "ar_storysen_10_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.356
+  },
+  {
+   "key": "ar_storysen_11_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.604
+  },
+  {
+   "key": "ar_storysen_11_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.102
+  },
+  {
+   "key": "ar_storysen_11_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.532
+  },
+  {
+   "key": "ar_storysen_12_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.134
+  },
+  {
+   "key": "ar_storysen_12_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.354
+  },
+  {
+   "key": "ar_storysen_12_2",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.793
+  },
+  {
+   "key": "ar_storysen_13_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.203
+  },
+  {
+   "key": "ar_storysen_13_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.532
+  },
+  {
+   "key": "ar_storysen_13_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.039
+  },
+  {
+   "key": "ar_storysen_14_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.496
+  },
+  {
+   "key": "ar_storysen_14_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.544
+  },
+  {
+   "key": "ar_storysen_14_2",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.612
+  },
+  {
+   "key": "ar_storysen_15_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.591
+  },
+  {
+   "key": "ar_storysen_15_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.642
+  },
+  {
+   "key": "ar_storysen_15_2",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.707
+  },
+  {
+   "key": "ar_storysen_16_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.515
+  },
+  {
+   "key": "ar_storysen_16_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.255
+  },
+  {
+   "key": "ar_storysen_16_2",
+   "words": 5,
+   "matched": 5,
+   "review": "needs_review",
+   "minConf": 0.043
+  },
+  {
+   "key": "ar_storysen_17_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.302
+  },
+  {
+   "key": "ar_storysen_17_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.441
+  },
+  {
+   "key": "ar_storysen_17_2",
+   "words": 4,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.67
+  },
+  {
+   "key": "ar_storysen_18_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.523
+  },
+  {
+   "key": "ar_storysen_18_1",
+   "words": 5,
+   "matched": 5,
+   "review": "needs_review",
+   "minConf": 0.021
+  },
+  {
+   "key": "ar_storysen_18_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.463
+  },
+  {
+   "key": "ar_storysen_19_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.34
+  },
+  {
+   "key": "ar_storysen_19_1",
+   "words": 5,
+   "matched": 5,
+   "review": "needs_review",
+   "minConf": 0.347
+  },
+  {
+   "key": "ar_storysen_19_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.295
+  },
+  {
+   "key": "ar_storysen_1_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.428
+  },
+  {
+   "key": "ar_storysen_1_1",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.711
+  },
+  {
+   "key": "ar_storysen_1_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.411
+  },
+  {
+   "key": "ar_storysen_20_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.696
+  },
+  {
+   "key": "ar_storysen_20_1",
+   "words": 2,
+   "matched": 2,
+   "review": "needs_review",
+   "minConf": 0.382
+  },
+  {
+   "key": "ar_storysen_20_2",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.629
+  },
+  {
+   "key": "ar_storysen_21_0",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.744
+  },
+  {
+   "key": "ar_storysen_21_1",
+   "words": 5,
+   "matched": 5,
+   "review": "approved",
+   "minConf": 0.794
+  },
+  {
+   "key": "ar_storysen_21_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.473
+  },
+  {
+   "key": "ar_storysen_22_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.832
+  },
+  {
+   "key": "ar_storysen_22_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.317
+  },
+  {
+   "key": "ar_storysen_22_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.414
+  },
+  {
+   "key": "ar_storysen_23_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.147
+  },
+  {
+   "key": "ar_storysen_23_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.394
+  },
+  {
+   "key": "ar_storysen_23_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.338
+  },
+  {
+   "key": "ar_storysen_24_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.297
+  },
+  {
+   "key": "ar_storysen_24_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.691
+  },
+  {
+   "key": "ar_storysen_24_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.528
+  },
+  {
+   "key": "ar_storysen_25_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.439
+  },
+  {
+   "key": "ar_storysen_25_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.82
+  },
+  {
+   "key": "ar_storysen_25_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.515
+  },
+  {
+   "key": "ar_storysen_26_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.346
+  },
+  {
+   "key": "ar_storysen_26_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.709
+  },
+  {
+   "key": "ar_storysen_26_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.144
+  },
+  {
+   "key": "ar_storysen_27_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.764
+  },
+  {
+   "key": "ar_storysen_27_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.784
+  },
+  {
+   "key": "ar_storysen_27_2",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.658
+  },
+  {
+   "key": "ar_storysen_28_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.815
+  },
+  {
+   "key": "ar_storysen_28_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.337
+  },
+  {
+   "key": "ar_storysen_28_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.525
+  },
+  {
+   "key": "ar_storysen_29_0",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.65
+  },
+  {
+   "key": "ar_storysen_29_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.392
+  },
+  {
+   "key": "ar_storysen_29_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.304
+  },
+  {
+   "key": "ar_storysen_2_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.427
+  },
+  {
+   "key": "ar_storysen_2_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.337
+  },
+  {
+   "key": "ar_storysen_2_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.373
+  },
+  {
+   "key": "ar_storysen_30_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.247
+  },
+  {
+   "key": "ar_storysen_30_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.734
+  },
+  {
+   "key": "ar_storysen_30_2",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.666
+  },
+  {
+   "key": "ar_storysen_3_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.526
+  },
+  {
+   "key": "ar_storysen_3_1",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.596
+  },
+  {
+   "key": "ar_storysen_3_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.001
+  },
+  {
+   "key": "ar_storysen_4_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.195
+  },
+  {
+   "key": "ar_storysen_4_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.547
+  },
+  {
+   "key": "ar_storysen_4_2",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.739
+  },
+  {
+   "key": "ar_storysen_5_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.124
+  },
+  {
+   "key": "ar_storysen_5_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.262
+  },
+  {
+   "key": "ar_storysen_5_2",
+   "words": 5,
+   "matched": 5,
+   "review": "needs_review",
+   "minConf": 0.201
+  },
+  {
+   "key": "ar_storysen_6_0",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.603
+  },
+  {
+   "key": "ar_storysen_6_1",
+   "words": 3,
+   "matched": 3,
+   "review": "approved",
+   "minConf": 0.83
+  },
+  {
+   "key": "ar_storysen_6_2",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.509
+  },
+  {
+   "key": "ar_storysen_7_0",
+   "words": 3,
+   "matched": 3,
+   "review": "needs_review",
+   "minConf": 0.34
+  },
+  {
+   "key": "ar_storysen_7_1",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.671
+  },
+  {
+   "key": "ar_storysen_7_2",
+   "words": 4,
+   "matched": 4,
+   "review": "approved",
+   "minConf": 0.726
+  },
+  {
+   "key": "ar_storysen_8_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.478
+  },
+  {
+   "key": "ar_storysen_8_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.386
+  },
+  {
+   "key": "ar_storysen_8_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.575
+  },
+  {
+   "key": "ar_storysen_9_0",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.219
+  },
+  {
+   "key": "ar_storysen_9_1",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.299
+  },
+  {
+   "key": "ar_storysen_9_2",
+   "words": 4,
+   "matched": 4,
+   "review": "needs_review",
+   "minConf": 0.026
+  },
+  {
+   "key": "curr_ar-u1-l2_s1",
+   "words": 6,
+   "matched": 6,
+   "review": "approved",
+   "minConf": 0.668
+  },
+  {
+   "key": "curr_ar-u1-l2_s2",
+   "words": 6,
+   "matched": 6,
+   "review": "needs_review",
+   "minConf": 0.592
+  },
+  {
+   "key": "curr_ar-u1-l2_s3",
+   "words": 8,
+   "matched": 8,
+   "review": "needs_review",
+   "minConf": 0.208
+  },
+  {
+   "key": "curr_ar-u1-l2_s4",
+   "words": 6,
+   "matched": 6,
+   "review": "approved",
+   "minConf": 0.714
+  },
+  {
+   "key": "curr_ar-u1-l2_s5",
+   "words": 7,
+   "matched": 6,
+   "review": "needs_review",
+   "minConf": 0.388
+  },
+  {
+   "key": "curr_ar-u1-l2_s6",
+   "words": 7,
+   "matched": 7,
+   "review": "needs_review",
+   "minConf": 0.579
+  },
+  {
+   "key": "curr_ar-u1-l3_s1",
+   "words": 7,
+   "matched": 7,
+   "review": "approved",
+   "minConf": 0.612
+  },
+  {
+   "key": "curr_ar-u1-l3_s2",
+   "words": 8,
+   "matched": 8,
+   "review": "needs_review",
+   "minConf": 0.107
+  },
+  {
+   "key": "curr_ar-u1-l3_s3",
+   "words": 7,
+   "matched": 7,
+   "review": "approved",
+   "minConf": 0.71
+  },
+  {
+   "key": "curr_ar-u1-l3_s4",
+   "words": 8,
+   "matched": 8,
+   "review": "needs_review",
+   "minConf": 0.186
+  }
+ ],
+ "sampleCoveragePct": 99.5,
+ "sampleApproved": 32
+}

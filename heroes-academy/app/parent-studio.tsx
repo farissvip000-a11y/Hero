@@ -132,6 +132,19 @@ function StudioQueueBody() {
       )}
 
       <Card>
+        <Text style={[s.cardTitle, { fontSize: 17 * scale }]}>🎙️ سجّل بصوتك لأي درس</Text>
+        <Text style={[s.body, { fontSize: 15 * scale }]}>
+          اختر أي مادة ودرس وعنصر وسجّل بصوتك — يعمل فورًا في الدرس «بصوت فارس» فوق أي صوت آخر،
+          مع نسخة احتياطية واحدة للتصدير والاستيراد. القرآن مستبعد: قارئ رسمي فقط.
+        </Text>
+        <PrimaryButton
+          label="🎙️ فتح تسجيل الدروس بصوتي"
+          color={colors.green}
+          onPress={() => router.push('/parent-studio-lesson' as never)}
+        />
+      </Card>
+
+      <Card>
         <Text style={[s.cardTitle, { fontSize: 17 * scale }]}>
           التقدم: {progress.recorded} من {progress.total} مقطعًا
         </Text>
@@ -175,7 +188,7 @@ function StudioQueueBody() {
         <Text style={[s.body, { fontSize: 14 * scale }]}>لقطات غير مختارة: {storage.unselectedTakes}</Text>
         {Platform.OS === 'web' && (
           <Text style={[s.body, { fontSize: 14 * scale }]}>
-            ملاحظة: تسجيل الويب تجريبي؛ التسجيلات قد لا تبقى بعد إغلاق المتصفح. المسار الأساسي هو تطبيق الهاتف.
+            تسجيلات «سجّل بصوتك لأي درس» على الويب تُحفظ في IndexedDB وتبقى بعد إغلاق المتصفح والتحديثات.
           </Text>
         )}
         <PrimaryButton label={exporting ? 'جارٍ التصدير…' : '📦 تصدير حزمة التسجيلات (ZIP)'} color={colors.orange} onPress={() => void doExport()} />

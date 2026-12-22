@@ -16,8 +16,6 @@ export type {
   LessonProgress,
   AnsweredItem,
   RecordTestOutcome,
-  HeroPiece,
-  WorldGrowthStage,
 } from '../engine/recoveryProgress';
 export {
   getSkillState,
@@ -33,10 +31,6 @@ export {
   buildRemediation,
   HERO_PIECES,
   isPieceUnlocked,
-  nextPiece,
-  unlockedPieceCount,
-  WORLD_GROWTH_STAGES,
-  worldGrowthStage,
   lessonAvailability,
   recoveryAudioAllowed,
   QURAN_PENDING_NOTICE_AR,

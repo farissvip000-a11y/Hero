@@ -42,6 +42,6 @@ export default function ArabicWorld() {
 const s = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: { minHeight: 56, flexBasis: '48%', flexGrow: 1, backgroundColor: colors.gold, borderRadius: radii.chip, paddingHorizontal: 16, justifyContent: 'center', alignItems: 'center' },
+  chip: { minHeight: MIN_TOUCH, backgroundColor: colors.gold, borderRadius: radii.chip, paddingHorizontal: 16, justifyContent: 'center' },
   cell: { flex: 1, margin: 6, backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 12, alignItems: 'center', minHeight: MIN_TOUCH, gap: 2 },
 });

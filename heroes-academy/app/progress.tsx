@@ -55,7 +55,7 @@ export default function ProgressMap() {
                 style={[s.skillCard, lock ? s.locked : null]} onPress={() => router.push(skillRoute(lock ? lock.id : sk.id) as never)}>
                 <View style={{ flex: 1, gap: 4 }}>
                   <Text style={{ fontSize: 17 * scale, fontWeight: '700', color: colors.text }}>{lock ? '🔒 ' : ''}{sk.titleAr}</Text>
-                  <Text numberOfLines={2} style={{ fontSize: 13 * scale, color: colors.muted }}>{lock ? `تُفتح بعد إتقان: ${lock.titleAr}` : sk.descriptionAr}</Text>
+                  <Text style={{ fontSize: 13 * scale, color: colors.muted }}>{lock ? `تُفتح بعد إتقان: ${lock.titleAr}` : sk.descriptionAr}</Text>
                 </View>
                 <SkillStateBadge state={state} />
               </Pressable>

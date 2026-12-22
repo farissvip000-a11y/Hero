@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing } from '../../src/theme/colors';
 import { ChoiceButton, HintBox, PrimaryButton, Card, BidiText } from '../../src/components/ui';
-import { hasClipForText } from '../../src/audio/speak';
 import { GameShell, useRoundReward, type Difficulty } from '../../src/components/GameShell';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
 import { recordAttempt, computeReward, grantReward, getDueReviews, getWeakSkills, getPlacement } from '../../src/components/engineAdapter';
 import { GAME_SKILL_TITLES, skillTitle } from '../../src/components/contentAdapter';
-import { buildQuestionForSkill, type BankQuestion } from '../../src/components/questionBank';
+import type { BankQuestion } from '../../src/components/questionBank';
 import Celebration from '../../src/components/Celebration';
 
 const GATES = 5;
@@ -22,6 +21,7 @@ export default function Maze() {
   const rr = useRoundReward();
 
   async function loadQuestions(d: Difficulty) {
+    const bankMod = await import('../../src/components/questionBank'); await bankMod.initQuestionBank(); const { buildQuestionForSkill } = bankMod;
     const due = await getDueReviews();
     const weak = await getWeakSkills();
     const placed = [await getPlacement('arabic'), await getPlacement('math'), await getPlacement('english')].filter(Boolean) as string[];
@@ -58,7 +58,7 @@ export default function Maze() {
             <Text style={{ fontSize: 14 * scale, color: colors.muted, textAlign: 'center' }}>بوابة {step + 1} من {GATES} — مهارة: {skillTitle(gate.skillId)}</Text>
             {gate.visual ? <Text style={{ fontSize: 22 * scale, textAlign: 'center' }}>{gate.visual}</Text> : null}
             <BidiText style={{ fontSize: 22 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{gate.promptAr}</BidiText>
-            <PrimaryButton label={hasClipForText(gate.audioText ?? gate.promptAr, gate.audioEnglish ? 'en' : 'ar') ? "🔊 اسمع السؤال" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(gate.audioText ?? gate.promptAr, gate.audioEnglish ? 'en' : 'ar')} color={colors.sky} onPress={() => (gate.audioEnglish ? speak.speakEnglish(gate.audioText ?? gate.promptAr) : speak.speakArabic(gate.audioText ?? gate.promptAr))} />
+            <PrimaryButton label="🔊 اسمع السؤال" color={colors.sky} onPress={() => (gate.audioEnglish ? speak.speakEnglish(gate.audioText ?? gate.promptAr) : speak.speakArabic(gate.audioText ?? gate.promptAr))} />
             <View style={s.row}>{gate.options.map((o) => (
               <ChoiceButton key={o} label={o} big state={picked === o ? (o === gate.answer ? 'correct' : 'wrong') : picked && o === gate.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />))}
             </View>

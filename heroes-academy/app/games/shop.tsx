@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing } from '../../src/theme/colors';
 import { ChoiceButton, HintBox, PrimaryButton, Card } from '../../src/components/ui';
-import { hasClipForText } from '../../src/audio/speak';
 import { GameShell, useRoundReward, type Difficulty } from '../../src/components/GameShell';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
 import { recordAttempt, computeReward, grantReward, classifyMathError } from '../../src/components/engineAdapter';
@@ -56,7 +55,7 @@ export default function Shop() {
         <Text style={{ fontSize: 14 * scale, color: colors.muted, textAlign: 'center' }}>{stage === 'total' ? 'الخطوة 1: مجموع الأسعار' : 'الخطوة 2: حساب الباقي'}</Text>
         <Text style={{ fontSize: 34, textAlign: 'center' }}>{a.e} {b.e}{difficulty === 3 ? ` ${cItem.e}` : ''}</Text>
         <Text style={{ fontSize: 20 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 30 * scale }}>{question}</Text>
-        <PrimaryButton label={hasClipForText(question, 'ar') ? "🔊 اسمع السؤال" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(question, 'ar')} color={colors.sky} onPress={() => speak.speakArabic(question)} />
+        <PrimaryButton label="🔊 اسمع السؤال" color={colors.sky} onPress={() => speak.speakArabic(question)} />
         <View style={s.row}>{options.map((o) => (
           <ChoiceButton key={o} label={`${o} 🪙`} big state={picked === o ? (o === answer ? 'correct' : 'wrong') : picked !== null && o === answer ? 'correct' : 'idle'} onPress={() => answerQ(o)} />))}
         </View>

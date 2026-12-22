@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0});var t=r(d[0]).Redirect,u=r(d[1]).jsx;e.default=function(){return u(t,{href:'/home'})}},928,[603,10]);

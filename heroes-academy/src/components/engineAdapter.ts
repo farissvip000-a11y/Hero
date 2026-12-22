@@ -456,7 +456,7 @@ export async function grantAchievement(id: string): Promise<boolean> {
 }
 
 // ---------- Parent audit (parentAudit) ----------
-export interface SkillAuditEntry { skillId: string; domain: 'arabic' | 'math' | 'english'; evidence: SkillEvidence }
+export interface SkillAuditEntry { skillId: string; domain: 'arabic' | 'math' | 'english' | 'science' | 'ict'; evidence: SkillEvidence }
 export interface DomainSummary {
   domain: 'arabic' | 'math' | 'english';
   mastered: number; learning: number; needsReview: number; insufficient: number; total: number;

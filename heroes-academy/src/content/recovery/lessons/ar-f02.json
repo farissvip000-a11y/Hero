@@ -32,7 +32,7 @@
     "ar_name_03",
     "ar_name_04"
    ],
-   "audioSource": "human",
+   "audioSource": "tts",
    "fallbackVisual": {
     "kind": "count-dots",
     "counts": [
@@ -56,7 +56,7 @@
     "ar_name_02",
     "ar_sound_02"
    ],
-   "audioSource": "human",
+   "audioSource": "tts",
    "fallbackVisual": {
     "kind": "pulse-highlight",
     "target": "dot-below"
@@ -496,5 +496,11 @@
    "ar_word_019",
    "ar_prompt_letter_04"
   ]
- }
+ },
+ "teachesLetters": [
+  "ت",
+  "ث"
+ ],
+ "teachesFeatures": [],
+ "matrixSkillId": "ar-f02"
 }

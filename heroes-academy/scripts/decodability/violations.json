@@ -639,285 +639,6 @@
   "note": ""
  },
  {
-  "word": "سَيَّارَة",
-  "form": "سَيَّارَة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "سَيَارَة",
-  "form": "سَيَارَة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "قِطَّة",
-  "form": "قِطَّة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "شَمْسِيَّة",
-  "form": "شَمْسِيَّة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "شَمْسِيَة",
-  "form": "شَمْسِيَة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "شَمِسِيَّة",
-  "form": "شَمِسِيَّة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "بَطَّة",
-  "form": "بَطَّة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "بَطَة",
-  "form": "بَطَة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "بَطِّة",
-  "form": "بَطِّة",
-  "lesson": "phstage-shadda",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مَدْرَسَةٍ",
-  "form": "مَدْرَسَةٍ",
-  "lesson": "phstage-tanween",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مَدْرَسَةٌ",
-  "form": "مَدْرَسَةٌ",
-  "lesson": "phstage-tanween",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مَدْرَسَةً",
-  "form": "مَدْرَسَةً",
-  "lesson": "phstage-tanween",
-  "collection": "arabic-phonics",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "كرة",
-  "form": "كُرَة",
-  "lesson": "word-061",
-  "collection": "arabic-words",
-  "untaught": "phoneticLevel:1<required:3",
-  "severity": "info",
-  "note": "ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة"
- },
- {
-  "word": "قوة",
-  "form": "قُوْوَة",
-  "lesson": "word-098",
-  "collection": "arabic-words",
-  "untaught": "phoneticLevel:1<required:3",
-  "severity": "info",
-  "note": "ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة"
- },
- {
-  "word": "ماء",
-  "form": "مَاء",
-  "lesson": "words-level-1",
-  "collection": "arabic-words",
-  "untaught": "feature:hamzaForm",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مدرسة",
-  "form": "مَدْرَسَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "حقيبة",
-  "form": "حَقِيبَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "حديقة",
-  "form": "حَدِيقَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مدينة",
-  "form": "مَدِينَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "قرية",
-  "form": "قَرْيَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "مزرعة",
-  "form": "مَزْرَعَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "نخلة",
-  "form": "نَخْلَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "دجاجة",
-  "form": "دَجَاجَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "بطة",
-  "form": "بَطْطَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "قطة",
-  "form": "قِطْطَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "زرافة",
-  "form": "زَرَافَة",
-  "lesson": "words-level-2",
-  "collection": "arabic-words",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "كرة",
-  "form": "كرة",
-  "lesson": "dictation-level-1",
-  "collection": "dictation",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "قوة",
-  "form": "قوة",
-  "lesson": "dictation-level-1",
-  "collection": "dictation",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "ماء",
-  "form": "ماء",
-  "lesson": "dictation-level-2",
-  "collection": "dictation",
-  "untaught": "feature:hamzaForm",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "قرية",
-  "form": "قرية",
-  "lesson": "dictation-level-2",
-  "collection": "dictation",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
-  "word": "نخلة",
-  "form": "نخلة",
-  "lesson": "dictation-level-2",
-  "collection": "dictation",
-  "untaught": "feature:taMarbuta",
-  "severity": "decode",
-  "note": ""
- },
- {
   "word": "نقطة",
   "form": "نقطة",
   "lesson": "similar-letters",
@@ -1278,22 +999,13 @@
   "note": "كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة"
  },
  {
-  "word": "بَاب",
-  "form": "بَاب",
-  "lesson": "ar-f01",
-  "collection": "recovery-foundation",
-  "untaught": "feature:maddAlif",
-  "severity": "decode",
-  "note": "هدف الدرس يحدد المُعلَّم: حروف الدرس + الحركات القصيرة"
- },
- {
   "word": "ت",
   "form": "ت",
   "lesson": "ar-f01-distractors",
   "collection": "recovery-foundation",
   "untaught": "letter:ت",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ث",
@@ -1302,7 +1014,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ث",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ن",
@@ -1311,106 +1023,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "ي",
-  "form": "ي",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ي",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "ك",
-  "form": "ك",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ك",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "ص",
-  "form": "ص",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ص",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "ح",
-  "form": "ح",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ح",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "بَيْت",
-  "form": "بَيْت",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ت",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "بَيْت",
-  "form": "بَيْت",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ي",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "بَيْت",
-  "form": "بَيْت",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:diphthong",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "بَيْت",
-  "form": "بَيْت",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:sukun",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "كِتَاب",
-  "form": "كِتَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ت",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "كِتَاب",
-  "form": "كِتَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "letter:ك",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "كِتَاب",
-  "form": "كِتَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:maddAlif",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "قَلَم",
@@ -1419,7 +1032,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ق",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "قَلَم",
@@ -1428,7 +1041,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ل",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "قَلَم",
@@ -1437,7 +1050,70 @@
   "collection": "recovery-foundation",
   "untaught": "letter:م",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ت",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ر",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ي",
+  "form": "ي",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "تـ",
@@ -1446,7 +1122,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ت",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ثـ",
@@ -1455,7 +1131,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ث",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "نـ",
@@ -1464,25 +1140,52 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
-  "word": "عِنَب",
-  "form": "عِنَب",
+  "word": "بَيْت",
+  "form": "بَيْت",
   "lesson": "ar-f01-distractors",
   "collection": "recovery-foundation",
-  "untaught": "letter:ع",
+  "untaught": "letter:ت",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
-  "word": "عِنَب",
-  "form": "عِنَب",
+  "word": "بَيْت",
+  "form": "بَيْت",
   "lesson": "ar-f01-distractors",
   "collection": "recovery-foundation",
-  "untaught": "letter:ن",
+  "untaught": "letter:ي",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:diphthong",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ك",
+  "form": "ك",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "حَلِيب",
@@ -1491,7 +1194,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ح",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "حَلِيب",
@@ -1500,7 +1203,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ل",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "حَلِيب",
@@ -1509,7 +1212,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ي",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "حَلِيب",
@@ -1518,7 +1221,70 @@
   "collection": "recovery-foundation",
   "untaught": "feature:maddYa",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ص",
+  "form": "ص",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ص",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ح",
+  "form": "ح",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "عِنَب",
+  "form": "عِنَب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ع",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "عِنَب",
+  "form": "عِنَب",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ط",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:shadda",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ل",
@@ -1527,7 +1293,34 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ل",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَبْل",
+  "form": "حَبْل",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَبْل",
+  "form": "حَبْل",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَبْل",
+  "form": "حَبْل",
+  "lesson": "ar-f01-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ـت",
@@ -1536,7 +1329,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ت",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ـن",
@@ -1545,7 +1338,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ـث",
@@ -1554,7 +1347,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ث",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "تَاب",
@@ -1563,16 +1356,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ت",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "تَاب",
-  "form": "تَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:maddAlif",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ثَاب",
@@ -1581,16 +1365,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ث",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "ثَاب",
-  "form": "ثَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:maddAlif",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "نَاب",
@@ -1599,16 +1374,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
- },
- {
-  "word": "نَاب",
-  "form": "نَاب",
-  "lesson": "ar-f01-distractors",
-  "collection": "recovery-foundation",
-  "untaught": "feature:maddAlif",
-  "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ن",
@@ -1617,7 +1383,7 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ي",
@@ -1626,16 +1392,25 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ي",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
-  "word": "ط",
-  "form": "ط",
+  "word": "م",
+  "form": "م",
   "lesson": "ar-f02-distractors",
   "collection": "recovery-foundation",
-  "untaught": "letter:ط",
+  "untaught": "letter:م",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "نـ",
+  "form": "نـ",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ـن",
@@ -1644,7 +1419,16 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ن",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ط",
+  "form": "ط",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ط",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  },
  {
   "word": "ـي",
@@ -1653,6 +1437,294 @@
   "collection": "recovery-foundation",
   "untaught": "letter:ي",
   "severity": "exposure",
-  "note": "مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ"
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَعْلَب",
+  "form": "ثَعْلَب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ع",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَعْلَب",
+  "form": "ثَعْلَب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَعْلَب",
+  "form": "ثَعْلَب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ر",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تَمْر",
+  "form": "تَمْر",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ق",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "قَلَم",
+  "form": "قَلَم",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:م",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:diphthong",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَيْت",
+  "form": "بَيْت",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تِين",
+  "form": "تِين",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ن",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تِين",
+  "form": "تِين",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تِين",
+  "form": "تِين",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddYa",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَوْب",
+  "form": "ثَوْب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:و",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَوْب",
+  "form": "ثَوْب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:diphthong",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَوْب",
+  "form": "ثَوْب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "كِتَاب",
+  "form": "كِتَاب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ك",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَلْج",
+  "form": "ثَلْج",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ج",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَلْج",
+  "form": "ثَلْج",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "ثَلْج",
+  "form": "ثَلْج",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:sukun",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ط",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:shadda",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "بَطَّة",
+  "form": "بَطَّة",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:taMarbuta",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تُفَّاح",
+  "form": "تُفَّاح",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تُفَّاح",
+  "form": "تُفَّاح",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ف",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "تُفَّاح",
+  "form": "تُفَّاح",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:shadda",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ح",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ل",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "letter:ي",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
+ },
+ {
+  "word": "حَلِيب",
+  "form": "حَلِيب",
+  "lesson": "ar-f02-distractors",
+  "collection": "recovery-foundation",
+  "untaught": "feature:maddYa",
+  "severity": "exposure",
+  "note": "مشتتات مقصودة — تعرّض بصري لا فكّ"
  }
 ]

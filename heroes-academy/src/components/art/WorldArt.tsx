@@ -1,6 +1,5 @@
 // Original SVG scene headers, one distinct scene per learning world.
 // Pure react-native-svg primitives; renders identically on web and native.
-import { View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Polygon, Rect, Text as SvgText } from 'react-native-svg';
 import { starPoints } from './HeroMascot';
 
@@ -219,14 +218,9 @@ const SCENES: Record<string, () => JSX.Element> = {
 
 export default function WorldArt({ world, height = 110 }: { world: string; height?: number }) {
   const Scene = SCENES[world] ?? ArabicScene;
-  // Fixed 320/120 aspect (button audit P3): 'slice' at a fixed height
-  // cropped the scene top/bottom on wide tablet cards. The wrapper
-  // keeps the scene's own aspect; height caps the banner on tablets.
   return (
-    <View style={{ width: '100%', aspectRatio: 320 / 120, maxHeight: height * 1.8, alignSelf: 'center' }}>
-      <Svg width="100%" height="100%" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
-        <Scene />
-      </Svg>
-    </View>
+    <Svg width="100%" height={height} viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
+      <Scene />
+    </Svg>
   );
 }

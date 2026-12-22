@@ -7,8 +7,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { colors, radii, spacing, WORLD_THEMES } from '../../src/theme/colors';
 import { useTextScale } from '../../src/components/hooks';
 import { ConnectionBanner } from '../../src/components/recovery/ConnectionBanner';
-import { getRecoveryLessons, SUBJECT_META, SKILL_STATUS_AR } from '../../src/components/recovery/lessons';
-import { canUseInLesson, isApprovedClip, RECOVERY_AUDIO_MODE } from '../../src/audio/approval';
+import { getRecoveryLessonMetas, SUBJECT_META, SKILL_STATUS_AR } from '../../src/components/recovery/lessons';
+import { canUseInLesson, isApprovedClip } from '../../src/audio/approval';
 import {
   effectiveStatus,
   getSkillState,
@@ -22,7 +22,7 @@ import { emptyStore } from '../../src/engine/recoveryProgress';
 export default function RecoveryConnection() {
   const scale = useTextScale();
   const [store, setStore] = useState<RecoveryStore>(emptyStore());
-  const lessons = getRecoveryLessons();
+  const lessons = getRecoveryLessonMetas();
   const now = new Date();
 
   useFocusEffect(
@@ -62,7 +62,7 @@ export default function RecoveryConnection() {
           كيف يعمل التطبيق دون إنترنت؟
         </Text>
         <Text style={{ fontSize: 15 * scale, color: colors.muted, lineHeight: 23 * scale }}>
-          دروس هذا الإصدار مضمّنة داخل التطبيق نفسه — لا تنزيل ولا انتظار، وتعمل كاملة دون إنترنت: التعليم والتدريب والاختبارات والألعاب وحفظ التقدم. الإنترنت يحتاج فقط لتنزيل دروس أو صوت جديد في المستقبل. داخل الدروس تُشغَّل الأصوات المعتمدة بشريًا، وفي هذا الإصدار التجريبي أيضًا الأصوات البشرية المتحقق منها آليًا (تلاوة القارئ الرسمي وأسماء الحروف والحركات) موسومة «تحقق آلي — اعتماد فارس النهائي عند عودته»؛ وحتى يُعتمد باقي الصوت، تتعلّم بالصور واللمس.
+          دروس هذا الإصدار مضمّنة داخل التطبيق نفسه — لا تنزيل ولا انتظار، وتعمل كاملة دون إنترنت: التعليم والتدريب والاختبارات والألعاب وحفظ التقدم. الإنترنت يحتاج فقط لتنزيل دروس أو صوت جديد في المستقبل. داخل الدروس تُشغَّل الأصوات المعتمدة بشريًا فقط — باستثناء تلاوة القارئ الرسمي المتحقق منها آليًا في دروس الحفظ التجريبية (موسومة «تحقق آلي — قبول فارس معلّق»)؛ وحتى يُعتمد الصوت، تتعلّم بالصور واللمس.
         </Text>
       </View>
 
@@ -71,15 +71,14 @@ export default function RecoveryConnection() {
       </Text>
 
       {lessons.map((lesson) => {
-        // Build-flag gate: trial builds count approved + machine-
-        // verified clips (Quran reciter + non-Quran human recordings);
-        // final builds count approved only.
-        const avail = lessonAvailability(lesson.audioKeys, (key) => canUseInLesson(key, RECOVERY_AUDIO_MODE));
+        // Trial gate: approved clips + machine-verified reciter Quran
+        // (identical to approved-only for non-Quran lessons).
+        const avail = lessonAvailability(lesson.audioKeys, (key) => canUseInLesson(key, 'trial'));
         const humanApproved = lesson.audioKeys.filter((k) => isApprovedClip(k)).length;
         const machineVerifiedOnly = avail.audioReady && humanApproved < avail.audioTotal;
         const st = getSkillState(store, lesson.skillId);
         const statusMeta = SKILL_STATUS_AR[effectiveStatus(st, now)];
-        const theme = WORLD_THEMES[lesson.subject];
+        const theme = (WORLD_THEMES[lesson.subject] ?? WORLD_THEMES.home);
         return (
           <View key={lesson.id} style={[s.lessonCard, { borderColor: theme.accent }]}>
             <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>

@@ -1,0 +1,438 @@
+{
+ "id": "ar-f03-blending",
+ "subject": "arabic",
+ "titleAr": "أَدْمِجُ ٱلْمَقَاطِعَ",
+ "objectiveAr": "يَدْمِجُ ٱلطِّفْلُ ٱلْمَقَاطِعَ لِيَقْرَأَ كَلِمَاتٍ قَصِيرَةً مِثْلَ «كِتَاب» وَ«مَدْرَسَة».",
+ "skillId": "ar-blending",
+ "matrixSkillId": "ar-f03",
+ "sourceAr": "تأسيس قراءة — دمج الأصوات وبناء المقاطع (جولة 7؛ محتوى أصلي)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "مَقْطَعَانِ يَصْنَعَانِ كَلِمَةً",
+   "bodyAr": "بَا مَقْطَعٌ. ب مَقْطَعٌ. نَدْمِجُهُمَا: بَا + ب = «بَاب». ٱقْرَأْ مَعِي: بَاب.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "بَاب",
+    "emoji": "🚪"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_cd9dde0b3f",
+    "gen_ar_03d36a1012"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "ثَلَاثَةُ مَقَاطِعَ",
+   "bodyAr": "كِ + تَا + ب = «كِتَاب». نَقْرَأُ كُلَّ مَقْطَعٍ بِهُدُوءٍ، ثُمَّ نَدْمِجُهَا بِسُرْعَةٍ: كِتَاب.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "كِتَاب",
+    "emoji": "📕"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_461a59e917",
+    "gen_ar_9e7a08c28f"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "مَقَاطِعُ أَطْوَلُ",
+   "bodyAr": "مَدْ + رَ + سَة = «مَدْرَسَة». ٱلْمَقْطَعُ ٱلْأَوَّلُ فِيهِ سُكُونٌ. ٱقْرَأْ: مَدْرَسَة.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "مَدْرَسَة",
+    "emoji": "🏫"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_2c71fd7cb3",
+    "gen_ar_c7e3b08967"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "أَدْمِجْ بِسُرْعَةٍ",
+   "bodyAr": "قَ + لَم = «قَلَم». كُلَّمَا دَمَجْنَا بِسُرْعَةٍ قَرَأْنَا أَسْرَعَ. جَرِّبْ وَحْدَكَ: قَلَم.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "قَلَم",
+    "emoji": "✏️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_ec9905f6d2",
+    "gen_ar_9c077c68e7"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «بَاب».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    },
+    {
+     "id": "o2",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    },
+    {
+     "id": "o3",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o4",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "دمج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: مَدْخَلُ ٱلْبَيْتِ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    },
+    {
+     "id": "o2",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    },
+    {
+     "id": "o3",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o4",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «كِتَاب».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o2",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    },
+    {
+     "id": "o4",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "دمج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: نَقْرَأُ فِيهِ ٱلْقِصَصَ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o2",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    },
+    {
+     "id": "o3",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    },
+    {
+     "id": "o4",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «قَلَم».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    },
+    {
+     "id": "o3",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    },
+    {
+     "id": "o4",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "دمج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: نَكْتُبُ بِهِ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "مَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o2",
+     "labelAr": "قَلَم",
+     "emoji": "✏️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "كِتَاب",
+     "emoji": "📕"
+    },
+    {
+     "id": "o4",
+     "labelAr": "بَاب",
+     "emoji": "🚪"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ar-f03-blending-A-00",
+    "ar-f03-blending-A-01",
+    "ar-f03-blending-A-02",
+    "ar-f03-blending-A-03",
+    "ar-f03-blending-A-04",
+    "ar-f03-blending-A-05",
+    "ar-f03-blending-A-06",
+    "ar-f03-blending-A-07",
+    "ar-f03-blending-A-10",
+    "ar-f03-blending-A-11",
+    "ar-f03-blending-A-12",
+    "ar-f03-blending-A-13",
+    "ar-f03-blending-A-14",
+    "ar-f03-blending-A-15",
+    "ar-f03-blending-A-16"
+   ],
+   "b": [
+    "ar-f03-blending-B-00",
+    "ar-f03-blending-B-01",
+    "ar-f03-blending-B-02",
+    "ar-f03-blending-B-03",
+    "ar-f03-blending-B-04",
+    "ar-f03-blending-B-05",
+    "ar-f03-blending-B-06",
+    "ar-f03-blending-B-17",
+    "ar-f03-blending-B-10",
+    "ar-f03-blending-B-11",
+    "ar-f03-blending-B-12",
+    "ar-f03-blending-B-13",
+    "ar-f03-blending-B-14",
+    "ar-f03-blending-B-15",
+    "ar-f03-blending-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ar-f03-blending-A-00",
+    "ar-f03-blending-A-01",
+    "ar-f03-blending-A-02",
+    "ar-f03-blending-A-03",
+    "ar-f03-blending-A-04",
+    "ar-f03-blending-A-10",
+    "ar-f03-blending-A-11",
+    "ar-f03-blending-A-12",
+    "ar-f03-blending-A-13",
+    "ar-f03-blending-A-14"
+   ],
+   "b": [
+    "ar-f03-blending-B-00",
+    "ar-f03-blending-B-01",
+    "ar-f03-blending-B-02",
+    "ar-f03-blending-B-03",
+    "ar-f03-blending-B-04",
+    "ar-f03-blending-B-17",
+    "ar-f03-blending-B-10",
+    "ar-f03-blending-B-11",
+    "ar-f03-blending-B-12",
+    "ar-f03-blending-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ar-f03-blending.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "اقرؤوا كلمات قصيرة معًا مقطعًا مقطعًا ثم ادمجوها بسرعة، ودعوا الطفل يقود الدمج.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_cd9dde0b3f",
+   "gen_ar_03d36a1012",
+   "gen_ar_461a59e917",
+   "gen_ar_9e7a08c28f",
+   "gen_ar_2c71fd7cb3",
+   "gen_ar_c7e3b08967",
+   "gen_ar_ec9905f6d2",
+   "gen_ar_9c077c68e7"
+  ]
+ },
+ "teachesFeatures": [],
+ "assumesFeatures": [
+  "fatha",
+  "kasra",
+  "damma",
+  "maddAlif",
+  "maddWaw",
+  "maddYa",
+  "sukun",
+  "diphthong",
+  "hamzaForm",
+  "taMarbuta"
+ ],
+ "assumesLettersComplete": true
+}

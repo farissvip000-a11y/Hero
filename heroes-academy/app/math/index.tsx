@@ -5,7 +5,6 @@ import { content } from '../../src/content';
 import { colors, spacing, WORLD_THEMES } from '../../src/theme/colors';
 import { ScreenHeader, ChoiceButton, HintBox, PrimaryButton, Card, BidiText, SkillStateBadge } from '../../src/components/ui';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
-import { hasClipForText } from '../../src/audio/speak';
 import {
   generateMathExercise, classifyMathError, recordAttempt, computeReward, grantReward,
   getAllMastery, getMasteryState, MATH_ERROR_LABELS_AR, type MathExerciseGen,
@@ -14,7 +13,9 @@ import {
   getDueDelayedTests, scheduleDelayedTests, completeDelayedTest,
   type DeepAttemptEvidence, type DeepMathErrorKind, type DelayedReadingRecord,
 } from '../../src/components/engineAdapter';
-import { skillsForDomain, skillTitle, getWordProblems, getSkill, genSkillFor, realSkillForGen, type WordProblem } from '../../src/components/contentAdapter';
+import { skillsForDomain, skillTitle, getSkill, genSkillFor, realSkillForGen } from '../../src/components/contentAdapter';
+import type { WordProblem } from '../../src/components/contentHeavy';
+import { useHeavyContent } from '../../src/components/useHeavy';
 import Celebration from '../../src/components/Celebration';
 
 type Mode = 'staged' | 'word' | 'extra' | 'deep';
@@ -35,7 +36,8 @@ export default function MathWorld() {
   const [errorStreak, setErrorStreak] = useState<{ type: string; count: number }>({ type: '', count: 0 });
   const [lastError, setLastError] = useState('');
   // مسائل لفظية
-  const wordProblems = useMemo(getWordProblems, []);
+  const heavy = useHeavyContent();
+  const wordProblems = useMemo(() => heavy?.getWordProblems() ?? [], [heavy]);
   const [wpIdx, setWpIdx] = useState(0);
   const [wpStep, setWpStep] = useState(0);
   const [wpOp, setWpOp] = useState<string | null>(null);
@@ -103,7 +105,8 @@ export default function MathWorld() {
 
   const ex: MathExerciseGen = useMemo(() => generateMathExercise(genSkillFor(skillId), difficulty, seed), [skillId, difficulty, seed]);
   const wp: WordProblem = wordProblems[wpIdx % wordProblems.length];
-  const extra = content.mathExercises[extraIdx % content.mathExercises.length];
+  const mathExercises = heavy?.getMathExercises() ?? [];
+  const extra = mathExercises[extraIdx % Math.max(mathExercises.length, 1)];
   const remedial = errorStreak.count >= 3 ? getSkill(skillId)?.prerequisites[0] : undefined;
 
   async function answerStaged(v: number) {
@@ -151,18 +154,19 @@ export default function MathWorld() {
 
       {mode === 'staged' && (
         <>
-          {/* Question first (button audit B/P): the skill wall buried the
-              exercise below the fold on phones. Picker is one scroll row. */}
+          <View style={s.row}>
+            {skills.map((sk) => (
+              <ChoiceButton key={sk.id} label={sk.titleAr} state={skillId === sk.id ? 'selected' : 'idle'} onPress={() => { setSkillId(sk.id); setSeed(seed + 1); setPicked(null); setHintLevel(0); setErrorStreak({ type: '', count: 0 }); }} />
+            ))}
+          </View>
           <Card>
             <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{stageLabel} — نقاط الجلسة: {score}</Text>
             {ex.visual ? <Text style={{ fontSize: 22 * scale, textAlign: 'center' }}>{ex.visual}</Text> : null}
             <BidiText style={{ fontSize: 27 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{ex.prompt}</BidiText>
-            <PrimaryButton label={hasClipForText(ex.prompt) ? "🔊 اسمع السؤال" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(ex.prompt)} color={colors.sky} onPress={() => speak.speakArabic(ex.prompt.replace('؟', ''))} />
-            <View style={s.choicesGrid}>
+            <PrimaryButton label="🔊 اسمع السؤال" color={colors.sky} onPress={() => speak.speakArabic(ex.prompt.replace('؟', ''))} />
+            <View style={s.row}>
               {ex.options.map((o) => (
-                <View key={o} style={s.choiceCell}>
-                  <ChoiceButton label={String(o)} big state={picked === o ? (o === ex.answer ? 'correct' : 'wrong') : picked !== null && o === ex.answer ? 'correct' : 'idle'} onPress={() => answerStaged(o)} />
-                </View>
+                <ChoiceButton key={o} label={String(o)} big state={picked === o ? (o === ex.answer ? 'correct' : 'wrong') : picked !== null && o === ex.answer ? 'correct' : 'idle'} onPress={() => answerStaged(o)} />
               ))}
             </View>
             <HintBox resetKey={ex.id} ctx={{ prompt: ex.prompt, answer: String(ex.answer), skillId, exampleAr: ex.meta?.b !== undefined && ex.meta?.op ? `جرّب بأعداد أصغر: ${Math.max(1, ex.meta.a - 1)} ${ex.meta.op} ${Math.max(1, ex.meta.b - 1)}` : undefined }} onHintLevelChange={setHintLevel} />
@@ -176,12 +180,6 @@ export default function MathWorld() {
               </>
             )}
           </Card>
-          <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.text }}>اختر مهارة للتدريب:</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.skillScroll}>
-            {skills.map((sk) => (
-              <ChoiceButton key={sk.id} label={sk.titleAr} state={skillId === sk.id ? 'selected' : 'idle'} onPress={() => { setSkillId(sk.id); setSeed(seed + 1); setPicked(null); setHintLevel(0); setErrorStreak({ type: '', count: 0 }); }} />
-            ))}
-          </ScrollView>
           {remedial && (
             <Card>
               <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>💡 لنتقوَّ أولًا في مهارة سابقة</Text>
@@ -258,7 +256,7 @@ export default function MathWorld() {
             </Text>
             {deepEx.visual ? <Text style={{ fontSize: 24 * scale, textAlign: 'center' }}>{deepEx.visual}</Text> : null}
             <BidiText style={{ fontSize: 21 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{deepEx.promptAr}</BidiText>
-            <PrimaryButton label={hasClipForText(deepEx.promptAr) ? "🔊 اسمع السؤال" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(deepEx.promptAr)} color={colors.sky} onPress={() => speak.speakArabic(deepEx.promptAr)} />
+            <PrimaryButton label="🔊 اسمع السؤال" color={colors.sky} onPress={() => speak.speakArabic(deepEx.promptAr)} />
             <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.violet }}>1) اختر الإجابة</Text>
             <View style={s.row}>
               {deepEx.options.map((o) => (
@@ -313,7 +311,7 @@ export default function MathWorld() {
 
       {mode === 'extra' && extra && (
         <Card>
-          <Text style={{ fontSize: 14 * scale, color: colors.muted }}>تدريب إضافي مختلط من {content.mathExercises.length} تمرينًا — مهارة: {skillTitle(extra.skill)}</Text>
+          <Text style={{ fontSize: 14 * scale, color: colors.muted }}>تدريب إضافي مختلط من {mathExercises.length} تمرينًا — مهارة: {skillTitle(extra.skill)}</Text>
           {extra.visual && extra.visual !== '—' ? <Text style={{ fontSize: 22 * scale, textAlign: 'center' }}>{extra.visual}</Text> : null}
           <BidiText style={{ fontSize: 24 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{extra.prompt}</BidiText>
           <View style={s.row}>
@@ -335,7 +333,4 @@ export default function MathWorld() {
 const s = StyleSheet.create({
   wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  choicesGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  choiceCell: { flexBasis: '47%', flexGrow: 1 },
-  skillScroll: { flexDirection: 'row', gap: spacing.sm, paddingVertical: 4 },
 });

@@ -1,0 +1,418 @@
+{
+ "id": "en-f02-cvc",
+ "subject": "english",
+ "titleAr": "كَلِمَاتٌ قَصِيرَةٌ CVC",
+ "objectiveAr": "يَقْرَأُ ٱلطِّفْلُ كَلِمَاتٍ إِنْجِلِيزِيَّةً قَصِيرَةً مِنْ ثَلَاثَةِ حُرُوفٍ مِثْلَ cat وَ dog.",
+ "skillId": "en-cvc",
+ "matrixSkillId": "en-1-3",
+ "sourceAr": "تأسيس إنجليزية — كلمات CVC أصلية بمقاطع حروف مسجلة موجودة (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "كَلِمَةُ cat",
+   "bodyAr": "حُرُوفُهَا: c ثُمَّ a ثُمَّ t. نَدْمِجُهَا: cat. cat يَعْنِي قِطًّا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "cat",
+    "emoji": "🐱"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "en_letter_c",
+    "en_letter_a",
+    "en_letter_t"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "كَلِمَةُ dog",
+   "bodyAr": "حُرُوفُهَا: d ثُمَّ o ثُمَّ g. نَدْمِجُهَا: dog. dog يَعْنِي كَلْبًا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "dog",
+    "emoji": "🐶"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "en_letter_d",
+    "en_letter_o",
+    "en_letter_g"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "كَلِمَةُ sun",
+   "bodyAr": "حُرُوفُهَا: s ثُمَّ u ثُمَّ n. نَدْمِجُهَا: sun. sun يَعْنِي شَمْسًا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "sun",
+    "emoji": "☀️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "en_letter_s",
+    "en_letter_u",
+    "en_letter_n"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "كَلِمَةُ fish",
+   "bodyAr": "حُرُوفُهَا: f ثُمَّ i ثُمَّ sh. نَدْمِجُهَا: fish. fish يَعْنِي سَمَكَةً.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "fish",
+    "emoji": "🐟"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "en_letter_f",
+    "en_letter_i"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «cat».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "cat",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "fish",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o3",
+     "labelAr": "dog",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "sun",
+     "emoji": "☀️"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «cat»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "شمس"
+    },
+    {
+     "id": "o2",
+     "labelAr": "قط"
+    },
+    {
+     "id": "o3",
+     "labelAr": "سمكة"
+    },
+    {
+     "id": "o4",
+     "labelAr": "كلب"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «dog».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "fish",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "cat",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "dog",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "sun",
+     "emoji": "☀️"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «dog»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "سمكة"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شمس"
+    },
+    {
+     "id": "o3",
+     "labelAr": "قبعة"
+    },
+    {
+     "id": "o4",
+     "labelAr": "كلب"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «sun».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "sun",
+     "emoji": "☀️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "fish",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o3",
+     "labelAr": "cat",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "dog",
+     "emoji": "🐶"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «sun»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "قبعة"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شمس"
+    },
+    {
+     "id": "o3",
+     "labelAr": "سمكة"
+    },
+    {
+     "id": "o4",
+     "labelAr": "بيضة"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "en-f02-cvc-A-00",
+    "en-f02-cvc-A-01",
+    "en-f02-cvc-A-02",
+    "en-f02-cvc-A-03",
+    "en-f02-cvc-A-04",
+    "en-f02-cvc-A-05",
+    "en-f02-cvc-A-06",
+    "en-f02-cvc-A-07",
+    "en-f02-cvc-A-10",
+    "en-f02-cvc-A-11",
+    "en-f02-cvc-A-12",
+    "en-f02-cvc-A-13",
+    "en-f02-cvc-A-14",
+    "en-f02-cvc-A-15",
+    "en-f02-cvc-A-16"
+   ],
+   "b": [
+    "en-f02-cvc-B-00",
+    "en-f02-cvc-B-01",
+    "en-f02-cvc-B-02",
+    "en-f02-cvc-B-03",
+    "en-f02-cvc-B-04",
+    "en-f02-cvc-B-05",
+    "en-f02-cvc-B-06",
+    "en-f02-cvc-B-17",
+    "en-f02-cvc-B-10",
+    "en-f02-cvc-B-11",
+    "en-f02-cvc-B-12",
+    "en-f02-cvc-B-13",
+    "en-f02-cvc-B-14",
+    "en-f02-cvc-B-15",
+    "en-f02-cvc-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "en-f02-cvc-A-00",
+    "en-f02-cvc-A-01",
+    "en-f02-cvc-A-02",
+    "en-f02-cvc-A-03",
+    "en-f02-cvc-A-04",
+    "en-f02-cvc-A-10",
+    "en-f02-cvc-A-11",
+    "en-f02-cvc-A-12",
+    "en-f02-cvc-A-13",
+    "en-f02-cvc-A-14"
+   ],
+   "b": [
+    "en-f02-cvc-B-00",
+    "en-f02-cvc-B-01",
+    "en-f02-cvc-B-02",
+    "en-f02-cvc-B-03",
+    "en-f02-cvc-B-04",
+    "en-f02-cvc-B-17",
+    "en-f02-cvc-B-10",
+    "en-f02-cvc-B-11",
+    "en-f02-cvc-B-12",
+    "en-f02-cvc-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "en-f02-cvc.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "اقرؤوا كلمات قصيرة مع الطفل حرفًا حرفًا ثم ادمجوها: c-a-t.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "en_letter_a",
+   "en_letter_c",
+   "en_letter_d",
+   "en_letter_f",
+   "en_letter_g",
+   "en_letter_i",
+   "en_letter_n",
+   "en_letter_o",
+   "en_letter_s",
+   "en_letter_t",
+   "en_letter_u"
+  ]
+ }
+}

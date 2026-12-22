@@ -34,7 +34,7 @@ export default function WriteLetter() {
   }
   return (
     <View style={s.wrap}>
-      <ScreenHeader title={`✍️ اكتب حرف ${letter.name}`} instructionAr={`تتبّع حرف ${letter.name} بإصبعك فوق الحرف الرمادي، من اليمين إلى اليسار`} />
+      <ScreenHeader title={`✍️ اكتب حرف ${letter.name}`} instructionAr={`تتبّع الحرف بإصبعك بهدوء`} />
       <View style={s.board} {...pan.panHandlers} accessibilityLabel={`لوحة كتابة حرف ${letter.name}`}>
         <Text style={s.ghost}>{letter.letter}</Text>
         <Svg width="100%" height="100%">{paths.map((d, i) => <Path key={i} d={d} stroke={colors.violet} strokeWidth={6} fill="none" strokeLinecap="round" />)}</Svg>

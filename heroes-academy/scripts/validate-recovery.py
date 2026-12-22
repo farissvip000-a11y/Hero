@@ -390,7 +390,7 @@ def check_lesson(lesson, fname):
     for k in ('id', 'subject', 'titleAr', 'objectiveAr', 'skillId', 'sourceAr', 'version', 'bankVersion', 'audioSource',
               'steps', 'practice', 'assessment', 'reward', 'feedback', 'parentTipAr', 'assets'):
         chk(k in lesson, f'{where}: الحقل المطلوب «{k}» مفقود')
-    chk(lesson.get('subject') in ('arabic', 'math', 'quran', 'islamic'), f'{where}: subject غير معروف')
+    chk(lesson.get('subject') in ('arabic', 'math', 'quran', 'islamic', 'science', 'english', 'ict'), f'{where}: subject غير معروف')
     chk(isinstance(lesson.get('version'), int) and lesson.get('version', 0) >= 1, f'{where}: version ≥1')
     chk(isinstance(lesson.get('bankVersion'), int) and lesson.get('bankVersion', 0) >= 1, f'{where}: bankVersion إلزامي (رقم ≥1)')
     chk('pools' not in (lesson.get('assessment') or {}) and 'core' not in (lesson.get('assessment') or {}),

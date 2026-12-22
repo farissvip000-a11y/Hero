@@ -1,0 +1,412 @@
+{
+ "id": "sc-1-2",
+ "subject": "science",
+ "titleAr": "وَظَائِفُ ٱلْهَيْكَلِ ٱلْعَظْمِيِّ",
+ "objectiveAr": "يَسْتَنْتِجُ ٱلطِّفْلُ وَظَائِفَ ٱلْهَيْكَلِ ٱلْعَظْمِيِّ: ٱلْحِمَايَةَ وَٱلدَّعْمَ وَٱلْحَرَكَةَ.",
+ "skillId": "sc-skeleton-functions",
+ "matrixSkillId": "sc-1-2",
+ "sourceAr": "علوم الصف الرابع — هيكل الوحدة من كتاب العلوم (g4-science.pdf) والدروس والتمارين أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "ٱلْهَيْكَلُ يَحْمِي",
+   "bodyAr": "ٱلْهَيْكَلُ ٱلْعَظْمِيُّ يَحْمِي أَعْضَاءَ جِسْمِي. ٱلْجُمْجُمَةُ تَحْمِي ٱلدِّمَاغَ، وَٱلْقَفَصُ ٱلصَّدْرِيُّ يَحْمِي ٱلْقَلْبَ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْحِمَايَةُ",
+    "emoji": "🛡️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_d842ee4b75",
+    "gen_ar_65ceaa1001"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "ٱلْهَيْكَلُ يَدْعَمُ",
+   "bodyAr": "ٱلْهَيْكَلُ ٱلْعَظْمِيُّ يَدْعَمُ جِسْمِي وَيُعْطِيهِ شَكْلَهُ. بِدُونِ ٱلْعِظَامِ لَا أَسْتَطِيعُ ٱلْوُقُوفَ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلدَّعْمُ",
+    "emoji": "🧍"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_03dc1010ac",
+    "gen_ar_6f428cbff1"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْهَيْكَلُ يُسَاعِدُ عَلَى ٱلْحَرَكَةِ",
+   "bodyAr": "عِنْدَمَا أَمْشِي وَأَجْرِي تَتَحَرَّكُ عِظَامِي مَعَ ٱلْعَضَلَاتِ. ٱلْمَفَاصِلُ هِيَ أَمَاكِنُ ٱلْتِقَاءِ ٱلْعِظَامِ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْحَرَكَةُ",
+    "emoji": "🏃"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_7211877d42",
+    "gen_ar_a101be09e1"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "عِظَامٌ قَوِيَّةٌ",
+   "bodyAr": "ٱلْعِظَامُ قَوِيَّةٌ لَكِنَّهَا قَدْ تُكْسَرُ عِنْدَ ٱلسُّقُوطِ ٱلشَّدِيدِ. ٱلْغِذَاءُ ٱلْجَيِّدُ وَٱللَّعِبُ ٱلْآمِنُ يَجْعَلَانِ عِظَامِي قَوِيَّةً.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "عِظَامٌ قَوِيَّةٌ",
+    "emoji": "🥛"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_20a18a2806",
+    "gen_ar_de8e5889b3"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْحِمَايَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحِمَايَةُ",
+     "emoji": "🛡️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلدَّعْمُ",
+     "emoji": "🧍"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَرَكَةُ",
+     "emoji": "🏃"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْحِمَايَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "حِمَايَةُ ٱلدِّمَاغِ وَٱلْقَلْبِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَشْيُ وَٱلْجَرْيُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "دَعْمُ ٱلْجِسْمِ وَشَكْلِهِ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلدَّعْمُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحِمَايَةُ",
+     "emoji": "🛡️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلدَّعْمُ",
+     "emoji": "🧍"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَرَكَةُ",
+     "emoji": "🏃"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلدَّعْمُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَحْمِي ٱلدِّمَاغَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَشْيُ وَٱلْجَرْيُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "دَعْمُ ٱلْجِسْمِ وَشَكْلِهِ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْحَرَكَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَرَكَةُ",
+     "emoji": "🏃"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحِمَايَةُ",
+     "emoji": "🛡️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلدَّعْمُ",
+     "emoji": "🧍"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْحَرَكَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَحْمِي ٱلدِّمَاغَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَشْيُ وَٱلْجَرْيُ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "يَحْمِي ٱلْقَلْبَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "sc-1-2-A-00",
+    "sc-1-2-A-01",
+    "sc-1-2-A-02",
+    "sc-1-2-A-03",
+    "sc-1-2-A-04",
+    "sc-1-2-A-05",
+    "sc-1-2-A-06",
+    "sc-1-2-A-07",
+    "sc-1-2-A-10",
+    "sc-1-2-A-11",
+    "sc-1-2-A-12",
+    "sc-1-2-A-13",
+    "sc-1-2-A-14",
+    "sc-1-2-A-15",
+    "sc-1-2-A-16"
+   ],
+   "b": [
+    "sc-1-2-B-00",
+    "sc-1-2-B-01",
+    "sc-1-2-B-02",
+    "sc-1-2-B-03",
+    "sc-1-2-B-04",
+    "sc-1-2-B-05",
+    "sc-1-2-B-06",
+    "sc-1-2-B-17",
+    "sc-1-2-B-10",
+    "sc-1-2-B-11",
+    "sc-1-2-B-12",
+    "sc-1-2-B-13",
+    "sc-1-2-B-14",
+    "sc-1-2-B-15",
+    "sc-1-2-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "sc-1-2-A-00",
+    "sc-1-2-A-01",
+    "sc-1-2-A-02",
+    "sc-1-2-A-03",
+    "sc-1-2-A-04",
+    "sc-1-2-A-10",
+    "sc-1-2-A-11",
+    "sc-1-2-A-12",
+    "sc-1-2-A-13",
+    "sc-1-2-A-14"
+   ],
+   "b": [
+    "sc-1-2-B-00",
+    "sc-1-2-B-01",
+    "sc-1-2-B-02",
+    "sc-1-2-B-03",
+    "sc-1-2-B-04",
+    "sc-1-2-B-17",
+    "sc-1-2-B-10",
+    "sc-1-2-B-11",
+    "sc-1-2-B-12",
+    "sc-1-2-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "sc-1-2.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "جرّبوا مع الطفل ثني الركبة والمرفق وسمّوا المفصل، واسألوه ماذا تحمي الجمجمة.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_d842ee4b75",
+   "gen_ar_65ceaa1001",
+   "gen_ar_03dc1010ac",
+   "gen_ar_6f428cbff1",
+   "gen_ar_7211877d42",
+   "gen_ar_a101be09e1",
+   "gen_ar_20a18a2806",
+   "gen_ar_de8e5889b3"
+  ]
+ }
+}

@@ -1,11 +1,15 @@
 // سجلّ دروس Recovery 0.1 — ملف JSON واحد لكل درس (PRODUCT_SPEC_01 §6).
 // إضافة درس: ملف جديد في lessons/ + سطر في lessons/index.json فقط (ARCHITECTURE_01 §4.3) — لا تعديل كود.
 // الصوت إعلاني فقط: audioKeys تشير إلى مقاطع في src/audio/clips.ts، ولا يُشغَّل إلا مقطع حالته approved في سجل الصوت.
-// Cycle 3: lesson JSONs ship in the fetched "recovery" content pack
-// (web) / bundled requires (native) via ../loader — see loader.web.ts.
-import { getRecoveryPack } from '../loader';
+import lessonIndex from './lessons/index.json';
 
-export type RecoverySubject = 'arabic' | 'math' | 'quran' | 'islamic';
+interface RequireContext {
+  keys(): string[];
+  (key: string): unknown;
+}
+declare const require: { context: (dir: string, recursive: boolean, re: RegExp) => RequireContext };
+
+export type RecoverySubject = 'arabic' | 'math' | 'quran' | 'islamic' | 'science' | 'english' | 'ict';
 
 // مصدر الصوت — قاعدة فارس المطلقة (20 ديسمبر 2026): صوت القرآن لا يكون اصطناعيًا أبدًا؛ قارئ رسمي فقط.
 // 'human' = تسجيل بشري، 'tts' = توليد آلي (مقاطع المكتبة الحالية)، 'quran-reciter' = تلاوة قارئ رسمي مع بيانات المصدر.
@@ -202,6 +206,12 @@ export interface RecoveryLesson {
   titleAr: string;
   objectiveAr: string;
   skillId: string;
+  // Round 7: link to the 286-skill curriculum matrix + decodability sequencing declarations
+  matrixSkillId?: string;
+  teachesLetters?: string[];
+  teachesFeatures?: string[];
+  assumesFeatures?: string[];
+  assumesLettersComplete?: boolean;
   sourceAr: string;
   version: number;
   bankVersion: number;
@@ -234,29 +244,99 @@ function withBank(lesson: unknown, bankDoc: unknown): RecoveryLesson {
   return { ...l, assessment: { ...l.assessment, bank } };
 }
 
-let cachedLessons: RecoveryLesson[] | null = null;
+// Round 7 bundle split: lesson JSONs load on demand (one async chunk
+// per lesson+bank) instead of riding in the entry bundle. Regenerate
+// this map when lessons are added (scripts/build-recovery-meta.py lists
+// the index order).
+const LESSON_LOADERS: Record<string, () => Promise<{ default: unknown }>> = {
+  'ar-f01': () => import('./lessons/ar-f01.json'),
+  'ar-f01.bank': () => import('./lessons/ar-f01.bank.json'),
+  'ar-f02': () => import('./lessons/ar-f02.json'),
+  'ar-f02.bank': () => import('./lessons/ar-f02.bank.json'),
+  'ar-hamza-forms': () => import('./lessons/ar-hamza-forms.json'),
+  'ar-hamza-forms.bank': () => import('./lessons/ar-hamza-forms.bank.json'),
+  'ar-ta-marbuta': () => import('./lessons/ar-ta-marbuta.json'),
+  'ar-ta-marbuta.bank': () => import('./lessons/ar-ta-marbuta.bank.json'),
+  'ar-f03-blending': () => import('./lessons/ar-f03-blending.json'),
+  'ar-f03-blending.bank': () => import('./lessons/ar-f03-blending.bank.json'),
+  'ar-f04-words': () => import('./lessons/ar-f04-words.json'),
+  'ar-f04-words.bank': () => import('./lessons/ar-f04-words.bank.json'),
+  'ar-f05-sentences': () => import('./lessons/ar-f05-sentences.json'),
+  'ar-f05-sentences.bank': () => import('./lessons/ar-f05-sentences.bank.json'),
+  'ar-f06-dictation': () => import('./lessons/ar-f06-dictation.json'),
+  'ar-f06-dictation.bank': () => import('./lessons/ar-f06-dictation.bank.json'),
+  'ma-f01': () => import('./lessons/ma-f01.json'),
+  'ma-f01.bank': () => import('./lessons/ma-f01.bank.json'),
+  'ma-f02': () => import('./lessons/ma-f02.json'),
+  'ma-f02.bank': () => import('./lessons/ma-f02.bank.json'),
+  'ma-f03': () => import('./lessons/ma-f03.json'),
+  'ma-f03.bank': () => import('./lessons/ma-f03.bank.json'),
+  'ma-f04-even-odd': () => import('./lessons/ma-f04-even-odd.json'),
+  'ma-f04-even-odd.bank': () => import('./lessons/ma-f04-even-odd.bank.json'),
+  'ma-f05-compare-100': () => import('./lessons/ma-f05-compare-100.json'),
+  'ma-f05-compare-100.bank': () => import('./lessons/ma-f05-compare-100.bank.json'),
+  'ma-f06-place-value': () => import('./lessons/ma-f06-place-value.json'),
+  'ma-f06-place-value.bank': () => import('./lessons/ma-f06-place-value.bank.json'),
+  'ma-f07-shapes': () => import('./lessons/ma-f07-shapes.json'),
+  'ma-f07-shapes.bank': () => import('./lessons/ma-f07-shapes.bank.json'),
+  'sc-1-1': () => import('./lessons/sc-1-1.json'),
+  'sc-1-1.bank': () => import('./lessons/sc-1-1.bank.json'),
+  'sc-1-2': () => import('./lessons/sc-1-2.json'),
+  'sc-1-2.bank': () => import('./lessons/sc-1-2.bank.json'),
+  'sc-1-3': () => import('./lessons/sc-1-3.json'),
+  'sc-1-3.bank': () => import('./lessons/sc-1-3.bank.json'),
+  'sc-1-4': () => import('./lessons/sc-1-4.json'),
+  'sc-1-4.bank': () => import('./lessons/sc-1-4.bank.json'),
+  'sc-2-1': () => import('./lessons/sc-2-1.json'),
+  'sc-2-1.bank': () => import('./lessons/sc-2-1.bank.json'),
+  'sc-2-2': () => import('./lessons/sc-2-2.json'),
+  'sc-2-2.bank': () => import('./lessons/sc-2-2.bank.json'),
+  'en-f01-letters': () => import('./lessons/en-f01-letters.json'),
+  'en-f01-letters.bank': () => import('./lessons/en-f01-letters.bank.json'),
+  'en-f02-cvc': () => import('./lessons/en-f02-cvc.json'),
+  'en-f02-cvc.bank': () => import('./lessons/en-f02-cvc.bank.json'),
+  'ict-1-1': () => import('./lessons/ict-1-1.json'),
+  'ict-1-1.bank': () => import('./lessons/ict-1-1.bank.json'),
+  'ict-3-2': () => import('./lessons/ict-3-2.json'),
+  'ict-3-2.bank': () => import('./lessons/ict-3-2.bank.json'),
+  'is-1-h1': () => import('./lessons/is-1-h1.json'),
+  'is-1-h1.bank': () => import('./lessons/is-1-h1.bank.json'),
+  'is-1-h2': () => import('./lessons/is-1-h2.json'),
+  'is-1-h2.bank': () => import('./lessons/is-1-h2.bank.json'),
+  'is-1-h3': () => import('./lessons/is-1-h3.json'),
+  'is-1-h3.bank': () => import('./lessons/is-1-h3.bank.json'),
+  'is-1-h4': () => import('./lessons/is-1-h4.json'),
+  'is-1-h4.bank': () => import('./lessons/is-1-h4.bank.json'),
+  'is-1-h5': () => import('./lessons/is-1-h5.json'),
+  'is-1-h5.bank': () => import('./lessons/is-1-h5.bank.json'),
+  'is-1-t1': () => import('./lessons/is-1-t1.json'),
+  'is-1-t1.bank': () => import('./lessons/is-1-t1.bank.json'),
+  'is-1-t2': () => import('./lessons/is-1-t2.json'),
+  'is-1-t2.bank': () => import('./lessons/is-1-t2.bank.json'),
+  'is-1-t3': () => import('./lessons/is-1-t3.json'),
+  'is-1-t3.bank': () => import('./lessons/is-1-t3.bank.json'),
+  'is-2-3': () => import('./lessons/is-2-3.json'),
+  'is-2-3.bank': () => import('./lessons/is-2-3.bank.json'),
+};
 
-export function getRecoveryLessons(): RecoveryLesson[] {
-  if (cachedLessons) return cachedLessons;
-  const pack = getRecoveryPack();
-  if (!pack) return [];
-  const lessons = pack.index.lessons
-    .map((id) => {
-      const doc = pack.docs[id] as RecoveryLesson | undefined;
-      if (!doc) return null;
-      const bankName = doc.assessment.bankFile.replace(/\.json$/, '');
-      const bankDoc = pack.docs[bankName];
-      return bankDoc ? withBank(doc, bankDoc) : null;
-    })
-    .filter((l): l is RecoveryLesson => l !== null);
-  cachedLessons = lessons;
-  return lessons;
+const lessonCache = new Map<string, RecoveryLesson>();
+
+export async function loadRecoveryLesson(id: string): Promise<RecoveryLesson | undefined> {
+  const hit = lessonCache.get(id);
+  if (hit) return hit;
+  const loadDoc = LESSON_LOADERS[id];
+  if (!loadDoc) return undefined;
+  const doc = (await loadDoc()).default as RecoveryLesson;
+  const bankName = doc.assessment.bankFile.replace(/\.json$/, '');
+  const loadBank = LESSON_LOADERS[bankName];
+  if (!loadBank) return undefined;
+  const bankDoc = (await loadBank()).default;
+  const merged = withBank(doc, bankDoc);
+  lessonCache.set(id, merged);
+  return merged;
 }
 
-export function getRecoveryLessonIds(): string[] {
-  return getRecoveryPack()?.index.lessons ?? [];
-}
+export const RECOVERY_LESSON_IDS: string[] = (lessonIndex as { lessons: string[] }).lessons;
 
-export function getRecoveryLesson(id: string): RecoveryLesson | undefined {
-  return getRecoveryLessons().find((lesson) => lesson.id === id);
-}
+// (Sync accessors removed in Round 7 — use loadRecoveryLesson + the
+// light meta index in meta.json for lists.)

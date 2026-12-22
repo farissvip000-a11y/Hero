@@ -4,23 +4,41 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 import { colors, radii, spacing, MIN_TOUCH } from '../theme/colors';
 import { useSettings } from './hooks';
 import { isBlockedClip, AUDIO_PENDING_NOTICE_AR } from '../audio/approval';
+import { refreshStudioOverlay, studioTakeUri, hasFarissOverride } from '../audio/studioOverlay';
 import {
   findActiveWord, lineRange, wordReplayPosition, splitDisplayWords,
   type ClipTimings,
 } from '../engine/wordSync';
 
 export interface SyncLine { text: string; clipKey: string; }
-// 2026-12-21 audio outage: dynamic import() chunks (speak/clips/
-// timings) were emitted unreferenced from the entry bundle, so
-// asyncRequire never resolved them and playback died silently.
-// Timings + clips are STATIC imports now (this route is an async
-// route chunk, so the bytes stay out of the initial entry JS).
-import TIMINGS from '../audio/timings.json';
-import { CLIPS } from '../audio/clips';
-const TIMING_MAP = TIMINGS as unknown as Record<string, ClipTimings>;
-const CLIPS_MAP: Record<string, number> = CLIPS as Record<string, number>;
-function loadTimings(): Promise<void> { return Promise.resolve(); }
-function loadClips(): Promise<void> { return Promise.resolve(); }
+// Cycle 2: full word timings (439KB) load lazily via dynamic import so
+// they stay out of the initial JS bundle; until they arrive, lines
+// highlight whole (never a wrong word) and audio still plays.
+let TIMING_MAP: Record<string, ClipTimings> = {};
+let timingsPromise: Promise<void> | null = null;
+function loadTimings(): Promise<void> {
+  if (!timingsPromise) {
+    timingsPromise = import('../audio/timings.json').then((m) => {
+      TIMING_MAP = (m as { default: unknown }).default as Record<string, ClipTimings>;
+    }).catch(() => { timingsPromise = null; });
+  }
+  return timingsPromise;
+}
+// Cycle 2: the clip asset map also loads lazily (same async chunk as
+// the speak module) so it stays out of the initial bundle.
+// Meeting 005: clip sources resolve via clipSource (web: static
+// docs/audio + lazy manifest, clips.ts outside the Metro graph;
+// native: bundled maps). No direct clips.ts import here.
+let CLIPS_MAP: Record<string, number | { uri: string }> = {};
+let clipsPromise: Promise<void> | null = null;
+function loadClips(): Promise<void> {
+  if (!clipsPromise) {
+    clipsPromise = import('../audio/clipSource').then((m) => m.loadClipIndex()).then((idx) => {
+      CLIPS_MAP = idx.clips;
+    }).catch(() => { clipsPromise = null; });
+  }
+  return clipsPromise;
+}
 const SPEEDS = [0.8, 0.9, 1.0, 1.1];
 const FONT_SIZES = [28, 32, 36];
 /** expo-audio reports currentTime/duration in ms on web, seconds on native. */
@@ -49,10 +67,12 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
   stateRef.current = { lineIdx, mode, pauseVerses, speed: SPEEDS[speedIdx] };
 
   const [, setTimingsReady] = useState(0);
-  useEffect(() => { void Promise.all([loadTimings(), loadClips()]).then(() => setTimingsReady((n) => n + 1)); }, []);
+  const [, setOverlayReady] = useState(0);
+  useEffect(() => { void Promise.all([loadTimings(), loadClips()]).then(() => setTimingsReady((n) => n + 1)); void refreshStudioOverlay().then(() => setOverlayReady((n) => n + 1)); }, []);
   const timingsFor = useCallback((i: number): ClipTimings | undefined => TIMING_MAP[lines[i]?.clipKey], [lines]);
   /** Word timings are trusted only when the clip is approved (all words aligned, confident). */
   const approvedFor = useCallback((i: number): ClipTimings | undefined => {
+    if (hasFarissOverride(lines[i]?.clipKey ?? '')) return undefined; // timings belong to the bundled clip, not Fariss's take
     const t = timingsFor(i);
     if (!t || t.reviewStatus !== 'approved') return undefined;
     const display = splitDisplayWords(lines[i]?.text ?? '');
@@ -85,20 +105,23 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
 
   const loadLine = useCallback((i: number, seekMs = 0, autoplay = true) => {
     const key = lines[i]?.clipKey;
+    // Meeting 005: Fariss's own recording («بصوت فارس») ranks highest and
+    // replaces the bundled clip, so the blocked-clip ban does not apply
+    // when his take is what plays. Refresh first so a just-attached
+    // recording plays immediately.
+    void refreshStudioOverlay().then(() => {
+    const overrideUri = key ? studioTakeUri(key) : undefined;
     // Lifecycle gate: blocked audio (speaks different words than shown)
     // never plays; the line stays readable with a clear notice.
-    if (key && isBlockedClip(key)) {
+    if (key && !overrideUri && isBlockedClip(key)) {
       playerRef.current?.remove(); playerRef.current = null;
       setLineIdx(i); setActiveWord(-1); setPlaying(false);
       return;
     }
-    const src = key ? CLIPS_MAP[key] : undefined;
+    const src = overrideUri ? { uri: overrideUri } : key ? CLIPS_MAP[key] : undefined;
     if (!src) {
-      // Missing clip (e.g. poem verses v5–v12 not yet recorded): treat
-      // exactly like blocked — readable line + «قيد التسجيل» state.
-      // Never an enabled-but-silent button (anasheed audit 2026-12-21).
-      playerRef.current?.remove(); playerRef.current = null;
-      setLineIdx(i); setActiveWord(-1); setPlaying(false);
+      // Clip map still loading (lazy chunk): load, then retry this line.
+      if (key) void loadClips().then(() => loadLineRef.current(i, seekMs, autoplay));
       return;
     }
     playerRef.current?.remove();
@@ -120,6 +143,7 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
     }, 60);
     if (seekMs > 0) { p.seekTo(seekArg(seekMs)).catch(() => {}); }
     if (autoplay) { p.play(); setPlaying(true); } else setPlaying(false);
+    });
   }, [lines, approvedFor, handleStatus]);
   loadLineRef.current = loadLine;
 
@@ -163,17 +187,15 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
   }
 
   const fontSize = FONT_SIZES[fontIdx];
-  const currentKey = lines[lineIdx]?.clipKey;
-  const currentUnavailable = !currentKey || isBlockedClip(currentKey) || !CLIPS_MAP[currentKey];
   return (
     <View style={s.wrap}>
       {titleAr ? <Text style={[s.title, { fontSize: 20 }]}>{titleAr}</Text> : null}
       <View style={s.controls}>
-        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.bigBtn, currentUnavailable ? s.bigBtnDisabled : null]} onPress={togglePlay}>
-          <Text style={s.bigBtnText}>{currentUnavailable ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
+        <Pressable accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'} accessibilityRole="button" disabled={!!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)))} accessibilityState={{ disabled: !!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey))) }} style={[s.bigBtn, lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)) ? s.bigBtnDisabled : null]} onPress={togglePlay}>
+          <Text style={s.bigBtnText}>{lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)) ? '🔇 الصوت قيد التسجيل' : playing ? '⏸ إيقاف' : '▶ تشغيل'}</Text>
         </Pressable>
-        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.btn, currentUnavailable ? s.btnDisabled : null]} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
-        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" disabled={currentUnavailable} accessibilityState={{ disabled: currentUnavailable }} style={[s.btn, currentUnavailable ? s.btnDisabled : null]} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
+        <Pressable accessibilityLabel="أعد الكلمة" accessibilityRole="button" disabled={!!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)))} accessibilityState={{ disabled: !!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey))) }} style={[s.btn, lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)) ? s.btnDisabled : null]} onPress={replayWord}><Text style={s.btnText}>🔁 الكلمة</Text></Pressable>
+        <Pressable accessibilityLabel="أعد البيت" accessibilityRole="button" disabled={!!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)))} accessibilityState={{ disabled: !!(lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey))) }} style={[s.btn, lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)) ? s.btnDisabled : null]} onPress={replayLine}><Text style={s.btnText}>↩ البيت</Text></Pressable>
         <Pressable accessibilityLabel="سرعة القراءة" accessibilityRole="button" style={s.btn} onPress={cycleSpeed}><Text style={s.btnText}>{SPEEDS[speedIdx]}×</Text></Pressable>
       </View>
       <View style={s.controls}>
@@ -205,7 +227,7 @@ export default function SyncReader({ lines, titleAr }: { lines: SyncLine[]; titl
           );
         })}
       </ScrollView>
-      {currentUnavailable ? <Text style={s.note}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
+      {lines[lineIdx] && (isBlockedClip(lines[lineIdx].clipKey) && !hasFarissOverride(lines[lineIdx].clipKey)) ? <Text style={s.note}>{AUDIO_PENDING_NOTICE_AR}</Text> : null}
       {!soundOn ? <Text style={s.note}>الصوت مغلق من الإعدادات — فعّله لتسمع القصيدة.</Text> : null}
     </View>
   );
@@ -219,9 +241,9 @@ const s = StyleSheet.create({
   bigBtnText: { color: '#fff', fontWeight: '800', fontSize: 18 },
   bigBtnDisabled: { backgroundColor: colors.muted, opacity: 0.75 },
   btnDisabled: { opacity: 0.5, borderColor: colors.muted },
-  btn: { minHeight: MIN_TOUCH, minWidth: 96, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
+  btn: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
   btnText: { fontWeight: '700', color: colors.text, fontSize: 15 },
-  chip: { minHeight: MIN_TOUCH, minWidth: 64, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  chip: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.border, borderRadius: radii.chip, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   chipOn: { backgroundColor: '#CCFBF1', borderColor: '#0F766E' },
   chipText: { fontWeight: '700', color: colors.text, fontSize: 14 },
   scroll: { flex: 1, backgroundColor: colors.card, borderRadius: radii.card, padding: spacing.md },

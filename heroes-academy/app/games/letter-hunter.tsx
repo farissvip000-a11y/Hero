@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { content } from '../../src/content';
+import { useHeavyContent } from '../../src/components/useHeavy';
 import { colors, spacing } from '../../src/theme/colors';
 import { ChoiceButton, HintBox, PrimaryButton, Card } from '../../src/components/ui';
 import { GameShell, useRoundReward, type Difficulty } from '../../src/components/GameShell';
@@ -23,12 +24,13 @@ export default function LetterHunter() {
   const target = letters[(round * 3 + difficulty) % letters.length];
   const choices = useMemo(() => {
     const sim = similarDistractors(target.letter, difficulty >= 2 ? 'shape' : 'sound');
-    const simLetters = sim.map((ch) => letters.find((l) => l.letter === ch)).filter((l) => l && l.id !== target.id) as typeof letters;
+    const simLetters = sim.map((ch) => letters.find((l) => l.letter === ch)).filter(Boolean) as typeof letters;
     const others = letters.filter((l) => l.id !== target.id && !sim.includes(l.letter)).slice(round % 6, (round % 6) + 3);
-    const pool = [...new Map([...simLetters.slice(0, difficulty), ...others].map((l) => [l.id, l])).values()].slice(0, 3);
+    const pool = [...simLetters.slice(0, difficulty), ...others].slice(0, 3);
     return [target, ...pool].sort((a, b) => ((a.id.charCodeAt(3) + round) % 5) - ((b.id.charCodeAt(3) + round) % 5));
   }, [round, target, difficulty, letters]);
-  const wordWithTarget = useMemo(() => content.arabicWords.find((w) => w.letters.includes(target.letter)) ?? { word: target.word, emoji: target.emoji }, [target]);
+  const heavy = useHeavyContent();
+  const wordWithTarget = useMemo(() => (heavy?.getArabicWords() ?? []).find((w) => w.letters.includes(target.letter)) ?? { word: target.word, emoji: target.emoji }, [target, heavy]);
 
   async function choose(id: string) {
     if (picked) return;

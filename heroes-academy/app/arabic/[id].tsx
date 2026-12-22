@@ -71,6 +71,7 @@ export default function LetterLesson() {
         <Card>
           <Text style={{ fontSize: 100 * scale, fontWeight: '900', color: colors.violet, textAlign: 'center' }}>{letter.letter}</Text>
           <Text style={{ fontSize: 24 * scale, fontWeight: '700', color: colors.text, textAlign: 'center' }}>{letter.emoji} {letter.word}</Text>
+          <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>🖼️ كلمة صورة — نتعرّف عليها بالصورة، وفكّ حروفها يأتي لاحقًا</Text>
           <Text style={{ fontSize: 16 * scale, color: colors.muted, textAlign: 'center' }}>اسم الحرف: {letter.name} — صوته: {letter.sound ?? letter.letter} — النقاط: {letterDots(letter.letter, raw.dots as number | undefined)}</Text>
           <PrimaryButton label="🔊 اسمع الحرف" color={colors.sky} onPress={() => speak.speakLetter(letter.name, letter.word)} />
           <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>أشكال الحرف</Text>
@@ -105,5 +106,5 @@ export default function LetterLesson() {
 }
 const s = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  formCard: { flexBasis: '22%', flexGrow: 1, backgroundColor: colors.surfaceAlt, borderRadius: radii.card, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center' },
+  formCard: { backgroundColor: colors.surfaceAlt, borderRadius: radii.card, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center' },
 });

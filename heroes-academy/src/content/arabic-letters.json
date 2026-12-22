@@ -56,7 +56,9 @@
    "ع"
   ],
   "soundExample": "أَ",
-  "audioKeySound": "ar_letter_01_sound"
+  "audioKeySound": "ar_letter_01_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-02",
@@ -118,7 +120,9 @@
   ],
   "similarSound": [],
   "soundExample": "بَ",
-  "audioKeySound": "ar_letter_02_sound"
+  "audioKeySound": "ar_letter_02_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-03",
@@ -182,7 +186,9 @@
    "ط"
   ],
   "soundExample": "تَ",
-  "audioKeySound": "ar_letter_03_sound"
+  "audioKeySound": "ar_letter_03_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-04",
@@ -246,7 +252,9 @@
    "س"
   ],
   "soundExample": "ثَ",
-  "audioKeySound": "ar_letter_04_sound"
+  "audioKeySound": "ar_letter_04_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-05",
@@ -306,7 +314,9 @@
   ],
   "similarSound": [],
   "soundExample": "جَ",
-  "audioKeySound": "ar_letter_05_sound"
+  "audioKeySound": "ar_letter_05_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-06",
@@ -368,7 +378,9 @@
    "ه"
   ],
   "soundExample": "حَ",
-  "audioKeySound": "ar_letter_06_sound"
+  "audioKeySound": "ar_letter_06_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-07",
@@ -428,7 +440,9 @@
   ],
   "similarSound": [],
   "soundExample": "خَ",
-  "audioKeySound": "ar_letter_07_sound"
+  "audioKeySound": "ar_letter_07_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-08",
@@ -489,7 +503,9 @@
    "ض"
   ],
   "soundExample": "دَ",
-  "audioKeySound": "ar_letter_08_sound"
+  "audioKeySound": "ar_letter_08_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-09",
@@ -551,7 +567,9 @@
    "ظ"
   ],
   "soundExample": "ذَ",
-  "audioKeySound": "ar_letter_09_sound"
+  "audioKeySound": "ar_letter_09_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-10",
@@ -610,7 +628,9 @@
   ],
   "similarSound": [],
   "soundExample": "رَ",
-  "audioKeySound": "ar_letter_10_sound"
+  "audioKeySound": "ar_letter_10_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-11",
@@ -672,7 +692,9 @@
    "ظ"
   ],
   "soundExample": "زَ",
-  "audioKeySound": "ar_letter_11_sound"
+  "audioKeySound": "ar_letter_11_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-12",
@@ -733,7 +755,9 @@
    "ص"
   ],
   "soundExample": "سَ",
-  "audioKeySound": "ar_letter_12_sound"
+  "audioKeySound": "ar_letter_12_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-13",
@@ -792,7 +816,9 @@
   ],
   "similarSound": [],
   "soundExample": "شَ",
-  "audioKeySound": "ar_letter_13_sound"
+  "audioKeySound": "ar_letter_13_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-14",
@@ -853,7 +879,9 @@
    "س"
   ],
   "soundExample": "صَ",
-  "audioKeySound": "ar_letter_14_sound"
+  "audioKeySound": "ar_letter_14_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-15",
@@ -914,7 +942,9 @@
    "د"
   ],
   "soundExample": "ضَ",
-  "audioKeySound": "ar_letter_15_sound"
+  "audioKeySound": "ar_letter_15_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-16",
@@ -975,7 +1005,9 @@
    "ت"
   ],
   "soundExample": "طَ",
-  "audioKeySound": "ar_letter_16_sound"
+  "audioKeySound": "ar_letter_16_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-17",
@@ -1037,7 +1069,9 @@
    "ز"
   ],
   "soundExample": "ظَ",
-  "audioKeySound": "ar_letter_17_sound"
+  "audioKeySound": "ar_letter_17_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-18",
@@ -1098,7 +1132,9 @@
    "أ"
   ],
   "soundExample": "عَ",
-  "audioKeySound": "ar_letter_18_sound"
+  "audioKeySound": "ar_letter_18_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-19",
@@ -1157,7 +1193,9 @@
   ],
   "similarSound": [],
   "soundExample": "غَ",
-  "audioKeySound": "ar_letter_19_sound"
+  "audioKeySound": "ar_letter_19_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-20",
@@ -1216,7 +1254,9 @@
   ],
   "similarSound": [],
   "soundExample": "فَ",
-  "audioKeySound": "ar_letter_20_sound"
+  "audioKeySound": "ar_letter_20_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-21",
@@ -1277,7 +1317,9 @@
    "ك"
   ],
   "soundExample": "قَ",
-  "audioKeySound": "ar_letter_21_sound"
+  "audioKeySound": "ar_letter_21_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-22",
@@ -1336,7 +1378,9 @@
    "ق"
   ],
   "soundExample": "كَ",
-  "audioKeySound": "ar_letter_22_sound"
+  "audioKeySound": "ar_letter_22_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-23",
@@ -1393,7 +1437,9 @@
   "similarShape": [],
   "similarSound": [],
   "soundExample": "لَ",
-  "audioKeySound": "ar_letter_23_sound"
+  "audioKeySound": "ar_letter_23_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-24",
@@ -1450,7 +1496,9 @@
   "similarShape": [],
   "similarSound": [],
   "soundExample": "مَ",
-  "audioKeySound": "ar_letter_24_sound"
+  "audioKeySound": "ar_letter_24_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-25",
@@ -1512,7 +1560,9 @@
   ],
   "similarSound": [],
   "soundExample": "نَ",
-  "audioKeySound": "ar_letter_25_sound"
+  "audioKeySound": "ar_letter_25_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-26",
@@ -1571,7 +1621,9 @@
    "ح"
   ],
   "soundExample": "هَ",
-  "audioKeySound": "ar_letter_26_sound"
+  "audioKeySound": "ar_letter_26_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-27",
@@ -1628,7 +1680,9 @@
   "similarShape": [],
   "similarSound": [],
   "soundExample": "وَ",
-  "audioKeySound": "ar_letter_27_sound"
+  "audioKeySound": "ar_letter_27_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  },
  {
   "id": "ar-28",
@@ -1690,6 +1744,8 @@
   ],
   "similarSound": [],
   "soundExample": "يَ",
-  "audioKeySound": "ar_letter_28_sound"
+  "audioKeySound": "ar_letter_28_sound",
+  "exposureKind": "picture-word",
+  "exposureLabelAr": "كلمة صورة"
  }
 ]

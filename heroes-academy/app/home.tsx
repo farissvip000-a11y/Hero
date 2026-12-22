@@ -64,10 +64,28 @@ export default function Home() {
   return (
     <ScrollView style={s.screen} contentContainerStyle={s.wrap}>
       <View style={s.hud}>
-        <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.muted }}>
-          ⭐ {xp} XP — {levelForXp(xp)}
-        </Text>
-        <Text style={{ fontSize: 12 * scale, color: colors.muted }}>{versionLineAr()}</Text>
+        <View style={{ flexShrink: 1 }}>
+          <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: colors.muted }}>
+            ⭐ {xp} XP — {levelForXp(xp)}
+          </Text>
+          <Text style={{ fontSize: 12 * scale, color: colors.muted }}>{versionLineAr()}</Text>
+        </View>
+        {/* Meeting 005: parent entry restored — named «ولي الأمر»,
+            prominent, ≥48dp, visible without scrolling (was a faint
+            adults-only label below the fold that read as broken). PIN gate
+            unchanged behind it; settings reachable after PIN. */}
+        <Pressable
+          focusable
+          accessibilityRole="button"
+          accessibilityLabel="دخول ولي الأمر: لوحة ولي الأمر والإعدادات"
+          accessibilityHint="يفتح لوحة ولي الأمر بعد الرقم السري"
+          style={s.parentBtn}
+          onPress={() => router.push('/parent' as never)}
+        >
+          <Text style={{ fontSize: 17 * scale, fontWeight: '900', color: colors.violet }}>
+            👨‍👩‍👧 ولي الأمر
+          </Text>
+        </Pressable>
       </View>
 
       <Hero mood="idle" size={96} />
@@ -136,17 +154,6 @@ export default function Home() {
         ))}
       </View>
 
-      <Pressable
-        focusable
-        accessibilityRole="button"
-        accessibilityLabel="للكبار: لوحة ولي الأمر والإعدادات"
-        style={s.adult}
-        onPress={() => router.push('/parent' as never)}
-      >
-        <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.muted }}>
-          🔒 للكبار
-        </Text>
-      </Pressable>
     </ScrollView>
   );
 }
@@ -172,5 +179,9 @@ const s = StyleSheet.create({
     backgroundColor: colors.card, borderRadius: radii.card, borderWidth: 1,
     borderColor: colors.border, gap: 2, padding: spacing.xs,
   },
-  adult: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  parentBtn: {
+    minHeight: 52, minWidth: 148, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: colors.card, borderRadius: radii.button, borderWidth: 3,
+    borderColor: colors.violet, paddingHorizontal: spacing.md, paddingVertical: spacing.sm,
+  },
 });

@@ -116,6 +116,24 @@ export function HomeButton() {
 export function ScreenHeader({ title, instructionAr, onBack, showBack = true, speakEnglishText, theme }: { title: string; instructionAr?: string; onBack?: () => void; showBack?: boolean; speakEnglishText?: string; theme?: WorldTheme }) {
   const scale = useTextScale();
   const speak = useSpeak();
+  // Meeting 005: instructions speak through clips only — never device
+  // TTS. Pre-check the clip; without one the header shows the honest
+  // «قيد التسجيل» state instead of an enabled-but-silent 🔊 button.
+  const instrText = speakEnglishText ?? instructionAr;
+  const instrLang: 'ar' | 'en' = speakEnglishText ? 'en' : 'ar';
+  const [instrClip, setInstrClip] = useState<boolean | null>(null);
+  const [instrMissing, setInstrMissing] = useState(false);
+  useEffect(() => {
+    let live = true;
+    setInstrClip(null);
+    setInstrMissing(false);
+    if (instrText) {
+      void speak.hasInstructionClip(instrText, instrLang).then((ok) => { if (live) setInstrClip(ok); });
+    }
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [instrText, instrLang]);
+  const showMissing = !!instructionAr && (instrClip === false || instrMissing);
   return (
     <View>
     <View style={s.header}>
@@ -123,13 +141,23 @@ export function ScreenHeader({ title, instructionAr, onBack, showBack = true, sp
         <BackButton onPress={onBack} />
       ) : <View style={{ width: MIN_TOUCH }} />}
       <Text accessibilityRole="header" numberOfLines={1} style={{ flex: 1, flexShrink: 1, textAlign: 'center', fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>{title}</Text>
-      {instructionAr ? (
+      {instructionAr && instrClip !== false ? (
         <Pressable focusable accessibilityLabel="اسمع التعليمات" accessibilityRole="button" style={s.audioBtn}
-          onPress={() => (speakEnglishText ? speak.speakEnglish(speakEnglishText) : speak.speakArabic(instructionAr))}>
+          onPress={() => {
+            void speak.speakInstruction(instrText as string, instrLang).then((r) => {
+              if (r === 'no-clip' || r === 'gate-blocked') setInstrMissing(true);
+            });
+          }}>
           <Text style={{ fontSize: 20 }}>🔊</Text>
         </Pressable>
       ) : <View style={{ width: MIN_TOUCH }} />}
     </View>
+    {showMissing ? (
+      <Text accessibilityRole="text" accessibilityLabel="صوت التعليمات قيد التسجيل"
+        style={{ fontSize: 13 * scale, fontWeight: '700', color: colors.muted, textAlign: 'center', paddingBottom: spacing.xs }}>
+        🔇 صوت التعليمات قيد التسجيل
+      </Text>
+    ) : null}
     {theme && (
       <View style={[s.themeBanner, { backgroundColor: theme.banner, borderColor: theme.accent }]} accessibilityLabel={`زخرفة ${title}`}>
         <Text style={{ fontSize: 20 * scale, textAlign: 'center' }}>{theme.art}</Text>

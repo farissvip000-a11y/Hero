@@ -2,7 +2,7 @@
  "generatedFrom": "structures.json@sha256:ebb0c1ab96234c2249e977719f2772119f2da5ef7a7ac249c8e1ba3c446b75b5",
  "noteAr": "مولَّد آليًا — لا يُحرَّر يدويًا. العناوين مطبوعة حرفيًا من الكتاب. التاريخ خارج النطاق بقرار فارس، والبدنية معلّقة تأكيده فلا تُعرض.",
  "totalEntries": 261,
- "builtEntries": 75,
+ "builtEntries": 76,
  "subjects": [
   {
    "id": "arabic",
@@ -2952,7 +2952,7 @@
    "scope": "in",
    "editionAr": "الطبعة الأولى ٢٠٢١م",
    "lessonCount": 26,
-   "builtCount": 2,
+   "builtCount": 3,
    "units": [
     {
      "n": 1,
@@ -2982,29 +2982,29 @@
          "id": "is-1-h2",
          "titleAr": "حفظ سورة الانشقاق",
          "kind": "quran-memorize",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-h2"
         },
         {
          "id": "is-1-h3",
          "titleAr": "حفظ سورة التكوير",
          "kind": "quran-memorize",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-h3"
         },
         {
          "id": "is-1-h4",
          "titleAr": "حفظ سورة المطففين",
          "kind": "quran-memorize",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-h4"
         },
         {
          "id": "is-1-h5",
          "titleAr": "حفظ سورة عبس",
          "kind": "quran-memorize",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-h5"
         }
        ]
       },
@@ -3016,30 +3016,30 @@
        "titleAsPrinted": "سور التلاوة: سورة النبأ، سورة النازعات، سورة المرسلات",
        "page": 2,
        "kind": "lesson",
-       "status": "coming",
-       "route": null,
+       "status": "built",
+       "route": "/recovery/lesson/is-1-t1",
        "aliases": [],
        "children": [
         {
          "id": "is-1-t1",
          "titleAr": "تلاوة سورة النبأ",
          "kind": "quran-recite",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-t1"
         },
         {
          "id": "is-1-t2",
          "titleAr": "تلاوة سورة النازعات",
          "kind": "quran-recite",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-t2"
         },
         {
          "id": "is-1-t3",
          "titleAr": "تلاوة سورة المرسلات",
          "kind": "quran-recite",
-         "status": "coming",
-         "route": null
+         "status": "built",
+         "route": "/recovery/lesson/is-1-t3"
         }
        ]
       }

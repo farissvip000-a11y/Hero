@@ -83,6 +83,7 @@ export const CHILD_DATA_KEYS: ChildDataKeySpec[] = [
   { key: 'ha.audioReview.v1', category: 'parent-audit', wipeOnProgressReset: false, wipeOnFullWipe: true, exportInBackup: true, noteAr: 'أحكام مراجعة الصوت البشرية — دليل QA لا يُمحى بإعادة تقدم الطفل (M3)' },
   { key: 'ha.fieldTest.v1', category: 'parent-audit', wipeOnProgressReset: true, wipeOnFullWipe: true, exportInBackup: true, noteAr: 'جلسات الاختبار الميداني — تُمحى مع إعادة التقدم (M3؛ صدّر النسخة الاحتياطية قبل المسح لحفظها)' },
   { key: 'ha.audioStudio.v1', category: 'parent-audit', wipeOnProgressReset: false, wipeOnFullWipe: true, exportInBackup: true, noteAr: 'فهرس استوديو الصوت (حالات ولقطات مختارة وطوابع) — ملفات التسجيل نفسها في documentDirectory/audio-studio ولا تدخل النسخة الاحتياطية؛ تُصدَّر من الاستوديو' },
+  { key: 'ha.farissRecordings.v1', category: 'parent-audit', wipeOnProgressReset: false, wipeOnFullWipe: true, exportInBackup: false, noteAr: 'فهرس تسجيلات فارس لأي درس (بصوت فارس) — الصوتيات في IndexedDB/ملفات الجهاز وتُصدَّر نسخةً واحدة من الاستوديو، لا تدخل نسخة تقدم الطفل' },
   { key: 'ha.timingsOverride.v1', category: 'parent-audit', wipeOnProgressReset: false, wipeOnFullWipe: true, exportInBackup: true, noteAr: 'تجاوزات توقيت الكلمات المعدّلة يدويًا في الاستوديو — دليل مراجعة ولي الأمر، تُدمج في timings.json بسكربت الاستقبال' },
 
   // --- diagnostics ---

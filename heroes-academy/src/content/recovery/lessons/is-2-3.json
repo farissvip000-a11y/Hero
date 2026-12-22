@@ -7,8 +7,7 @@
  "sourceAr": "كتاب التربية الإسلامية رابع (الطبعة الأولى ٢٠٢١م) — الوحدة الثانية: أحاديث من الحديث النبوي الشريف، ص١٨؛ المتن منقول حرفيًا من الكتاب ومتحقق منه (QURAN_AYAH_VERIFICATION.md §7)؛ التخريج معروض مع المتن؛ الشرح والأنشطة أصلية",
  "version": 1,
  "bankVersion": 1,
- "audioSource": "none",
- "audioNoticeAr": "الصوت قيد التسجيل — اقرأ الحديث مع كبير",
+ "audioSource": "tts",
  "hadithText": "مَرَّ رَسُولُ اللهِ ﷺ عَلَى صُبْرَةِ طَعَامٍ فَأَدْخَلَ يَدَهُ فِيهَا، فَنَالَتْ أَصَابِعُهُ بَلَلًا فَقَالَ: مَا هَذَا يَا صَاحِبَ الطَّعَامِ؟ قَالَ: أَصَابَتْهُ السَّمَاءُ يَا رَسُولَ اللهِ، قَالَ: أَفَلَا جَعَلْتَهُ فَوْقَ الطَّعَامِ كَيْ يَرَاهُ النَّاسُ، مَنْ غَشَّ فَلَيْسَ مِنِّي",
  "takhrijAr": "رواه مسلم (١٠٢) عن أبي هريرة",
  "steps": [
@@ -22,12 +21,14 @@
     "text": "مَرَّ رَسُولُ اللهِ ﷺ عَلَى صُبْرَةِ طَعَامٍ فَأَدْخَلَ يَدَهُ فِيهَا، فَنَالَتْ أَصَابِعُهُ بَلَلًا فَقَالَ: مَا هَذَا يَا صَاحِبَ الطَّعَامِ؟ قَالَ: أَصَابَتْهُ السَّمَاءُ يَا رَسُولَ اللهِ، قَالَ: أَفَلَا جَعَلْتَهُ فَوْقَ الطَّعَامِ كَيْ يَرَاهُ النَّاسُ، مَنْ غَشَّ فَلَيْسَ مِنِّي",
     "takhrijAr": "رواه مسلم (١٠٢) عن أبي هريرة"
    },
-   "audioKeys": [],
-   "audioStatus": "none",
-   "audioNoticeAr": "الصوت قيد التسجيل — اقرأ الحديث مع كبير",
+   "audioKeys": [
+    "gen_ar_08574122a5",
+    "gen_ar_07b7e7995e"
+   ],
    "fallbackVisual": {
     "kind": "read-with-adult"
-   }
+   },
+   "audioSource": "tts"
   },
   {
    "type": "teach",
@@ -51,12 +52,14 @@
      }
     ]
    },
-   "audioKeys": [],
-   "audioStatus": "none",
-   "audioNoticeAr": "الصوت قيد التسجيل — اقرأ الحديث مع كبير",
+   "audioKeys": [
+    "gen_ar_994562c5a5",
+    "gen_ar_459233a39a"
+   ],
    "fallbackVisual": {
     "kind": "word-glow"
-   }
+   },
+   "audioSource": "tts"
   },
   {
    "type": "teach",
@@ -69,13 +72,15 @@
     "imageKey": "img_market",
     "emoji": "🧺"
    },
-   "audioKeys": [],
-   "audioStatus": "none",
-   "audioNoticeAr": "الصوت قيد التسجيل — اقرأ الحديث مع كبير",
+   "audioKeys": [
+    "gen_ar_44ecebcdb3",
+    "gen_ar_9a70dcf411"
+   ],
    "fallbackVisual": {
     "kind": "highlight-first-letter",
     "imageKey": "img_market"
-   }
+   },
+   "audioSource": "tts"
   },
   {
    "type": "teach",
@@ -88,13 +93,15 @@
     "imageKey": "img_honest",
     "emoji": "🤝"
    },
-   "audioKeys": [],
-   "audioStatus": "none",
-   "audioNoticeAr": "الصوت قيد التسجيل — اقرأ الحديث مع كبير",
+   "audioKeys": [
+    "gen_ar_c6cbefa00b",
+    "gen_ar_487eb6aeb6"
+   ],
    "fallbackVisual": {
     "kind": "highlight-first-letter",
     "imageKey": "img_honest"
-   }
+   },
+   "audioSource": "tts"
   }
  ],
  "practice": [
@@ -403,6 +410,16 @@
    "img_market",
    "img_honest"
   ],
-  "audioKeys": []
- }
+  "audioKeys": [
+   "gen_ar_08574122a5",
+   "gen_ar_07b7e7995e",
+   "gen_ar_994562c5a5",
+   "gen_ar_459233a39a",
+   "gen_ar_44ecebcdb3",
+   "gen_ar_9a70dcf411",
+   "gen_ar_c6cbefa00b",
+   "gen_ar_487eb6aeb6"
+  ]
+ },
+ "matrixSkillId": "is-2-3"
 }

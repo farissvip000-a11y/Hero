@@ -26,7 +26,7 @@ export default function Profile() {
         <Pressable key={a} accessibilityLabel={`اختر الصورة ${a}`} accessibilityRole="button" accessibilityState={{ selected: avatar === a }} onPress={() => setAvatar(a)} style={[s.avatar, avatar === a && s.avatarOn]}><Text style={{ fontSize: 30 }}>{a}</Text></Pressable>))}
       </View>
       <PrimaryButton label="ابدأ اختبار المستوى 🎯" onPress={save} />
-      <PrimaryButton label="ابدأ من المستوى الأول" color={colors.orange} onPress={async () => { await saveProfile({ name: name.trim() || 'بطل', age, grade, avatar }); router.replace('/home'); }} />
+      <PrimaryButton label="تخطي والبدء من المستوى الأول" color={colors.orange} onPress={async () => { await saveProfile({ name: name.trim() || 'بطل', age, grade, avatar }); router.replace('/home'); }} />
     </ScrollView>
   );
 }
@@ -34,6 +34,6 @@ const s = StyleSheet.create({
   wrap: { flexGrow: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md, justifyContent: 'center' },
   input: { backgroundColor: colors.card, borderRadius: radii.button, padding: 14, textAlign: 'right', minHeight: MIN_TOUCH, color: colors.text, borderWidth: 1, borderColor: colors.border },
   row: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'center', flexWrap: 'wrap' },
-  avatar: { backgroundColor: colors.card, borderRadius: radii.card, padding: 10, width: 64, height: 64, alignItems: 'center', justifyContent: 'center' },
+  avatar: { backgroundColor: colors.card, borderRadius: radii.card, padding: 10, minWidth: MIN_TOUCH, minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   avatarOn: { borderWidth: 3, borderColor: colors.violet },
 });

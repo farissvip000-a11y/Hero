@@ -2,11 +2,11 @@
 // Canonical fields only (ARCHITECTURE_01 §4.2): id / skillTag / bankVersion;
 // draw preference via poolHints + coreHints (§5.3 — engine draw is authority).
 import {
-  getRecoveryLessons as getRawLessons,
-  getRecoveryLesson as getRawLesson,
+  loadRecoveryLesson as loadRawLesson,
   type RecoveryLesson as RawLesson,
   type RecoveryVisual,
 } from '../../content/recovery';
+import recoveryMeta from '../../content/recovery/meta.json';
 import type { BankItemLike } from '../../engine/recoveryProgress';
 import { hasValidPairs, isPlayableItem } from '../../engine/recoveryGuards';
 
@@ -66,7 +66,7 @@ export interface LessonTeachStep {
 
 export interface RecoveryLessonUI {
   id: string;
-  subject: 'arabic' | 'math' | 'quran' | 'islamic';
+  subject: 'arabic' | 'math' | 'quran' | 'islamic' | 'science' | 'english' | 'ict';
   audioNoticeAr?: string;
   trialLabelAr?: string;
   titleAr: string;
@@ -201,32 +201,47 @@ function normalizeLesson(raw: RawLesson): RecoveryLessonUI {
   };
 }
 
-// Cycle 3: lessons arrive via the fetched recovery pack; build the UI
-// list lazily on first use (after bootstrap) and cache it.
-let lessonsCache: RecoveryLessonUI[] | null = null;
-function LESSONS(): RecoveryLessonUI[] {
-  if (!lessonsCache) lessonsCache = getRawLessons().map(normalizeLesson);
-  return lessonsCache;
+// Round 7 bundle split: lists read the light meta index; full lessons
+// load on demand (one async chunk per lesson) and normalize on arrival.
+export interface RecoveryLessonMeta {
+  id: string;
+  titleAr: string;
+  subject: 'arabic' | 'math' | 'quran' | 'islamic' | 'science' | 'english' | 'ict';
+  skillId: string;
+  objectiveAr: string;
+  audioKeys: string[];
 }
 
-export function getRecoveryLessons(): RecoveryLessonUI[] {
-  return LESSONS();
+const METAS = (recoveryMeta as { lessons: RecoveryLessonMeta[] }).lessons;
+
+export function getRecoveryLessonMetas(): RecoveryLessonMeta[] {
+  return METAS;
 }
 
-export function getRecoveryLesson(id: string): RecoveryLessonUI | undefined {
-  void getRawLesson;
-  return LESSONS().find((l) => l.id === id);
+export function lessonMetasBySubject(subject: RecoveryLessonMeta['subject']): RecoveryLessonMeta[] {
+  return METAS.filter((l) => l.subject === subject);
 }
 
-export function lessonsBySubject(subject: 'arabic' | 'math' | 'quran' | 'islamic'): RecoveryLessonUI[] {
-  return LESSONS().filter((l) => l.subject === subject);
+const uiCache = new Map<string, RecoveryLessonUI>();
+
+export async function loadRecoveryLesson(id: string): Promise<RecoveryLessonUI | undefined> {
+  const hit = uiCache.get(id);
+  if (hit) return hit;
+  const raw = await loadRawLesson(id);
+  if (!raw) return undefined;
+  const ui = normalizeLesson(raw);
+  uiCache.set(id, ui);
+  return ui;
 }
 
-export const SUBJECT_META: Record<'arabic' | 'math' | 'quran' | 'islamic', { titleAr: string; icon: string }> = {
+export const SUBJECT_META: Record<'arabic' | 'math' | 'quran' | 'islamic' | 'science' | 'english' | 'ict', { titleAr: string; icon: string }> = {
   arabic: { titleAr: 'العربية', icon: '🔤' },
   math: { titleAr: 'الرياضيات', icon: '🔢' },
   quran: { titleAr: 'القرآن الكريم', icon: '📖' },
   islamic: { titleAr: 'التربية الإسلامية', icon: '🌙' },
+  science: { titleAr: 'العلوم', icon: '🔬' },
+  english: { titleAr: 'الإنجليزية', icon: '🌍' },
+  ict: { titleAr: 'الحاسوب', icon: '💻' },
 };
 
 export const SKILL_STATUS_AR: Record<string, { labelAr: string; icon: string }> = {

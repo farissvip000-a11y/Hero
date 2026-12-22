@@ -1,0 +1,444 @@
+{
+ "id": "ar-f05-sentences",
+ "subject": "arabic",
+ "titleAr": "أَقْرَأُ جُمَلًا",
+ "objectiveAr": "يَقْرَأُ ٱلطِّفْلُ جُمَلًا قَصِيرَةً بِطَلَاقَةٍ وَيَفْهَمُ مَعْنَاهَا.",
+ "skillId": "ar-sentences",
+ "matrixSkillId": "ar-f05",
+ "sourceAr": "تأسيس قراءة — جمل قصيرة أصلية من كلمات قابلة للفك (جولة 7؛ محتوى أصلي)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "جُمْلَةٌ قَصِيرَةٌ",
+   "bodyAr": "ٱقْرَأْ مَعِي: «ٱلْقَمَرُ فِي ٱلسَّمَاء». ثَلَاثُ كَلِمَاتٍ تَصْنَعُ جُمْلَةً كَامِلَةً.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "قَمَر",
+    "emoji": "🌙"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_0126f53486",
+    "gen_ar_c80e6c9436"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "جُمْلَةٌ عَنْ يَوْمِي",
+   "bodyAr": "ٱقْرَأْ: «أَذْهَبُ إِلَى ٱلْمَدْرَسَة». فِي ٱلْمَدْرَسَةِ أَتَعَلَّمُ كُلَّ يَوْمٍ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "مَدْرَسَة",
+    "emoji": "🏫"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_47c662e0c9",
+    "gen_ar_8d1e1a3c33"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "جُمْلَةٌ فِيهَا فِعْلٌ",
+   "bodyAr": "ٱقْرَأْ: «ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء». مَاذَا يَشْرَبُ ٱلْوَلَدُ؟ يَشْرَبُ ٱلْمَاءَ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "مَاء",
+    "emoji": "💧"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_60fd4d9a15",
+    "gen_ar_1fbc17a630"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "أَقْرَأُ بِطَلَاقَةٍ",
+   "bodyAr": "ٱقْرَأْ بِسُرْعَةٍ وَبِصَوْتٍ وَاضِحٍ: «ٱلشَّجَرَةُ كَبِيرَةٌ». ٱلْقِرَاءَةُ ٱلسَّرِيعَةُ مَعَ ٱلْفَهْمِ هِيَ ٱلطَّلَاقَةُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "شَجَرَة",
+    "emoji": "🌳"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_eafcec6d2a",
+    "gen_ar_746a540e9a"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْقَمَرُ فِي ٱلسَّمَاء».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: ٱلْقَمَرُ فَوْقَنَا؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "فهم",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: ٱلْوَلَدُ يَشْرَبُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "فهم",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلشَّجَرَةُ كَبِيرَةٌ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "قراءة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: ٱلشَّجَرَةُ كَبِيرَةٌ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء",
+     "emoji": "💧"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلشَّجَرَةُ كَبِيرَةٌ",
+     "emoji": "🌳"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَذْهَبُ إِلَى ٱلْمَدْرَسَة",
+     "emoji": "🏫"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْقَمَرُ فِي ٱلسَّمَاء",
+     "emoji": "🌙"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "فهم",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ar-f05-sentences-A-00",
+    "ar-f05-sentences-A-01",
+    "ar-f05-sentences-A-02",
+    "ar-f05-sentences-A-03",
+    "ar-f05-sentences-A-04",
+    "ar-f05-sentences-A-05",
+    "ar-f05-sentences-A-06",
+    "ar-f05-sentences-A-07",
+    "ar-f05-sentences-A-10",
+    "ar-f05-sentences-A-11",
+    "ar-f05-sentences-A-12",
+    "ar-f05-sentences-A-13",
+    "ar-f05-sentences-A-14",
+    "ar-f05-sentences-A-15",
+    "ar-f05-sentences-A-16"
+   ],
+   "b": [
+    "ar-f05-sentences-B-00",
+    "ar-f05-sentences-B-01",
+    "ar-f05-sentences-B-02",
+    "ar-f05-sentences-B-03",
+    "ar-f05-sentences-B-04",
+    "ar-f05-sentences-B-05",
+    "ar-f05-sentences-B-06",
+    "ar-f05-sentences-B-17",
+    "ar-f05-sentences-B-10",
+    "ar-f05-sentences-B-11",
+    "ar-f05-sentences-B-12",
+    "ar-f05-sentences-B-13",
+    "ar-f05-sentences-B-14",
+    "ar-f05-sentences-B-15",
+    "ar-f05-sentences-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ar-f05-sentences-A-00",
+    "ar-f05-sentences-A-01",
+    "ar-f05-sentences-A-02",
+    "ar-f05-sentences-A-03",
+    "ar-f05-sentences-A-04",
+    "ar-f05-sentences-A-10",
+    "ar-f05-sentences-A-11",
+    "ar-f05-sentences-A-12",
+    "ar-f05-sentences-A-13",
+    "ar-f05-sentences-A-14"
+   ],
+   "b": [
+    "ar-f05-sentences-B-00",
+    "ar-f05-sentences-B-01",
+    "ar-f05-sentences-B-02",
+    "ar-f05-sentences-B-03",
+    "ar-f05-sentences-B-04",
+    "ar-f05-sentences-B-17",
+    "ar-f05-sentences-B-10",
+    "ar-f05-sentences-B-11",
+    "ar-f05-sentences-B-12",
+    "ar-f05-sentences-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ar-f05-sentences.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "اقرؤوا جملة قصيرة كل مساء ودعوا الطفل يعيد قراءتها وحده ثم يخبركم بمعناها.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_0126f53486",
+   "gen_ar_c80e6c9436",
+   "gen_ar_47c662e0c9",
+   "gen_ar_8d1e1a3c33",
+   "gen_ar_60fd4d9a15",
+   "gen_ar_1fbc17a630",
+   "gen_ar_eafcec6d2a",
+   "gen_ar_746a540e9a"
+  ]
+ },
+ "teachesFeatures": [],
+ "assumesFeatures": [
+  "fatha",
+  "kasra",
+  "damma",
+  "maddAlif",
+  "maddWaw",
+  "maddYa",
+  "sukun",
+  "diphthong",
+  "hamzaForm",
+  "taMarbuta",
+  "shadda",
+  "tanweenFath",
+  "tanweenDamm",
+  "tanweenKasr",
+  "alifMaqsura",
+  "lamShamsiyya"
+ ],
+ "assumesLettersComplete": true
+}

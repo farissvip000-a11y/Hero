@@ -9,7 +9,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useAudioPlayer, useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import { colors, radii, spacing, MIN_TOUCH } from '../src/theme/colors';
 import { Card, PrimaryButton, ScreenHeader } from '../src/components/ui';
-import { useTextScale, loadSpeak, logSpeakFailure } from '../src/components/hooks';
+import { useTextScale, loadSpeak } from '../src/components/hooks';
 import ParentPinGate from '../src/components/ParentPinGate';
 import {
   addTake,
@@ -172,7 +172,7 @@ function RecordBody() {
 
   async function playCurrentLibraryClip() {
     if (!clip?.appKey) return;
-    const speak = await loadSpeak().catch((e) => { logSpeakFailure('studio speak load failed: ' + (e instanceof Error ? e.message : String(e))); return null; });
+    const speak = await loadSpeak().catch(() => null);
     if (!speak) {
       setMsg('تعذّر تحميل مشغّل الصوت للمقارنة');
       return;

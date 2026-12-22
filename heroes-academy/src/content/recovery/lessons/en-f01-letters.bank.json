@@ -1,0 +1,864 @@
+{
+ "lessonId": "en-f01-letters",
+ "bankVersion": 1,
+ "bank": [
+  {
+   "id": "en-f01-letters-A-00",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «A».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "E",
+     "emoji": "🥚"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-A-01",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «A»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "D",
+     "emoji": "🐶"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-A-02",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o4",
+     "labelAr": "E",
+     "emoji": "🥚"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "🍎"
+   }
+  },
+  {
+   "id": "en-f01-letters-A-03",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «B».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "B",
+     "emoji": "⚽"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-A-04",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «B»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o2",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o3",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "F",
+     "emoji": "🐟"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-A-05",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o3",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "E",
+     "emoji": "🥚"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "⚽"
+   }
+  },
+  {
+   "id": "en-f01-letters-A-06",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «C».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o3",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "E",
+     "emoji": "🥚"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-A-07",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «C»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o4",
+     "labelAr": "C",
+     "emoji": "🐱"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-B-00",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "F",
+     "emoji": "🐟"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "🐱"
+   }
+  },
+  {
+   "id": "en-f01-letters-B-01",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «D».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o4",
+     "labelAr": "G",
+     "emoji": "🐐"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-B-02",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «D»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "H",
+     "emoji": "🎩"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-B-03",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o4",
+     "labelAr": "D",
+     "emoji": "🐶"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "🐶"
+   }
+  },
+  {
+   "id": "en-f01-letters-B-04",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «E».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o4",
+     "labelAr": "H",
+     "emoji": "🎩"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-B-05",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «E»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o2",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o3",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o4",
+     "labelAr": "G",
+     "emoji": "🐐"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "en-f01-letters-B-06",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "A",
+     "emoji": "🍎"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "🥚"
+   }
+  },
+  {
+   "id": "en-f01-letters-A-10",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «A»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Cat"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Dog"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Ball"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Apple"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-11",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Apple؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "C",
+     "emoji": "🐱"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-12",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «B»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Egg"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Ball"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Dog"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Cat"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-13",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Ball؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o2",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o3",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o4",
+     "labelAr": "E",
+     "emoji": "🥚"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-14",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «C»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Fish"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Egg"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Dog"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Cat"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-15",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Cat؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o3",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "G",
+     "emoji": "🐐"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-A-16",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «D»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Fish"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Dog"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Egg"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Goat"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-17",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Dog؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o2",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "D",
+     "emoji": "🐶"
+    },
+    {
+     "id": "o4",
+     "labelAr": "F",
+     "emoji": "🐟"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-10",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «E»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Hat"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Fish"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Goat"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Egg"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-11",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Egg؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "E",
+     "emoji": "🥚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o3",
+     "labelAr": "A",
+     "emoji": "🍎"
+    },
+    {
+     "id": "o4",
+     "labelAr": "G",
+     "emoji": "🐐"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-12",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «F»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Hat"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Fish"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Goat"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Apple"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-13",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Fish؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "H",
+     "emoji": "🎩"
+    },
+    {
+     "id": "o2",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o3",
+     "labelAr": "F",
+     "emoji": "🐟"
+    },
+    {
+     "id": "o4",
+     "labelAr": "A",
+     "emoji": "🍎"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-14",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «G»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Ball"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Apple"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Hat"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Goat"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-15",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: Goat؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "G",
+     "emoji": "🐐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "C",
+     "emoji": "🐱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "B",
+     "emoji": "⚽"
+    },
+    {
+     "id": "o4",
+     "labelAr": "A",
+     "emoji": "🍎"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "en-f01-letters-B-16",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «H»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "Cat"
+    },
+    {
+     "id": "o2",
+     "labelAr": "Hat"
+    },
+    {
+     "id": "o3",
+     "labelAr": "Apple"
+    },
+    {
+     "id": "o4",
+     "labelAr": "Ball"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تمييز"
+  }
+ ]
+}

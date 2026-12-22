@@ -25,15 +25,17 @@ COLORS = {"arabic": "#6D28D9", "math": "#92400E", "english": "#0369A1",
           "science": "#047857", "islamic": "#065F46", "ict": "#1D4ED8", "art": "#BE185D"}
 
 # Islamic unit 1: two printed index entries expand to 8 surahs (B §2).
+# Meeting 005 (Team 3): all 8 surahs built — complete official-reciter
+# (Alafasy) ayah set imported, lessons in book order.
 ISLAMIC_CHILDREN = {
     1: [("is-1-h1", "حفظ سورة الشمس", "quran-memorize", "/recovery/lesson/is-1-h1"),
-        ("is-1-h2", "حفظ سورة الانشقاق", "quran-memorize", None),
-        ("is-1-h3", "حفظ سورة التكوير", "quran-memorize", None),
-        ("is-1-h4", "حفظ سورة المطففين", "quran-memorize", None),
-        ("is-1-h5", "حفظ سورة عبس", "quran-memorize", None)],
-    2: [("is-1-t1", "تلاوة سورة النبأ", "quran-recite", None),
-        ("is-1-t2", "تلاوة سورة النازعات", "quran-recite", None),
-        ("is-1-t3", "تلاوة سورة المرسلات", "quran-recite", None)],
+        ("is-1-h2", "حفظ سورة الانشقاق", "quran-memorize", "/recovery/lesson/is-1-h2"),
+        ("is-1-h3", "حفظ سورة التكوير", "quran-memorize", "/recovery/lesson/is-1-h3"),
+        ("is-1-h4", "حفظ سورة المطففين", "quran-memorize", "/recovery/lesson/is-1-h4"),
+        ("is-1-h5", "حفظ سورة عبس", "quran-memorize", "/recovery/lesson/is-1-h5")],
+    2: [("is-1-t1", "تلاوة سورة النبأ", "quran-recite", "/recovery/lesson/is-1-t1"),
+        ("is-1-t2", "تلاوة سورة النازعات", "quran-recite", "/recovery/lesson/is-1-t2"),
+        ("is-1-t3", "تلاوة سورة المرسلات", "quran-recite", "/recovery/lesson/is-1-t3")],
 }
 
 

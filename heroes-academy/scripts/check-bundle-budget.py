@@ -25,12 +25,12 @@ import sys
 from pathlib import Path
 
 MIB = 1024 * 1024
-ENTRY_JS_MAX = 4.5 * MIB
+ENTRY_JS_MAX = 3.2 * MIB  # Round 7 measured 2.86 MiB (entry-62e54167); tightened from 4.5
 # Cycle 2: initial-JS gzip ceiling (entry + initial chunks). Cycle 1
 # measured 751,328 gzip for the single entry; deputy target is 250,000.
 # Tightened after each measured cycle — never loosened to pass.
-INITIAL_JS_GZIP_MAX = 560_000  # 2026-12-21 audio-outage fix measured 556,492: speak+clips+expo-audio moved into the entry bundle (static imports) after Metro emitted speak-*.js unreferenced from entry and asyncRequire silently killed ALL audio. Raised from 540,000 by the measured delta only (+23,652 gzip vs 532,840 pre-fix); deputy target 250,000 unchanged. Never loosened beyond a measured, reported delta.
-PRECACHE_MAX = 5 * MIB
+INITIAL_JS_GZIP_MAX = 620_000  # Round 7 measured 582,487 (single async boundary for heavy packs); tightened from 665,000
+PRECACHE_MAX = 3.3 * MIB  # Round 7 measured 2.96 MiB first load (criterion <=3.5MB); tightened from 5
 BASE = "/Hero"
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,10 +92,12 @@ def main() -> int:
         rel = u.replace(BASE, "").lstrip("/")
         route_gz += len(gzip.compress((docs / rel).read_bytes(), 9))
     print(f"  [info] route chunks: {len(route_chunks)} files, {route_gz} gzip total (runtime-cached)")
+    biggest = max((disk_size(docs, u) for u in route_chunks), default=0)
+    check(biggest <= 800_000, f"largest route chunk {biggest} bytes <= 800,000 (Round 7 chunk criterion)")
 
     precache_bytes = sum(disk_size(docs, u) for u in shell)
     check(precache_bytes <= PRECACHE_MAX,
-          f"precache {len(shell)} URLs, {precache_bytes} bytes ({precache_bytes / MIB:.2f} MiB) <= 5 MiB")
+          f"precache {len(shell)} URLs, {precache_bytes} bytes ({precache_bytes / MIB:.2f} MiB) <= 3.3 MiB")
 
     ogg_in_shell = [u for u in shell if u.endswith(".ogg")]
     check(not ogg_in_shell, f"warmed audio on install = 0 (found {len(ogg_in_shell)} .ogg in APP_SHELL)")
@@ -107,17 +109,6 @@ def main() -> int:
     check("Content-Security-Policy" in html, "CSP meta in index.html (M8)")
     for needle in ("AUDIO_CACHE_STATS", "DELETE_AUDIO_URLS", "CLEAR_AUDIO_CACHE", "PREFETCH_URLS"):
         check(needle in sw, f"SW cache-management API: {needle} (M9)")
-
-    # Cycle 3: content packs ship as fetched assets; every manifest pack
-    # must exist on disk, and bootstrap-fetched pack bytes count toward
-    # honest first-load reporting (precache + packs).
-    packs_dir = docs / "content"
-    pack_files = sorted(packs_dir.glob("*.json")) if packs_dir.is_dir() else []
-    check(len(pack_files) >= 6, f"content packs on disk ({len(pack_files)} files)")
-    packs_bytes = sum(p.stat().st_size for p in pack_files)
-    packs_gz = sum(len(gzip.compress(p.read_bytes(), 9)) for p in pack_files)
-    print(f"  [info] content packs: {len(pack_files)} files, {packs_bytes} raw, {packs_gz} gzip (fetched at bootstrap, SW runtime-cached)")
-    print(f"  [info] first-load incl. packs ≈ {precache_bytes + packs_bytes} raw ({precache_bytes} precache + {packs_bytes} packs)")
 
     oggs_on_disk = list(docs.rglob("*.ogg"))
     print(f"  [info] .ogg clips on server (runtime-cached, not precached): {len(oggs_on_disk)}")

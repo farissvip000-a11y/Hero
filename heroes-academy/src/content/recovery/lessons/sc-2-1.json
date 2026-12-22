@@ -1,0 +1,412 @@
+{
+ "id": "sc-2-1",
+ "subject": "science",
+ "titleAr": "أَجْزَاءُ ٱلنَّبَاتِ",
+ "objectiveAr": "يَتَعَرَّفُ ٱلطِّفْلُ عَلَى أَجْزَاءِ ٱلنَّبَاتِ: ٱلْجَذْرِ وَٱلسَّاقِ وَٱلْوَرَقَةِ وَٱلزَّهْرَةِ.",
+ "skillId": "sc-plant-parts",
+ "matrixSkillId": "sc-2-1",
+ "sourceAr": "علوم الصف الرابع — هيكل الوحدة من كتاب العلوم (g4-science.pdf) والدروس والتمارين أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "نَبَاتٌ كَامِلٌ",
+   "bodyAr": "ٱلنَّبَاتُ لَهُ أَجْزَاءٌ: جَذْرٌ وَسَاقٌ وَوَرَقَةٌ وَزَهْرَةٌ. كُلُّ جُزْءٍ لَهُ عَمَلٌ مُهِمٌّ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلنَّبَاتُ",
+    "emoji": "🌱"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_7ce6316948",
+    "gen_ar_bcd8b3e3fb"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "ٱلْجَذْرُ",
+   "bodyAr": "ٱلْجَذْرُ يَنْمُو تَحْتَ ٱلْأَرْضِ. ٱلْجَذْرُ يُثَبِّتُ ٱلنَّبَاتَ فِي ٱلتُّرْبَةِ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْجَذْرُ",
+    "emoji": "🫚"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_e1fc1ef080",
+    "gen_ar_1f961d3bb1"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلسَّاقُ وَٱلْوَرَقَةُ",
+   "bodyAr": "ٱلسَّاقُ تَحْمِلُ ٱلْأَوْرَاقَ وَٱلْأَزْهَارَ. ٱلْوَرَقَةُ خَضْرَاءُ وَجَمِيلَةٌ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْوَرَقَةُ",
+    "emoji": "🍃"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_5b2a1899c6",
+    "gen_ar_a5328d2ca7"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "ٱلزَّهْرَةُ",
+   "bodyAr": "ٱلزَّهْرَةُ جَمِيلَةٌ وَلَهَا أَلْوَانٌ كَثِيرَةٌ. مِنَ ٱلزَّهْرَةِ تَتَكَوَّنُ ٱلْبُذُورُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلزَّهْرَةُ",
+    "emoji": "🌸"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_de644ad838",
+    "gen_ar_1797bca234"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْجَذْرُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْجَذْرُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَحْمِلُ ٱلْأَوْرَاقَ وَٱلْأَزْهَارَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "يُثَبِّتُ ٱلنَّبَاتَ فِي ٱلتُّرْبَةِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "مِنْهَا تَتَكَوَّنُ ٱلْبُذُورُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "خَضْرَاءُ تَصْنَعُ ٱلْغِذَاءَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلسَّاقُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلسَّاقُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "خَضْرَاءُ تَصْنَعُ ٱلْغِذَاءَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "مِنْهَا تَتَكَوَّنُ ٱلْبُذُورُ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "يَنْمُو مِنْهَا نَبَاتٌ جَدِيدٌ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تَحْمِلُ ٱلْأَوْرَاقَ وَٱلْأَزْهَارَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْوَرَقَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْوَرَقَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "مِنْهَا تَتَكَوَّنُ ٱلْبُذُورُ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "خَضْرَاءُ تَصْنَعُ ٱلْغِذَاءَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "فِيهَا ٱلْبُذُورُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "يَنْمُو مِنْهَا نَبَاتٌ جَدِيدٌ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "sc-2-1-A-00",
+    "sc-2-1-A-01",
+    "sc-2-1-A-02",
+    "sc-2-1-A-03",
+    "sc-2-1-A-04",
+    "sc-2-1-A-05",
+    "sc-2-1-A-06",
+    "sc-2-1-A-07",
+    "sc-2-1-A-10",
+    "sc-2-1-A-11",
+    "sc-2-1-A-12",
+    "sc-2-1-A-13",
+    "sc-2-1-A-14",
+    "sc-2-1-A-15",
+    "sc-2-1-A-16"
+   ],
+   "b": [
+    "sc-2-1-B-00",
+    "sc-2-1-B-01",
+    "sc-2-1-B-02",
+    "sc-2-1-B-03",
+    "sc-2-1-B-04",
+    "sc-2-1-B-05",
+    "sc-2-1-B-06",
+    "sc-2-1-B-17",
+    "sc-2-1-B-10",
+    "sc-2-1-B-11",
+    "sc-2-1-B-12",
+    "sc-2-1-B-13",
+    "sc-2-1-B-14",
+    "sc-2-1-B-15",
+    "sc-2-1-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "sc-2-1-A-00",
+    "sc-2-1-A-01",
+    "sc-2-1-A-02",
+    "sc-2-1-A-03",
+    "sc-2-1-A-04",
+    "sc-2-1-A-10",
+    "sc-2-1-A-11",
+    "sc-2-1-A-12",
+    "sc-2-1-A-13",
+    "sc-2-1-A-14"
+   ],
+   "b": [
+    "sc-2-1-B-00",
+    "sc-2-1-B-01",
+    "sc-2-1-B-02",
+    "sc-2-1-B-03",
+    "sc-2-1-B-04",
+    "sc-2-1-B-17",
+    "sc-2-1-B-10",
+    "sc-2-1-B-11",
+    "sc-2-1-B-12",
+    "sc-2-1-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "sc-2-1.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "ازرعوا بذرة مع الطفل في كوب وراقبوا الجذر والساق والورقة كل يوم.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_7ce6316948",
+   "gen_ar_bcd8b3e3fb",
+   "gen_ar_e1fc1ef080",
+   "gen_ar_1f961d3bb1",
+   "gen_ar_5b2a1899c6",
+   "gen_ar_a5328d2ca7",
+   "gen_ar_de644ad838",
+   "gen_ar_1797bca234"
+  ]
+ }
+}

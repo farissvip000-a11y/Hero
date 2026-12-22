@@ -8,7 +8,6 @@
 // Regenerate with scripts/build-clips-keys.py after clips.ts changes.
 import CLIP_KEYS from './clips-keys.json';
 import { getClipReviewStatus, isPartialMachineVerified } from './reviewStatus';
-import { IS_TRIAL_BUILD } from '../version';
 
 const CLIP_KEY_SET = new Set(CLIP_KEYS as string[]);
 // Cycle 2: gate fields only (33KB) instead of full timings.json (439KB) —
@@ -18,28 +17,35 @@ const CLIP_KEY_SET = new Set(CLIP_KEYS as string[]);
 import TIMINGS from './timings-gate.json';
 import {
   clipUsability,
+  GENERATED_PENDING_LABEL_AR,
   isClipBlocked,
   isMachineVerifiedQuran,
   lessonAudioAllowed,
   MACHINE_VERIFIED_LABEL_AR,
   MACHINE_VERIFIED_PARTIAL_LABEL_AR,
+  TRIAL_AUDIO_LABEL_AR,
   type ClipUsability,
   type LessonGateMode,
   type TimingGateMeta,
 } from '../engine/audioGate';
 
-export { MACHINE_VERIFIED_LABEL_AR, MACHINE_VERIFIED_PARTIAL_LABEL_AR };
-
-/**
- * Gate mode for Recovery lessons/games in THIS build: trial builds
- * admit machine-verified clips (labeled); final builds keep the
- * approved-only gate unchanged. Flip via IS_TRIAL_BUILD (version.ts).
- */
-export const RECOVERY_AUDIO_MODE: LessonGateMode = IS_TRIAL_BUILD ? 'trial' : 'approved-only';
-
 const TIMING_MAP = TIMINGS as unknown as Record<string, TimingGateMeta>;
 
 export type { ClipUsability };
+export { GENERATED_PENDING_LABEL_AR, MACHINE_VERIFIED_LABEL_AR, MACHINE_VERIFIED_PARTIAL_LABEL_AR, TRIAL_AUDIO_LABEL_AR };
+
+/**
+ * Trial build flag (restored meeting 005; was IS_TRIAL_BUILD in
+ * version.ts at v0.9.2): while true, Recovery lessons/games use the
+ * 'trial' audio gate — approved + machine-verified + generated-pending
+ * clips, honestly labeled «تحقق آلي/مولّد — اعتماد فارس النهائي
+ * لاحقًا». A final build sets this false and the approved-only gate
+ * applies unchanged. Quran pending clips stay blocked in both.
+ */
+export const IS_TRIAL_BUILD = true;
+
+/** Gate mode for Recovery lessons/games in THIS build. */
+export const RECOVERY_AUDIO_MODE: LessonGateMode = IS_TRIAL_BUILD ? 'trial' : 'approved-only';
 
 export function getClipUsability(key: string): ClipUsability {
   return clipUsability(key, CLIP_KEY_SET.has(key), getClipReviewStatus(key), TIMING_MAP[key]);
@@ -50,7 +56,7 @@ export function isBlockedClip(key: string): boolean {
   return isClipBlocked(getClipUsability(key));
 }
 
-/** Approved-only gate for published Recovery lessons. */
+/** Human-approved only (final gate; trial builds use RECOVERY_AUDIO_MODE). */
 export function isApprovedClip(key: string): boolean {
   return getClipUsability(key) === 'approved';
 }
@@ -63,27 +69,41 @@ export function isMachineVerifiedQuranClip(key: string): boolean {
   return isMachineVerifiedQuran(key, getClipReviewStatus(key)) && getClipUsability(key) === 'machine-verified-quran';
 }
 
+export function canUseInLesson(key: string, mode: LessonGateMode): boolean {
+  return lessonAudioAllowed(getClipUsability(key), mode);
+}
+
 /** Non-Quran clip with converged machine verification (trial playback). */
 export function isMachineVerifiedClip(key: string): boolean {
   return getClipUsability(key) === 'machine-verified';
 }
 
-/** Partial convergence (e.g. Qaida qaaf) — label must say «جزئي». */
+/** Partial convergence (Qaida qaaf ar_name_21) — label must say «جزئي». */
 export function isPartialMachineVerifiedClip(key: string): boolean {
   return isMachineVerifiedClip(key) && isPartialMachineVerified(key);
 }
 
-/** Honest trial label for a machine-verified clip (partial-aware). */
-export function machineVerifiedLabelAr(key: string): string {
-  return isPartialMachineVerifiedClip(key) ? MACHINE_VERIFIED_PARTIAL_LABEL_AR : MACHINE_VERIFIED_LABEL_AR;
+/** Generated clip still awaiting Fariss's listening (trial playback, labeled). */
+export function isGeneratedPendingClip(key: string): boolean {
+  return getClipUsability(key) === 'pending';
 }
 
-
-export function canUseInLesson(key: string, mode: LessonGateMode): boolean {
-  return lessonAudioAllowed(getClipUsability(key), mode);
+/**
+ * Honest trial label for one clip, or null when it needs none
+ * (human-approved) / cannot play. Never claims approval.
+ */
+export function trialAudioLabelAr(key: string): string | null {
+  const u = getClipUsability(key);
+  if (u === 'machine-verified') {
+    return isPartialMachineVerifiedClip(key)
+      ? MACHINE_VERIFIED_PARTIAL_LABEL_AR
+      : MACHINE_VERIFIED_LABEL_AR;
+  }
+  if (u === 'pending') return GENERATED_PENDING_LABEL_AR;
+  return null;
 }
 
-/** Trial-lesson gate: approved + machine-verified (Quran reciter + non-Quran). */
+/** Trial-lesson gate: approved + machine-verified + generated-pending (Quran reciter MV only). */
 export function canUseInTrialLesson(key: string): boolean {
   return canUseInLesson(key, 'trial');
 }

@@ -1,5 +1,5 @@
 // Welcome (meeting 004): returning child goes straight to the ONE home;
-// first run gets one giant primary action. Settings live behind للكبار.
+// first run gets one giant primary action. Settings live behind ولي الأمر (PIN).
 import { useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
@@ -49,11 +49,12 @@ export default function Welcome() {
       <Pressable
         focusable
         accessibilityRole="button"
-        accessibilityLabel="للكبار: دخول ولي الأمر"
+        accessibilityLabel="دخول ولي الأمر"
+        accessibilityHint="يفتح لوحة ولي الأمر بعد الرقم السري"
         style={s.adult}
         onPress={() => router.push('/parent' as never)}
       >
-        <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.muted }}>🔒 للكبار</Text>
+        <Text style={{ fontSize: 17 * scale, fontWeight: '900', color: colors.violet }}>👨‍👩‍👧 ولي الأمر</Text>
       </Pressable>
       <Text style={{ fontSize: 12 * scale, color: colors.muted }}>{versionLineAr()}</Text>
     </View>
@@ -63,5 +64,5 @@ const s = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.md },
   primary: { backgroundColor: colors.green, borderRadius: radii.card, minHeight: 88, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#14532D' },
   secondary: { backgroundColor: colors.card, borderRadius: radii.card, minHeight: 56, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
-  adult: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  adult: { minHeight: 56, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card, borderRadius: radii.card, borderWidth: 3, borderColor: colors.violet, paddingHorizontal: spacing.md },
 });

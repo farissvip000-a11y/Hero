@@ -1,51 +1,61 @@
 import { useMemo, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { content } from '../../src/content';
-import { recordAttempt, addXp } from '../../src/storage/progress';
-import { speakArabic } from '../../src/audio/speak';
-import { colors, radii, spacing } from '../../src/theme/colors';
+import { colors, spacing } from '../../src/theme/colors';
+import { ScreenHeader, ChoiceButton, HintBox, PrimaryButton, Card } from '../../src/components/ui';
+import { useTextScale, useSpeak } from '../../src/components/hooks';
+import { recordAttempt, computeReward, grantReward } from '../../src/components/engineAdapter';
+import { useHeavyContent } from '../../src/components/useHeavy';
+import Celebration from '../../src/components/Celebration';
+
 export default function Words() {
-  const [level, setLevel] = useState(1); const [i, setI] = useState(0); const [built, setBuilt] = useState<string[]>([]); const [done, setDone] = useState(false);
-  const words = useMemo(() => content.arabicWords.filter((w) => w.level === level), [level]);
-  const word = words[i % words.length];
-  const shuffled = useMemo(() => [...word.letters].sort((a, b) => (a.charCodeAt(0) % 5) - (b.charCodeAt(0) % 5)), [word]);
-  async function tap(ch: string, idx: number) {
+  const scale = useTextScale();
+  const speak = useSpeak();
+  const [level, setLevel] = useState(1);
+  const [i, setI] = useState(0);
+  const [built, setBuilt] = useState<string[]>([]);
+  const [done, setDone] = useState(false);
+  const [hintLevel, setHintLevel] = useState(0);
+  const heavy = useHeavyContent();
+  const words = useMemo(() => (heavy?.getArabicWords() ?? []).filter((w) => w.level === level), [level, heavy]);
+  const word = words[i % Math.max(words.length, 1)];
+  const extras = word ? (heavy?.wordExtras(word) ?? { meaningAr: '', exampleAr: '', syllables: [] as string[], phoneticLevel: level }) : { meaningAr: '', exampleAr: '', syllables: [] as string[], phoneticLevel: level };
+  const shuffled = useMemo(() => (word ? [...word.letters].sort((a, b) => ((a.charCodeAt(0) + i) % 5) - ((b.charCodeAt(0) + i) % 5)) : []), [word, i]);
+  async function tap(ch: string) {
+    if (!word || done) return;
     const next = [...built, ch]; setBuilt(next);
     if (next.length === word.letters.length) {
       const correct = next.join('') === word.word; setDone(true);
-      await recordAttempt('arabic-words', correct); if (correct) await addXp(10);
+      await recordAttempt(level <= 2 ? 'ar-words-easy' : 'ar-words-medium', correct, { independent: hintLevel === 0, hintLevel, errorType: !correct ? 'order' : undefined });
+      if (correct) { const r = computeReward({ base: 10, independent: hintLevel === 0, hintLevel }); await grantReward(r); speak.successFeedback(); }
+      else speak.gentleFeedback();
     }
   }
+  if (!word) return (<View style={s.wrap}><ScreenHeader title="🧩 كلماتي" /><Text style={{ fontSize: 16 * scale, color: colors.text }}>لا توجد كلمات في هذا المستوى</Text></View>);
   return (
-    <View style={s.wrap}>
-      <Text style={s.title}>🧩 كلماتي ({words.length} كلمة)</Text>
+    <ScrollView contentContainerStyle={s.wrap}>
+      <ScreenHeader title="🧩 كلماتي" instructionAr="اسمع الكلمة ثم ركّب حروفها بالترتيب الصحيح" />
       <View style={s.row}>{[1, 2, 3, 4].map((l) => (
-        <Pressable key={l} onPress={() => { setLevel(l); setI(0); setBuilt([]); setDone(false); }} style={[s.chip, level === l && s.chipOn]}><Text style={s.chipText}>مستوى {l}</Text></Pressable>))}
+        <ChoiceButton key={l} label={`مستوى ${l}`} state={level === l ? 'selected' : 'idle'} onPress={() => { setLevel(l); setI(0); setBuilt([]); setDone(false); setHintLevel(0); }} />))}
       </View>
-      <Text style={s.emoji}>{word.emoji}</Text>
-      <Pressable onPress={() => speakArabic(word.word)}><Text style={s.listen}>🔊 اسمع الكلمة</Text></Pressable>
-      <Text style={s.built}>{built.join('') || '…'}</Text>
-      <View style={s.row}>{shuffled.map((ch, idx) => (
-        <Pressable key={`${ch}-${idx}`} style={s.choice} onPress={() => tap(ch, idx)}><Text style={s.choiceText}>{ch}</Text></Pressable>))}
-      </View>
-      {done && <Text style={s.fb}>{built.join('') === word.word ? '🎉 كوّنت الكلمة!' : `💪 الكلمة هي: ${word.word}`}</Text>}
-      <Pressable style={s.next} onPress={() => { setI(i + 1); setBuilt([]); setDone(false); }}><Text style={s.nextText}>كلمة جديدة</Text></Pressable>
-    </View>
+      <Card>
+        <Text style={{ fontSize: 64, textAlign: 'center' }}>{word.emoji}</Text>
+        {extras.meaningAr ? <Text style={{ fontSize: 16 * scale, color: colors.muted, textAlign: 'center' }}>المعنى: {extras.meaningAr}</Text> : null}
+        {extras.exampleAr ? <Text style={{ fontSize: 16 * scale, color: colors.text, textAlign: 'center' }}>مثال: {extras.exampleAr}</Text> : null}
+        <Text style={{ fontSize: 15 * scale, color: colors.muted, textAlign: 'center' }}>المقاطع: {extras.syllables.join(' - ')}</Text>
+        <PrimaryButton label="🔊 اسمع الكلمة" color={colors.sky} onPress={() => speak.speakArabic(word.word)} />
+        <Text style={{ fontSize: 34 * scale, fontWeight: '800', color: colors.violet, textAlign: 'center' }}>{built.join('') || '…'}</Text>
+        <View style={s.row}>{shuffled.map((ch, idx) => (
+          <ChoiceButton key={`${ch}-${idx}`} label={ch} big onPress={() => tap(ch)} />))}
+        </View>
+        <HintBox resetKey={`${word.id}-${i}`} ctx={{ answer: word.word, skillId: 'ar-words-easy', exampleAr: `المقاطع: ${extras.syllables.join(' - ')}` }} onHintLevelChange={setHintLevel} />
+        {done && <><Celebration show={built.join('') === word.word} /><Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{built.join('') === word.word ? '🎉 كوّنت الكلمة!' : `💪 الكلمة هي: ${word.word} — جرّب كلمة جديدة`}</Text></>}
+        <PrimaryButton label="كلمة جديدة" color={colors.green} onPress={() => { setI(i + 1); setBuilt([]); setDone(false); setHintLevel(0); }} />
+      </Card>
+    </ScrollView>
   );
 }
 const s = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg, gap: spacing.md, alignItems: 'center' },
-  title: { fontSize: 25, fontWeight: '800', color: colors.text },
+  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  chip: { backgroundColor: colors.card, borderRadius: radii.chip, paddingVertical: 8, paddingHorizontal: 16 },
-  chipOn: { backgroundColor: colors.gold },
-  chipText: { fontSize: 15, fontWeight: '700', color: colors.text },
-  emoji: { fontSize: 72 },
-  listen: { color: colors.sky, fontWeight: '700', fontSize: 17 },
-  built: { fontSize: 34, fontWeight: '800', color: colors.violet },
-  choice: { backgroundColor: colors.card, borderRadius: radii.card, paddingVertical: 14, paddingHorizontal: 20 },
-  choiceText: { fontSize: 28, fontWeight: '800', color: colors.text },
-  fb: { fontSize: 18, fontWeight: '700', color: colors.text },
-  next: { backgroundColor: colors.green, borderRadius: radii.button, paddingVertical: 12, paddingHorizontal: 28 },
-  nextText: { color: '#fff', fontSize: 17, fontWeight: '700' },
 });

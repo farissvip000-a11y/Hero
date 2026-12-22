@@ -1,31 +1,23 @@
 import { useEffect, useState } from 'react';
 import { getSettings, saveSettings, getSessionSettings, saveSessionSettings, isParentPreview, DEFAULT_SESSION_SETTINGS, type Settings, type SessionSettings } from './engineAdapter';
-import * as speak from '../audio/speak';
-import type { LessonAudioMode } from '../audio/speak';
+import type { LessonAudioMode, LessonSpeakResult } from '../audio/speak';
 
-// 2026-12-21 audio outage root cause: speak was loaded via dynamic
-// import(), but Metro emitted speak-*.js without referencing it from
-// the entry bundle, so asyncRequire could never load it — every
-// speak call died silently in .catch(()=>undefined) (zero Audio
-// construction, zero .ogg requests, zero errors). speak is now a
-// STATIC import: the clips map already ships in the entry bundle,
-// and playback can never depend on a chunk fetch again. Failures
-// are logged to the parent-visible fallback log + console, never
-// swallowed. _layout's idle preload stays as a harmless no-op.
-type SpeakModule = typeof speak;
+// Cycle 2: the speak module (clip map + expo-audio/speech) loads lazily
+// so it stays out of the initial JS bundle. First speak call pays one
+// chunk fetch (runtime-cached by the SW afterwards); _layout preloads
+// it at idle so taps stay instant in practice.
+type SpeakModule = typeof import('../audio/speak');
+let speakMod: SpeakModule | null = null;
+let speakPromise: Promise<SpeakModule> | null = null;
 export function loadSpeak(): Promise<SpeakModule> {
-  return Promise.resolve(speak);
-}
-/** Log an audio failure from UI callers (fallback log + console). */
-export function logSpeakFailure(detail: string): void {
-  speak.logAudioFailure(detail);
+  if (!speakPromise) {
+    speakPromise = import('../audio/speak').then((m) => { speakMod = m; return m; });
+  }
+  return speakPromise;
 }
 function withSpeak(fn: (m: SpeakModule) => void): void {
-  try {
-    fn(speak);
-  } catch (e) {
-    speak.logAudioFailure(`speak call threw: ${e instanceof Error ? e.message : String(e)}`);
-  }
+  if (speakMod) fn(speakMod);
+  else void loadSpeak().then(fn).catch(() => undefined);
 }
 
 let cache: Settings = { textScale: 1, reduceMotion: false, soundOn: true };
@@ -82,14 +74,19 @@ export function useSpeak() {
   return {
     soundOn,
     speakArabic: (t: string) => { if (soundOn) withSpeak((m) => m.speakArabic(t)); },
-    speakSequenceArabic: (ts: string[]) => { if (soundOn) withSpeak((m) => { void m.speakSequenceArabic(ts); }); },
     speakEnglish: (t: string) => { if (soundOn) withSpeak((m) => m.speakEnglish(t)); },
     // Lesson content: recorded clips only, never device TTS (M10).
     speakLessonArabic: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'ar', mode); }); },
     speakLessonEnglish: (t: string, mode: LessonAudioMode = 'legacy-trial') => { if (soundOn) withSpeak((m) => { void m.speakLessonText(t, 'en', mode); }); },
     speakLetter: (n: string, w: string) => { if (soundOn) withSpeak((m) => m.speakLetter(n, w)); },
-    // Play a recorded clip by key (clip-only; missing clip = honest notice).
-    speakKey: (key: string, fallback: string) => { if (soundOn) withSpeak((m) => m.speakByKey(key, fallback, 'ar')); },
+    // Header instructions: clip-only, never device TTS (meeting 005).
+    // Resolves 'no-clip' so the header shows «قيد التسجيل» honestly.
+    speakInstruction: (t: string, lang: 'ar' | 'en' = 'ar'): Promise<LessonSpeakResult | 'sound-off'> =>
+      soundOn
+        ? loadSpeak().then((m) => m.speakInstruction(t, lang)).catch(() => 'no-clip' as const)
+        : Promise.resolve('sound-off' as const),
+    hasInstructionClip: (t: string, lang: 'ar' | 'en' = 'ar'): Promise<boolean> =>
+      loadSpeak().then((m) => m.hasInstructionClip(t, lang)).catch(() => false),
     successFeedback: () => { if (soundOn) withSpeak((m) => m.successFeedback()); },
     gentleFeedback: () => { if (soundOn) withSpeak((m) => m.gentleFeedback()); },
   };

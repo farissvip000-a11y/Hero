@@ -5,7 +5,7 @@ import { colors, radii, spacing } from '../../../src/theme/colors';
 import { useTextScale } from '../../../src/components/hooks';
 import { PrimaryButton } from '../../../src/components/ui';
 import { TestRunner } from '../../../src/components/recovery/TestRunner';
-import { lessonsBySubject, SUBJECT_META, type LessonBankItem } from '../../../src/components/recovery/lessons';
+import { lessonMetasBySubject, loadRecoveryLesson, SUBJECT_META, type LessonBankItem, type RecoveryLessonUI } from '../../../src/components/recovery/lessons';
 import {
   recordPlacement,
   selectTestItems,
@@ -22,7 +22,9 @@ export default function PlacementScreen() {
   const router = useRouter();
   const scale = useTextScale();
   const subj = subject === 'math' || subject === 'quran' || subject === 'islamic' ? subject : 'arabic';
-  const lesson = useMemo(() => lessonsBySubject(subj)[0], [subj]);
+  const [lesson, setLesson] = useState<RecoveryLessonUI | undefined>(undefined);
+  const [lessonLoaded, setLessonLoaded] = useState(false);
+  useEffect(() => { let live = true; const first = lessonMetasBySubject(subj)[0]; if (!first) { setLessonLoaded(true); return; } void loadRecoveryLesson(first.id).then((l) => { if (live) { setLesson(l); setLessonLoaded(true); } }); return () => { live = false; }; }, [subj]);
   const [items, setItems] = useState<LessonBankItem[]>([]);
   const [done, setDone] = useState(false);
   const doneRef = useRef(false);
@@ -37,7 +39,7 @@ export default function PlacementScreen() {
   if (!lesson) {
     return (
       <View style={s.center}>
-        <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>لا درس هنا بعد</Text>
+        <Text style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text }}>{lessonLoaded ? 'لا درس هنا بعد' : 'جاري التحميل…'}</Text>
         <PrimaryButton label="عودة" color={colors.sky} onPress={() => router.back()} />
       </View>
     );

@@ -170,6 +170,7 @@ class Checker:
 
     def check(self, lesson_id, collection, items, taught_letters, taught_feats,
               severity="decode", level_key=None, note=""):
+        self._cur_severity = severity
         """items: list of (word, vocalized_form_or_None)."""
         total = ok = 0
         seen = set()
@@ -203,7 +204,8 @@ class Checker:
                         "severity": sev, "note": note})
         self.lessons.append({
             "id": lesson_id, "collection": collection, "wordsChecked": total,
-            "decodable": ok, "scorePct": round(100 * ok / total, 1) if total else 100.0})
+            "decodable": ok, "severity": severity,
+            "scorePct": round(100 * ok / total, 1) if total else 100.0})
         return ok, total
 
     # ------------------------------------------------------------ tracks
@@ -243,20 +245,18 @@ class Checker:
             self.check(h["id"], "harakat", items, all_letters, set(taught_f))
 
         # 3) phonics stages in file order
-        stage_feats = {
-            "phstage-sound-awareness": set(),
-            "phstage-discrimination": set(),
-            "phstage-analysis": set(),
-            "phstage-short-vowels": set(SHORT),
-            "phstage-long-vowels": set(SHORT) | MADDS,
-            "phstage-sukoon": set(SHORT) | MADDS | {"sukun", "diphthong"},
-            "phstage-shadda": set(SHORT) | MADDS | {"sukun", "diphthong", "shadda"},
-            "phstage-tanween": set(SHORT) | MADDS | {"sukun", "diphthong", "shadda"} | TANWEENS,
-        }
+        # Round 7 «كمال»: the taught set is DATA-DRIVEN. Each phonics stage
+        # declares teachesFeatures in arabic-phonics.json; the checker
+        # accumulates them in file order, so reordering/adding a stage in
+        # the data is the sequencing fix itself (no hidden checker table).
+        # Stages: … long-vowels → hamza-forms (Round 7) → sukoon →
+        # ta-marbuta (Round 7) → shadda → tanween …
         full = set(SHORT) | MADDS | {"sukun", "diphthong", "shadda"} | TANWEENS | SPECIALS
         ph = self.load("arabic-phonics.json")
+        cumulative_feats = set()
         for st in ph["stages"]:
-            feats = stage_feats.get(st["id"], full)
+            cumulative_feats |= set(st.get("teachesFeatures", []))
+            feats = set(cumulative_feats)
             items = []
             for d in st.get("drills", []):
                 for src in [d.get("audioText", ""), d.get("answer", "")] + d.get("options", []):
@@ -268,11 +268,21 @@ class Checker:
             self.check(st["id"], "arabic-phonics", items, all_letters, feats, severity=sev)
 
         # 4) word lists by level (vocalized form = joined syllables)
+        # Round 7 sequencing: the hamza-forms stage is taught BEFORE word
+        # level 1 and the ta-marbuta stage BEFORE word level 2, so those
+        # features belong to the taught set at those levels.
         level_feats = {
-            1: set(SHORT) | {"sukun", "diphthong", "maddAlif"},
-            2: set(SHORT) | {"sukun", "diphthong", "shadda"} | MADDS,
+            1: set(SHORT) | {"sukun", "diphthong", "maddAlif", "hamzaForm"},
+            2: set(SHORT) | {"sukun", "diphthong", "shadda", "hamzaForm", "taMarbuta"} | MADDS,
             3: set(SHORT) | {"sukun", "diphthong", "shadda"} | MADDS | TANWEENS | {"taMarbuta", "alifMaqsura", "hamzaForm"},
             4: set(full),
+        }
+        # Dictation starts after the phonics foundation stages (hamza +
+        # ta-marbuta already taught), then adds shadda (L2) and tanween (L3).
+        dictation_feats = {
+            1: set(SHORT) | MADDS | {"sukun", "diphthong", "hamzaForm", "taMarbuta"},
+            2: set(SHORT) | MADDS | {"sukun", "diphthong", "hamzaForm", "taMarbuta", "shadda"},
+            3: set(full),
         }
         words = self.load("arabic-words.json")
         by_level = defaultdict(list)
@@ -300,7 +310,7 @@ class Checker:
         for lvl in dic.get("levels", []):
             items = [(it["word"], None) for it in lvl.get("items", [])]
             self.check(f"dictation-level-{lvl['level']}", "dictation", items,
-                       all_letters, level_feats.get(lvl["level"], full),
+                       all_letters, dictation_feats.get(lvl["level"], full),
                        level_key=f"dictation:{lvl['level']}")
 
         # 6) similar-letters drills (skill order 4: before madd/shadda teaching)
@@ -315,33 +325,52 @@ class Checker:
                    set(SHORT) | {"sukun", "diphthong"}, severity="exposure",
                    note="كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة")
 
-        # 7) foundation recovery lessons ar-f01 / ar-f02 (objectives = taught set)
-        foundation = {
-            "ar-f01": ({"ب", "ا"}, set(SHORT)),
-            "ar-f02": ({"ب", "ت", "ث", "ا"}, set(SHORT)),
-        }
-        for lid, (tl, tf) in foundation.items():
+        # 7) foundation recovery lessons (Round 7: every Arabic recovery
+        # lesson in index order; taught letters/features accumulate from
+        # each lesson's own teachesLetters/teachesFeatures declarations).
+        # A lesson with assumesLettersComplete starts from all letters
+        # (the arabic-letters track precedes it in the app sequence).
+        cum_letters, cum_feats = set(), set()
+        rec_index = self.load("recovery/lessons/index.json")["lessons"]
+        for lid in rec_index:
             les = self.load(f"recovery/lessons/{lid}.json")
+            if les.get("subject") != "arabic":
+                continue
+            if les.get("assumesLettersComplete"):
+                cum_letters |= all_letters
+            cum_letters |= set(les.get("teachesLetters", []))
+            cum_feats |= set(les.get("assumesFeatures", []))
+            cum_feats |= set(les.get("teachesFeatures", []))
             bank = self.load(f"recovery/lessons/{lid}.bank.json")
             items, distractors = [], []
             for step in les.get("steps", []):
                 for w in re.findall(r"«([^»]+)»", step.get("bodyAr", "") + step.get("titleAr", "")):
                     for tok in words_of(w):
                         items.append((tok, tok))
-            for it in bank.get("bank", []):
-                for o in it.get("options", []):
-                    g = o.get("glyph", "")
-                    if g and o.get("id") == it.get("correctId"):
-                        items.append((g, g))
-                    elif g:
-                        distractors.append((g, g))
-                if it.get("wordAr"):
-                    items.append((it["wordAr"], it["wordAr"]))
-            self.check(lid, "recovery-foundation", items, tl, tf,
-                       note="هدف الدرس يحدد المُعلَّم: حروف الدرس + الحركات القصيرة")
+                vis = step.get("visual", {})
+                if vis.get("wordAr"):
+                    items.append((vis["wordAr"], vis["wordAr"]))
+            for pool in [les.get("practice", []), bank.get("bank", [])]:
+                for it in pool:
+                    for o in it.get("options", []):
+                        g = o.get("labelAr") or o.get("glyph", "")
+                        if not g:
+                            continue
+                        for tok in words_of(g):
+                            # choose-picture options are picture words the
+                            # child matches by sight (exposure), not words
+                            # the child must decode letter by letter.
+                            if o.get("id") == it.get("correctId") and it.get("kind") != "choose-picture":
+                                items.append((tok, tok))
+                            else:
+                                distractors.append((tok, tok))
+                    if it.get("wordAr"):
+                        items.append((it["wordAr"], it["wordAr"]))
+            self.check(lid, "recovery-foundation", items, set(cum_letters), set(cum_feats),
+                       note="المُعلَّم من إعلانات الدروس teachesLetters/teachesFeatures تراكميًا")
             self.check(f"{lid}-distractors", "recovery-foundation", distractors,
-                       tl, tf, severity="exposure",
-                       note="مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ")
+                       set(cum_letters), set(cum_feats), severity="exposure",
+                       note="مشتتات مقصودة — تعرّض بصري لا فكّ")
 
         # 8) fluency texts (after sentences skill: everything taught)
         fl = self.load("arabic-fluency.json")
@@ -402,24 +431,26 @@ def main():
     chk = Checker(args.content).run()
 
     if args.gate:
-        # Flag-only gate: fail the build on NEW decode-severity violations
-        # beyond the recorded baseline. Content is never modified here;
-        # fixing a violation is a curriculum decision (see EXTEND.md).
-        baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
-        key = lambda v: (v["lesson"], v["form"], v["untaught"], v["severity"])
-        base_keys = {key(v) for v in baseline}
-        new_decode = [v for v in chk.violations
-                      if v["severity"] == "decode" and key(v) not in base_keys]
-        print(f"decodability gate: {len(chk.violations)} flagged "
-              f"({sum(1 for v in chk.violations if v['severity'] == 'decode')} decode), "
-              f"{len(new_decode)} new decode violations vs baseline")
-        for v in new_decode[:20]:
-            print(f"  NEW «{v['form']}» · {v['lesson']} · {v['untaught']}")
-        if new_decode:
-            print("GATE FAIL: new decodability violations — flag-only, "
-                  "resolve by curriculum decision, never by silent text edits.")
+        # Round 7 publish gate (Fariss «كمال»): FAIL the build when the
+        # decode-required rate drops below 99.5% or any decode-severity
+        # violation exists. Exposure words (picture words, distractors,
+        # auditory exposure — labeled in the data) are reported but never
+        # counted as decode-required. Content is never modified here.
+        dec_lessons = [l for l in chk.lessons if l.get("severity") == "decode"]
+        dec_total = sum(l["wordsChecked"] for l in dec_lessons)
+        dec_ok = sum(l["decodable"] for l in dec_lessons)
+        pct = round(100 * dec_ok / max(dec_total, 1), 2)
+        decode_violations = [v for v in chk.violations if v["severity"] == "decode"]
+        print(f"decodability gate: decode-required {dec_ok}/{dec_total} = {pct}% "
+              f"(threshold 99.5%), decode violations: {len(decode_violations)}, "
+              f"exposure flagged: {sum(1 for v in chk.violations if v['severity'] == 'exposure')}")
+        for v in decode_violations[:20]:
+            print(f"  DECODE «{v['form']}» · {v['lesson']} · {v['untaught']}")
+        if pct < 99.5 or decode_violations:
+            print("GATE FAIL: decodability below 99.5% — resolve by sequencing/"
+                  "labeling decisions, never by silent text edits.")
             return 1
-        print("GATE PASS: no new decode violations.")
+        print("GATE PASS: decode-required >= 99.5% with zero decode violations.")
         return 0
 
     scores = {"camelTools": CAMEL, "lessons": chk.lessons,
@@ -431,7 +462,13 @@ def main():
                   "bySeverity": dict(Counter(v["severity"] for v in chk.violations)),
                   "byCollection": dict(Counter(v["collection"] for v in chk.violations)),
                   "topUntaught": Counter(v["untaught"] for v in chk.violations).most_common(15),
+                  "decodeRequired": {
+                      "words": sum(l["wordsChecked"] for l in chk.lessons if l.get("severity") == "decode"),
+                      "decodable": sum(l["decodable"] for l in chk.lessons if l.get("severity") == "decode"),
+                  },
               }}
+    _dr = scores["totals"]["decodeRequired"]
+    scores["totals"]["decodeRequired"]["pct"] = round(100 * _dr["decodable"] / max(_dr["words"], 1), 2)
     (out / "decodability/scores.json").write_text(
         json.dumps(scores, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "decodability/violations.json").write_text(

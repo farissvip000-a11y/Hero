@@ -1,0 +1,412 @@
+{
+ "id": "ict-3-2",
+ "subject": "ict",
+ "titleAr": "مُكَوِّنَاتُ ٱلْحَاسُوبِ",
+ "objectiveAr": "يَتَعَرَّفُ ٱلطِّفْلُ عَلَى مُكَوِّنَاتِ ٱلْحَاسُوبِ ٱلْأَسَاسِيَّةِ وَوَظِيفَةِ كُلِّ مُكَوِّنٍ.",
+ "skillId": "ict-computer-parts",
+ "matrixSkillId": "ict-3-2",
+ "sourceAr": "تكنولوجيا المعلومات الصف الرابع — هيكل الوحدة من كتاب التكنولوجيا والدروس أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "ٱلشَّاشَةُ",
+   "bodyAr": "ٱلشَّاشَةُ تُرِينِي ٱلصُّوَرَ وَٱلْكَلِمَاتِ. أَنْظُرُ إِلَى ٱلشَّاشَةِ عِنْدَمَا أَلْعَبُ وَأَتَعَلَّمُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلشَّاشَةُ",
+    "emoji": "🖥️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_315c8914f2",
+    "gen_ar_e7bacebecd"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "لَوْحَةُ ٱلْمَفَاتِيحِ",
+   "bodyAr": "لَوْحَةُ ٱلْمَفَاتِيحِ فِيهَا حُرُوفٌ وَأَرْقَامٌ. أَضْغَطُ ٱلْمَفَاتِيحَ لِأَكْتُبَ ٱلْكَلِمَاتِ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "لَوْحَةُ ٱلْمَفَاتِيحِ",
+    "emoji": "⌨️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_fe2de112c4",
+    "gen_ar_3ab5ac2f8c"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْفَأْرَةُ",
+   "bodyAr": "ٱلْفَأْرَةُ تُحَرِّكُ ٱلسَّهْمَ عَلَى ٱلشَّاشَةِ. أُحَرِّكُ ٱلْفَأْرَةَ بِيَدِي وَأَضْغَطُهَا لِأَخْتَارَ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْفَأْرَةُ",
+    "emoji": "🖱️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_08bcd598cd",
+    "gen_ar_b8c470250c"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "وَحْدَةُ ٱلنِّظَامِ",
+   "bodyAr": "وَحْدَةُ ٱلنِّظَامِ هِيَ عَقْلُ ٱلْحَاسُوبِ. فِيهَا تَعْمَلُ ٱلْبَرَامِجُ وَتُحْفَظُ ٱلْمَعْلُومَاتُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "وَحْدَةُ ٱلنِّظَامِ",
+    "emoji": "🖥️"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_2452b54dc9",
+    "gen_ar_de19a2db5f"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلشَّاشَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلشَّاشَةُ",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "لَوْحَةُ ٱلْمَفَاتِيحِ",
+     "emoji": "⌨️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "وَحْدَةُ ٱلنِّظَامِ",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْفَأْرَةُ",
+     "emoji": "🖱️"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلشَّاشَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "عَقْلُ ٱلْحَاسُوبِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تُرِينِي ٱلصُّوَرَ وَٱلْكَلِمَاتِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَكْتُبُ بِهَا ٱلْحُرُوفَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تُحَرِّكُ ٱلسَّهْمَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "وظيفة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «لَوْحَةُ ٱلْمَفَاتِيحِ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلشَّاشَةُ",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "وَحْدَةُ ٱلنِّظَامِ",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "لَوْحَةُ ٱلْمَفَاتِيحِ",
+     "emoji": "⌨️"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْفَأْرَةُ",
+     "emoji": "🖱️"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «لَوْحَةُ ٱلْمَفَاتِيحِ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "عَقْلُ ٱلْحَاسُوبِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تُحَرِّكُ ٱلسَّهْمَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَسْمَعُ بِهَا ٱلصَّوْتَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "أَكْتُبُ بِهَا ٱلْحُرُوفَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "وظيفة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْفَأْرَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْفَأْرَةُ",
+     "emoji": "🖱️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "وَحْدَةُ ٱلنِّظَامِ",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "o3",
+     "labelAr": "لَوْحَةُ ٱلْمَفَاتِيحِ",
+     "emoji": "⌨️"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلشَّاشَةُ",
+     "emoji": "🖥️"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْفَأْرَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "عَقْلُ ٱلْحَاسُوبِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تُحَرِّكُ ٱلسَّهْمَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَسْمَعُ بِهَا ٱلصَّوْتَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تَطْبَعُ ٱلْوَرَقَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "وظيفة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ict-3-2-A-00",
+    "ict-3-2-A-01",
+    "ict-3-2-A-02",
+    "ict-3-2-A-03",
+    "ict-3-2-A-04",
+    "ict-3-2-A-05",
+    "ict-3-2-A-06",
+    "ict-3-2-A-07",
+    "ict-3-2-A-10",
+    "ict-3-2-A-11",
+    "ict-3-2-A-12",
+    "ict-3-2-A-13",
+    "ict-3-2-A-14",
+    "ict-3-2-A-15",
+    "ict-3-2-A-16"
+   ],
+   "b": [
+    "ict-3-2-B-00",
+    "ict-3-2-B-01",
+    "ict-3-2-B-02",
+    "ict-3-2-B-03",
+    "ict-3-2-B-04",
+    "ict-3-2-B-05",
+    "ict-3-2-B-06",
+    "ict-3-2-B-17",
+    "ict-3-2-B-10",
+    "ict-3-2-B-11",
+    "ict-3-2-B-12",
+    "ict-3-2-B-13",
+    "ict-3-2-B-14",
+    "ict-3-2-B-15",
+    "ict-3-2-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ict-3-2-A-00",
+    "ict-3-2-A-01",
+    "ict-3-2-A-02",
+    "ict-3-2-A-03",
+    "ict-3-2-A-04",
+    "ict-3-2-A-10",
+    "ict-3-2-A-11",
+    "ict-3-2-A-12",
+    "ict-3-2-A-13",
+    "ict-3-2-A-14"
+   ],
+   "b": [
+    "ict-3-2-B-00",
+    "ict-3-2-B-01",
+    "ict-3-2-B-02",
+    "ict-3-2-B-03",
+    "ict-3-2-B-04",
+    "ict-3-2-B-17",
+    "ict-3-2-B-10",
+    "ict-3-2-B-11",
+    "ict-3-2-B-12",
+    "ict-3-2-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ict-3-2.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "أشيروا مع الطفل إلى شاشة الحاسوب ولوحة مفاتيحه وفأرته وسمّوا كل جزء.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_315c8914f2",
+   "gen_ar_e7bacebecd",
+   "gen_ar_fe2de112c4",
+   "gen_ar_3ab5ac2f8c",
+   "gen_ar_08bcd598cd",
+   "gen_ar_b8c470250c",
+   "gen_ar_2452b54dc9",
+   "gen_ar_de19a2db5f"
+  ]
+ }
+}

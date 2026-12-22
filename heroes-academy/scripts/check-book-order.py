@@ -70,12 +70,15 @@ chk(len(m55) == 1 and m55[0]["titleAsPrinted"] == "تمرين عام" and m55[0]
 # Art appendix visible, not a lesson
 art = next(s for s in subjects_doc["subjects"] if s["id"] == "art")
 chk(art["units"][-1]["lessons"][-1]["kind"] == "appendix", "art appendix kind missing")
-# Islamic children: 8 surahs, only Ash-Shams built (official reciter clip)
+# Islamic children: 8 surahs, all built (meeting 005 Team 3: complete
+# official-reciter Alafasy set, 283 ayahs + independent basmala)
 isl = next(s for s in subjects_doc["subjects"] if s["id"] == "islamic")
 children = [c for u in isl["units"] for l in u["lessons"] for c in l.get("children", [])]
 chk(len(children) == 8, f"islamic surah children {len(children)} != 8")
-chk([c["id"] for c in children if c["status"] == "built"] == ["is-1-h1"],
-    "islamic built surahs must be only is-1-h1 (Ash-Shams)")
+chk([c["id"] for c in children if c["status"] == "built"] ==
+    ["is-1-h1", "is-1-h2", "is-1-h3", "is-1-h4", "is-1-h5",
+     "is-1-t1", "is-1-t2", "is-1-t3"],
+    "islamic built surahs must be all 8 in book order (meeting 005)")
 # Foundation separate, never covers a book lesson
 for sid, lessons in foundation["subjects"].items():
     for l in lessons:

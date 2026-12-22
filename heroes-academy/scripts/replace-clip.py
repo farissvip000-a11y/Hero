@@ -107,10 +107,10 @@ def main():
     tmp.replace(target)
 
     # review status: replaced clips always need a fresh human listen
-    data = {"version": 1, "statuses": {}}
+    data = {"exceptions": {}}
     if REVIEW_JSON.is_file():
         data = json.loads(REVIEW_JSON.read_text(encoding="utf-8"))
-    data.setdefault("statuses", {})[args.key] = "replaced-pending-review"
+    data.setdefault("exceptions", {})[args.key] = "replaced-pending-review"
     data["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     REVIEW_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 

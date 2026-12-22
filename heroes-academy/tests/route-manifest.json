@@ -1,5 +1,5 @@
 {
- "baseline": "v0.10.0 snapshot 0d16b84 (meeting 004 A§2+B§3+C routes)",
+ "baseline": "v0.10.0 snapshot 0d16b84 (meeting 004) + meeting 005: 7 Quran lessons is-1-h2..h5,is-1-t1..t3 (34 recovery lessons)",
  "routes": [
   "_layout.tsx",
   "arabic/[id].tsx",
@@ -79,6 +79,13 @@
   "ict-1-1",
   "ict-3-2",
   "is-1-h1",
+  "is-1-h2",
+  "is-1-h3",
+  "is-1-h4",
+  "is-1-h5",
+  "is-1-t1",
+  "is-1-t2",
+  "is-1-t3",
   "is-2-3"
  ],
  "contentFiles": [

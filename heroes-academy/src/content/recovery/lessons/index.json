@@ -1,11 +1,38 @@
 {
-  "lessons": [
-    "ar-f01",
-    "ma-f01",
-    "ar-f02",
-    "ma-f02",
-    "ma-f03",
-    "is-1-h1",
-    "is-2-3"
-  ]
+ "lessons": [
+  "ar-f01",
+  "ar-f02",
+  "ar-hamza-forms",
+  "ar-ta-marbuta",
+  "ar-f03-blending",
+  "ar-f04-words",
+  "ar-f05-sentences",
+  "ar-f06-dictation",
+  "ma-f01",
+  "ma-f02",
+  "ma-f03",
+  "ma-f04-even-odd",
+  "ma-f05-compare-100",
+  "ma-f06-place-value",
+  "ma-f07-shapes",
+  "sc-1-1",
+  "sc-1-2",
+  "sc-1-3",
+  "sc-1-4",
+  "sc-2-1",
+  "sc-2-2",
+  "en-f01-letters",
+  "en-f02-cvc",
+  "ict-1-1",
+  "ict-3-2",
+  "is-1-h1",
+  "is-1-h2",
+  "is-1-h3",
+  "is-1-h4",
+  "is-1-h5",
+  "is-1-t1",
+  "is-1-t2",
+  "is-1-t3",
+  "is-2-3"
+ ]
 }

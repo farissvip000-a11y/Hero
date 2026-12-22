@@ -1,0 +1,412 @@
+{
+ "id": "sc-1-4",
+ "subject": "science",
+ "titleAr": "تَدْرِيبٌ عَامٌّ: ٱلْجِهَازُ ٱلْحَرَكِيُّ",
+ "objectiveAr": "يُرَاجِعُ ٱلطِّفْلُ وَحْدَةَ ٱلْجِهَازِ ٱلْحَرَكِيِّ وَيُعالِجُ أَخْطَاءَهُ ٱلشَّائِعَةَ.",
+ "skillId": "sc-unit1-review",
+ "matrixSkillId": "sc-1-4",
+ "sourceAr": "علوم الصف الرابع — هيكل الوحدة من كتاب العلوم (g4-science.pdf) والدروس والتمارين أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "نُرَاجِعُ ٱلْعِظَامَ",
+   "bodyAr": "ٱلْجُمْجُمَةُ تَحْمِي ٱلدِّمَاغَ. ٱلْقَفَصُ ٱلصَّدْرِيُّ يَحْمِي ٱلْقَلْبَ. ٱلْعَمُودُ ٱلْفَقْرِيُّ يُسَاعِدُنِي عَلَى ٱلْوُقُوفِ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْعِظَامُ",
+    "emoji": "🦴"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_7e52d55172",
+    "gen_ar_3a1a5fc6bd"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "نُرَاجِعُ ٱلْعَضَلَاتِ",
+   "bodyAr": "ٱلْعَضَلَاتُ تَشُدُّ ٱلْعِظَامَ فَنَتَحَرَّكُ. عَضَلَةُ ٱلذِّرَاعِ تَثْنِي ٱلذِّرَاعَ، وَعَضَلَةُ ٱلسَّاقِ تُسَاعِدُ عَلَى ٱلْمَشْيِ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْعَضَلَاتُ",
+    "emoji": "💪"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_405f9ef405",
+    "gen_ar_6b6891f7e0"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْعِظَامُ وَٱلْعَضَلَاتُ مَعًا",
+   "bodyAr": "ٱلْعِظَامُ وَٱلْعَضَلَاتُ وَٱلْمَفَاصِلُ مَعًا تُكَوِّنُ «ٱلْجِهَازَ ٱلْحَرَكِيَّ». بِهِ أَمْشِي وَأَجْرِي وَأَقْفِزُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْجِهَازُ ٱلْحَرَكِيُّ",
+    "emoji": "🏃"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_0ba7c289d9",
+    "gen_ar_984d89e9be"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "أُحَافِظُ عَلَى جِهَازِي ٱلْحَرَكِيِّ",
+   "bodyAr": "أَلْعَبُ بِأَمَانٍ، وَآكُلُ غِذَاءً جَيِّدًا، وَأَجْلِسُ مُسْتَقِيمًا. هَكَذَا تَبْقَى عِظَامِي وَعَضَلَاتِي قَوِيَّةً.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْغِذَاءُ ٱلْجَيِّدُ",
+    "emoji": "🥛"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_12a9f3f0a5",
+    "gen_ar_f195bc6ff8"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْجُمْجُمَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْجُمْجُمَةُ",
+     "emoji": "💀"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْعَضَلَةُ",
+     "emoji": "💪"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْقَفَصُ ٱلصَّدْرِيُّ",
+     "emoji": "🫁"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْجُمْجُمَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "يَحْمِي ٱلْقَلْبَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تَحْمِي ٱلدِّمَاغَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "تَشُدُّ ٱلْعَظْمَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْقَفَصُ ٱلصَّدْرِيُّ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْجُمْجُمَةُ",
+     "emoji": "💀"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْقَفَصُ ٱلصَّدْرِيُّ",
+     "emoji": "🫁"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْعَضَلَةُ",
+     "emoji": "💪"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْقَفَصُ ٱلصَّدْرِيُّ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَشُدُّ ٱلْعَظْمَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْعِظَامُ وَٱلْعَضَلَاتُ وَٱلْمَفَاصِلُ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "يَحْمِي ٱلْقَلْبَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْعَضَلَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْعَضَلَةُ",
+     "emoji": "💪"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَفْصِلُ",
+     "emoji": "🦵"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْجُمْجُمَةُ",
+     "emoji": "💀"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْقَفَصُ ٱلصَّدْرِيُّ",
+     "emoji": "🫁"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْعَضَلَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْعِظَامُ وَٱلْعَضَلَاتُ وَٱلْمَفَاصِلُ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تَشُدُّ ٱلْعَظْمَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "مَكَانُ ٱلْتِقَاءِ عَظْمَتَيْنِ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "يُسَاعِدُ عَلَى ٱلْوُقُوفِ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "sc-1-4-A-00",
+    "sc-1-4-A-01",
+    "sc-1-4-A-02",
+    "sc-1-4-A-03",
+    "sc-1-4-A-04",
+    "sc-1-4-A-05",
+    "sc-1-4-A-06",
+    "sc-1-4-A-07",
+    "sc-1-4-A-10",
+    "sc-1-4-A-11",
+    "sc-1-4-A-12",
+    "sc-1-4-A-13",
+    "sc-1-4-A-14",
+    "sc-1-4-A-15",
+    "sc-1-4-A-16"
+   ],
+   "b": [
+    "sc-1-4-B-00",
+    "sc-1-4-B-01",
+    "sc-1-4-B-02",
+    "sc-1-4-B-03",
+    "sc-1-4-B-04",
+    "sc-1-4-B-05",
+    "sc-1-4-B-06",
+    "sc-1-4-B-17",
+    "sc-1-4-B-10",
+    "sc-1-4-B-11",
+    "sc-1-4-B-12",
+    "sc-1-4-B-13",
+    "sc-1-4-B-14",
+    "sc-1-4-B-15",
+    "sc-1-4-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "sc-1-4-A-00",
+    "sc-1-4-A-01",
+    "sc-1-4-A-02",
+    "sc-1-4-A-03",
+    "sc-1-4-A-04",
+    "sc-1-4-A-10",
+    "sc-1-4-A-11",
+    "sc-1-4-A-12",
+    "sc-1-4-A-13",
+    "sc-1-4-A-14"
+   ],
+   "b": [
+    "sc-1-4-B-00",
+    "sc-1-4-B-01",
+    "sc-1-4-B-02",
+    "sc-1-4-B-03",
+    "sc-1-4-B-04",
+    "sc-1-4-B-17",
+    "sc-1-4-B-10",
+    "sc-1-4-B-11",
+    "sc-1-4-B-12",
+    "sc-1-4-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "sc-1-4.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "راجعوا مع الطفل أسماء العظام والعضلات أثناء اللعب، واسألوه عن وظيفة كل جزء.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_7e52d55172",
+   "gen_ar_3a1a5fc6bd",
+   "gen_ar_405f9ef405",
+   "gen_ar_6b6891f7e0",
+   "gen_ar_0ba7c289d9",
+   "gen_ar_984d89e9be",
+   "gen_ar_12a9f3f0a5",
+   "gen_ar_f195bc6ff8"
+  ]
+ }
+}

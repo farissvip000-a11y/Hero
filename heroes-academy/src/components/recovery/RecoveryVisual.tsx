@@ -9,6 +9,8 @@ import { useTextScale } from '../hooks';
 import { toEasternDigits } from '../../recovery/progress';
 import { bigLetterIsTarget, harakaTargetIndex, scatterRects } from '../../engine/recoveryGuards';
 import type { RecoveryVisual } from './lessons';
+import { isApprovedClip, isMachineVerifiedQuranClip } from '../../audio/approval';
+import { parseQuranKey, queueForAyah, sharedQuranPlayer } from '../../audio/quranQueue';
 
 const HARAKA_FORMS: Record<string, string> = { fatha: 'َ', kasra: 'ِ', damma: 'ُ' };
 
@@ -128,7 +130,7 @@ export function RecoveryVisualView({
         <View style={s.row} accessibilityLabel="تسلسل أرقام">
           {items.map((n, i) => (
             <View key={`${resetKey}-${i}`} style={[s.seqCell, n === null && s.seqMissing]}>
-              <Text style={{ fontSize: 36 * scale, fontWeight: '900', color: n === null ? colors.orange : colors.text }}>
+              <Text style={{ fontSize: 30 * scale, fontWeight: '900', color: n === null ? colors.orange : colors.text }}>
                 {n === null ? '؟' : toEasternDigits(n)}
               </Text>
             </View>
@@ -141,11 +143,11 @@ export function RecoveryVisualView({
       return (
         <View style={s.center}>
           {visual.emoji ? <Text style={{ fontSize: 56 * scale }}>{visual.emoji}</Text> : null}
-          <Text style={{ fontSize: 40 * scale, fontWeight: '900', color: colors.text, lineHeight: 80 * scale }}>{visual.wordAr ?? ''}</Text>
+          <Text style={{ fontSize: 40 * scale, fontWeight: '900', color: colors.text }}>{visual.wordAr ?? ''}</Text>
           <View style={s.row}>
             {letters.map((l, i) => (
               <View key={`${resetKey}-${i}`} style={s.seqCell}>
-                <Text style={{ fontSize: 32 * scale, fontWeight: '900', color: colors.text, lineHeight: 64 * scale }}>{l}</Text>
+                <Text style={{ fontSize: 30 * scale, fontWeight: '900', color: colors.text }}>{l}</Text>
               </View>
             ))}
           </View>
@@ -171,20 +173,10 @@ export function RecoveryVisualView({
       );
     }
     case 'quran-ayahs': {
-      // Verbatim Tanzil ayahs, one row each; reciter audio rides the gate button.
-      const ayahs = visual.ayahs ?? [];
-      return (
-        <View style={{ gap: spacing.xs, alignItems: 'stretch' }}>
-          {ayahs.map((a) => (
-            <Text
-              key={a.n}
-              style={{ fontSize: 26 * scale, fontWeight: '700', color: colors.text, textAlign: 'center', lineHeight: 52 * scale }}
-            >
-              {a.text} ﴿{toEasternDigits(a.n)}﴾
-            </Text>
-          ))}
-        </View>
-      );
+      // Verbatim Tanzil ayahs, one row each (meeting 005 Team 3: tap a
+      // row to hear that ayah; the playing ayah highlights; a pending
+      // ear-priority ayah is honest text-only «قريبًا» — never TTS).
+      return <QuranAyahsView ayahs={visual.ayahs ?? []} interactive={interactive} />;
     }
     case 'hadith-card': {
       // Verbatim hadith text with its takhrij always shown beneath it.
@@ -229,6 +221,89 @@ export function RecoveryVisualView({
 
 function highlightFirst(word: string): string {
   return word;
+}
+
+function QuranAyahsView({
+  ayahs,
+  interactive,
+}: {
+  ayahs: { n: number; text: string; audioKey: string }[];
+  interactive: boolean;
+}) {
+  const scale = useTextScale();
+  const [currentKey, setCurrentKey] = useState<string | null>(
+    sharedQuranPlayer.current?.key ?? null,
+  );
+  useEffect(() => {
+    const unsub = sharedQuranPlayer.subscribe((e) => {
+      setCurrentKey(e.type === 'item' ? e.item.key : null);
+    });
+    return unsub;
+  }, []);
+  return (
+    <View style={{ gap: spacing.xs, alignItems: 'stretch' }}>
+      {ayahs.map((a) => {
+        const playable = isApprovedClip(a.audioKey) || isMachineVerifiedQuranClip(a.audioKey);
+        const isCurrent = currentKey === a.audioKey;
+        const rowStyle = [
+          s.ayahRow,
+          isCurrent && s.ayahRowCurrent,
+          !playable && s.ayahRowPending,
+        ];
+        const content = (
+          <Text
+            style={{
+              fontSize: 21 * scale,
+              fontWeight: isCurrent ? '900' : '700',
+              color: colors.text,
+              textAlign: 'center',
+              lineHeight: 32 * scale,
+            }}
+          >
+            {isCurrent ? '🔊 ' : ''}
+            {a.text} ﴿{toEasternDigits(a.n)}﴾
+            {!playable ? ' · التلاوة قريبًا' : ''}
+          </Text>
+        );
+        if (!interactive || !playable) {
+          return (
+            <View
+              key={a.n}
+              style={rowStyle}
+              accessibilityLabel={
+                playable
+                  ? `الآية ${toEasternDigits(a.n)}`
+                  : `الآية ${toEasternDigits(a.n)}: التلاوة بصوت القارئ قريبًا`
+              }
+            >
+              {content}
+            </View>
+          );
+        }
+        return (
+          <Pressable
+            key={a.n}
+            focusable
+            accessibilityRole="button"
+            accessibilityLabel={`اسمع الآية ${toEasternDigits(a.n)} بصوت القارئ`}
+            accessibilityState={{ selected: isCurrent }}
+            style={rowStyle}
+            onPress={() => {
+              const parsed = parseQuranKey(a.audioKey);
+              if (!parsed) return;
+              void sharedQuranPlayer.play(
+                queueForAyah(parsed.surah, parsed.ayah, 1, {
+                  isPlayable: (k) => isApprovedClip(k) || isMachineVerifiedQuranClip(k),
+                }),
+              );
+            }}
+          >
+            {content}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 }
 
 function HarakatCards({
@@ -473,6 +548,18 @@ function TenFrame({
 
 const s = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.sm },
+  ayahRow: {
+    minHeight: 48,
+    justifyContent: 'center',
+    borderRadius: radii.card,
+    borderWidth: 2,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+  },
+  ayahRowCurrent: { borderColor: colors.success, backgroundColor: colors.correctBg },
+  ayahRowPending: { backgroundColor: colors.surfaceAlt },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center', alignItems: 'center' },
   glyphCard: {
     minWidth: 88,

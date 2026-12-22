@@ -1,10 +1,58 @@
 import { Platform, Vibration } from 'react-native';
 import { Asset } from 'expo-asset';
-import * as Speech from 'expo-speech';
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import type { AudioPlayer } from 'expo-audio';
+
+// Round 7 resilience: expo-audio/expo-speech web modules can throw at
+// import time in some browsers ("Module implementation must be a
+// class"), which used to kill ALL audio silently. Load them lazily
+// with a guard; on web, fall back to HTMLAudioElement/speechSynthesis
+// so recorded clips still play.
+type AudioModule = typeof import('expo-audio');
+type SpeechModule = typeof import('expo-speech');
+let audioMod: AudioModule | null | undefined;
+let speechMod: SpeechModule | null | undefined;
+function loadAudioMod(): AudioModule | null {
+  if (audioMod === undefined) {
+    try { audioMod = require('expo-audio') as AudioModule; } catch { audioMod = null; }
+  }
+  return audioMod;
+}
+function loadSpeechMod(): SpeechModule | null {
+  if (speechMod === undefined) {
+    try { speechMod = require('expo-speech') as SpeechModule; } catch { speechMod = null; }
+  }
+  return speechMod;
+}
+let webAudioEl: { pause(): void } | null = null;
+function playWebAudio(uri: string): boolean {
+  try {
+    const g = globalThis as { Audio?: new (src?: string) => { play(): Promise<void>; pause(): void } };
+    if (!g.Audio) return false;
+    if (webAudioEl) { try { webAudioEl.pause(); } catch { /* noop */ } }
+    const el = new g.Audio(uri);
+    webAudioEl = el;
+    void el.play().catch(() => undefined);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function stopSpeech(): void {
+  const sm = loadSpeechMod();
+  if (sm) { try { sm.stop(); } catch { /* noop */ } return; }
+  try { (globalThis as { speechSynthesis?: { cancel(): void } }).speechSynthesis?.cancel(); } catch { /* noop */ }
+}
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CLIPS, KEY_ALIAS, TEXT_TO_KEY } from './clips';
+import {
+  loadClipIndex, loadTextToKey, clipIndexSync, textToKeySync,
+  resolveClipKey, clipUriSync, type ClipSource,
+} from './clipSource';
+// Meeting 005: clip resolution lives outside the Metro graph on web
+// (static docs/audio + lazy JSON manifests — see clipSource.web.ts);
+// native keeps the bundled clips.ts maps via clipSource.ts.
 import { isBlockedClip, canUseInLesson } from './approval';
+import { refreshStudioOverlay, studioTakeUri, hasFarissOverride } from './studioOverlay';
+import { farissTextKey } from '../engine/lessonRecording';
 
 // أولوية الصوت: مقطع مسجّل (assets/audio) ثم نطق الجهاز احتياطيًا فقط عند غياب المقطع.
 // لتسجيلات بشرية حقيقية لاحقًا: استبدل ملفات .ogg بنفس المفاتيح (انظر AUDIO.md).
@@ -35,10 +83,12 @@ const playerPool = new Map<string, AudioPlayer>();
 function warmPlayer(key: string): void {
   const resolved = resolveKey(key);
   if (playerPool.has(resolved) || isBlockedClip(resolved)) return;
-  const source = CLIPS[resolved];
+  const source = clipIndexSync()?.clips[resolved];
   if (!source) return;
+  const am = loadAudioMod();
+  if (!am) return;
   try {
-    const player = createAudioPlayer(source);
+    const player = am.createAudioPlayer(source);
     playerPool.set(resolved, player);
     // Evict oldest idle players beyond the cap (never the playing one).
     while (playerPool.size > POOL_MAX_PLAYERS) {
@@ -59,7 +109,15 @@ export function warmPlayerCount(): number {
 }
 
 function resolveKey(key: string): string {
-  return KEY_ALIAS[key] ?? key;
+  return resolveClipKey(key);
+}
+
+/** Load index (and optionally text maps); returns false on fetch failure. */
+async function ensureClipIndex(): Promise<boolean> {
+  try { await loadClipIndex(); return true; } catch { return false; }
+}
+async function ensureTextToKey(): Promise<boolean> {
+  try { await loadTextToKey(); return true; } catch { return false; }
 }
 
 // ---------------------------------------------------------------------------
@@ -72,10 +130,12 @@ function resolveKey(key: string): string {
 let textByKey: Map<string, string[]> | null = null;
 
 function buildTextIndex(): Map<string, string[]> {
-  if (textByKey) return textByKey;
+  if (textByKey && textByKey.size) return textByKey;
   const map = new Map<string, string[]>();
+  const ttk = textToKeySync();
+  if (!ttk) return map; // not loaded yet (web): diagnostics only, retry later
   for (const lang of ['ar', 'en'] as const) {
-    for (const [text, key] of Object.entries(TEXT_TO_KEY[lang])) {
+    for (const [text, key] of Object.entries(ttk[lang])) {
       const list = map.get(key);
       if (list) list.push(text);
       else map.set(key, [text]);
@@ -96,8 +156,9 @@ export function getClipTexts(key: string): string[] {
 }
 
 /** True when a recorded clip exists for the key (alias-aware). */
-export function hasClip(key: string): boolean {
-  return resolveKey(key) in CLIPS;
+export async function hasClip(key: string): Promise<boolean> {
+  if (!(await ensureClipIndex())) return false;
+  return resolveKey(key) in (clipIndexSync()?.clips ?? {});
 }
 
 // ---------------------------------------------------------------------------
@@ -179,10 +240,18 @@ void loadAudioFallbackLog();
 
 /** Play a recorded clip by key. Returns false when no clip exists or playback fails. */
 export async function playClip(key: string): Promise<boolean> {
+  await ensureClipIndex(); // web: lazy manifest fetch on first audio use
   const resolved = resolveKey(key);
+  // Round 7: studio approvals unlock instantly — refresh once per call
+  // chain (cheap AsyncStorage read) so a fresh approval plays at once.
+  await refreshStudioOverlay();
+  const studioUri = studioTakeUri(resolved);
   // Lifecycle gate: a blocked clip's audio speaks different words than the
   // lesson shows — it must never reach the child (see engine/audioGate.ts).
-  if (isBlockedClip(resolved)) {
+  // Meeting 005: Fariss's own recording replaces that audio, so the ban
+  // does not apply when his take is what will play (Quran keys can never
+  // carry an override — enforced in studioOverlay/lessonRecording).
+  if (!studioUri && isBlockedClip(resolved)) {
     recordFallback({
       reason: 'blocked-text-mismatch',
       key,
@@ -192,7 +261,7 @@ export async function playClip(key: string): Promise<boolean> {
     });
     return false;
   }
-  const source = CLIPS[resolved];
+  const source: ClipSource | undefined = studioUri ? { uri: studioUri } : clipIndexSync()?.clips[resolved];
   if (!source) {
     recordFallback({
       reason: 'missing-clip',
@@ -203,10 +272,27 @@ export async function playClip(key: string): Promise<boolean> {
     });
     return false;
   }
+  // Meeting 005: Fariss's web recording is an IndexedDB blob: URL —
+  // HTMLAudioElement plays it directly and immediately.
+  if (Platform.OS === 'web' && studioUri && playWebAudio(studioUri)) return true;
+  const am = loadAudioMod();
+  if (!am) {
+    // Web fallback: plain HTMLAudioElement playback of the clip file.
+    const uri = studioUri ?? clipUri(resolved);
+    if (uri && playWebAudio(uri)) return true;
+    recordFallback({
+      reason: 'playback-failed',
+      key,
+      resolvedKey: resolved !== key ? resolved : undefined,
+      text: getClipText(resolved),
+      lang: langOfKey(resolved),
+    });
+    return false;
+  }
   try {
     if (!modeReady) {
       modeReady = true;
-      await setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+      await am.setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
     }
     if (current) {
       try {
@@ -216,15 +302,15 @@ export async function playClip(key: string): Promise<boolean> {
       } catch { /* already released */ }
       current = null;
     }
-    Speech.stop();
-    const warm = playerPool.get(resolved);
+    stopSpeech();
+    const warm = studioUri ? undefined : playerPool.get(resolved);
     if (warm) {
       current = warm;
       try { await warm.seekTo(0); } catch { /* fresh players start at 0 anyway */ }
       warm.play();
       return true;
     }
-    current = createAudioPlayer(source);
+    current = am.createAudioPlayer(source);
     current.play();
     return true;
   } catch {
@@ -240,7 +326,19 @@ export async function playClip(key: string): Promise<boolean> {
 }
 
 function tts(text: string, lang: 'ar' | 'en'): void {
-  Speech.speak(text, { language: lang, rate: 0.9 });
+  const sm = loadSpeechMod();
+  if (sm) {
+    try { sm.speak(text, { language: lang, rate: 0.9 }); return; } catch { /* fall through */ }
+  }
+  try {
+    const g = globalThis as { speechSynthesis?: { speak(u: unknown): void }; SpeechSynthesisUtterance?: new (t: string) => { lang: string; rate: number } };
+    if (g.speechSynthesis && g.SpeechSynthesisUtterance) {
+      const u = new g.SpeechSynthesisUtterance(text);
+      u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
+      u.rate = 0.9;
+      g.speechSynthesis.speak(u);
+    }
+  } catch { /* TTS is best-effort fallback only */ }
 }
 
 /** Play the recorded clip for `key`; fall back to device TTS of `fallbackText` only if missing. */
@@ -271,7 +369,16 @@ export type LessonSpeakResult = 'played' | 'gate-blocked' | 'no-clip';
 
 /** Play a lesson clip if the lifecycle gate allows it. Never uses TTS. */
 export async function playLessonClip(key: string, mode: LessonAudioMode): Promise<LessonSpeakResult> {
+  await ensureClipIndex();
   const resolved = resolveKey(key);
+  // Meeting 005: Fariss's recording («بصوت فارس») ranks highest and plays
+  // immediately in the lesson, above generated/human clips and the gate
+  // that governs them. Quran keys never carry an override.
+  await refreshStudioOverlay();
+  if (hasFarissOverride(resolved)) {
+    const ok = await playClip(key);
+    return ok ? 'played' : 'no-clip';
+  }
   if (!canUseInLesson(resolved, mode)) {
     recordFallback({
       reason: 'lesson-tts-blocked',
@@ -287,9 +394,10 @@ export async function playLessonClip(key: string, mode: LessonAudioMode): Promis
 }
 
 /** True when a recorded clip exists for this exact spoken text. */
-export function hasClipForText(text: string, lang: 'ar' | 'en' = 'ar'): boolean {
-  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
-  return !!key && hasClip(key);
+export async function hasClipForText(text: string, lang: 'ar' | 'en' = 'ar'): Promise<boolean> {
+  if (!(await ensureTextToKey())) return false;
+  const key = textToKeySync()?.[lang][normalizeSpokenText(text)];
+  return !!key && (await hasClip(key));
 }
 
 /** Speak lesson text via its recorded clip only. Never uses TTS. */
@@ -298,29 +406,72 @@ export async function speakLessonText(
   lang: 'ar' | 'en' = 'ar',
   mode: LessonAudioMode = 'legacy-trial',
 ): Promise<LessonSpeakResult> {
-  const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+  await ensureTextToKey();
+  const key = textToKeySync()?.[lang][normalizeSpokenText(text)];
   if (!key) {
+    // Element with no bundled clip yet: Fariss may have recorded it
+    // (text-addressed override). His voice plays; otherwise silence.
+    const farissKey = farissTextKey(text, lang);
+    await refreshStudioOverlay();
+    if (hasFarissOverride(farissKey)) {
+      const ok = await playClip(farissKey);
+      return ok ? 'played' : 'no-clip';
+    }
     recordFallback({ reason: 'lesson-tts-blocked', text, lang });
     return 'no-clip';
   }
   return playLessonClip(key, mode);
 }
 
+/**
+ * Instruction speech (meeting 005): header instructions speak ONLY
+ * through a recorded/generated clip that passes the trial gate —
+ * never device TTS (ar-u1-l1's instruction used to fall through to
+ * device TTS, teaching a synthetic pronunciation as lesson audio).
+ * Returns 'no-clip'/'gate-blocked' so the UI can show the honest
+ * «قيد التسجيل» state instead of an enabled-but-silent button.
+ */
+export async function speakInstruction(
+  text: string,
+  lang: 'ar' | 'en' = 'ar',
+): Promise<LessonSpeakResult> {
+  return speakLessonText(text, lang, 'trial');
+}
+
+/** True when an instruction text has a gate-playable clip right now. */
+export async function hasInstructionClip(text: string, lang: 'ar' | 'en' = 'ar'): Promise<boolean> {
+  if (!(await ensureTextToKey())) return false;
+  const key = textToKeySync()?.[lang][normalizeSpokenText(text)];
+  return !!key && canUseInLesson(key, 'trial');
+}
+
 export function speakArabic(text: string): void {
-  const key = TEXT_TO_KEY.ar[normalizeSpokenText(text)];
+  void ensureTextToKey().then(() => speakArabicLoaded(text));
+}
+function speakArabicLoaded(text: string): void {
+  const key = textToKeySync()?.ar[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'ar');
   else {
-    recordFallback({ reason: 'no-text-match', text, lang: 'ar' });
-    tts(text, 'ar');
+    const farissKey = farissTextKey(text, 'ar');
+    void refreshStudioOverlay().then(() => {
+      if (hasFarissOverride(farissKey)) void playClip(farissKey);
+      else { recordFallback({ reason: 'no-text-match', text, lang: 'ar' }); tts(text, 'ar'); }
+    });
   }
 }
 
 export function speakEnglish(text: string): void {
-  const key = TEXT_TO_KEY.en[normalizeSpokenText(text)];
+  void ensureTextToKey().then(() => speakEnglishLoaded(text));
+}
+function speakEnglishLoaded(text: string): void {
+  const key = textToKeySync()?.en[normalizeSpokenText(text)];
   if (key) speakByKey(key, text, 'en');
   else {
-    recordFallback({ reason: 'no-text-match', text, lang: 'en' });
-    tts(text, 'en');
+    const farissKey = farissTextKey(text, 'en');
+    void refreshStudioOverlay().then(() => {
+      if (hasFarissOverride(farissKey)) void playClip(farissKey);
+      else { recordFallback({ reason: 'no-text-match', text, lang: 'en' }); tts(text, 'en'); }
+    });
   }
 }
 
@@ -375,8 +526,11 @@ function connectionAllowsPrefetch(strict: boolean): boolean {
 }
 
 function clipUri(key: string): string | undefined {
-  const source = CLIPS[resolveKey(key)];
+  const uri = clipUriSync(resolveKey(key));
+  if (uri) return uri;
+  const source = clipIndexSync()?.clips[resolveKey(key)];
   if (source == null) return undefined;
+  if (typeof source === 'object') return source.uri;
   try {
     return Asset.fromModule(source).uri || undefined;
   } catch {
@@ -389,6 +543,7 @@ const prefetched = new Set<string>();
 /** Fetch clip files so the SW runtime cache stores them for offline play. */
 export async function prefetchClips(keys: string[], strictConnection = false): Promise<number> {
   if (!connectionAllowsPrefetch(strictConnection)) return 0;
+  if (!(await ensureClipIndex())) return 0;
   const pairs: { key: string; uri: string }[] = [];
   for (const key of keys) {
     const uri = clipUri(key);
@@ -413,10 +568,13 @@ export async function prefetchClips(keys: string[], strictConnection = false): P
 
 /** Prefetch the recorded clips for a lesson's spoken texts (bounded). */
 export function prefetchLessonAudio(texts: (string | undefined)[], lang: 'ar' | 'en' = 'ar'): void {
+  void ensureTextToKey().then((ok) => { if (ok) prefetchLessonAudioLoaded(texts, lang); });
+}
+function prefetchLessonAudioLoaded(texts: (string | undefined)[], lang: 'ar' | 'en'): void {
   const keys: string[] = [];
   for (const text of texts) {
     if (!text) continue;
-    const key = TEXT_TO_KEY[lang][normalizeSpokenText(text)];
+    const key = textToKeySync()?.[lang][normalizeSpokenText(text)];
     if (key) keys.push(key);
   }
   if (!keys.length) return;
@@ -477,6 +635,7 @@ export function getAudioCacheStats(): Promise<AudioCacheStats | null> {
 
 /** Delete the cached clips for the given keys (per-lesson cleanup). */
 export async function deleteCachedClips(keys: string[]): Promise<number> {
+  await ensureClipIndex();
   const urls = keys.map((k) => clipUri(k)).filter((u): u is string => !!u);
   if (!urls.length) return 0;
   const res = await swRequest<{ deleted: number }>('DELETE_AUDIO_URLS', { urls });

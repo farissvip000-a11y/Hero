@@ -97,7 +97,8 @@
      "hintAr": "اسمع البداية",
      "audioText": "ماء"
     }
-   ]
+   ],
+   "teachesFeatures": []
   },
   {
    "id": "phstage-discrimination",
@@ -189,7 +190,8 @@
      "hintAr": "الضاد مفخمة",
      "audioText": "بيض"
     }
-   ]
+   ],
+   "teachesFeatures": []
   },
   {
    "id": "phstage-analysis",
@@ -288,7 +290,10 @@
      "hintAr": "ثلاثة أصوات",
      "audioText": "شمس"
     }
-   ]
+   ],
+   "teachesFeatures": [],
+   "exposureKind": "auditory-exposure",
+   "exposureLabelAr": "تعرّض سمعي"
   },
   {
    "id": "phstage-short-vowels",
@@ -387,6 +392,11 @@
      "hintAr": "صوت مضموم",
      "audioText": "تُ"
     }
+   ],
+   "teachesFeatures": [
+    "fatha",
+    "damma",
+    "kasra"
    ]
   },
   {
@@ -485,6 +495,113 @@
      "answer": "مَا",
      "hintAr": "صوت طويل مفتوح",
      "audioText": "مَا"
+    }
+   ],
+   "teachesFeatures": [
+    "maddAlif",
+    "maddWaw",
+    "maddYa"
+   ]
+  },
+  {
+   "id": "phstage-hamza-forms",
+   "skillId": "ar-hamza-forms",
+   "titleAr": "الهمزات",
+   "descriptionAr": "نتعرّف على الهمزة الأخيرة والهمزة على كرسي",
+   "teachesFeatures": [
+    "hamzaForm"
+   ],
+   "drills": [
+    {
+     "id": "ph-hamza-1",
+     "type": "hamza-forms",
+     "promptAr": "ما الحرف الأخير في «مَاء»؟",
+     "options": [
+      "ء",
+      "ا",
+      "م"
+     ],
+     "answer": "ء",
+     "hintAr": "الهمزة في آخر الكلمة",
+     "audioText": "مَاء"
+    },
+    {
+     "id": "ph-hamza-2",
+     "type": "hamza-forms",
+     "promptAr": "أي كلمة تنتهي بهمزة؟",
+     "options": [
+      "مَاء",
+      "بَاب",
+      "قَلَم"
+     ],
+     "answer": "مَاء",
+     "hintAr": "ابحث عن ء في النهاية",
+     "audioText": "مَاء"
+    },
+    {
+     "id": "ph-hamza-3",
+     "type": "hamza-forms",
+     "promptAr": "اختر الهمزة على كرسي الياء",
+     "options": [
+      "ئ",
+      "ؤ",
+      "ء"
+     ],
+     "answer": "ئ",
+     "hintAr": "كرسي الياء له نقطتان تحت",
+     "audioText": "سَائِل"
+    },
+    {
+     "id": "ph-hamza-4",
+     "type": "hamza-forms",
+     "promptAr": "اختر الهمزة على كرسي الواو",
+     "options": [
+      "ؤ",
+      "ئ",
+      "ء"
+     ],
+     "answer": "ؤ",
+     "hintAr": "الهمزة تجلس على واو صغيرة",
+     "audioText": "سُؤَال"
+    },
+    {
+     "id": "ph-hamza-5",
+     "type": "hamza-forms",
+     "promptAr": "أي كلمة فيها همزة أخيرة؟",
+     "options": [
+      "سَمَاء",
+      "نُور",
+      "قَلَم"
+     ],
+     "answer": "سَمَاء",
+     "hintAr": "السماء فوقنا وفي آخرها همزة",
+     "audioText": "سَمَاء"
+    },
+    {
+     "id": "ph-hamza-6",
+     "type": "hamza-forms",
+     "promptAr": "ما الحرف الأخير في «سَمَاء»؟",
+     "options": [
+      "ء",
+      "ا",
+      "س"
+     ],
+     "answer": "ء",
+     "hintAr": "انطق آخر صوت في الكلمة",
+     "audioText": "سَمَاء"
+    },
+    {
+     "id": "ph-hamza-7",
+     "type": "hamza-forms",
+     "promptAr": "أي همزة فوق الألف؟",
+     "options": [
+      "أ",
+      "إ",
+      "آ"
+     ],
+     "answer": "أ",
+     "hintAr": "الهمزة فوق الألف في أول الكلمة",
+     "audioText": "أَسَد"
     }
    ]
   },
@@ -585,6 +702,112 @@
      "hintAr": "اللام ساكنة",
      "audioText": "قَلْب"
     }
+   ],
+   "teachesFeatures": [
+    "sukun",
+    "diphthong"
+   ]
+  },
+  {
+   "id": "phstage-ta-marbuta",
+   "skillId": "ar-ta-marbuta",
+   "titleAr": "التاء المربوطة",
+   "descriptionAr": "نتعرّف على ة في آخر الكلمة ونقطتيها",
+   "teachesFeatures": [
+    "taMarbuta"
+   ],
+   "drills": [
+    {
+     "id": "ph-ta-1",
+     "type": "ta-marbuta",
+     "promptAr": "ما الحرف الأخير في «مَدْرَسَة»؟",
+     "options": [
+      "ة",
+      "ت",
+      "ه"
+     ],
+     "answer": "ة",
+     "hintAr": "التاء المربوطة في آخر الكلمة",
+     "audioText": "مَدْرَسَة"
+    },
+    {
+     "id": "ph-ta-2",
+     "type": "ta-marbuta",
+     "promptAr": "أي كلمة تنتهي بتاء مربوطة؟",
+     "options": [
+      "شَجَرَة",
+      "قَلَم",
+      "بَاب"
+     ],
+     "answer": "شَجَرَة",
+     "hintAr": "ابحث عن ة في النهاية",
+     "audioText": "شَجَرَة"
+    },
+    {
+     "id": "ph-ta-3",
+     "type": "ta-marbuta",
+     "promptAr": "كم نقطة على الحرف الأخير في «مَدْرَسَة»؟",
+     "options": [
+      "نقطتان",
+      "نقطة",
+      "نقاط"
+     ],
+     "answer": "نقطتان",
+     "hintAr": "عدّ النقط فوق ة",
+     "audioText": "مَدْرَسَة"
+    },
+    {
+     "id": "ph-ta-4",
+     "type": "ta-marbuta",
+     "promptAr": "اختر الكلمة التي تنتهي بـ«ة»",
+     "options": [
+      "مَكْتَبَة",
+      "كِتَاب",
+      "قَلَم"
+     ],
+     "answer": "مَكْتَبَة",
+     "hintAr": "المكتبة مكان الكتب",
+     "audioText": "مَكْتَبَة"
+    },
+    {
+     "id": "ph-ta-5",
+     "type": "ta-marbuta",
+     "promptAr": "التاء المربوطة تُنطق عند الوقف",
+     "options": [
+      "هاء",
+      "تاء",
+      "ألف"
+     ],
+     "answer": "هاء",
+     "hintAr": "نقول مدرسه عند الوقف",
+     "audioText": "مَدْرَسَة"
+    },
+    {
+     "id": "ph-ta-6",
+     "type": "ta-marbuta",
+     "promptAr": "أي كلمة تنتهي بتاء مربوطة؟",
+     "options": [
+      "حَقِيبَة",
+      "نُور",
+      "قَلَم"
+     ],
+     "answer": "حَقِيبَة",
+     "hintAr": "الحقيبة نحمل فيها الكتب",
+     "audioText": "حَقِيبَة"
+    },
+    {
+     "id": "ph-ta-7",
+     "type": "ta-marbuta",
+     "promptAr": "ما الحرف الأخير في «شَجَرَة»؟",
+     "options": [
+      "ة",
+      "ر",
+      "ش"
+     ],
+     "answer": "ة",
+     "hintAr": "انطق آخر صوت في الكلمة",
+     "audioText": "شَجَرَة"
+    }
    ]
   },
   {
@@ -684,6 +907,9 @@
      "hintAr": "الطاء مشددة",
      "audioText": "بَطَّة"
     }
+   ],
+   "teachesFeatures": [
+    "shadda"
    ]
   },
   {
@@ -783,6 +1009,11 @@
      "hintAr": "كسرتان في النهاية",
      "audioText": "مَدْرَسَةٍ"
     }
+   ],
+   "teachesFeatures": [
+    "tanweenFath",
+    "tanweenDamm",
+    "tanweenKasr"
    ]
   },
   {
@@ -882,6 +1113,10 @@
      "hintAr": "بَـ طِيخ",
      "audioText": "بَطِيخ"
     }
+   ],
+   "teachesFeatures": [
+    "alifMaqsura",
+    "lamShamsiyya"
    ]
   },
   {
@@ -981,7 +1216,8 @@
      "hintAr": "اجمع المقاطع",
      "audioText": "بطيخ"
     }
-   ]
+   ],
+   "teachesFeatures": []
   },
   {
    "id": "phstage-decode-unseen",
@@ -1093,7 +1329,8 @@
      "hintAr": "ثَـ مَر",
      "audioText": "ثَمَر"
     }
-   ]
+   ],
+   "teachesFeatures": []
   },
   {
    "id": "phstage-sentences",
@@ -1192,7 +1429,8 @@
      "hintAr": "آخر كلمة",
      "audioText": "اشترت فاطمة تفاحًا"
     }
-   ]
+   ],
+   "teachesFeatures": []
   }
  ]
 }

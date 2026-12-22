@@ -4,10 +4,10 @@
  "totalSkills": 286,
  "mapped": 286,
  "counts": {
-  "full-loop": 17,
+  "full-loop": 24,
   "curriculum-built": 65,
   "practice-only": 102,
-  "gap": 102
+  "gap": 95
  },
  "evidenceCounts": {
   "labeled-app-foundation": 6,
@@ -15,8 +15,8 @@
   "labeled-bookmap-unstated": 4,
   "labeled-no-pupil-book": 5
  },
- "fullLoopPct": 5.9,
- "builtPct": 28.7,
+ "fullLoopPct": 8.4,
+ "builtPct": 31.1,
  "entries": [
   {
    "skillId": "ar-f01",
@@ -2143,12 +2143,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-h2"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-h3",
@@ -2158,12 +2160,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-h3"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-h4",
@@ -2173,12 +2177,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-h4"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-h5",
@@ -2188,12 +2194,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-h5"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-t1",
@@ -2203,12 +2211,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-t1"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-t2",
@@ -2218,12 +2228,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-t2"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-1-t3",
@@ -2233,12 +2245,14 @@
    "unitAr": "الوحدة الأولى: سور من القرآن الكريم",
    "evidence": "verified-structure",
    "evidenceNoteAr": "",
-   "status": "gap",
-   "lessonIds": [],
+   "status": "full-loop",
+   "lessonIds": [
+    "is-1-t3"
+   ],
    "gameIds": [
     "daily"
    ],
-   "gapReasonAr": "لا درس مبني بعد — مهارة موثقة الهيكل بانتظار البناء في جولات قادمة."
+   "gapReasonAr": ""
   },
   {
    "skillId": "is-2-1",

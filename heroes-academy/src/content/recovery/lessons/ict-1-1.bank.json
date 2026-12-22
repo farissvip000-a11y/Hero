@@ -1,0 +1,872 @@
+{
+ "lessonId": "ict-1-1",
+ "bankVersion": 1,
+ "bank": [
+  {
+   "id": "ict-1-1-A-00",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْحَاسُوبُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-A-01",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلْحَاسُوبُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-A-02",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "💻"
+   }
+  },
+  {
+   "id": "ict-1-1-A-03",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْهَاتِفُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-A-04",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلْهَاتِفُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-A-05",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "📱"
+   }
+  },
+  {
+   "id": "ict-1-1-A-06",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلتِّلْفَازُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-A-07",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلتِّلْفَازُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-B-00",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "📺"
+   }
+  },
+  {
+   "id": "ict-1-1-B-01",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْمَعْلُومَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-B-02",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلْمَعْلُومَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-B-03",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "💡"
+   }
+  },
+  {
+   "id": "ict-1-1-B-04",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلِٱتِّصالُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-B-05",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلِٱتِّصالُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تعرّف"
+  },
+  {
+   "id": "ict-1-1-B-06",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَدُلُّ عَلَيْهَا ٱلصُّورَةُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "visual": {
+    "kind": "word-picture",
+    "emoji": "📞"
+   }
+  },
+  {
+   "id": "ict-1-1-A-10",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْحَاسُوبُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "أَتَعَلَّمُ وَأَلْعَبُ بِهِ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-11",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: أَتَعَلَّمُ وَأَلْعَبُ بِهِ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-12",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْهَاتِفُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-13",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: أَتَّصِلُ بِهِ بِٱلْآخَرِينَ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-14",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلتِّلْفَازُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-15",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: أُشَاهِدُ بِهِ ٱلْبَرَامِجَ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-A-16",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْمَعْلُومَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أَتَعَلَّمُ وَأَلْعَبُ بِهِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-17",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: شَيْءٌ نَعْرِفُهُ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-10",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلِٱتِّصالُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أَتَعَلَّمُ وَأَلْعَبُ بِهِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-11",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلِٱتِّصالُ",
+     "emoji": "📞"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-12",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْإِنْتَرْنِتُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أَتَعَلَّمُ وَأَلْعَبُ بِهِ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-13",
+   "kind": "tap-target",
+   "promptAr": "أَيُّ كَلِمَةٍ تَعْنِي: شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْإِنْتَرْنِتُ",
+     "emoji": "🌐"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-14",
+   "kind": "order-sequence",
+   "promptAr": "مَا ٱلَّذِي يَأْتِي بَعْدَ «ٱلْمَعْلُومَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-15",
+   "kind": "order-sequence",
+   "promptAr": "مَا ٱلَّذِي يَأْتِي قَبْلَ «ٱلْحَاسُوبُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تطبيق"
+  },
+  {
+   "id": "ict-1-1-B-16",
+   "kind": "order-sequence",
+   "promptAr": "مَا ٱلَّذِي يَأْتِي بَعْدَ «ٱلْحَاسُوبُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق"
+  }
+ ]
+}

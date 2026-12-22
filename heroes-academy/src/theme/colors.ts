@@ -29,6 +29,8 @@ export const WORLD_THEMES: Record<string, WorldTheme> = {
   quran: { accent: '#0F766E', soft: '#CCFBF1', banner: '#99F6E4', art: '📖 🌙 ✨ 🕌 ⭐' },
   islamic: { accent: '#15803D', soft: '#DCFCE7', banner: '#BBF7D0', art: '🌙 🕌 📿 ✨ ⭐' },
   english: { accent: '#047857', soft: '#D1FAE5', banner: '#A7F3D0', art: '🌍 🔤 🎈 ✈️ ⭐' },
+  science: { accent: '#0E7490', soft: '#CFFAFE', banner: '#A5F3FC', art: '🔬 🌱 💧 🔭 ⭐' },
+  ict: { accent: '#4338CA', soft: '#E0E7FF', banner: '#C7D2FE', art: '💻 🖱️ ⌨️ 🤖 ⭐' },
   games: { accent: '#BE185D', soft: '#FCE7F3', banner: '#FBCFE8', art: '🎮 🏆 🎯 🧩 ⭐' },
   stories: { accent: '#B45309', soft: '#FEF3C7', banner: '#FDE68A', art: '📖 🦉 🌳 🐰 ⭐' },
   home: { accent: '#7C3AED', soft: '#FFF3D6', banner: '#FDE68A', art: '🦸 🌈 ⭐ 🎈 ✨' },

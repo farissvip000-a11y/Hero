@@ -4,7 +4,7 @@ import { colors, spacing, WORLD_THEMES } from '../../src/theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card, BidiText } from '../../src/components/ui';
 import { useTextScale, useSpeak } from '../../src/components/hooks';
 import { recordAttempt, computeReward, grantReward } from '../../src/components/engineAdapter';
-import { getEnglishDialogues } from '../../src/components/contentAdapter';
+import { useHeavyContent } from '../../src/components/useHeavy';
 import Celebration from '../../src/components/Celebration';
 
 type Tab = 'listening' | 'dialogues';
@@ -12,7 +12,8 @@ type Tab = 'listening' | 'dialogues';
 export default function EnglishDialogues() {
   const scale = useTextScale();
   const speak = useSpeak();
-  const { listening, dialogues } = useMemo(getEnglishDialogues, []);
+  const heavy = useHeavyContent();
+  const { listening, dialogues } = useMemo(() => heavy?.getEnglishDialogues() ?? { listening: [], dialogues: [] }, [heavy]);
   const [tab, setTab] = useState<Tab>('listening');
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -75,7 +76,7 @@ export default function EnglishDialogues() {
           {dialogue.turns.map((t, idx) => (
             <View key={idx} style={{ gap: 4 }}>
               <BidiText style={{ fontSize: 18 * scale, color: colors.text }}>{`${t.speaker}: ${t.text}`}</BidiText>
-              {t.text !== '___' ? <PrimaryButton label={`🔊 Listen: ${t.speaker}`} color={colors.sky} onPress={() => speak.speakEnglish(t.text)} /> : null}
+              <PrimaryButton label={`🔊 Listen: ${t.speaker}`} color={colors.sky} onPress={() => speak.speakEnglish(t.text)} />
             </View>
           ))}
           <BidiText style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.violet }}>{dialogue.prompt}</BidiText>

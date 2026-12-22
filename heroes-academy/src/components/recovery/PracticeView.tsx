@@ -9,8 +9,6 @@ import { useTextScale } from '../hooks';
 import { ChoiceButton, PrimaryButton, isolate } from '../ui';
 import { RecoveryVisualView } from './RecoveryVisual';
 import { AudioGateButton } from './AudioGateButton';
-import Celebration from '../Celebration';
-import { HeroMascotV2 } from './HeroMascotV2';
 import { toEasternDigits } from '../../recovery/progress';
 import type { LessonOption, LessonPracticeItem, LessonTeachStep } from './lessons';
 
@@ -183,7 +181,6 @@ export function PracticeView({
 
       {solved ? (
         <>
-          <Celebration show tier="answer" />
           <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.success, textAlign: 'center' }}>
             🎉 أحسنت يا بطل!
           </Text>
@@ -199,12 +196,9 @@ export function PracticeView({
           />
         </>
       ) : picked !== null && !showExample ? (
-        <View style={{ alignItems: 'center', gap: spacing.xs }}>
-          <HeroMascotV2 expression="encouraging" size={72} labelAr="البطل يشجعك" />
-          <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.orange, textAlign: 'center' }}>
-            قريب! انظر إلى التلميح وحاول مرة أخرى 💪
-          </Text>
-        </View>
+        <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.orange, textAlign: 'center' }}>
+          قريب! انظر إلى التلميح وحاول مرة أخرى 💪
+        </Text>
       ) : null}
     </View>
   );

@@ -555,24 +555,13 @@ export function buildRemediation(
 }
 
 // --- Hero pieces (mastery evidence only) ---------------------------------
-// Design v3 board: 12 pieces. Every piece unlocks by mastery evidence
-// only and is never lost or deducted. Board order = progression order;
-// the first locked piece is the child's visible «next» goal.
 
 export interface HeroPiece {
   id: string;
   titleAr: string;
   icon: string;
-  rule:
-    | 'first-mastery'
-    | 'skill-mastery'
-    | 'first-stable'
-    | 'two-stable'
-    | 'mastery-count'
-    | 'stable-count';
+  rule: 'first-mastery' | 'skill-mastery' | 'first-stable' | 'two-stable';
   skillId?: string;
-  /** Threshold for mastery-count / stable-count rules. */
-  count?: number;
 }
 
 export const HERO_PIECES: HeroPiece[] = [
@@ -580,14 +569,7 @@ export const HERO_PIECES: HeroPiece[] = [
   { id: 'letters-shield', titleAr: 'درع الحروف', icon: '🛡️', rule: 'skill-mastery', skillId: 'ar-letter-ba' },
   { id: 'numbers-shield', titleAr: 'درع الأرقام', icon: '🔢', rule: 'skill-mastery', skillId: 'ma-count-1-10' },
   { id: 'star-hat', titleAr: 'قبعة النجوم', icon: '🎩', rule: 'first-stable' },
-  { id: 'chest-star', titleAr: 'نجمة الصدر', icon: '⭐', rule: 'mastery-count', count: 2 },
-  { id: 'collar', titleAr: 'الياقة', icon: '🧣', rule: 'mastery-count', count: 3 },
   { id: 'gold-badge', titleAr: 'الشارة الذهبية', icon: '🏅', rule: 'two-stable' },
-  { id: 'belt', titleAr: 'الحزام', icon: '🪢', rule: 'stable-count', count: 3 },
-  { id: 'shoes', titleAr: 'الحذاء', icon: '👟', rule: 'mastery-count', count: 4 },
-  { id: 'backpack', titleAr: 'الحقيبة', icon: '🎒', rule: 'mastery-count', count: 5 },
-  { id: 'telescope', titleAr: 'المنظار', icon: '🔭', rule: 'stable-count', count: 4 },
-  { id: 'crown', titleAr: 'التاج', icon: '👑', rule: 'stable-count', count: 5 },
 ];
 
 export function isPieceUnlocked(store: RecoveryStore, piece: HeroPiece): boolean {
@@ -603,48 +585,7 @@ export function isPieceUnlocked(store: RecoveryStore, piece: HeroPiece): boolean
       return stableCount >= 1;
     case 'two-stable':
       return stableCount >= 2;
-    case 'mastery-count':
-      return masteredCount >= (piece.count ?? 1);
-    case 'stable-count':
-      return stableCount >= (piece.count ?? 1);
   }
-}
-
-/** First locked piece in board order — the glowing «next» goal. */
-export function nextPiece(store: RecoveryStore): HeroPiece | null {
-  return HERO_PIECES.find((p) => !isPieceUnlocked(store, p)) ?? null;
-}
-
-export function unlockedPieceCount(store: RecoveryStore): number {
-  return HERO_PIECES.filter((p) => isPieceUnlocked(store, p)).length;
-}
-
-// --- World growth (Design v3: 5 stages, growth only, never shrinks) -----
-
-export interface WorldGrowthStage {
-  id: string;
-  titleAr: string;
-  icon: string;
-  /** Unlocked-piece count at which this stage is reached. */
-  atPieces: number;
-}
-
-export const WORLD_GROWTH_STAGES: WorldGrowthStage[] = [
-  { id: 'seed', titleAr: 'بذرة', icon: '🌰', atPieces: 0 },
-  { id: 'sprout', titleAr: 'برعم', icon: '🌱', atPieces: 1 },
-  { id: 'flower', titleAr: 'زهرة', icon: '🌸', atPieces: 3 },
-  { id: 'palm', titleAr: 'نخلة', icon: '🌴', atPieces: 6 },
-  { id: 'house', titleAr: 'بيت', icon: '🏠', atPieces: 10 },
-];
-
-/** Current growth stage index (0–4) from unlocked pieces. Monotonic. */
-export function worldGrowthStage(store: RecoveryStore): number {
-  const n = unlockedPieceCount(store);
-  let stage = 0;
-  WORLD_GROWTH_STAGES.forEach((s, i) => {
-    if (n >= s.atPieces) stage = i;
-  });
-  return stage;
 }
 
 // --- Audio gate (Quran rule) ----------------------------------------------
@@ -669,12 +610,8 @@ export interface QuranGateInput {
  * human-approved by Fariss or machine-verified under the bypass rule
  * (trial playback with the pending-acceptance label). Anything else →
  * text-only state; TTS/synthetic Quran audio is banned absolutely.
- * Non-Quran content follows the build-flag gate (input.clipApproved is
- * the gate verdict under the current build mode): trial builds admit
- * machine-verified human recordings labeled «تحقق آلي — اعتماد فارس
- * النهائي عند عودته»; final builds keep approved-only. Machine
- * verification never substitutes for Fariss's ear — it only admits a
- * clip to trial playback pending his listening.
+ * Non-Quran content follows the plain approved-only gate — machine
+ * verification never substitutes for Fariss's ear there.
  */
 export function recoveryAudioAllowed(input: QuranGateInput): boolean {
   const isQuran = input.contentCategory === 'quran' || input.audioSource === 'quran-reciter';

@@ -4,27 +4,27 @@
 **القاعدة:** تعليم (flag) فقط — لم يُعدَّل أي محتوى. نصوص الكتاب حرفية كما هي.
 
 ## العناوين
-- دروس/مجموعات مفحوصة: **92**
-- كلمات مفحوصة (فريدة داخل كل درس): **2349**
-- قابلة للفكّ عند نقطة تعليمها: **2219** (94.5٪)
-- مخالفات مُعلَّمة: **184** — حسب الخطورة: {'exposure': 152, 'decode': 30, 'info': 2}
+- دروس/مجموعات مفحوصة: **94**
+- كلمات مفحوصة (فريدة داخل كل درس): **2407**
+- قابلة للفكّ عند نقطة تعليمها: **2291** (95.2٪)
+- مخالفات مُعلَّمة: **192** — حسب الخطورة: {'exposure': 192}
 
 ## أكثر ما لم يُعلَّم بعد
-- `feature:taMarbuta`: 47
-- `feature:maddAlif`: 44
-- `feature:hamzaForm`: 12
-- `letter:ن`: 11
-- `letter:ي`: 9
-- `letter:م`: 8
-- `letter:ل`: 6
-- `letter:ت`: 6
+- `feature:maddAlif`: 39
+- `feature:taMarbuta`: 22
+- `letter:ن`: 13
+- `letter:م`: 12
+- `letter:ي`: 12
+- `letter:ل`: 11
+- `feature:hamzaForm`: 10
+- `feature:sukun`: 9
+- `letter:ت`: 7
+- `letter:ح`: 6
 - `feature:fatha`: 5
-- `letter:ث`: 4
-- `letter:ح`: 3
-- `letter:ف`: 3
-- `letter:ع`: 3
-- `letter:ك`: 3
-- `letter:ط`: 2
+- `letter:ط`: 4
+- `letter:ف`: 4
+- `letter:ع`: 4
+- `letter:ك`: 4
 
 ## الدرجات لكل درس
 
@@ -72,25 +72,27 @@
 | phstage-analysis | arabic-phonics | 23 | 12 | 52.2 |
 | phstage-short-vowels | arabic-phonics | 21 | 21 | 100.0 |
 | phstage-long-vowels | arabic-phonics | 18 | 18 | 100.0 |
+| phstage-hamza-forms | arabic-phonics | 17 | 17 | 100.0 |
 | phstage-sukoon | arabic-phonics | 20 | 20 | 100.0 |
-| phstage-shadda | arabic-phonics | 20 | 11 | 55.0 |
-| phstage-tanween | arabic-phonics | 21 | 18 | 85.7 |
+| phstage-ta-marbuta | arabic-phonics | 18 | 18 | 100.0 |
+| phstage-shadda | arabic-phonics | 20 | 20 | 100.0 |
+| phstage-tanween | arabic-phonics | 21 | 21 | 100.0 |
 | phstage-syllables | arabic-phonics | 29 | 29 | 100.0 |
 | phstage-blending | arabic-phonics | 18 | 18 | 100.0 |
 | phstage-decode-unseen | arabic-phonics | 27 | 27 | 100.0 |
 | phstage-sentences | arabic-phonics | 37 | 37 | 100.0 |
-| words-level-1 | arabic-words | 25 | 24 | 96.0 |
-| words-level-2 | arabic-words | 25 | 14 | 56.0 |
+| words-level-1 | arabic-words | 25 | 25 | 100.0 |
+| words-level-2 | arabic-words | 25 | 25 | 100.0 |
 | words-level-3 | arabic-words | 25 | 25 | 100.0 |
 | words-level-4 | arabic-words | 25 | 25 | 100.0 |
-| dictation-level-1 | dictation | 18 | 16 | 88.9 |
-| dictation-level-2 | dictation | 18 | 15 | 83.3 |
+| dictation-level-1 | dictation | 18 | 18 | 100.0 |
+| dictation-level-2 | dictation | 18 | 18 | 100.0 |
 | dictation-level-3 | dictation | 18 | 18 | 100.0 |
 | similar-letters | similar-letters | 70 | 39 | 55.7 |
-| ar-f01 | recovery-foundation | 7 | 6 | 85.7 |
-| ar-f01-distractors | recovery-foundation | 27 | 5 | 18.5 |
-| ar-f02 | recovery-foundation | 5 | 5 | 100.0 |
-| ar-f02-distractors | recovery-foundation | 11 | 6 | 54.5 |
+| ar-f01 | recovery-foundation | 7 | 7 | 100.0 |
+| ar-f01-distractors | recovery-foundation | 31 | 6 | 19.4 |
+| ar-f02 | recovery-foundation | 7 | 7 | 100.0 |
+| ar-f02-distractors | recovery-foundation | 28 | 10 | 35.7 |
 | fluency-level-1 | arabic-fluency | 75 | 75 | 100.0 |
 | fluency-level-2 | arabic-fluency | 119 | 119 | 100.0 |
 | fluency-level-3 | arabic-fluency | 193 | 193 | 100.0 |
@@ -125,39 +127,9 @@
 
 ## المخالفات (كلمة، درس، غير المُعلَّم)
 
-### مخالفات فكّ (الطفل مطالب بقراءتها) — 30
-- «سَيَّارَة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «سَيَارَة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «قِطَّة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «شَمْسِيَّة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «شَمْسِيَة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «شَمِسِيَّة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «بَطَّة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «بَطَة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «بَطِّة» · phstage-shadda (arabic-phonics) · `feature:taMarbuta`
-- «مَدْرَسَةٍ» · phstage-tanween (arabic-phonics) · `feature:taMarbuta`
-- «مَدْرَسَةٌ» · phstage-tanween (arabic-phonics) · `feature:taMarbuta`
-- «مَدْرَسَةً» · phstage-tanween (arabic-phonics) · `feature:taMarbuta`
-- «مَاء» · words-level-1 (arabic-words) · `feature:hamzaForm`
-- «مَدْرَسَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «حَقِيبَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «حَدِيقَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «مَدِينَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «قَرْيَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «مَزْرَعَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «نَخْلَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «دَجَاجَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «بَطْطَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «قِطْطَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «زَرَافَة» · words-level-2 (arabic-words) · `feature:taMarbuta`
-- «كرة» · dictation-level-1 (dictation) · `feature:taMarbuta`
-- «قوة» · dictation-level-1 (dictation) · `feature:taMarbuta`
-- «ماء» · dictation-level-2 (dictation) · `feature:hamzaForm`
-- «قرية» · dictation-level-2 (dictation) · `feature:taMarbuta`
-- «نخلة» · dictation-level-2 (dictation) · `feature:taMarbuta`
-- «بَاب» · ar-f01 (recovery-foundation) · `feature:maddAlif` · هدف الدرس يحدد المُعلَّم: حروف الدرس + الحركات القصيرة
+### مخالفات فكّ (الطفل مطالب بقراءتها) — 0
 
-### تعرّض (تُعرض/تُسمع كاملة قبل تعليم أجزائها) — 152
+### تعرّض (تُعرض/تُسمع كاملة قبل تعليم أجزائها) — 192
 - «أسد» · ar-01 (arabic-letters) · `letter:د` · كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها
 - «أسد» · ar-01 (arabic-letters) · `letter:س` · كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها
 - «بطة» · ar-02 (arabic-letters) · `letter:ط` · كلمة مثال بالصورة — تُعرض كاملة قبل تعلّم كل حروفها
@@ -269,53 +241,91 @@
 - «زرافة» · similar-letters (similar-letters) · `feature:taMarbuta` · كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة
 - «حصان» · similar-letters (similar-letters) · `feature:maddAlif` · كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة
 - «هلال» · similar-letters (similar-letters) · `feature:maddAlif` · كلمات داخل أسئلة التمييز قبل دروس المدود/الشدة
-- «ت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ث» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ن» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ي» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ك» · ar-f01-distractors (recovery-foundation) · `letter:ك` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ص» · ar-f01-distractors (recovery-foundation) · `letter:ص` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ح» · ar-f01-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «بَيْت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «بَيْت» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «بَيْت» · ar-f01-distractors (recovery-foundation) · `feature:diphthong` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «بَيْت» · ar-f01-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «كِتَاب» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «كِتَاب» · ar-f01-distractors (recovery-foundation) · `letter:ك` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «كِتَاب» · ar-f01-distractors (recovery-foundation) · `feature:maddAlif` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:ق` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «تـ» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ثـ» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «نـ» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «عِنَب» · ar-f01-distractors (recovery-foundation) · `letter:ع` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «عِنَب» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `feature:maddYa` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ل» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ـت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ـن» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ـث» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «تَاب» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «تَاب» · ar-f01-distractors (recovery-foundation) · `feature:maddAlif` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ثَاب» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ثَاب» · ar-f01-distractors (recovery-foundation) · `feature:maddAlif` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «نَاب» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «نَاب» · ar-f01-distractors (recovery-foundation) · `feature:maddAlif` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ن» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ي» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ط» · ar-f02-distractors (recovery-foundation) · `letter:ط` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ـن» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
-- «ـي» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة بحروف لم تُعلَّم بعد — تعرّض بصري لا فكّ
+- «ت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ث» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ن» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:ق` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f01-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «كِتَاب» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «كِتَاب» · ar-f01-distractors (recovery-foundation) · `letter:ك` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f01-distractors (recovery-foundation) · `letter:ر` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f01-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f01-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ي» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تـ» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثـ» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «نـ» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f01-distractors (recovery-foundation) · `feature:diphthong` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f01-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ك» · ar-f01-distractors (recovery-foundation) · `letter:ك` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f01-distractors (recovery-foundation) · `feature:maddYa` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ص» · ar-f01-distractors (recovery-foundation) · `letter:ص` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ح» · ar-f01-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «عِنَب» · ar-f01-distractors (recovery-foundation) · `letter:ع` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «عِنَب» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f01-distractors (recovery-foundation) · `letter:ط` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f01-distractors (recovery-foundation) · `feature:shadda` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f01-distractors (recovery-foundation) · `feature:taMarbuta` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ل» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَبْل» · ar-f01-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَبْل» · ar-f01-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَبْل» · ar-f01-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ـت» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ـن» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ـث» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَاب» · ar-f01-distractors (recovery-foundation) · `letter:ت` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَاب» · ar-f01-distractors (recovery-foundation) · `letter:ث` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «نَاب» · ar-f01-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ن» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ي» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «م» · ar-f02-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «نـ» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ـن» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ط» · ar-f02-distractors (recovery-foundation) · `letter:ط` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ـي» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَعْلَب» · ar-f02-distractors (recovery-foundation) · `letter:ع` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَعْلَب» · ar-f02-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَعْلَب» · ar-f02-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f02-distractors (recovery-foundation) · `letter:ر` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f02-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تَمْر» · ar-f02-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f02-distractors (recovery-foundation) · `letter:ق` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f02-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «قَلَم» · ar-f02-distractors (recovery-foundation) · `letter:م` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f02-distractors (recovery-foundation) · `feature:diphthong` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَيْت» · ar-f02-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تِين» · ar-f02-distractors (recovery-foundation) · `letter:ن` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تِين» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تِين» · ar-f02-distractors (recovery-foundation) · `feature:maddYa` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَوْب» · ar-f02-distractors (recovery-foundation) · `letter:و` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَوْب» · ar-f02-distractors (recovery-foundation) · `feature:diphthong` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَوْب» · ar-f02-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «كِتَاب» · ar-f02-distractors (recovery-foundation) · `letter:ك` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَلْج» · ar-f02-distractors (recovery-foundation) · `letter:ج` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَلْج» · ar-f02-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «ثَلْج» · ar-f02-distractors (recovery-foundation) · `feature:sukun` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f02-distractors (recovery-foundation) · `letter:ط` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f02-distractors (recovery-foundation) · `feature:shadda` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «بَطَّة» · ar-f02-distractors (recovery-foundation) · `feature:taMarbuta` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تُفَّاح» · ar-f02-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تُفَّاح» · ar-f02-distractors (recovery-foundation) · `letter:ف` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «تُفَّاح» · ar-f02-distractors (recovery-foundation) · `feature:shadda` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f02-distractors (recovery-foundation) · `letter:ح` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f02-distractors (recovery-foundation) · `letter:ل` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f02-distractors (recovery-foundation) · `letter:ي` · مشتتات مقصودة — تعرّض بصري لا فكّ
+- «حَلِيب» · ar-f02-distractors (recovery-foundation) · `feature:maddYa` · مشتتات مقصودة — تعرّض بصري لا فكّ
 
 ### لم تُعلَّم في أي درس (فجوة منهج) — 0
 
-### ملاحظات — 2
-- «كُرَة» · word-061 (arabic-words) · `phoneticLevel:1<required:3` · ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة
-- «قُوْوَة» · word-098 (arabic-words) · `phoneticLevel:1<required:3` · ادعاء المستوى الصوتي أقل مما تتطلبه الكلمة
+### ملاحظات — 0
 
 ## أبرز النتائج (قرارات لشركة هيرو — لا إصلاح صامت)
 1. **التاء المربوطة (ة) لا درس صريح لها في أي ملف**، ومع ذلك تظهر 47 مرة قبل نقطة تعليمها المفترضة: في مرحلتي الشدة والتنوين الصوتيتين، و11 كلمة في المستوى 2 (مدرسة، حقيبة…)، وإملاء المستويين 1–2. الحل المقترح: درس صريح للتاء المربوطة قبل كلمات المستوى 2، أو نقل كلماتها لمستوى لاحق — قرار منهجي لا آلي.

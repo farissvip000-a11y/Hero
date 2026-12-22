@@ -5,13 +5,15 @@ import { colors, spacing, WORLD_THEMES } from '../src/theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card } from '../src/components/ui';
 import { useTextScale, useSpeak } from '../src/components/hooks';
 import { recordAttempt, computeReward, grantReward, recordActivityType } from '../src/components/engineAdapter';
-import { getStories, type NormalizedStory } from '../src/components/contentAdapter';
+import type { NormalizedStory } from '../src/components/contentHeavy';
+import { useHeavyContent } from '../src/components/useHeavy';
 import Celebration from '../src/components/Celebration';
 
 export default function Stories() {
   const scale = useTextScale();
   const speak = useSpeak();
-  const stories = useMemo(getStories, []);
+  const heavy = useHeavyContent();
+  const stories = useMemo(() => heavy?.getStories() ?? [], [heavy]);
   const [level, setLevel] = useState(1);
   const [open, setOpen] = useState<NormalizedStory | null>(null);
   const [independent, setIndependent] = useState(false);
@@ -126,9 +128,7 @@ export default function Stories() {
       </Card>
       <View style={s.row}>
         {[1, 2, 3].map((l) => (
-          <View key={l} style={s.levelCell}>
-            <ChoiceButton label={`المستوى ${l}`} state={level === l ? 'selected' : 'idle'} onPress={() => setLevel(l)} />
-          </View>
+          <ChoiceButton key={l} label={`المستوى ${l}`} state={level === l ? 'selected' : 'idle'} onPress={() => setLevel(l)} />
         ))}
       </View>
       <Text style={{ fontSize: 14 * scale, color: colors.muted }}>المستوى الأول بتشكيل كامل وجمل قصيرة، وتطول الجمل تدريجيًا في المستويات التالية.</Text>
@@ -144,7 +144,6 @@ export default function Stories() {
 }
 const s = StyleSheet.create({
   wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  levelCell: { flexBasis: '31%', flexGrow: 1 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   col: { gap: spacing.sm },
 });

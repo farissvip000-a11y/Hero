@@ -13,6 +13,7 @@ import { AUDIO_PENDING_NOTICE_AR, isBlockedClip } from '../../src/audio/approval
 import { lessonGate } from '../../src/engine/mathLadder';
 import { markLessonDone } from './index';
 import Celebration from '../../src/components/Celebration';
+import BookImages, { FarissVoiceBadge } from '../../src/components/BookImages';
 import { Breadcrumb, LessonEnd } from '../../src/components/Chrome';
 import bookLookupDoc from '../../src/content/book/book-lookup.json';
 const bookLookup = (id: string) => { const d = bookLookupDoc as { e: { c: string; n: string; l: boolean }[]; k: Record<string, number> }; const i = d.k[id]; return i === undefined ? undefined : d.e[i]; };
@@ -65,13 +66,58 @@ export default function CurriculumLesson() {
       ) : null}
     </View>
   );
-  if (id === 'word-problems') return wrapLesson(<WordProblems scale={scale} onDone={() => { setCelebrate(true); setFinished(true); }} celebrate={celebrate} />);
-  if (grammar) return wrapLesson(<GrammarLesson g={grammar} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(grammar.id, 'ar-grammar', ratio)} />);
-  if (maFound) return wrapLesson(<MathLesson unit={maFound.unit} lesson={maFound.lesson} scale={scale} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(maFound.lesson.id, maFound.lesson.skillId, ratio)} />);
+  if (id === 'word-problems') return wrapLesson(<WordProblems scale={scale} speak={speak} onDone={() => { setCelebrate(true); setFinished(true); }} celebrate={celebrate} />);
+  if (grammar) return wrapLesson(<GrammarLesson g={grammar} scale={scale} speak={speak} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(grammar.id, 'ar-grammar', ratio)} />);
+  if (maFound) return wrapLesson(<MathLesson unit={maFound.unit} lesson={maFound.lesson} scale={scale} speak={speak} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(maFound.lesson.id, maFound.lesson.skillId, ratio)} />);
   if (arFound) return wrapLesson(<ArabicLesson unit={arFound.unit} lesson={arFound.lesson} scale={scale} speak={speak} finished={finished} celebrate={celebrate} onDone={(ratio: number) => complete(arFound.lesson.id, 'ar-curriculum-reading', ratio)} />);
   return (
     <View style={s.wrap}><ScreenHeader title="الدرس" theme={WORLD_THEMES.curriculum} />
       <Text style={{ fontSize: 16 * scale, color: colors.text }}>لم نجد هذا الدرس.</Text></View>
+  );
+}
+
+/**
+ * Lesson sound button (meeting 005): speaks the exact lesson text
+ * through its recorded/generated clip (text→key map; Team 2 generates
+ * missing clips as gen_ar_* keyed by the same texts). Trial gate +
+ * honest label; when no clip exists yet it renders the honest
+ * «قيد التسجيل» state — never an enabled-but-silent button, never
+ * device TTS.
+ */
+function LessonSoundButton({ text, label, scale, speak }: any) {
+  const [hasClip, setHasClip] = useState<boolean | null>(null);
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    let live = true;
+    setHasClip(null);
+    setMissing(false);
+    void import('../../src/audio/speak')
+      .then(async (sp) => { const ok = await sp.hasInstructionClip(text, 'ar'); if (live) setHasClip(ok); })
+      .catch(() => { if (live) setHasClip(false); });
+    return () => { live = false; };
+  }, [text]);
+  if (hasClip === false || missing) {
+    return (
+      <Text accessibilityRole="text" accessibilityLabel="الصوت قيد التسجيل"
+        style={{ fontSize: 13 * scale, fontWeight: '700', color: colors.muted }}>
+        🔇 الصوت قيد التسجيل
+      </Text>
+    );
+  }
+  return (
+    <Pressable
+      focusable
+      accessibilityRole="button"
+      accessibilityLabel={`${label} (مولّد — اعتماد فارس النهائي لاحقًا)`}
+      style={s.soundBtn}
+      onPress={() => {
+        void speak.speakInstruction(text, 'ar').then((r: string) => {
+          if (r === 'no-clip' || r === 'gate-blocked') setMissing(true);
+        });
+      }}
+    >
+      <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: '#fff' }}>🔊 {label}</Text>
+    </Pressable>
   );
 }
 
@@ -99,6 +145,7 @@ function QuestionRunner({ questions, scale, skillId, onFinish, speak }: any) {
     <View style={{ gap: spacing.sm }}>
       <Text style={{ fontSize: 14 * scale, color: colors.muted }}>سؤال {idx + 1} من {questions.length} — نقاطك: {score}</Text>
       <Text style={{ fontSize: 17 * scale, color: colors.text, fontWeight: '700', lineHeight: 28 }}>{q.promptAr}</Text>
+      {speak ? <LessonSoundButton text={q.promptAr} label="اسمع السؤال" scale={scale} speak={speak} /> : null}
       {q.options.map((o: string) => (
         <ChoiceButton key={o} label={o} state={picked === o ? (o === q.answer ? 'correct' : 'wrong') : picked && o === q.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />
       ))}
@@ -115,7 +162,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   const [masteryMsg, setMasteryMsg] = useState<string | null>(null);
   const [dictPicked, setDictPicked] = useState<string | null>(null);
   const [dictClipMissing, setDictClipMissing] = useState(false);
-  useEffect(() => { let live = true; void import('../../src/audio/speak').then((sp) => { if (live) setDictClipMissing(!sp.hasClipForText(lesson.dictation.audioText)); }).catch(() => undefined); return () => { live = false; }; }, [lesson.dictation.audioText]);
+  useEffect(() => { let live = true; void import('../../src/audio/speak').then(async (sp) => { const ok = await sp.hasClipForText(lesson.dictation.audioText); if (live) setDictClipMissing(!ok); }).catch(() => undefined); return () => { live = false; }; }, [lesson.dictation.audioText]);
   const [expression, setExpression] = useState('');
   const [savedExpr, setSavedExpr] = useState(false);
 
@@ -150,6 +197,8 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   return (
     <ScrollView style={s.wrap} contentContainerStyle={{ gap: spacing.md, paddingBottom: 40 }}>
       <ScreenHeader title={`${unit.emoji} ${lesson.title}`} instructionAr={lesson.kind === 'poem' ? 'استمع وتابع الكلمات وهي تُتخن' : 'اقرأ النص واستمع إليه'} theme={WORLD_THEMES.curriculum} />
+      <FarissVoiceBadge lessonId={lesson.id} />
+      <BookImages lessonId={lesson.id} />
       {lesson.kind === 'poem' && (lesson.poetAr || lesson.sourceAr) ? (
         <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>
           {lesson.poetAr ? `${lesson.poetAr} — ` : ''}{lesson.sourceAr ?? ''}
@@ -229,7 +278,7 @@ function ArabicLesson({ unit, lesson, scale, speak, finished, celebrate, onDone 
   );
 }
 
-function GrammarLesson({ g, scale, finished, celebrate, onDone }: any) {
+function GrammarLesson({ g, scale, speak, finished, celebrate, onDone }: any) {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -249,12 +298,16 @@ function GrammarLesson({ g, scale, finished, celebrate, onDone }: any) {
   return (
     <ScrollView style={s.wrap} contentContainerStyle={{ gap: spacing.md, paddingBottom: 40 }}>
       <ScreenHeader title={`✏️ ${g.title}`} instructionAr="اقرأ القاعدة ثم حل التدريبات" theme={WORLD_THEMES.curriculum} />
-      <Card><Text style={{ fontSize: 16 * scale, color: colors.text, lineHeight: 28 }}>{g.explanationAr}</Text></Card>
+      <Card>
+        <Text style={{ fontSize: 16 * scale, color: colors.text, lineHeight: 28 }}>{g.explanationAr}</Text>
+        <LessonSoundButton text={g.explanationAr} label="اسمع الشرح" scale={scale} speak={speak} />
+      </Card>
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>تدريب {Math.min(idx + 1, g.drills.length)}/{g.drills.length}</Text>
         {idx < g.drills.length ? (
           <>
             <Text style={{ fontSize: 17 * scale, fontWeight: '700', color: colors.text }}>{d.promptAr}</Text>
+            <LessonSoundButton text={d.promptAr} label="اسمع السؤال" scale={scale} speak={speak} />
             {d.options.map((o: string) => (
               <ChoiceButton key={o} label={o} state={picked === o ? (o === d.answer ? 'correct' : 'wrong') : picked && o === d.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />
             ))}
@@ -268,7 +321,7 @@ function GrammarLesson({ g, scale, finished, celebrate, onDone }: any) {
   );
 }
 
-function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
+function MathLesson({ unit, lesson, scale, speak, finished, celebrate, onDone }: any) {
   const [gate, setGate] = useState<any>(null);
   const [phase, setPhase] = useState<'learn' | 'practice' | 'mastery'>('learn');
   const [setIdx, setSetIdx] = useState(0);
@@ -295,6 +348,8 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
     return (
       <ScrollView style={s.wrap} contentContainerStyle={{ gap: spacing.md, paddingBottom: 40 }}>
         <ScreenHeader title={`${unit.emoji} ${lesson.title}`} instructionAr="خطوة تأسيسية أولًا" theme={WORLD_THEMES.curriculum} />
+        <FarissVoiceBadge lessonId={lesson.id} />
+        <BookImages lessonId={lesson.id} />
         <Card>
           <Text style={[s.h, { fontSize: 18 * scale }]}>🧮 قبل هذا الدرس، أتقن الأساس</Text>
           <Text style={{ fontSize: 15 * scale, color: colors.text, lineHeight: 26 }}>
@@ -311,18 +366,24 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
   return (
     <ScrollView style={s.wrap} contentContainerStyle={{ gap: spacing.md, paddingBottom: 40 }}>
       <ScreenHeader title={`${unit.emoji} ${lesson.title}`} instructionAr="طريقة الكتاب: مثال محلول ثم تدريب ثم اختبار إتقان" theme={WORLD_THEMES.curriculum} />
+      <FarissVoiceBadge lessonId={lesson.id} />
+      <BookImages lessonId={lesson.id} />
       {masteryMsg ? <Card><Text style={{ fontSize: 15 * scale, color: colors.text, fontWeight: '700' }}>💪 {masteryMsg}</Text></Card> : null}
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>📖 شرح الدرس</Text>
         <Text style={{ fontSize: 16 * scale, color: colors.text, lineHeight: 28 }}>{lesson.explanationAr}</Text>
+        <LessonSoundButton text={lesson.explanationAr} label="اسمع شرح الدرس" scale={scale} speak={speak} />
         <Text style={[s.h, { fontSize: 16 * scale }]}>📗 طريقة الكتاب</Text>
         <Text style={{ fontSize: 15 * scale, color: colors.text, lineHeight: 26 }}>{lesson.methodAr}</Text>
+        <LessonSoundButton text={lesson.methodAr} label="اسمع طريقة الكتاب" scale={scale} speak={speak} />
+        <Text style={{ fontSize: 12 * scale, fontWeight: '700', color: colors.muted }}>🧪 مولّد — اعتماد فارس النهائي لاحقًا</Text>
         <Text style={[s.h, { fontSize: 16 * scale }]}>👀 التمثيل البصري</Text>
         <Text style={{ fontSize: 15 * scale, color: colors.text, lineHeight: 26 }}>{lesson.visualAr}</Text>
       </Card>
       <Card>
         <Text style={[s.h, { fontSize: 18 * scale }]}>✅ مثال محلول خطوة خطوة</Text>
         <Text style={{ fontSize: 16 * scale, fontWeight: '700', color: colors.text }}>{lesson.workedExample.promptAr}</Text>
+        <LessonSoundButton text={lesson.workedExample.promptAr} label="اسمع المثال" scale={scale} speak={speak} />
         {lesson.workedExample.stepsAr.map((st: string, i: number) => (
           <Text key={i} style={{ fontSize: 15 * scale, color: colors.text, lineHeight: 26 }}>{i + 1}. {st}</Text>
         ))}
@@ -331,7 +392,7 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
       {phase === 'practice' ? (
         <Card>
           <Text style={[s.h, { fontSize: 18 * scale }]}>✏️ {lesson.practiceSets[setIdx].titleAr} من ٤</Text>
-          <QuestionRunner key={setIdx} questions={toQ(lesson.practiceSets[setIdx].exercises)} scale={scale} skillId={lesson.skillId}
+          <QuestionRunner key={setIdx} questions={toQ(lesson.practiceSets[setIdx].exercises)} scale={scale} skillId={lesson.skillId} speak={speak}
             onFinish={() => { if (setIdx + 1 < lesson.practiceSets.length) setSetIdx(setIdx + 1); else setPhase('mastery'); }} />
         </Card>
       ) : null}
@@ -339,7 +400,7 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
         <Card>
           <Text style={[s.h, { fontSize: 18 * scale }]}>🏆 اختبار الإتقان ({lesson.masteryTest.exercises.length} سؤالًا)</Text>
           <Text style={{ fontSize: 14 * scale, color: colors.muted }}>تحتاج إلى ٨٠٪ على الأقل لإكمال الدرس.</Text>
-          <QuestionRunner key="mastery" questions={toQ(lesson.masteryTest.exercises)} scale={scale} skillId={lesson.skillId} onFinish={masteryDone} />
+          <QuestionRunner key="mastery" questions={toQ(lesson.masteryTest.exercises)} scale={scale} skillId={lesson.skillId} speak={speak} onFinish={masteryDone} />
         </Card>
       ) : null}
       {finished ? <Text style={[s.done, { fontSize: 17 * scale }]}>🎉 أتقنت الدرس!</Text> : null}
@@ -348,7 +409,7 @@ function MathLesson({ unit, lesson, scale, finished, celebrate, onDone }: any) {
   );
 }
 
-function WordProblems({ scale, onDone, celebrate }: any) {
+function WordProblems({ scale, speak, onDone, celebrate }: any) {
   const curriculumContent = useCurriculum();
   const ma = curriculumContent?.curriculumMath as any;
   const [idx, setIdx] = useState(0);
@@ -376,6 +437,7 @@ function WordProblems({ scale, onDone, celebrate }: any) {
         {idx < wps.length ? (
           <>
             <Text style={{ fontSize: 17 * scale, color: colors.text, lineHeight: 28 }}>{w.textAr}</Text>
+            <LessonSoundButton text={w.textAr} label="اسمع المسألة" scale={scale} speak={speak} />
             {w.options.map((o: number) => (
               <ChoiceButton key={o} label={String(o)} state={picked === o ? (o === w.answer ? 'correct' : 'wrong') : picked !== null && o === w.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />
             ))}
@@ -397,4 +459,5 @@ const s = StyleSheet.create({
   vocabRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.border },
   input: { borderWidth: 2, borderColor: colors.border, borderRadius: radii.card, padding: 12, minHeight: 80, textAlign: 'right', fontSize: 16, color: colors.text, backgroundColor: colors.card },
   done: { fontWeight: '800', color: '#0F766E', textAlign: 'center' },
+  soundBtn: { minHeight: MIN_TOUCH, minWidth: 160, alignSelf: 'flex-start', alignItems: 'center', justifyContent: 'center', borderRadius: radii.button, backgroundColor: colors.sky, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
 });

@@ -52,7 +52,7 @@
     "scheme": "heroes-academy",
     "slug": "heroes-academy",
     "userInterfaceStyle": "light",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "web": {
       "backgroundColor": "#FFF7E6",
       "bundler": "metro",

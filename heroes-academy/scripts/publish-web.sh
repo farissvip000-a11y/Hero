@@ -52,7 +52,7 @@ fi
 echo "==> نسخ ملفات dist إلى docs/"
 mkdir -p "$DOCS_DIR"
 # إزالة مخرجات Expo القديمة فقط (نحافظ على أي ملفات أخرى في docs)
-rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/icons" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest"
+rm -rf "$DOCS_DIR/_expo" "$DOCS_DIR/assets" "$DOCS_DIR/icons" "$DOCS_DIR/audio" "$DOCS_DIR/index.html" "$DOCS_DIR/404.html" "$DOCS_DIR/metadata.json" "$DOCS_DIR/sw.js" "$DOCS_DIR/manifest.webmanifest" "$DOCS_DIR/audio-manifest.json" "$DOCS_DIR/audio-text-manifest.json"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/index.html"
 cp "$APP_DIR/dist/index.html" "$DOCS_DIR/404.html"
 cp -r "$APP_DIR/dist/_expo" "$DOCS_DIR/_expo"
@@ -60,6 +60,16 @@ cp -r "$APP_DIR/dist/_expo" "$DOCS_DIR/_expo"
 [ -d "$APP_DIR/dist/assets" ] && cp -r "$APP_DIR/dist/assets" "$DOCS_DIR/assets" || true
 [ -f "$APP_DIR/dist/favicon.ico" ] && cp "$APP_DIR/dist/favicon.ico" "$DOCS_DIR/favicon.ico" || true
 touch "$DOCS_DIR/.nojekyll"
+
+echo "==> صوت ثابت خارج Metro (اجتماع 005): docs/audio + مانيفستات كسولة"
+# clips.ts (9074 require) killed expo export (EMFILE/OOM) and bloated
+# first load. Web now serves clip files statically and resolves keys
+# via lazy JSON manifests fetched on first audio use (SW-cached).
+# Native keeps bundled clips.ts via src/audio/clipSource.ts.
+mkdir -p "$DOCS_DIR/audio"
+cp "$APP_DIR"/assets/audio/*.ogg "$APP_DIR"/assets/audio/*.mp3 "$DOCS_DIR/audio/"
+python3 scripts/build-audio-manifest.py "$DOCS_DIR"
+echo "    ملفات صوت ثابتة: $(ls "$DOCS_DIR/audio" | wc -l)"
 
 echo "==> نسخ أيقونات PWA إلى docs/icons/"
 mkdir -p "$DOCS_DIR/icons"
@@ -197,7 +207,7 @@ self.addEventListener('message', (event) => {{
   if (data.type === 'PREFETCH_AUDIO' && Array.isArray(data.urls)) {{
     event.waitUntil((async () => {{
       const c = await caches.open(AUDIO_CACHE);
-      const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && u.includes('/assets/'));
+      const urls = data.urls.slice(0, 64).filter((u) => typeof u === 'string' && (u.includes('/assets/') || u.includes('/audio/')));
       await Promise.allSettled(urls.map(async (u) => {{
         if (await c.match(u, {{ ignoreVary: true }})) return;
         // audioResponse handles the .b64 decode fallback and caches.
@@ -397,7 +407,7 @@ inject = (
     # revalidate sw.js itself; registration.update() runs on load, on
     # return-to-foreground, and every 30 min; when a new SW takes
     # control the page reloads once so the new bundle actually runs.
-    f'<script>window.__HA_BUILD__="{build}";if("serviceWorker" in navigator){{'
+    f'<script>window.__HA_BUILD__="{build}";window.__HA_BASE__="{base}";if("serviceWorker" in navigator){{'
     f'var haHadController=!!navigator.serviceWorker.controller;'
     f'navigator.serviceWorker.addEventListener("controllerchange",function(){{'
     f'if(!haHadController)return;'
@@ -460,6 +470,17 @@ shell_block = sw.split("const APP_SHELL = [")[1].split("];")[0]
 assert ".ogg" not in shell_block, "audio must not be precached"
 oggs = list(docs.rglob("*.ogg"))
 assert oggs, "no .ogg assets in docs"
+# Meeting 005: static audio + lazy manifests must be complete — every
+# manifest clip file present under docs/audio, counts matching clips.ts.
+aman = json.loads((docs / "audio-manifest.json").read_text(encoding="utf-8"))
+tman = json.loads((docs / "audio-text-manifest.json").read_text(encoding="utf-8"))
+assert len(aman["clips"]) >= 9000, len(aman["clips"])
+missing = [k for k in aman["clips"]
+           if not (docs / "audio" / aman["files"].get(k, k + ".ogg")).is_file()]
+assert not missing, f"manifest clips missing files: {missing[:5]}"
+assert len(tman["ar"]) + len(tman["en"]) >= 8000
+assert "__HA_BASE__" in (docs / "index.html").read_text(encoding="utf-8")
+print(f"audio manifest OK: clips={len(aman['clips'])} text={len(tman['ar'])+len(tman['en'])} static-audio-files={len(list((docs/'audio').glob('*')))}")
 html = (docs / "index.html").read_text(encoding="utf-8")
 assert "ha-loading" in html and "جاري التحميل" in html, "loading splash missing"
 for needle in ("updateViaCache", "controllerchange", "reg.update()", "__HA_BUILD__"):
@@ -473,6 +494,18 @@ for chunk in [c for c in sw.split("const ROUTE_CHUNKS = [")[1].split("];")[0].sp
     assert (docs / chunk.lstrip("/")).is_file(), f"route chunk missing on disk: {chunk}"
 print(f"PWA OK: icons=3 (incl. maskable), ogg assets={len(oggs)} (runtime-cached, not precached), sw.js={len(sw)} bytes")
 PYEOF
+
+echo "==> بوابة اختبار اللمس (اجتماع 005: لا زر صوت مفعّل صامت)"
+# Headless taps on the built docs (baa, recovery, math, basmala,
+# Ash-Shams, parent PIN, instruction-no-TTS). Any enabled-but-silent
+# sound button fails the publish — the v0.10.0/v0.11.0 silent-audio
+# regression must never ship again. HA_SKIP_TAP_TEST=1 is an explicit
+# scratch-build escape only; never use it for a real publish.
+if [ "${HA_SKIP_TAP_TEST:-0}" = "1" ]; then
+  echo "    تحذير: تم تخطي اختبار اللمس صراحة (HA_SKIP_TAP_TEST=1) — لا تنشر هكذا" >&2
+else
+  node scripts/tap-test.mjs "$DOCS_DIR"
+fi
 
 echo "==> تم. الملفات في $DOCS_DIR (لم يتم تنفيذ git push)"
 ls "$DOCS_DIR"

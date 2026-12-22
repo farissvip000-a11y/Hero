@@ -1,0 +1,412 @@
+{
+ "id": "sc-2-2",
+ "subject": "science",
+ "titleAr": "وَظَائِفُ أَجْزَاءِ ٱلنَّبَاتِ",
+ "objectiveAr": "يَسْتَنْتِجُ ٱلطِّفْلُ وَظِيفَةَ كُلِّ جُزْءٍ مِنْ أَجْزَاءِ ٱلنَّبَاتِ.",
+ "skillId": "sc-plant-functions",
+ "matrixSkillId": "sc-2-2",
+ "sourceAr": "علوم الصف الرابع — هيكل الوحدة من كتاب العلوم (g4-science.pdf) والدروس والتمارين أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "ٱلْجَذْرُ يَشْرَبُ",
+   "bodyAr": "ٱلْجَذْرُ يَمْتَصُّ ٱلْمَاءَ مِنَ ٱلتُّرْبَةِ. بِدُونِ ٱلْمَاءِ يَذْبُلُ ٱلنَّبَاتُ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْجَذْرُ",
+    "emoji": "🫚"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_49962b7588",
+    "gen_ar_5949ba43ec"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "ٱلسَّاقُ تَنْقُلُ",
+   "bodyAr": "ٱلسَّاقُ تَنْقُلُ ٱلْمَاءَ مِنَ ٱلْجَذْرِ إِلَى ٱلْأَوْرَاقِ. ٱلسَّاقُ أَيْضًا تَحْمِلُ ٱلنَّبَاتَ وَتُبْقِيهِ وَاقِفًا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلسَّاقُ",
+    "emoji": "🌿"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_b4fb4b4d7e",
+    "gen_ar_e72a83b3c6"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْوَرَقَةُ تَصْنَعُ ٱلْغِذَاءَ",
+   "bodyAr": "ٱلْوَرَقَةُ تَصْنَعُ غِذَاءَ ٱلنَّبَاتِ بِضَوْءِ ٱلشَّمْسِ. لِذَلِكَ ٱلْوَرَقَةُ خَضْرَاءُ وَمُهِمَّةٌ جِدًّا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْوَرَقَةُ",
+    "emoji": "🍃"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_2ae4fb0ca8",
+    "gen_ar_801bcf0107"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "ٱلزَّهْرَةُ تَصْنَعُ ٱلْبُذُورَ",
+   "bodyAr": "مِنَ ٱلزَّهْرَةِ تَتَكَوَّنُ ٱلْبُذُورُ. مِنَ ٱلْبَذْرَةِ يَنْمُو نَبَاتٌ جَدِيدٌ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْبَذْرَةُ",
+    "emoji": "🌰"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_352e88c1cf",
+    "gen_ar_72fb652ef2"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْجَذْرُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْجَذْرُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَصْنَعُ ٱلْبُذُورَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "يَمْتَصُّ ٱلْمَاءَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "تَصْنَعُ ٱلْغِذَاءَ بِضَوْءِ ٱلشَّمْسِ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تَنْقُلُ ٱلْمَاءَ وَتَحْمِلُ ٱلنَّبَاتَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلسَّاقُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلسَّاقُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَصْنَعُ ٱلْبُذُورَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تُعْطِي ٱلضَّوْءَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "تَصْنَعُ ٱلْغِذَاءَ بِضَوْءِ ٱلشَّمْسِ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تَنْقُلُ ٱلْمَاءَ وَتَحْمِلُ ٱلنَّبَاتَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْوَرَقَةُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْوَرَقَةُ",
+     "emoji": "🍃"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلزَّهْرَةُ",
+     "emoji": "🌸"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْجَذْرُ",
+     "emoji": "🫚"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلسَّاقُ",
+     "emoji": "🌿"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "ملاحظة",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْوَرَقَةُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "تَصْنَعُ ٱلْبُذُورَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "تَصْنَعُ ٱلْغِذَاءَ بِضَوْءِ ٱلشَّمْسِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "يَشْرَبُهُ ٱلنَّبَاتُ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تُعْطِي ٱلضَّوْءَ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "استنتاج",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "sc-2-2-A-00",
+    "sc-2-2-A-01",
+    "sc-2-2-A-02",
+    "sc-2-2-A-03",
+    "sc-2-2-A-04",
+    "sc-2-2-A-05",
+    "sc-2-2-A-06",
+    "sc-2-2-A-07",
+    "sc-2-2-A-10",
+    "sc-2-2-A-11",
+    "sc-2-2-A-12",
+    "sc-2-2-A-13",
+    "sc-2-2-A-14",
+    "sc-2-2-A-15",
+    "sc-2-2-A-16"
+   ],
+   "b": [
+    "sc-2-2-B-00",
+    "sc-2-2-B-01",
+    "sc-2-2-B-02",
+    "sc-2-2-B-03",
+    "sc-2-2-B-04",
+    "sc-2-2-B-05",
+    "sc-2-2-B-06",
+    "sc-2-2-B-17",
+    "sc-2-2-B-10",
+    "sc-2-2-B-11",
+    "sc-2-2-B-12",
+    "sc-2-2-B-13",
+    "sc-2-2-B-14",
+    "sc-2-2-B-15",
+    "sc-2-2-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "sc-2-2-A-00",
+    "sc-2-2-A-01",
+    "sc-2-2-A-02",
+    "sc-2-2-A-03",
+    "sc-2-2-A-04",
+    "sc-2-2-A-10",
+    "sc-2-2-A-11",
+    "sc-2-2-A-12",
+    "sc-2-2-A-13",
+    "sc-2-2-A-14"
+   ],
+   "b": [
+    "sc-2-2-B-00",
+    "sc-2-2-B-01",
+    "sc-2-2-B-02",
+    "sc-2-2-B-03",
+    "sc-2-2-B-04",
+    "sc-2-2-B-17",
+    "sc-2-2-B-10",
+    "sc-2-2-B-11",
+    "sc-2-2-B-12",
+    "sc-2-2-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "sc-2-2.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "اسقوا نباتًا مع الطفل واسألوه: من يشرب الماء؟ ومن يصنع الغذاء؟",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_49962b7588",
+   "gen_ar_5949ba43ec",
+   "gen_ar_b4fb4b4d7e",
+   "gen_ar_e72a83b3c6",
+   "gen_ar_2ae4fb0ca8",
+   "gen_ar_801bcf0107",
+   "gen_ar_352e88c1cf",
+   "gen_ar_72fb652ef2"
+  ]
+ }
+}

@@ -9,7 +9,8 @@ import {
   buildUnseenDecodeSet, recordAttempt, recordActivityType, computeReward, grantReward,
   type FluencyRecord, type UnseenDecodeItem, type DelayedReadingRecord,
 } from '../../src/components/engineAdapter';
-import { getArabicFluencyLevels, taughtSyllablesForLevel, type ArabicFluencyText } from '../../src/components/contentAdapter';
+import type { ArabicFluencyText } from '../../src/components/contentHeavy';
+import { useHeavyContent } from '../../src/components/useHeavy';
 import { content } from '../../src/content';
 import Celebration from '../../src/components/Celebration';
 
@@ -18,7 +19,8 @@ const SKILL_FOR_LEVEL: Record<number, string> = { 1: 'ar-stories-l1', 2: 'ar-sto
 export default function ArabicFluency() {
   const scale = useTextScale();
   const session = useSessionSettings();
-  const levels = useMemo(getArabicFluencyLevels, []);
+  const heavy = useHeavyContent();
+  const levels = useMemo(() => heavy?.getArabicFluencyLevels() ?? [], [heavy]);
   const [level, setLevel] = useState<1 | 2 | 3>(1);
   const [open, setOpen] = useState<ArabicFluencyText | null>(null);
   const [diacritized, setDiacritized] = useState(true);
@@ -46,8 +48,8 @@ export default function ArabicFluency() {
   const maxWcpm = Math.max(1, ...history.map((h) => h.result.wcpm));
 
   function startDecode() {
-    const taught = taughtSyllablesForLevel(level);
-    const known = content.arabicWords.map((w) => w.word);
+    const taught = heavy?.taughtSyllablesForLevel(level) ?? [];
+    const known = (heavy?.getArabicWords() ?? []).map((w) => w.word);
     const set = buildUnseenDecodeSet(taught, known, seed * 31 + level, 6);
     setDecodeSet(set); setDecodeIdx(0); setDecodeHelped(false); setDecodeScore(0); setDecodeDone(false);
   }
@@ -73,7 +75,7 @@ export default function ArabicFluency() {
         {open.newWords.length > 0 && <Text style={{ fontSize: 14 * scale, color: colors.muted }}>كلمات جديدة في النص: {open.newWords.join('، ')}</Text>}
         <FluencyObserver
           language="arabic" level={level} textId={open.id} title={open.titleAr}
-          words={words} questions={open.questions} audioText={open.sentencesPlain.join(' ')} audioSentences={open.sentencesPlain}
+          words={words} questions={open.questions} audioText={open.sentencesPlain.join(' ')}
           skillId={SKILL_FOR_LEVEL[level]}
           onClose={() => { setOpen(null); void refresh(); }}
         />

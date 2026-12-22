@@ -1,0 +1,412 @@
+{
+ "id": "ict-1-1",
+ "subject": "ict",
+ "titleAr": "مَفْهُومُ تِكْنُولُوجْيَا ٱلْمَعْلُومَاتِ",
+ "objectiveAr": "يَتَعَرَّفُ ٱلطِّفْلُ عَلَى مَفْهُومِ تِكْنُولُوجْيَا ٱلْمَعْلُومَاتِ وَٱلِٱتِّصالَاتِ وَأَمْثِلَتِهَا فِي حَيَاتِهِ.",
+ "skillId": "ict-concept",
+ "matrixSkillId": "ict-1-1",
+ "sourceAr": "تكنولوجيا المعلومات الصف الرابع — هيكل الوحدة من كتاب التكنولوجيا والدروس أصلية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "مَا ٱلْمَعْلُومَةُ؟",
+   "bodyAr": "ٱلْمَعْلُومَةُ هِيَ شَيْءٌ نَعْرِفُهُ: ٱسْمِي مَعْلُومَةٌ، وَعُمْرِي مَعْلُومَةٌ. نَحْنُ نَتَعَلَّمُ مَعْلُومَاتٍ جَدِيدَةً كُلَّ يَوْمٍ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْمَعْلُومَةُ",
+    "emoji": "💡"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_77a343e554",
+    "gen_ar_1c121306b0"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "مَا ٱلتِّكْنُولُوجْيَا؟",
+   "bodyAr": "ٱلتِّكْنُولُوجْيَا هِيَ ٱلْأَدَوَاتُ ٱلَّتِي تُسَاعِدُنَا: ٱلْحَاسُوبُ وَٱلْهَاتِفُ وَٱلتِّلْفَازُ أَمْثِلَةٌ عَلَيْهَا.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْحَاسُوبُ",
+    "emoji": "💻"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_b7b921ec8a",
+    "gen_ar_abae6a6d4e"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلِٱتِّصالُ",
+   "bodyAr": "ٱلِٱتِّصالُ يَعْنِي أَنْ نَتَكَلَّمَ مَعَ ٱلْآخَرِينَ. بِٱلْهَاتِفِ أَتَّصِلُ بِجَدَّتِي وَهِيَ بَعِيدَةٌ عَنِّي.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلْهَاتِفُ",
+    "emoji": "📱"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_2f18b7ef51",
+    "gen_ar_e920d275c9"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "تِكْنُولُوجْيَا فِي حَيَاتِي",
+   "bodyAr": "فِي ٱلْبَيْتِ أُشَاهِدُ ٱلتِّلْفَازَ، وَفِي ٱلْمَدْرَسَةِ أَسْتَخْدِمُ ٱلْحَاسُوبَ. ٱلتِّكْنُولُوجْيَا حَوْلَنَا فِي كُلِّ مَكَانٍ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ٱلتِّلْفَازُ",
+    "emoji": "📺"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "word-picture"
+   },
+   "audioKeys": [
+    "gen_ar_962bc19dae",
+    "gen_ar_f88a8a796e"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْحَاسُوبُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْحَاسُوبُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أَتَعَلَّمُ وَأَلْعَبُ بِهِ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلْهَاتِفُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلْهَاتِفُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "أَتَّصِلُ بِهِ بِٱلْآخَرِينَ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "تطبيق",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ كَلِمَةَ «ٱلتِّلْفَازُ».",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلتِّلْفَازُ",
+     "emoji": "📺"
+    },
+    {
+     "id": "o2",
+     "labelAr": "ٱلْمَعْلُومَةُ",
+     "emoji": "💡"
+    },
+    {
+     "id": "o3",
+     "labelAr": "ٱلْهَاتِفُ",
+     "emoji": "📱"
+    },
+    {
+     "id": "o4",
+     "labelAr": "ٱلْحَاسُوبُ",
+     "emoji": "💻"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "تعرّف",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "مَا مَعْنَى «ٱلتِّلْفَازُ»؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "ٱلْكَلَامُ مَعَ ٱلْآخَرِينَ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "أُشَاهِدُ بِهِ ٱلْبَرَامِجَ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ"
+    },
+    {
+     "id": "o4",
+     "labelAr": "شَيْءٌ نَعْرِفُهُ"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "تطبيق",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ict-1-1-A-00",
+    "ict-1-1-A-01",
+    "ict-1-1-A-02",
+    "ict-1-1-A-03",
+    "ict-1-1-A-04",
+    "ict-1-1-A-05",
+    "ict-1-1-A-06",
+    "ict-1-1-A-07",
+    "ict-1-1-A-10",
+    "ict-1-1-A-11",
+    "ict-1-1-A-12",
+    "ict-1-1-A-13",
+    "ict-1-1-A-14",
+    "ict-1-1-A-15",
+    "ict-1-1-A-16"
+   ],
+   "b": [
+    "ict-1-1-B-00",
+    "ict-1-1-B-01",
+    "ict-1-1-B-02",
+    "ict-1-1-B-03",
+    "ict-1-1-B-04",
+    "ict-1-1-B-05",
+    "ict-1-1-B-06",
+    "ict-1-1-B-17",
+    "ict-1-1-B-10",
+    "ict-1-1-B-11",
+    "ict-1-1-B-12",
+    "ict-1-1-B-13",
+    "ict-1-1-B-14",
+    "ict-1-1-B-15",
+    "ict-1-1-B-16"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ict-1-1-A-00",
+    "ict-1-1-A-01",
+    "ict-1-1-A-02",
+    "ict-1-1-A-03",
+    "ict-1-1-A-04",
+    "ict-1-1-A-10",
+    "ict-1-1-A-11",
+    "ict-1-1-A-12",
+    "ict-1-1-A-13",
+    "ict-1-1-A-14"
+   ],
+   "b": [
+    "ict-1-1-B-00",
+    "ict-1-1-B-01",
+    "ict-1-1-B-02",
+    "ict-1-1-B-03",
+    "ict-1-1-B-04",
+    "ict-1-1-B-17",
+    "ict-1-1-B-10",
+    "ict-1-1-B-11",
+    "ict-1-1-B-12",
+    "ict-1-1-B-13"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ict-1-1.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "عدّوا مع الطفل الأجهزة في البيت: الهاتف والحاسوب والتلفاز، واسألوه ماذا يفعل كل جهاز.",
+ "assets": {
+  "images": [],
+  "audioKeys": [
+   "gen_ar_77a343e554",
+   "gen_ar_1c121306b0",
+   "gen_ar_b7b921ec8a",
+   "gen_ar_abae6a6d4e",
+   "gen_ar_2f18b7ef51",
+   "gen_ar_e920d275c9",
+   "gen_ar_962bc19dae",
+   "gen_ar_f88a8a796e"
+  ]
+ }
+}

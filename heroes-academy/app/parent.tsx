@@ -12,7 +12,6 @@ import { router } from 'expo-router';
 import { colors, radii, spacing, MIN_TOUCH } from '../src/theme/colors';
 import { ScreenHeader, PrimaryButton, Card, SkillStateBadge, ChoiceButton } from '../src/components/ui';
 import { useTextScale } from '../src/components/hooks';
-import { BUILD_LABEL_AR } from '../src/version';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getProfile, getRewards, getAllMastery, getMasteredSkills, getWeakSkills, getTotalMinutes,
@@ -31,6 +30,7 @@ import ParentTools from '../src/components/ParentTools';
 import ParentPinGate from '../src/components/ParentPinGate';
 import { useParentSession } from '../src/components/ParentSession';
 import { isWipeConfirmText, sanitizePinInput, validatePinSetup } from '../src/engine/parentSession';
+import { encryptBackupText, decryptBackupText, isEncryptedBackupText, backupEncryptionAvailable } from '../src/engine/backup';
 
 function pct(n: number, d: number): string { return d ? `${Math.round((n / d) * 100)}%` : '—'; }
 function fmtDate(iso: string | null): string { return iso ? iso.slice(0, 10) : '—'; }
@@ -48,6 +48,57 @@ export default function Parent() {
     <ParentPinGate title="🔐 لوحة ولي الأمر">
       <ParentDashboard />
     </ParentPinGate>
+  );
+}
+
+// M-I (Round 7): parent-visible audio-cache management. The SW cache API
+// existed without UI; this card shows cached clip count/size and lets the
+// parent delete one lesson's clips or clear everything. speak.ts loads
+// dynamically so the parent route does not hoist the clip map.
+function DownloadsCard({ scale, onMsg }: { scale: number; onMsg: (m: string) => void }) {
+  const [stats, setStats] = useState<{ entries: number; bytes: number } | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [lessons, setLessons] = useState<{ id: string; titleAr: string; keys: string[] }[]>([]);
+  const [busy, setBusy] = useState(false);
+  async function refresh() {
+    const speak = await import('../src/audio/speak');
+    setStats(await speak.getAudioCacheStats());
+    setLoaded(true);
+  }
+  useEffect(() => {
+    refresh().catch(() => setLoaded(true));
+    (async () => {
+      const rec = await import('../src/components/recovery/lessons');
+      const list = rec.getRecoveryLessonMetas().map((l) => ({ id: l.id, titleAr: l.titleAr, keys: l.audioKeys }))
+        .filter((l) => l.keys.length > 0);
+      setLessons(list);
+    })().catch(() => undefined);
+  }, []);
+  const mb = stats ? (stats.bytes / 1048576).toFixed(2) : '0';
+  return (
+    <Card>
+      <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>⬇️ التنزيلات والصوتيات المحفوظة</Text>
+      {Platform.OS !== 'web' ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>إدارة ذاكرة الصوتيات متاحة في نسخة الويب.</Text>
+        : !loaded ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>جارٍ قياس الذاكرة…</Text>
+        : stats === null ? <Text style={{ fontSize: 14 * scale, color: colors.muted }}>ذاكرة الصوتيات غير نشطة بعد — ستظهر بعد أول تشغيل صوتي.</Text>
+        : <Text style={{ fontSize: 15 * scale, color: colors.text }}>المقاطع المحفوظة على الجهاز: {stats.entries} مقطعًا — الحجم: {mb} ميغابايت</Text>}
+      {lessons.map((l) => (
+        <PrimaryButton key={l.id} label={`حذف صوتيات درس: ${l.titleAr} (${l.keys.length})`} color={colors.orange} onPress={async () => {
+          if (busy) return; setBusy(true);
+          const speak = await import('../src/audio/speak');
+          const n = await speak.deleteCachedClips(l.keys);
+          await refresh(); setBusy(false);
+          onMsg(n ? `حُذفت ${n} مقاطع من درس «${l.titleAr}»` : `لا مقاطع محفوظة لدرس «${l.titleAr}»`);
+        }} />
+      ))}
+      <PrimaryButton label="مسح كل الصوتيات المحفوظة" color={colors.danger} onPress={async () => {
+        if (busy) return; setBusy(true);
+        const speak = await import('../src/audio/speak');
+        const ok = await speak.clearAudioCache();
+        await refresh(); setBusy(false);
+        onMsg(ok ? 'مُسحت كل الصوتيات المحفوظة — ستُنزَّل من جديد عند الحاجة' : 'تعذّر المسح — الذاكرة غير نشطة');
+      }} />
+    </Card>
   );
 }
 
@@ -93,8 +144,9 @@ function ParentDashboard() {
     setFluency(await getFluencyRecords());
     setDelayedDue(await getDueDelayedTests());
     try {
+      await (await import('../src/audio/studioOverlay')).refreshStudioOverlay();
       const summary = getReviewSummary();
-      setAudioReview(`معتمدة ${summary.byStatus.approved} من ${summary.total} مقطعًا (${summary.approvedPercent}%) — بانتظار المراجعة ${summary.byStatus.pending}، تحتاج إصلاحًا ${summary.byStatus['needs-fix']}`);
+      setAudioReview(`معتمدة ${summary.byStatus.approved} من ${summary.total} مقطعًا (${summary.approvedPercent}%)${summary.locallyApproved ? ` — منها ${summary.locallyApproved} معتمدة محليًا في الاستوديو على هذا الجهاز` : ''} — بانتظار المراجعة ${summary.byStatus.pending}، تحتاج إصلاحًا ${summary.byStatus['needs-fix']}`);
     } catch { setAudioReview(''); }
   }
   async function editPlanDay(dayIndex: number, skillId: string) {
@@ -165,7 +217,14 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
     await Share.share({ message: report });
   }
   async function doExport() {
-    const json = await exportBackup();
+    let json = await exportBackup();
+    let encrypted = false;
+    if (backupPass.trim()) {
+      const enc = await encryptBackupText(json, backupPass.trim());
+      if (enc) { json = enc; encrypted = true; }
+      else { setMsg('التشفير غير متاح على هذا المتصفح — صُدّرت النسخة دون تشفير'); }
+    }
+    setBackupEncrypted(encrypted);
     setBackupText(json); setShowBackup(true);
     if (Platform.OS === 'web') {
       try {
@@ -179,6 +238,9 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
     }
   }
   const [importPreview, setImportPreview] = useState<string>('');
+  const [backupPass, setBackupPass] = useState('');
+  const [importPass, setImportPass] = useState('');
+  const [backupEncrypted, setBackupEncrypted] = useState(false);
   function previewImport() {
     try {
       const parsed = JSON.parse(importText) as { app?: string; version?: number; exportedAt?: string; data?: { mastery?: Record<string, unknown>; attemptLog?: unknown[] } };
@@ -190,6 +252,14 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
     } catch { setImportPreview(''); setMsg('النص الملصق ليس نسخة احتياطية صالحة'); }
   }
   async function doImport() {
+    if (isEncryptedBackupText(importText)) {
+      if (!importPass.trim()) { setMsg('هذه النسخة مشفّرة — أدخل كلمة سر فك التشفير أولًا'); return; }
+      const plain = await decryptBackupText(importText, importPass.trim());
+      if (!plain) { setMsg('تعذّر فك التشفير — تحقق من كلمة السر'); return; }
+      setImportText(plain);
+      setMsg('تم فك التشفير — راجع المعاينة ثم أكّد الاستعادة');
+      return;
+    }
     if (!importPreview) { previewImport(); return; }
     // Safety: export the current progress before replacing it.
     const current = await exportBackup();
@@ -208,7 +278,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
         <Text style={{ fontSize: 16 * scale, color: colors.text }}>الطفل: {profile?.avatar} {profile?.name ?? 'بطل'} — الصف {profile?.grade ?? 'الرابع'}</Text>
         <Text style={{ fontSize: 16 * scale, color: colors.text }}>المستوى: {levelForXp(r.xp)} | XP: {r.xp} | ⭐ {r.stars} | 🪙 {r.coins}</Text>
         <Text style={{ fontSize: 16 * scale, color: colors.text }}>وقت التعلم الكلي: {minutes} دقيقة</Text>
-        <Text style={{ fontSize: 14 * scale, color: colors.muted }}>كل البيانات محلية على هذا الجهاز فقط، ولا تُرسل لأي جهة.</Text>
+        <Text style={{ fontSize: 14 * scale, color: colors.muted }}>بيانات طفلك (الاسم والتقدم والكتابات) تبقى على هذا الجهاز فقط ولا تُرسل لأي جهة. عند فتح التطبيق عبر الإنترنت يرى خادم الاستضافة طلبات ملفات التطبيق نفسها فقط، دون أي بيانات عن طفلك.</Text>
         <PrimaryButton label={preview ? 'إيقاف وضع المعاينة' : '👀 معاينة تجربة الطفل'} color={preview ? colors.orange : colors.violet} onPress={async () => { const next = !preview; await setParentPreview(next); setPreview(next); setMsg(next ? 'وضع المعاينة يعمل: لن يُحفظ أي تقدم' : 'توقف وضع المعاينة'); }} accessibilityHint="تجربة التطبيق كطفل دون حفظ أي تقدم" />
       </Card>
 
@@ -282,14 +352,6 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
       <Card>
         <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>🎧 مراجعة الصوت</Text>
         <Text style={{ fontSize: 14 * scale, color: colors.muted }}>{audioReview ? `حالة مراجعة المقاطع الصوتية: ${audioReview}` : 'لا توجد بيانات مراجعة صوت بعد على هذا الجهاز.'}</Text>
-      </Card>
-
-      <Card>
-        <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>📜 مصادر الصوت والنصوص</Text>
-        <Text style={{ fontSize: 14 * scale, color: colors.text }}>تلاوة القرآن الكريم بصوت مشاري راشد العفاسي — المصدر: AlQuran Cloud (alquran.cloud). نص الآيات من Tanzil (CC BY 3.0).</Text>
-        <Text style={{ fontSize: 14 * scale, color: colors.text }}>أصوات الحركات والمد والشدة من القاعدة النورانية بصوت المفتي محمد غياث محيي الدين — المصدر: tahaaljabre/qaida-noorania-audio (CC BY-SA 4.0، Qamar Apps).</Text>
-        <Text style={{ fontSize: 14 * scale, color: colors.text }}>أسماء الحروف من تسجيلات razunatmohammed88-cyber/arabic-alphabet-audio (MIT).</Text>
-        <Text style={{ fontSize: 13 * scale, color: colors.muted }}>هذه المقاطع متحقق منها آليًا، واعتمادها النهائي عند سماع ولي الأمر لها.</Text>
       </Card>
 
       <Text style={{ fontSize: 19 * scale, fontWeight: '800', color: colors.text }}>📊 أدلة المهارات</Text>
@@ -374,12 +436,28 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
           <Text style={{ fontSize: 15 * scale, fontWeight: '700', color: colors.text }}>{includeNameInReport ? '✅' : '⬜'} إظهار اسم الطفل في التقرير (الافتراضي: اسم مستعار «بطلنا»)</Text>
         </Pressable>
         <PrimaryButton label="مشاركة / نسخ التقرير" onPress={shareReport} />
+        {Platform.OS === 'web' ? <PrimaryButton label="⬇️ تنزيل التقرير كملف نصي" color={colors.sky} onPress={() => {
+          try {
+            const doc = (globalThis as { document?: { createElement: (t: string) => { href: string; download: string; click: () => void } } }).document;
+            if (!doc) throw new Error('no document');
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = doc.createElement('a'); a.href = url; a.download = 'heroes-academy-report.txt'; a.click();
+            URL.revokeObjectURL(url);
+            setMsg('تم تنزيل التقرير');
+          } catch { setMsg('تعذّر التنزيل — استخدم النسخ بدلًا منه'); }
+        }} /> : null}
       </Card>
+
+      <DownloadsCard scale={scale} onMsg={setMsg} />
 
       <Card>
         <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>💾 النسخ الاحتياطي المحلي</Text>
-        <PrimaryButton label="تصدير نسخة احتياطية" color={colors.sky} onPress={doExport} />
-        <TextInput accessibilityLabel="الصق النسخة الاحتياطية هنا للاستعادة" style={[s.input, { fontSize: 13 * scale, minHeight: 80 }]} multiline value={importText} onChangeText={setImportText} placeholder="الصق نص النسخة الاحتياطية هنا للاستعادة" />
+        <Text style={{ fontSize: 13 * scale, color: colors.orange, lineHeight: 20 * scale }}>تنبيه: النسخة الاحتياطية تحتوي اسم الطفل وكتاباته وأوقات محاولاته. لا تشاركها إلا مع من تثق به، أو شفّرها بكلمة سر قبل المشاركة.</Text>
+        <TextInput accessibilityLabel="كلمة سر تشفير النسخة الاحتياطية اختيارية" style={[s.input, { fontSize: 15 * scale }]} secureTextEntry value={backupPass} onChangeText={setBackupPass} placeholder={backupEncryptionAvailable() ? 'كلمة سر للتشفير (اختياري — اتركها فارغة لنسخة عادية)' : 'التشفير غير متاح على هذا المتصفح'} />
+        <PrimaryButton label={backupPass.trim() ? 'تصدير نسخة مشفّرة 🔐' : 'تصدير نسخة احتياطية'} color={colors.sky} onPress={doExport} />
+        <TextInput accessibilityLabel="الصق النسخة الاحتياطية هنا للاستعادة" style={[s.input, { fontSize: 13 * scale, minHeight: 80 }]} multiline value={importText} onChangeText={(t) => { setImportText(t); setImportPreview(''); }} placeholder="الصق نص النسخة الاحتياطية هنا للاستعادة" />
+        {isEncryptedBackupText(importText) ? <TextInput accessibilityLabel="كلمة سر فك تشفير النسخة" style={[s.input, { fontSize: 15 * scale }]} secureTextEntry value={importPass} onChangeText={setImportPass} placeholder="كلمة سر فك التشفير" /> : null}
         {importPreview ? <Text style={{ fontSize: 14 * scale, color: colors.orange, lineHeight: 22 * scale }}>{importPreview}</Text> : null}
         <PrimaryButton label={importPreview ? 'تأكيد الاستعادة واستبدال التقدم الحالي' : 'معاينة النسخة قبل الاستعادة'} color={colors.orange} onPress={doImport} />
       </Card>
@@ -418,7 +496,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
         <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>📜 مصادر الأصوات والنصوص ونسبتها</Text>
         <Text style={{ fontSize: 13 * scale, color: colors.muted, lineHeight: 20 * scale }}>
           أسماء الحروف (٢٦): تسجيل بشري من مستودع razunatmohammed88-cyber/arabic-alphabet-audio برخصة MIT ©2025.{'\n'}
-          اسم حرف القاف (ar_name_21): من «القاعدة النورانية» بصوت المفتي محمد غياث محيي الدين (Mufti Mohammed Ghiyas Mohiuddin)، المصدر Qamar Apps عبر مستودع tahaaljabre/qaida-noorania-audio، برخصة CC BY-SA 4.0 — يُشارك أي عمل مشتق منه بالرخصة نفسها. حالته: تحقق آلي جزئي فقط (فشل تطابق ASR) وبانتظار سماع فارس النهائي — لا يُقدَّم كصوت معتمد.{'\n'}
+          اسم حرف القاف: من «القاعدة النورانية» بصوت المفتي محمد غياث محيي الدين (Mufti Mohammed Ghiyas Mohiuddin)، المصدر Qamar Apps عبر مستودع tahaaljabre/qaida-noorania-audio، برخصة CC BY-SA 4.0 — يُشارك أي عمل مشتق منه بالرخصة نفسها.{'\n'}
           اسم حرف الطاء (ar_name_16): مقطع سابق لدمج المجموعة البشرية، ليس من مجموعة MIT ومصدره غير موثّق بعد — بانتظار فارس: سماعه واستبداله أو اعتماده، ولا يُقدَّم كصوت بشري معتمد. وكل مقاطع أسماء الحروف بانتظار اعتماد فارس بالسماع قبل أن تُعدّ أصواتًا معتمدة.{'\n'}
           نصوص الآيات: Tanzil Quran Text (Uthmani v1.1) برخصة CC BY 3.0 — Tanzil Project (tanzil.net).{'\n'}
           تلاوة الآيات (عند إضافتها): بصوت مشاري راشد العفاسي عبر AlQuran Cloud / Islamic Network، وتظل حقوق التلاوة لصاحبها.
@@ -429,7 +507,7 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
         <View style={s.modalBg}>
           <View style={s.modalCard}>
             <Text style={{ fontSize: 18 * scale, fontWeight: '800', color: colors.text }}>النسخة الاحتياطية</Text>
-            <Text style={{ fontSize: 13 * scale, color: colors.muted }}>احفظ هذا النص في مكان آمن. لا يحتوي على الرقم السري.</Text>
+            <Text style={{ fontSize: 13 * scale, color: colors.muted }}>{backupEncrypted ? 'نسخة مشفّرة 🔐 — لا يمكن قراءتها دون كلمة السر. احفظ كلمة السر في مكان آمن؛ لا يمكن استعادتها إن نُسيت.' : 'احفظ هذا النص في مكان آمن. يحتوي اسم الطفل وكتاباته، ولا يحتوي على الرقم السري.'}</Text>
             <TextInput accessibilityLabel="نص النسخة الاحتياطية" style={[s.input, { fontSize: 11 * scale, minHeight: 160 }]} multiline value={backupText} editable={false} />
             <PrimaryButton label="نسخ النسخة" onPress={async () => {
               if (Platform.OS === 'web') { try { await (globalThis as { navigator?: { clipboard?: { writeText: (t: string) => Promise<void> } } }).navigator?.clipboard?.writeText(backupText); setMsg('تم نسخ النسخة الاحتياطية'); } catch { setMsg('انسخ النص يدويًا من النافذة'); } }
@@ -439,7 +517,6 @@ ${recs || 'الاستمرار على جلسة قصيرة يوميًا مع ال�
           </View>
         </View>
       </Modal>
-      <Text accessibilityLabel={BUILD_LABEL_AR} style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center', marginTop: spacing.md }}>{BUILD_LABEL_AR}</Text>
     </ScrollView>
   );
 }

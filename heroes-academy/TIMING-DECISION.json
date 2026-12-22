@@ -1,0 +1,177 @@
+{
+ "trials": [
+  {
+   "trial": 1,
+   "words": 8,
+   "covered": 0,
+   "durationMs": 4119,
+   "bounds": 0,
+   "aligned": 8
+  },
+  {
+   "trial": 2,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4056,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 3,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 3999,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 4,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4215,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 5,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4132,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 6,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4455,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 7,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4121,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 8,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4550,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 9,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4839,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 10,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4170,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 11,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4774,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 12,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4362,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 13,
+   "words": 7,
+   "covered": 0,
+   "durationMs": 4608,
+   "bounds": 0,
+   "aligned": 7
+  },
+  {
+   "trial": 14,
+   "words": 9,
+   "covered": 0,
+   "durationMs": 4811,
+   "bounds": 0,
+   "aligned": 9
+  },
+  {
+   "trial": 15,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 5031,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 16,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 5031,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 17,
+   "words": 8,
+   "covered": 0,
+   "durationMs": 4494,
+   "bounds": 0,
+   "aligned": 8
+  },
+  {
+   "trial": 18,
+   "words": 6,
+   "covered": 0,
+   "durationMs": 4430,
+   "bounds": 0,
+   "aligned": 6
+  },
+  {
+   "trial": 19,
+   "words": 9,
+   "covered": 0,
+   "durationMs": 5313,
+   "bounds": 0,
+   "aligned": 10
+  },
+  {
+   "trial": 20,
+   "words": 8,
+   "covered": 0,
+   "durationMs": 5235,
+   "bounds": 0,
+   "aligned": 9
+  }
+ ],
+ "totalWords": 138,
+ "coveredWords": 0,
+ "coveragePct": 0.0,
+ "startMAEms": 0.0,
+ "startP95ms": 0,
+ "endMAEms": 0.0,
+ "acceptance": {
+  "startMAE_le_80": true,
+  "startP95_le_150": true,
+  "endMAE_le_100": true,
+  "coverage_ge_98": false
+ },
+ "verdict": "use-forced-alignment"
+}

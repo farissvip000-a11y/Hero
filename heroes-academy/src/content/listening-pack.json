@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "noteAr": "حزمة سماع فارس (الجولة 7): كل ما يحتاج سماعه واعتماده في مكان واحد. لا صوت يُعدّ معتمدًا قبل سماعه — الاعتماد البشري الحالي 0.",
+ "studioSheet": {
+  "total": 153,
+  "counts": {
+   "harakat84": 84,
+   "madd_shadda48": 48,
+   "carrier20": 20,
+   "nasheed1": 1
+  },
+  "spotLetters": [
+   "أ",
+   "ح",
+   "ع",
+   "غ",
+   "خ",
+   "س",
+   "ص",
+   "ض",
+   "ط",
+   "ظ",
+   "ق",
+   "ش"
+  ],
+  "batchesAr": [
+   "الدفعة 1: حروف فحص سريعة (spot letters)",
+   "الدفعة 2: الحركات القصيرة 84",
+   "الدفعة 3: المد والشدة 48",
+   "الدفعة 4: كلمات الحاملة 20 + نشيد 1"
+  ],
+  "manifest": "src/content/studio/sample-manifest.json"
+ },
+ "letterNames": {
+  "count": 28,
+  "keys": [
+   "ar_name_01",
+   "ar_name_02",
+   "ar_name_03",
+   "ar_name_04",
+   "ar_name_05",
+   "ar_name_06",
+   "ar_name_07",
+   "ar_name_08",
+   "ar_name_09",
+   "ar_name_10",
+   "ar_name_11",
+   "ar_name_12",
+   "ar_name_13",
+   "ar_name_14",
+   "ar_name_15",
+   "ar_name_16",
+   "ar_name_17",
+   "ar_name_18",
+   "ar_name_19",
+   "ar_name_20",
+   "ar_name_21",
+   "ar_name_22",
+   "ar_name_23",
+   "ar_name_24",
+   "ar_name_25",
+   "ar_name_26",
+   "ar_name_27",
+   "ar_name_28"
+  ],
+  "noteAr": "أسماء الحروف الثمانية والعشرون — بانتظار سماع فارس واعتماده (حرف الطاء ar_name_16 مصدره غير موثّق بعد)."
+ },
+ "priorityAyahs": [
+  {
+   "key": "quran_079_004",
+   "refAr": "النازعات 79:4",
+   "reciterAr": "مشاري راشد العفاسي (مصدر رسمي)",
+   "status": "pending"
+  },
+  {
+   "key": "quran_077_013",
+   "refAr": "المرسلات 77:13",
+   "reciterAr": "مشاري راشد العفاسي (مصدر رسمي)",
+   "status": "pending"
+  },
+  {
+   "key": "quran_078_032",
+   "refAr": "النبأ 78:32",
+   "reciterAr": "مشاري راشد العفاسي (مصدر رسمي)",
+   "status": "pending"
+  }
+ ],
+ "nasheedSamples": [
+  {
+   "key": "nasheed_sample_a",
+   "labelAr": "عيّنة نشيد A (دون موسيقى)",
+   "status": "pending"
+  },
+  {
+   "key": "nasheed_sample_b",
+   "labelAr": "عيّنة نشيد B (دون موسيقى)",
+   "status": "pending"
+  },
+  {
+   "key": "nasheed_sample_c",
+   "labelAr": "عيّنة نشيد C (دون موسيقى)",
+   "status": "pending"
+  }
+ ],
+ "verseTiming": {
+  "totalVerses": 67,
+  "timedClips": 28,
+  "timedWords": 227,
+  "verseWords": 536,
+  "noteAr": "محرّر التوقيت في الاستوديو جاهز لكل المقاطع الـ28 الموقّتة آليًا (227 كلمة مطابقة لنصوص الأبيات). إكمال توقيت الأبيات الـ67 كاملة يحتاج تسجيل فارس للأناشيد ثم ضبط التوقيت في الاستوديو — لا يُدّعى اكتماله قبل ذلك.",
+  "lessons": {
+   "ar-u1-l1": {
+    "title": "ابتهالات",
+    "verses": 12,
+    "clips": [
+     "poem_ar-u1-l1_v1",
+     "poem_ar-u1-l1_v2",
+     "poem_ar-u1-l1_v3",
+     "poem_ar-u1-l1_v4"
+    ],
+    "verseWords": 71,
+    "timedWords": 24,
+    "matchedWords": 24
+   },
+   "ar-u1-l5": {
+    "title": "نصيحة أم لابنتها",
+    "verses": 10,
+    "clips": [
+     "poem_ar-u1-l5_v1",
+     "poem_ar-u1-l5_v2",
+     "poem_ar-u1-l5_v3",
+     "poem_ar-u1-l5_v4"
+    ],
+    "verseWords": 96,
+    "timedWords": 39,
+    "matchedWords": 39
+   },
+   "ar-u2-l2": {
+    "title": "المطر",
+    "verses": 7,
+    "clips": [
+     "poem_ar-u2-l2_v1",
+     "poem_ar-u2-l2_v2",
+     "poem_ar-u2-l2_v3",
+     "poem_ar-u2-l2_v4"
+    ],
+    "verseWords": 45,
+    "timedWords": 27,
+    "matchedWords": 27
+   },
+   "ar-u2-l4": {
+    "title": "التينة الحمقاء",
+    "verses": 11,
+    "clips": [
+     "poem_ar-u2-l4_v1",
+     "poem_ar-u2-l4_v2",
+     "poem_ar-u2-l4_v3",
+     "poem_ar-u2-l4_v4"
+    ],
+    "verseWords": 116,
+    "timedWords": 41,
+    "matchedWords": 41
+   },
+   "ar-u5-l1": {
+    "title": "نور القمر",
+    "verses": 5,
+    "clips": [
+     "poem_ar-u5-l1_v1",
+     "poem_ar-u5-l1_v2",
+     "poem_ar-u5-l1_v3",
+     "poem_ar-u5-l1_v4"
+    ],
+    "verseWords": 40,
+    "timedWords": 32,
+    "matchedWords": 32
+   },
+   "ar-u5-l3": {
+    "title": "العلم",
+    "verses": 10,
+    "clips": [
+     "poem_ar-u5-l3_v1",
+     "poem_ar-u5-l3_v2",
+     "poem_ar-u5-l3_v3",
+     "poem_ar-u5-l3_v4"
+    ],
+    "verseWords": 115,
+    "timedWords": 46,
+    "matchedWords": 46
+   },
+   "ar-u5-l5": {
+    "title": "بلادي",
+    "verses": 12,
+    "clips": [
+     "poem_ar-u5-l5_v1",
+     "poem_ar-u5-l5_v2",
+     "poem_ar-u5-l5_v3",
+     "poem_ar-u5-l5_v4"
+    ],
+    "verseWords": 53,
+    "timedWords": 18,
+    "matchedWords": 18
+   }
+  }
+ },
+ "humanApproval": {
+  "approved": 0,
+  "total": 2277,
+  "gateAr": "اعتماد فارس بالسماع + تسجيلاته الأربع + اختيار النشيد + تجربة الطفل الحقيقية."
+ }
+}

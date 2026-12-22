@@ -1,0 +1,637 @@
+{
+ "id": "ma-f04-even-odd",
+ "subject": "math",
+ "titleAr": "ٱلْأَعْدَادُ ٱلزَّوْجِيَّةُ وَٱلْفَرْدِيَّةُ",
+ "objectiveAr": "يُمَيِّزُ ٱلطِّفْلُ بَيْنَ ٱلْأَعْدَادِ ٱلزَّوْجِيَّةِ وَٱلْفَرْدِيَّةِ حَتَّى ٢٠ بِتَجْمِيعِ ٱلْأَشْيَاءِ فِي أَزْوَاجٍ.",
+ "skillId": "ma-even-odd",
+ "matrixSkillId": "ma-1-6",
+ "sourceAr": "رياضيات الصف الرابع — هيكل الوحدة من كتاب الرياضيات والتمارين أصلية بأرقام مشرقية (جولة 7)",
+ "version": 1,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "interactionContract": {
+  "assessmentMarking": {
+   "tapToMark": true,
+   "ordinalTags": false
+  },
+  "tenFrameFill": "rtl-top-then-bottom"
+ },
+ "numberRangeMax": 100,
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "أَزْوَاجٌ",
+   "bodyAr": "أَضَعُ ٱلنُّجُومَ فِي أَزْوَاجٍ: نَجْمَتَانِ مَعًا. عِنْدِي ٤ نُجُومٍ: زَوْجَانِ كَامِلَانِ. ٤ عَدَدٌ زَوْجِيٌّ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "⭐",
+    "count": 4,
+    "layout": "row"
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_aac860853e",
+    "gen_ar_840c90fb39"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "يَبْقَى وَاحِدٌ",
+   "bodyAr": "عِنْدِي ٥ نُجُومٍ: زَوْجَانِ وَيَبْقَى وَاحِدٌ وَحِيدٌ. ٥ عَدَدٌ فَرْدِيٌّ.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "⭐",
+    "count": 5,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.29,
+      0.5
+     ],
+     [
+      0.23,
+      0.74
+     ],
+     [
+      0.84,
+      0.42
+     ],
+     [
+      0.87,
+      0.68
+     ],
+     [
+      0.54,
+      0.6
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_3f2d65b733",
+    "gen_ar_cb9ab5c029"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "ٱلْأَعْدَادُ ٱلزَّوْجِيَّةُ",
+   "bodyAr": "ٱلْأَعْدَادُ ٱلزَّوْجِيَّةُ تَنْتَهِي بِـ ٠ أَوْ ٢ أَوْ ٤ أَوْ ٦ أَوْ ٨. مِثْلُ ٦ وَ ٨ وَ ١٠.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "apple",
+    "emoji": "🍎",
+    "count": 6,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.43,
+      0.34
+     ],
+     [
+      0.78,
+      0.46
+     ],
+     [
+      0.52,
+      0.54
+     ],
+     [
+      0.82,
+      0.17
+     ],
+     [
+      0.14,
+      0.21
+     ],
+     [
+      0.52,
+      0.77
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_e1413c9f5b",
+    "gen_ar_ece3105bc3"
+   ],
+   "audioSource": "tts"
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "ٱلْأَعْدَادُ ٱلْفَرْدِيَّةُ",
+   "bodyAr": "ٱلْأَعْدَادُ ٱلْفَرْدِيَّةُ تَنْتَهِي بِـ ١ أَوْ ٣ أَوْ ٥ أَوْ ٧ أَوْ ٩. مِثْلُ ٧ وَ ٩.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "apple",
+    "emoji": "🍎",
+    "count": 7,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.45,
+      0.55
+     ],
+     [
+      0.7,
+      0.25
+     ],
+     [
+      0.85,
+      0.6
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.6,
+      0.85
+     ],
+     [
+      0.15,
+      0.6
+     ]
+    ]
+   },
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "count-objects"
+   },
+   "audioKeys": [
+    "gen_ar_91f791351a",
+    "gen_ar_48f241da9a"
+   ],
+   "audioSource": "tts"
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "count-select",
+   "promptAr": "عُدَّ نُجُومٍ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٢",
+     "value": 2,
+     "errorTag": "stop-early"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٤",
+     "value": 4
+    },
+    {
+     "id": "o3",
+     "labelAr": "٣",
+     "value": 3,
+     "errorTag": "skip-one"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "double-count"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "عدّ",
+   "explanationAr": "عَدَدْنَا: ١، ٢، ٣، ٤. عِنْدَنَا ٤.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "star",
+    "emoji": "⭐",
+    "count": 4,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.55,
+      0.55
+     ],
+     [
+      0.8,
+      0.35
+     ],
+     [
+      0.4,
+      0.8
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "count-select",
+   "promptAr": "عُدَّ تُفَّاحَاتٍ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٤",
+     "value": 4,
+     "errorTag": "stop-early"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٥",
+     "value": 5,
+     "errorTag": "skip-one"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٦",
+     "value": 6
+    },
+    {
+     "id": "o4",
+     "labelAr": "٧",
+     "value": 7,
+     "errorTag": "double-count"
+    }
+   ],
+   "correctId": "o3",
+   "skillTag": "عدّ",
+   "explanationAr": "عَدَدْنَا: ١، ٢، ٣، ٤، ٥، ٦. عِنْدَنَا ٦.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "apple",
+    "emoji": "🍎",
+    "count": 6,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.43,
+      0.34
+     ],
+     [
+      0.78,
+      0.46
+     ],
+     [
+      0.52,
+      0.54
+     ],
+     [
+      0.82,
+      0.17
+     ],
+     [
+      0.14,
+      0.21
+     ],
+     [
+      0.52,
+      0.77
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o3",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "count-select",
+   "promptAr": "عُدَّ تَمَرَاتٍ. ٱخْتَرِ ٱلرَّقْمَ.",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "٩",
+     "value": 9,
+     "errorTag": "double-count"
+    },
+    {
+     "id": "o2",
+     "labelAr": "٦",
+     "value": 6,
+     "errorTag": "stop-early"
+    },
+    {
+     "id": "o3",
+     "labelAr": "٧",
+     "value": 7,
+     "errorTag": "skip-one"
+    },
+    {
+     "id": "o4",
+     "labelAr": "٨",
+     "value": 8
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "عدّ",
+   "explanationAr": "عَدَدْنَا: ١، ٢، ٣، ٤، ٥، ٦، ٧، ٨. عِنْدَنَا ٨.",
+   "visual": {
+    "kind": "count-objects",
+    "objectKey": "dates",
+    "emoji": "🌴",
+    "count": 8,
+    "layout": "scattered",
+    "positions": [
+     [
+      0.15,
+      0.25
+     ],
+     [
+      0.4,
+      0.45
+     ],
+     [
+      0.65,
+      0.2
+     ],
+     [
+      0.85,
+      0.5
+     ],
+     [
+      0.25,
+      0.7
+     ],
+     [
+      0.55,
+      0.75
+     ],
+     [
+      0.8,
+      0.85
+     ],
+     [
+      0.45,
+      0.15
+     ]
+    ]
+   },
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "ٱلْعَدَدُ ٢: زَوْجِيٌّ أَمْ فَرْدِيٌّ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "كَبِيرٌ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o2",
+     "labelAr": "صَغِيرٌ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o3",
+     "labelAr": "فَرْدِيٌّ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o4",
+     "labelAr": "زَوْجِيٌّ"
+    }
+   ],
+   "correctId": "o4",
+   "skillTag": "مقارنة",
+   "explanationAr": "٢ يَنْتَهِي بِرَقْمٍ زَوْجِيٍّ فَهُوَ زَوْجِيٌّ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t4",
+    "keepIds": [
+     "o4",
+     "o1"
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "tap-target",
+   "promptAr": "ٱلْعَدَدُ ٤: زَوْجِيٌّ أَمْ فَرْدِيٌّ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "زَوْجِيٌّ"
+    },
+    {
+     "id": "o2",
+     "labelAr": "فَرْدِيٌّ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o3",
+     "labelAr": "كَبِيرٌ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o4",
+     "labelAr": "صَغِيرٌ",
+     "errorTag": "perception-only"
+    }
+   ],
+   "correctId": "o1",
+   "skillTag": "مقارنة",
+   "explanationAr": "٤ يَنْتَهِي بِرَقْمٍ زَوْجِيٍّ فَهُوَ زَوْجِيٌّ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "ٱلْعَدَدُ ٦: زَوْجِيٌّ أَمْ فَرْدِيٌّ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "كَبِيرٌ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o2",
+     "labelAr": "زَوْجِيٌّ"
+    },
+    {
+     "id": "o3",
+     "labelAr": "صَغِيرٌ",
+     "errorTag": "perception-only"
+    },
+    {
+     "id": "o4",
+     "labelAr": "فَرْدِيٌّ",
+     "errorTag": "perception-only"
+    }
+   ],
+   "correctId": "o2",
+   "skillTag": "مقارنة",
+   "explanationAr": "٦ يَنْتَهِي بِرَقْمٍ زَوْجِيٍّ فَهُوَ زَوْجِيٌّ.",
+   "scaffold": {
+    "hintVisual": "glow-target",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   }
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ma-f04-even-odd-A-C0",
+    "ma-f04-even-odd-A-C1",
+    "ma-f04-even-odd-A-C2",
+    "ma-f04-even-odd-A-C3",
+    "ma-f04-even-odd-A-C4",
+    "ma-f04-even-odd-A-M0",
+    "ma-f04-even-odd-A-M1",
+    "ma-f04-even-odd-A-M2",
+    "ma-f04-even-odd-A-M3",
+    "ma-f04-even-odd-A-M4",
+    "ma-f04-even-odd-A-P0",
+    "ma-f04-even-odd-A-P1",
+    "ma-f04-even-odd-A-X0",
+    "ma-f04-even-odd-A-X1",
+    "ma-f04-even-odd-A-Y0",
+    "ma-f04-even-odd-A-Y1"
+   ],
+   "b": [
+    "ma-f04-even-odd-B-C0",
+    "ma-f04-even-odd-B-C1",
+    "ma-f04-even-odd-B-C2",
+    "ma-f04-even-odd-B-C3",
+    "ma-f04-even-odd-B-C4",
+    "ma-f04-even-odd-B-M0",
+    "ma-f04-even-odd-B-M1",
+    "ma-f04-even-odd-B-M2",
+    "ma-f04-even-odd-B-M3",
+    "ma-f04-even-odd-B-M4",
+    "ma-f04-even-odd-B-P0",
+    "ma-f04-even-odd-B-P1",
+    "ma-f04-even-odd-B-X0",
+    "ma-f04-even-odd-B-X1",
+    "ma-f04-even-odd-B-Y0",
+    "ma-f04-even-odd-B-Y1"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ma-f04-even-odd-A-C0",
+    "ma-f04-even-odd-A-C1",
+    "ma-f04-even-odd-A-C2",
+    "ma-f04-even-odd-A-M0",
+    "ma-f04-even-odd-A-M1",
+    "ma-f04-even-odd-A-M2",
+    "ma-f04-even-odd-A-P0",
+    "ma-f04-even-odd-A-P1",
+    "ma-f04-even-odd-A-Y0",
+    "ma-f04-even-odd-A-C3"
+   ],
+   "b": [
+    "ma-f04-even-odd-B-C0",
+    "ma-f04-even-odd-B-C1",
+    "ma-f04-even-odd-B-C2",
+    "ma-f04-even-odd-B-M0",
+    "ma-f04-even-odd-B-M1",
+    "ma-f04-even-odd-B-M2",
+    "ma-f04-even-odd-B-P0",
+    "ma-f04-even-odd-B-P1",
+    "ma-f04-even-odd-B-Y0",
+    "ma-f04-even-odd-B-C3"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ma-f04-even-odd.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! إِجَابَةٌ صَحِيحَةٌ.",
+   "مُمْتَازٌ! وَاصِلْ."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ مَرَّةً أُخْرَى.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "رَكِّزْ قَلِيلًا وَسَتَنْجَحُ."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "جمّعوا أشياء البيت في أزواج مع الطفل واسألوه: هل بقي واحد وحيد؟",
+ "assets": {
+  "images": [
+   "star",
+   "apple",
+   "dates",
+   "mango",
+   "pencil"
+  ],
+  "audioKeys": [
+   "gen_ar_aac860853e",
+   "gen_ar_840c90fb39",
+   "gen_ar_3f2d65b733",
+   "gen_ar_cb9ab5c029",
+   "gen_ar_e1413c9f5b",
+   "gen_ar_ece3105bc3",
+   "gen_ar_91f791351a",
+   "gen_ar_48f241da9a"
+  ]
+ }
+}

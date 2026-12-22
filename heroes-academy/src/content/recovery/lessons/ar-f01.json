@@ -1,495 +1,506 @@
 {
-  "id": "ar-f01",
-  "subject": "arabic",
-  "titleAr": "حَرْفُ ٱلْبَاءِ",
-  "objectiveAr": "يُمَيِّزُ ٱلطِّفْلُ حَرْفَ ٱلْبَاءِ بِصَرِيًّا مُنْفَرِدًا وَفِي أَوَّلِ ٱلْكَلِمَةِ، وَيَرْبِطُهُ بِصَوْتِهِ مَعَ ٱلْفَتْحَةِ وَٱلْكَسْرَةِ وَٱلضَّمَّةِ (بَ بِ بُ)، وَيَتَعَرَّفُ عَلَيْهِ فِي كَلِمَةِ «بَاب».",
-  "skillId": "ar-letter-ba",
-  "sourceAr": "تأسيس قراءة — قبل وحدات كتاب arb4.pdf (مهارة قبل-منهجية؛ محتوى أصلي من الدور 15)",
-  "version": 3,
-  "bankVersion": 1,
-  "audioSource": "tts",
-  "steps": [
-    {
-      "type": "teach",
-      "id": "t1",
-      "titleAr": "هَذَا حَرْفُ ٱلْبَاءِ",
-      "bodyAr": "ٱنْظُرْ إِلَى ٱلْحَرْفِ ٱلْكَبِيرِ. ٱلْبَاءُ كَصَحْنٍ صَغِيرٍ. نُقْطَةٌ وَاحِدَةٌ تَحْتَهُ. نُقْطَتُهُ تَحْتَهُ دَائِمًا. شَفَتَاكَ تَنْطَبِقَانِ ثُمَّ تَنْفَتِحَانِ.",
-      "visual": {
-        "kind": "big-letter",
-        "glyph": "ب",
-        "highlight": "dot-below"
-      },
-      "audioKeys": [
-        "ar_name_02"
-      ],
-      "audioSource": "human",
-      "fallbackVisual": {
-        "kind": "pulse-highlight",
-        "target": "dot-below"
-      }
-    },
-    {
-      "type": "teach",
-      "id": "t2",
-      "titleAr": "بَ بِ بُ",
-      "bodyAr": "ٱلْفَتْحَةُ فَوْقَ ٱلْبَاءِ: بَ. ٱفْتَحْ فَمَكَ مَعَ بَ. ٱلْكَسْرَةُ تَحْتَ ٱلْبَاءِ: بِ. ٱبْتَسِمْ قَلِيلًا مَعَ بِ. ٱلضَّمَّةُ فَوْقَ ٱلْبَاءِ: بُ. ضُمَّ شَفَتَيْكَ مَعَ بُ.",
-      "visual": {
-        "kind": "harakat-cards",
-        "glyph": "ب",
-        "harakat": [
-          "fatha",
-          "kasra",
-          "damma"
-        ],
-        "forms": [
-          "بَ",
-          "بِ",
-          "بُ"
-        ]
-      },
-      "audioKeys": [
-        "ar_sound_02",
-        "ar_haraka_02_kasra",
-        "ar_haraka_02_damma"
-      ],
-      "audioSource": "human",
-      "fallbackVisual": {
-        "kind": "sequence-glow"
-      }
-    },
-    {
-      "type": "teach",
-      "id": "t3",
-      "titleAr": "هَذَا بَابٌ",
-      "bodyAr": "ٱنْظُرْ إِلَى ٱلْبَابِ. ٱلْبَاءُ أَوَّلُ كَلِمَةِ بَابٍ. ٱلْمِسِ ٱلْبَاءَ فِي بَابٍ.",
-      "visual": {
-        "kind": "word-picture",
-        "wordAr": "بَاب",
-        "highlight": "first-letter",
-        "imageKey": "img_bab_door",
-        "emoji": "🚪"
-      },
-      "audioKeys": [
-        "haraka_ex_haraka-6_3"
-      ],
-      "audioSource": "tts",
-      "fallbackVisual": {
-        "kind": "open-door",
-        "imageKey": "img_bab_door"
-      }
-    },
-    {
-      "type": "teach",
-      "id": "t4",
-      "titleAr": "عُدَّ ٱلنُّقَطَ",
-      "bodyAr": "ٱلْبَاءُ نُقْطَتُهَا وَاحِدَةٌ تَحْتَ. ٱلتَّاءُ نُقْطَتَانِ فَوْقَ. ٱلثَّاءُ ثَلَاثُ نُقَطٍ فَوْقَ. عُدَّ ٱلنُّقَطَ دَائِمًا.",
-      "visual": {
-        "kind": "dot-compare",
-        "glyphs": [
-          "ب",
-          "ت",
-          "ث"
-        ],
-        "counts": [
-          1,
-          2,
-          3
-        ]
-      },
-      "audioKeys": [
-        "ar_name_02"
-      ],
-      "audioSource": "human",
-      "fallbackVisual": {
-        "kind": "count-dots",
-        "counts": [
-          1,
-          2,
-          3
-        ]
-      }
-    }
-  ],
-  "practice": [
-    {
-      "id": "p1",
-      "kind": "tap-target",
-      "promptAr": "ٱلْمِسْ حَرْفَ ٱلْبَاءِ.",
-      "visual": {
-        "kind": "big-letter",
-        "glyphs": [
-          "ب",
-          "ت",
-          "ث",
-          "ن"
-        ]
-      },
-      "options": [
-        {
-          "id": "o1",
-          "glyph": "ب"
-        },
-        {
-          "id": "o2",
-          "glyph": "ت"
-        },
-        {
-          "id": "o3",
-          "glyph": "ث"
-        },
-        {
-          "id": "o4",
-          "glyph": "ن"
-        }
-      ],
-      "correctId": "o1",
-      "audioKey": "ar_prompt_letter_02",
-      "audioSource": "tts",
-      "scaffold": {
-        "hintVisual": "glow-dot-below",
-        "reduceTo": 2,
-        "workedExampleStep": "t1",
-        "keepIds": [
-          "o1",
-          "o2"
-        ]
-      },
-      "skillTag": "تمييز"
-    },
-    {
-      "id": "p2",
-      "kind": "choose-picture",
-      "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلْبَاءِ؟",
-      "options": [
-        {
-          "id": "o1",
-          "labelAr": "قَلَم",
-          "imageKey": "img_pen",
-          "emoji": "✏️"
-        },
-        {
-          "id": "o2",
-          "labelAr": "كِتَاب",
-          "imageKey": "img_book",
-          "emoji": "📕"
-        },
-        {
-          "id": "o3",
-          "labelAr": "بَاب",
-          "imageKey": "img_bab_door",
-          "emoji": "🚪"
-        },
-        {
-          "id": "o4",
-          "labelAr": "تَمْر",
-          "imageKey": "img_dates",
-          "emoji": "🌴"
-        }
-      ],
-      "correctId": "o3",
-      "audioKey": "ar_prompt_wordstart_02",
-      "audioSource": "tts",
-      "scaffold": {
-        "hintVisual": "highlight-first-letter",
-        "reduceTo": 2,
-        "workedExampleStep": "t3",
-        "keepIds": [
-          "o3",
-          "o2"
-        ]
-      },
-      "skillTag": "موضع"
-    },
-    {
-      "id": "p3",
-      "kind": "tap-target",
-      "promptAr": "ٱلْمِسِ ٱلْحَرْفَ ٱلْمُمَاثِلَ.",
-      "visual": {
-        "kind": "big-letter",
-        "glyph": "ب",
-        "target": true
-      },
-      "options": [
-        {
-          "id": "o1",
-          "glyph": "ث"
-        },
-        {
-          "id": "o2",
-          "glyph": "ب"
-        },
-        {
-          "id": "o3",
-          "glyph": "ت"
-        },
-        {
-          "id": "o4",
-          "glyph": "ي"
-        }
-      ],
-      "correctId": "o2",
-      "scaffold": {
-        "hintVisual": "pulse-match",
-        "reduceTo": 2,
-        "workedExampleStep": "t1",
-        "keepIds": [
-          "o2",
-          "o4"
-        ]
-      },
-      "skillTag": "تمييز"
-    },
-    {
-      "id": "p4",
-      "kind": "tap-target",
-      "promptAr": "ٱلْمِسْ مِثْلَ ٱلْحَرَكَةِ ٱلْمُضَاءَةِ.",
-      "visual": {
-        "kind": "harakat-cards",
-        "glyph": "ب",
-        "harakat": [
-          "fatha",
-          "kasra",
-          "damma"
-        ],
-        "forms": [
-          "بَ",
-          "بِ",
-          "بُ"
-        ],
-        "target": "kasra"
-      },
-      "options": [
-        {
-          "id": "o1",
-          "glyph": "بَ"
-        },
-        {
-          "id": "o2",
-          "glyph": "بُ"
-        },
-        {
-          "id": "o3",
-          "glyph": "ب"
-        },
-        {
-          "id": "o4",
-          "glyph": "بِ"
-        }
-      ],
-      "correctId": "o4",
-      "audioKey": "ar_haraka_02_kasra",
-      "audioSource": "human",
-      "scaffold": {
-        "hintVisual": "glow-haraka",
-        "reduceTo": 2,
-        "workedExampleStep": "t2",
-        "keepIds": [
-          "o1",
-          "o4"
-        ]
-      },
-      "skillTag": "حركات"
-    },
-    {
-      "id": "p5",
-      "kind": "count-select",
-      "promptAr": "نُقْطَةٌ وَاحِدَةٌ تَحْتَ. ٱخْتَرِ ٱلْحَرْفَ.",
-      "visual": {
-        "kind": "dot-compare",
-        "glyphs": [
-          "ت",
-          "ث",
-          "ب",
-          "ن"
-        ],
-        "counts": [
-          2,
-          3,
-          1,
-          1
-        ]
-      },
-      "options": [
-        {
-          "id": "o1",
-          "glyph": "ت"
-        },
-        {
-          "id": "o2",
-          "glyph": "ث"
-        },
-        {
-          "id": "o3",
-          "glyph": "ب"
-        },
-        {
-          "id": "o4",
-          "glyph": "ن"
-        }
-      ],
-      "correctId": "o3",
-      "scaffold": {
-        "hintVisual": "count-dots",
-        "reduceTo": 2,
-        "workedExampleStep": "t4",
-        "keepIds": [
-          "o3",
-          "o4"
-        ]
-      },
-      "skillTag": "تمييز"
-    },
-    {
-      "id": "p6",
-      "kind": "tap-target",
-      "promptAr": "أَكْمِلِ ٱلْكَلِمَةَ: ـاب",
-      "visual": {
-        "kind": "word-picture",
-        "wordAr": "ـاب",
-        "imageKey": "img_bab_door",
-        "emoji": "🚪"
-      },
-      "options": [
-        {
-          "id": "o1",
-          "glyph": "تـ"
-        },
-        {
-          "id": "o2",
-          "glyph": "بـ"
-        },
-        {
-          "id": "o3",
-          "glyph": "ثـ"
-        },
-        {
-          "id": "o4",
-          "glyph": "نـ"
-        }
-      ],
-      "correctId": "o2",
-      "scaffold": {
-        "hintVisual": "highlight-gap",
-        "reduceTo": 2,
-        "workedExampleStep": "t3",
-        "keepIds": [
-          "o2",
-          "o1"
-        ]
-      },
-      "skillTag": "كلمة"
-    }
-  ],
-  "assessment": {
-    "passScore": 9,
-    "total": 10,
-    "poolHints": {
-      "a": [
-        "ar-f01-A-D1",
-        "ar-f01-A-D2",
-        "ar-f01-A-D3",
-        "ar-f01-A-D4",
-        "ar-f01-A-P1",
-        "ar-f01-A-P2",
-        "ar-f01-A-P3",
-        "ar-f01-A-P4",
-        "ar-f01-A-H1",
-        "ar-f01-A-H2",
-        "ar-f01-A-H3",
-        "ar-f01-A-H4",
-        "ar-f01-A-W1",
-        "ar-f01-A-W2",
-        "ar-f01-A-W3",
-        "ar-f01-A-W4"
-      ],
-      "b": [
-        "ar-f01-B-D1",
-        "ar-f01-B-D2",
-        "ar-f01-B-D3",
-        "ar-f01-B-D4",
-        "ar-f01-B-P1",
-        "ar-f01-B-P2",
-        "ar-f01-B-P3",
-        "ar-f01-B-P4",
-        "ar-f01-B-H1",
-        "ar-f01-B-H2",
-        "ar-f01-B-H3",
-        "ar-f01-B-H4",
-        "ar-f01-B-W1",
-        "ar-f01-B-W2",
-        "ar-f01-B-W3",
-        "ar-f01-B-W4"
-      ]
-    },
-    "coreHints": {
-      "a": [
-        "ar-f01-A-D1",
-        "ar-f01-A-D2",
-        "ar-f01-A-D3",
-        "ar-f01-A-P1",
-        "ar-f01-A-P2",
-        "ar-f01-A-P3",
-        "ar-f01-A-H1",
-        "ar-f01-A-H2",
-        "ar-f01-A-W1",
-        "ar-f01-A-W2"
-      ],
-      "b": [
-        "ar-f01-B-D1",
-        "ar-f01-B-D2",
-        "ar-f01-B-P1",
-        "ar-f01-B-P2",
-        "ar-f01-B-P3",
-        "ar-f01-B-H1",
-        "ar-f01-B-H2",
-        "ar-f01-B-W1",
-        "ar-f01-B-W2",
-        "ar-f01-B-W3"
-      ]
-    },
-    "drawPolicy": "exposure-aware-engine",
-    "bankFile": "ar-f01.bank.json"
+ "id": "ar-f01",
+ "subject": "arabic",
+ "titleAr": "حَرْفُ ٱلْبَاءِ",
+ "objectiveAr": "يُمَيِّزُ ٱلطِّفْلُ حَرْفَ ٱلْبَاءِ بِصَرِيًّا مُنْفَرِدًا وَفِي أَوَّلِ ٱلْكَلِمَةِ، وَيَرْبِطُهُ بِصَوْتِهِ مَعَ ٱلْفَتْحَةِ وَٱلْكَسْرَةِ وَٱلضَّمَّةِ (بَ بِ بُ)، وَيَتَعَرَّفُ عَلَى مَدِّ ٱلْأَلِفِ (بَا) وَعَلَيْهِ فِي كَلِمَةِ «بَاب».",
+ "skillId": "ar-letter-ba",
+ "sourceAr": "تأسيس قراءة — قبل وحدات كتاب arb4.pdf (مهارة قبل-منهجية؛ محتوى أصلي من الدور 15)",
+ "version": 4,
+ "bankVersion": 1,
+ "audioSource": "tts",
+ "steps": [
+  {
+   "type": "teach",
+   "id": "t1",
+   "titleAr": "هَذَا حَرْفُ ٱلْبَاءِ",
+   "bodyAr": "ٱنْظُرْ إِلَى ٱلْحَرْفِ ٱلْكَبِيرِ. ٱلْبَاءُ كَصَحْنٍ صَغِيرٍ. نُقْطَةٌ وَاحِدَةٌ تَحْتَهُ. نُقْطَتُهُ تَحْتَهُ دَائِمًا. شَفَتَاكَ تَنْطَبِقَانِ ثُمَّ تَنْفَتِحَانِ.",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "ب",
+    "highlight": "dot-below"
+   },
+   "audioKeys": [
+    "ar_name_02"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "pulse-highlight",
+    "target": "dot-below"
+   }
   },
-  "reward": {
-    "stars": 3,
-    "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
-  },
-  "feedback": {
-    "successAr": [
-      "أَحْسَنْتَ يَا بَطَلُ!",
-      "رَائِعٌ! وَجَدْتَ ٱلْبَاءَ.",
-      "مُمْتَازٌ! عَدَدْتَ ٱلنُّقَطَ جَيِّدًا."
+  {
+   "type": "teach",
+   "id": "t2",
+   "titleAr": "بَ بِ بُ",
+   "bodyAr": "ٱلْفَتْحَةُ فَوْقَ ٱلْبَاءِ: بَ. ٱفْتَحْ فَمَكَ مَعَ بَ. ٱلْكَسْرَةُ تَحْتَ ٱلْبَاءِ: بِ. ٱبْتَسِمْ قَلِيلًا مَعَ بِ. ٱلضَّمَّةُ فَوْقَ ٱلْبَاءِ: بُ. ضُمَّ شَفَتَيْكَ مَعَ بُ.",
+   "visual": {
+    "kind": "harakat-cards",
+    "glyph": "ب",
+    "harakat": [
+     "fatha",
+     "kasra",
+     "damma"
     ],
-    "retryAr": [
-      "قَرِيبٌ! ٱنْظُرْ إِلَى ٱلنُّقْطَةِ.",
-      "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
-      "عُدَّ ٱلنُّقَطَ مَعِي."
-    ],
-    "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
-    "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
-  },
-  "parentTipAr": "ابحثوا معًا عن حرف الباء في لافتات الشارع وأغلفة الكتب. أشيروا إلى النقطة الواحدة تحت الحرف وقولوا: بَ، بِ، بُ مع فتح الفم والابتسام وضم الشفتين. دقيقتان في اليوم تكفيان، وامدحوا كل محاولة.",
-  "assets": {
-    "images": [
-      "img_bab_door",
-      "img_house",
-      "img_book",
-      "img_pen",
-      "img_dates",
-      "img_duck",
-      "img_milk",
-      "img_grapes",
-      "img_rope",
-      "img_morning"
-    ],
-    "audioKeys": [
-      "ar_name_02",
-      "ar_sound_02",
-      "ar_haraka_02_kasra",
-      "ar_haraka_02_damma",
-      "haraka_ex_haraka-6_3",
-      "ar_prompt_letter_02",
-      "ar_prompt_wordstart_02"
+    "forms": [
+     "بَ",
+     "بِ",
+     "بُ"
     ]
+   },
+   "audioKeys": [
+    "ar_sound_02",
+    "ar_haraka_02_kasra",
+    "ar_haraka_02_damma"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "sequence-glow"
+   }
+  },
+  {
+   "type": "teach",
+   "id": "t3",
+   "titleAr": "بَا: مَدُّ ٱلْأَلِفِ",
+   "bodyAr": "بَ صَوْتٌ قَصِيرٌ. ٱلْأَلِفُ بَعْدَ ٱلْبَاءِ يَمُدُّ ٱلصَّوْتَ: بَا. بَا صَوْتٌ طَوِيلٌ. هَذَا بَابٌ. ٱلْبَاءُ أَوَّلُ كَلِمَةِ بَابٍ. ٱلْمِسِ ٱلْبَاءَ فِي بَابٍ.",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "بَاب",
+    "highlight": "first-letter",
+    "imageKey": "img_bab_door",
+    "emoji": "🚪"
+   },
+   "audioKeys": [
+    "haraka_ex_haraka-6_3"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "open-door",
+    "imageKey": "img_bab_door"
+   }
+  },
+  {
+   "type": "teach",
+   "id": "t4",
+   "titleAr": "عُدَّ ٱلنُّقَطَ",
+   "bodyAr": "ٱلْبَاءُ نُقْطَتُهَا وَاحِدَةٌ تَحْتَ. ٱلتَّاءُ نُقْطَتَانِ فَوْقَ. ٱلثَّاءُ ثَلَاثُ نُقَطٍ فَوْقَ. عُدَّ ٱلنُّقَطَ دَائِمًا.",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث"
+    ],
+    "counts": [
+     1,
+     2,
+     3
+    ]
+   },
+   "audioKeys": [
+    "ar_name_02"
+   ],
+   "audioSource": "tts",
+   "fallbackVisual": {
+    "kind": "count-dots",
+    "counts": [
+     1,
+     2,
+     3
+    ]
+   }
   }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ حَرْفَ ٱلْبَاءِ.",
+   "visual": {
+    "kind": "big-letter",
+    "glyphs": [
+     "ب",
+     "ت",
+     "ث",
+     "ن"
+    ]
+   },
+   "options": [
+    {
+     "id": "o1",
+     "glyph": "ب"
+    },
+    {
+     "id": "o2",
+     "glyph": "ت"
+    },
+    {
+     "id": "o3",
+     "glyph": "ث"
+    },
+    {
+     "id": "o4",
+     "glyph": "ن"
+    }
+   ],
+   "correctId": "o1",
+   "audioKey": "ar_prompt_letter_02",
+   "audioSource": "tts",
+   "scaffold": {
+    "hintVisual": "glow-dot-below",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o1",
+     "o2"
+    ]
+   },
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "p2",
+   "kind": "choose-picture",
+   "promptAr": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلْبَاءِ؟",
+   "options": [
+    {
+     "id": "o1",
+     "labelAr": "قَلَم",
+     "imageKey": "img_pen",
+     "emoji": "✏️"
+    },
+    {
+     "id": "o2",
+     "labelAr": "كِتَاب",
+     "imageKey": "img_book",
+     "emoji": "📕"
+    },
+    {
+     "id": "o3",
+     "labelAr": "بَاب",
+     "imageKey": "img_bab_door",
+     "emoji": "🚪"
+    },
+    {
+     "id": "o4",
+     "labelAr": "تَمْر",
+     "imageKey": "img_dates",
+     "emoji": "🌴"
+    }
+   ],
+   "correctId": "o3",
+   "audioKey": "ar_prompt_wordstart_02",
+   "audioSource": "tts",
+   "scaffold": {
+    "hintVisual": "highlight-first-letter",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o3",
+     "o2"
+    ]
+   },
+   "skillTag": "موضع"
+  },
+  {
+   "id": "p3",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسِ ٱلْحَرْفَ ٱلْمُمَاثِلَ.",
+   "visual": {
+    "kind": "big-letter",
+    "glyph": "ب",
+    "target": true
+   },
+   "options": [
+    {
+     "id": "o1",
+     "glyph": "ث"
+    },
+    {
+     "id": "o2",
+     "glyph": "ب"
+    },
+    {
+     "id": "o3",
+     "glyph": "ت"
+    },
+    {
+     "id": "o4",
+     "glyph": "ي"
+    }
+   ],
+   "correctId": "o2",
+   "scaffold": {
+    "hintVisual": "pulse-match",
+    "reduceTo": 2,
+    "workedExampleStep": "t1",
+    "keepIds": [
+     "o2",
+     "o4"
+    ]
+   },
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "p4",
+   "kind": "tap-target",
+   "promptAr": "ٱلْمِسْ مِثْلَ ٱلْحَرَكَةِ ٱلْمُضَاءَةِ.",
+   "visual": {
+    "kind": "harakat-cards",
+    "glyph": "ب",
+    "harakat": [
+     "fatha",
+     "kasra",
+     "damma"
+    ],
+    "forms": [
+     "بَ",
+     "بِ",
+     "بُ"
+    ],
+    "target": "kasra"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "glyph": "بَ"
+    },
+    {
+     "id": "o2",
+     "glyph": "بُ"
+    },
+    {
+     "id": "o3",
+     "glyph": "ب"
+    },
+    {
+     "id": "o4",
+     "glyph": "بِ"
+    }
+   ],
+   "correctId": "o4",
+   "audioKey": "ar_haraka_02_kasra",
+   "audioSource": "tts",
+   "scaffold": {
+    "hintVisual": "glow-haraka",
+    "reduceTo": 2,
+    "workedExampleStep": "t2",
+    "keepIds": [
+     "o1",
+     "o4"
+    ]
+   },
+   "skillTag": "حركات"
+  },
+  {
+   "id": "p5",
+   "kind": "count-select",
+   "promptAr": "نُقْطَةٌ وَاحِدَةٌ تَحْتَ. ٱخْتَرِ ٱلْحَرْفَ.",
+   "visual": {
+    "kind": "dot-compare",
+    "glyphs": [
+     "ت",
+     "ث",
+     "ب",
+     "ن"
+    ],
+    "counts": [
+     2,
+     3,
+     1,
+     1
+    ]
+   },
+   "options": [
+    {
+     "id": "o1",
+     "glyph": "ت"
+    },
+    {
+     "id": "o2",
+     "glyph": "ث"
+    },
+    {
+     "id": "o3",
+     "glyph": "ب"
+    },
+    {
+     "id": "o4",
+     "glyph": "ن"
+    }
+   ],
+   "correctId": "o3",
+   "scaffold": {
+    "hintVisual": "count-dots",
+    "reduceTo": 2,
+    "workedExampleStep": "t4",
+    "keepIds": [
+     "o3",
+     "o4"
+    ]
+   },
+   "skillTag": "تمييز"
+  },
+  {
+   "id": "p6",
+   "kind": "tap-target",
+   "promptAr": "أَكْمِلِ ٱلْكَلِمَةَ: ـاب",
+   "visual": {
+    "kind": "word-picture",
+    "wordAr": "ـاب",
+    "imageKey": "img_bab_door",
+    "emoji": "🚪"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "glyph": "تـ"
+    },
+    {
+     "id": "o2",
+     "glyph": "بـ"
+    },
+    {
+     "id": "o3",
+     "glyph": "ثـ"
+    },
+    {
+     "id": "o4",
+     "glyph": "نـ"
+    }
+   ],
+   "correctId": "o2",
+   "scaffold": {
+    "hintVisual": "highlight-gap",
+    "reduceTo": 2,
+    "workedExampleStep": "t3",
+    "keepIds": [
+     "o2",
+     "o1"
+    ]
+   },
+   "skillTag": "كلمة"
+  }
+ ],
+ "assessment": {
+  "passScore": 9,
+  "total": 10,
+  "poolHints": {
+   "a": [
+    "ar-f01-A-D1",
+    "ar-f01-A-D2",
+    "ar-f01-A-D3",
+    "ar-f01-A-D4",
+    "ar-f01-A-P1",
+    "ar-f01-A-P2",
+    "ar-f01-A-P3",
+    "ar-f01-A-P4",
+    "ar-f01-A-H1",
+    "ar-f01-A-H2",
+    "ar-f01-A-H3",
+    "ar-f01-A-H4",
+    "ar-f01-A-W1",
+    "ar-f01-A-W2",
+    "ar-f01-A-W3",
+    "ar-f01-A-W4"
+   ],
+   "b": [
+    "ar-f01-B-D1",
+    "ar-f01-B-D2",
+    "ar-f01-B-D3",
+    "ar-f01-B-D4",
+    "ar-f01-B-P1",
+    "ar-f01-B-P2",
+    "ar-f01-B-P3",
+    "ar-f01-B-P4",
+    "ar-f01-B-H1",
+    "ar-f01-B-H2",
+    "ar-f01-B-H3",
+    "ar-f01-B-H4",
+    "ar-f01-B-W1",
+    "ar-f01-B-W2",
+    "ar-f01-B-W3",
+    "ar-f01-B-W4"
+   ]
+  },
+  "coreHints": {
+   "a": [
+    "ar-f01-A-D1",
+    "ar-f01-A-D2",
+    "ar-f01-A-D3",
+    "ar-f01-A-P1",
+    "ar-f01-A-P2",
+    "ar-f01-A-P3",
+    "ar-f01-A-H1",
+    "ar-f01-A-H2",
+    "ar-f01-A-W1",
+    "ar-f01-A-W2"
+   ],
+   "b": [
+    "ar-f01-B-D1",
+    "ar-f01-B-D2",
+    "ar-f01-B-P1",
+    "ar-f01-B-P2",
+    "ar-f01-B-P3",
+    "ar-f01-B-H1",
+    "ar-f01-B-H2",
+    "ar-f01-B-W1",
+    "ar-f01-B-W2",
+    "ar-f01-B-W3"
+   ]
+  },
+  "drawPolicy": "exposure-aware-engine",
+  "bankFile": "ar-f01.bank.json"
+ },
+ "reward": {
+  "stars": 3,
+  "messageAr": "أَحْسَنْتَ يَا بَطَلُ!"
+ },
+ "feedback": {
+  "successAr": [
+   "أَحْسَنْتَ يَا بَطَلُ!",
+   "رَائِعٌ! وَجَدْتَ ٱلْبَاءَ.",
+   "مُمْتَازٌ! عَدَدْتَ ٱلنُّقَطَ جَيِّدًا."
+  ],
+  "retryAr": [
+   "قَرِيبٌ! ٱنْظُرْ إِلَى ٱلنُّقْطَةِ.",
+   "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ.",
+   "عُدَّ ٱلنُّقَطَ مَعِي."
+  ],
+  "testNeutralAr": "أَحْسَنْتَ ٱلْمُحَاوَلَةَ.",
+  "belowPassAr": "لَعِبْتَ جَيِّدًا! لِنَتَدَرَّبْ قَلِيلًا ثُمَّ نَلْعَبُ مَرَّةً أُخْرَى."
+ },
+ "parentTipAr": "ابحثوا معًا عن حرف الباء في لافتات الشارع وأغلفة الكتب. أشيروا إلى النقطة الواحدة تحت الحرف وقولوا: بَ، بِ، بُ مع فتح الفم والابتسام وضم الشفتين. دقيقتان في اليوم تكفيان، وامدحوا كل محاولة.",
+ "assets": {
+  "images": [
+   "img_bab_door",
+   "img_house",
+   "img_book",
+   "img_pen",
+   "img_dates",
+   "img_duck",
+   "img_milk",
+   "img_grapes",
+   "img_rope",
+   "img_morning"
+  ],
+  "audioKeys": [
+   "ar_name_02",
+   "ar_sound_02",
+   "ar_haraka_02_kasra",
+   "ar_haraka_02_damma",
+   "haraka_ex_haraka-6_3",
+   "ar_prompt_letter_02",
+   "ar_prompt_wordstart_02"
+  ]
+ },
+ "teachesLetters": [
+  "ب",
+  "ا"
+ ],
+ "teachesFeatures": [
+  "fatha",
+  "kasra",
+  "damma",
+  "maddAlif"
+ ],
+ "matrixSkillId": "ar-f01"
 }

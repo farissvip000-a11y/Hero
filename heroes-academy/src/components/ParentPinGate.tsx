@@ -388,24 +388,47 @@ function LongPressBarrier({
 }) {
   const [holding, setHolding] = useState(false);
   const [focused, setFocused] = useState(false);
+  // Meeting 005: visible hold progress — a plain tap used to do
+  // nothing with no feedback, so the gate read as broken. The bar +
+  // countdown show the hold working; releasing early explains itself.
+  const [progress, setProgress] = useState(0);
+  const [releasedEarly, setReleasedEarly] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ticker = useRef<ReturnType<typeof setInterval> | null>(null);
   const holdingRef = useRef(false);
 
+  function stopTimers() {
+    if (timer.current) clearTimeout(timer.current);
+    if (ticker.current) clearInterval(ticker.current);
+    timer.current = null;
+    ticker.current = null;
+  }
   function start() {
     if (holdingRef.current) return;
     holdingRef.current = true;
     setHolding(true);
+    setReleasedEarly(false);
+    setProgress(0);
+    const startedAt = Date.now();
+    ticker.current = setInterval(() => {
+      setProgress(Math.min(1, (Date.now() - startedAt) / ADULT_LONG_PRESS_MS));
+    }, 50);
     timer.current = setTimeout(() => {
       holdingRef.current = false;
       setHolding(false);
+      setProgress(1);
+      stopTimers();
       onPass();
     }, ADULT_LONG_PRESS_MS);
   }
   function cancel() {
+    if (holdingRef.current) setReleasedEarly(true);
     holdingRef.current = false;
     setHolding(false);
-    if (timer.current) clearTimeout(timer.current);
+    setProgress(0);
+    stopTimers();
   }
+  useEffect(() => stopTimers, []);
 
   // Keyboard hold (web): while the barrier is focused, holding Space or
   // Enter runs the same 3s timer; releasing early cancels it.
@@ -459,10 +482,23 @@ function LongPressBarrier({
       }}
     >
       <Text style={{ fontSize: 16 * scale, fontWeight: '800', color: '#fff', textAlign: 'center' }}>
-        {holding ? '⏳ استمر بالضغط…' : label}
+        {holding
+          ? `⏳ استمر بالضغط… ${Math.max(1, Math.ceil((1 - progress) * (ADULT_LONG_PRESS_MS / 1000)))}`
+          : label}
       </Text>
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="تقدم الضغط المطوّل"
+        accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
+        style={s.holdTrack}
+      >
+        <View testID="hold-progress-fill" style={[s.holdFill, { width: `${Math.round(progress * 100)}%` }]} />
+      </View>
       <Text style={{ fontSize: 12 * scale, fontWeight: '600', color: '#EDE9FE', textAlign: 'center' }}>
-        باللمس أو الفأرة أو اضغط مطوّلًا على المسافة
+        {releasedEarly && !holding
+          ? 'واصل الضغط 3 ثوانٍ كاملة دون رفع إصبعك'
+          : 'باللمس أو الفأرة أو اضغط مطوّلًا على المسافة'}
       </Text>
     </Pressable>
   );
@@ -477,15 +513,14 @@ const s = StyleSheet.create({
     borderRadius: radii.button,
     padding: 14,
     textAlign: 'center',
-    minHeight: 62,
-    fontSize: 24,
+    minHeight: MIN_TOUCH,
     color: colors.text,
     borderWidth: 1,
     borderColor: colors.border,
   },
   msg: { color: colors.danger, textAlign: 'center', fontWeight: '700' },
   longPress: {
-    minHeight: 62,
+    minHeight: 56,
     borderRadius: radii.button,
     backgroundColor: colors.violet,
     alignItems: 'center',
@@ -495,4 +530,9 @@ const s = StyleSheet.create({
   longPressDanger: { backgroundColor: colors.danger },
   longPressActive: { opacity: 0.75 },
   longPressFocused: { borderWidth: 3, borderColor: '#FDE68A' },
+  holdTrack: {
+    alignSelf: 'stretch', height: 10, borderRadius: 5, marginTop: 8,
+    backgroundColor: 'rgba(255,255,255,0.35)', overflow: 'hidden',
+  },
+  holdFill: { height: '100%', borderRadius: 5, backgroundColor: '#FDE68A' },
 });

@@ -33,6 +33,7 @@ import {
 } from '../../../src/recovery/progress';
 import { emptyStore } from '../../../src/engine/recoveryProgress';
 import { Breadcrumb, LessonEnd } from '../../../src/components/Chrome';
+import BookImages, { FarissVoiceBadge } from '../../../src/components/BookImages';
 import bookLookupDoc from '../../../src/content/book/book-lookup.json';
 const bookLookup = (id: string) => { const d = bookLookupDoc as { e: { c: string; n: string; l: boolean }[]; k: Record<string, number> }; const i = d.k[id]; return i === undefined ? undefined : d.e[i]; };
 import recoveryMeta from '../../../src/content/recovery/meta.json';
@@ -242,6 +243,13 @@ export default function RecoveryLessonScreen() {
         </Text>
         <View style={{ width: 72 }} />
       </View>
+
+      {phase === 'teach' && stepIndex === 0 && (
+        <>
+          <FarissVoiceBadge lessonId={lesson.id} />
+          <BookImages lessonId={lesson.id} />
+        </>
+      )}
 
       {totalDots > 0 && (
         <View style={s.dots} accessibilityLabel={`الخطوة ${stepIndex + 1} من ${totalDots}`}>

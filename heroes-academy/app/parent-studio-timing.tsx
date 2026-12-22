@@ -162,8 +162,9 @@ function TimingBody() {
           if (choice.takeUri) {
             player.replace({ uri: choice.takeUri });
           } else {
-            const clipsMod = await import('../src/audio/clips');
-            const asset = clipsMod.CLIPS[choice.audioId];
+            const clipSource = await import('../src/audio/clipSource');
+            const index = await clipSource.loadClipIndex();
+            const asset = index.clips[clipSource.resolveClipKey(choice.audioId)];
             if (asset) player.replace(asset);
           }
         } catch {

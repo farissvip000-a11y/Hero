@@ -81,6 +81,10 @@
    "vocalized": "لَبَن"
   },
   {
+   "word": "ماء",
+   "vocalized": "مَاء"
+  },
+  {
    "word": "نجم",
    "vocalized": "نَجْم"
   },
@@ -103,6 +107,10 @@
    "vocalized": "بُرْتُقَال"
   },
   {
+   "word": "بطة",
+   "vocalized": "بَطْطَة"
+  },
+  {
    "word": "بطيخ",
    "vocalized": "بَطِيخ"
   },
@@ -111,12 +119,28 @@
    "vocalized": "تُفْفَاح"
   },
   {
+   "word": "حديقة",
+   "vocalized": "حَدِيقَة"
+  },
+  {
+   "word": "حقيبة",
+   "vocalized": "حَقِيبَة"
+  },
+  {
    "word": "خروف",
    "vocalized": "خَرُوف"
   },
   {
+   "word": "دجاجة",
+   "vocalized": "دَجَاجَة"
+  },
+  {
    "word": "دفتر",
    "vocalized": "دَفْتَر"
+  },
+  {
+   "word": "زرافة",
+   "vocalized": "زَرَافَة"
   },
   {
    "word": "سوق",
@@ -135,6 +159,14 @@
    "vocalized": "فِيل"
   },
   {
+   "word": "قرية",
+   "vocalized": "قَرْيَة"
+  },
+  {
+   "word": "قطة",
+   "vocalized": "قِطْطَة"
+  },
+  {
    "word": "كتاب",
    "vocalized": "كِتَاب"
   },
@@ -147,12 +179,28 @@
    "vocalized": "لَيْمُون"
   },
   {
+   "word": "مدرسة",
+   "vocalized": "مَدْرَسَة"
+  },
+  {
+   "word": "مدينة",
+   "vocalized": "مَدِينَة"
+  },
+  {
+   "word": "مزرعة",
+   "vocalized": "مَزْرَعَة"
+  },
+  {
    "word": "معلم",
    "vocalized": "مُعَلْلِم"
   },
   {
    "word": "موز",
    "vocalized": "مَوْز"
+  },
+  {
+   "word": "نخلة",
+   "vocalized": "نَخْلَة"
   }
  ],
  "words:3": [
@@ -413,8 +461,16 @@
    "vocalized": "قمر"
   },
   {
+   "word": "قوة",
+   "vocalized": "قوة"
+  },
+  {
    "word": "كتب",
    "vocalized": "كتب"
+  },
+  {
+   "word": "كرة",
+   "vocalized": "كرة"
   },
   {
    "word": "لبن",
@@ -467,8 +523,16 @@
    "vocalized": "فصل"
   },
   {
+   "word": "قرية",
+   "vocalized": "قرية"
+  },
+  {
    "word": "كتاب",
    "vocalized": "كتاب"
+  },
+  {
+   "word": "ماء",
+   "vocalized": "ماء"
   },
   {
    "word": "معلم",
@@ -477,6 +541,10 @@
   {
    "word": "نجم",
    "vocalized": "نجم"
+  },
+  {
+   "word": "نخلة",
+   "vocalized": "نخلة"
   },
   {
    "word": "نهر",

@@ -160,12 +160,13 @@ for sp in sorted(SCRIPTS.glob("*.py")):
             violations.append(f"{sp.name}: TTS generation script lacks Quran guard")
 
 # 6) machine-verified status discipline (bypass-rule trial playback):
-#    'machine-verified' is never human approval. Quran clips require
-#    official-reciter metadata AND a machineVerified evidence note in
-#    clip-meta. Non-Quran clips (2026-12-21 gate fix) require a
-#    per-clip evidence entry in review-status.json (source + license/
-#    human evidence + ASR/checks + honest label) AND documented human
-#    source in clip-meta. Quran rules below stay strict.
+#    on quran_* clips it requires reciter metadata AND a machineVerified
+#    evidence note in clip-meta, and the 3 ear-priority ayahs
+#    (77:13, 78:32, 79:4) must NEVER carry it — they stay pending until
+#    Fariss listens himself. Non-Quran machine-verified is the Team 1
+#    trial path restored in meeting 005 (converged ASR evidence record);
+#    this Quran guard does not forbid it, and it is not human approval.
+EAR_PRIORITY_KEYS = {"quran_077_013", "quran_078_032", "quran_079_004"}
 review = load_json(SRC / "audio" / "review-status.json")
 meta_by_key = {}
 _meta = load_json(SRC / "audio" / "clip-meta.json")
@@ -174,38 +175,14 @@ if isinstance(_meta, dict):
         if isinstance(e, dict) and e.get("key"):
             meta_by_key[e["key"]] = e
 if isinstance(review, dict):
-    for k, status in (review.get("statuses") or {}).items():
+    for k, status in (review.get("exceptions") or review.get("statuses") or {}).items():
         if status != "machine-verified":
             continue
-        if not k.startswith("quran_"):
-            # Gate fix 2026-12-21: non-Quran machine-verified is allowed
-            # ONLY with recorded convergence evidence (review-status
-            # 'evidence') for a documented human recording. TTS or
-            # undocumented sources stay forbidden.
-            entry = meta_by_key.get(k)
-            voice = str((entry or {}).get("voice") or "")
-            source = str((entry or {}).get("source") or "")
-            if not entry or not ("human" in voice.lower() or "qaida" in (voice + source).lower() or "noorania" in (voice + source).lower()):
-                violations.append(f"review-status[{k}]: machine-verified on a non-Quran clip without documented human source — forbidden")
-            ev = (review.get("evidence") or {}).get(k)
-            if not ev:
-                violations.append(f"review-status[{k}]: machine-verified non-Quran clip without evidence entry")
-            else:
-                if not ev.get("source"):
-                    violations.append(f"review-status evidence[{k}]: missing source")
-                if not (ev.get("license") or ev.get("humanEvidence")):
-                    violations.append(f"review-status evidence[{k}]: missing license/human evidence")
-                if not (ev.get("asr") or ev.get("checks")):
-                    violations.append(f"review-status evidence[{k}]: missing ASR/checks")
-                if "اعتماد فارس النهائي" not in str(ev.get("label") or ""):
-                    violations.append(f"review-status evidence[{k}]: label must state Fariss's final acceptance is pending")
-                if ev.get("partial") and "جزئي" not in str(ev.get("label") or ""):
-                    violations.append(f"review-status evidence[{k}]: partial convergence must be labeled «جزئي»")
-            if entry and not entry.get("machineVerified"):
-                violations.append(f"clip-meta[{k}]: machine-verified without machineVerified evidence note")
-            if entry and entry.get("reviewStatus") != "machine-verified":
-                violations.append(f"clip-meta[{k}]: reviewStatus does not mirror machine-verified")
+        if k in EAR_PRIORITY_KEYS:
+            violations.append(f"review-status[{k}]: ear-priority ayah machine-verified — forbidden, stays pending until Fariss listens")
             continue
+        if not k.startswith("quran_"):
+            continue  # Team 1 trial path (meeting 005); not this guard's scope
         entry = meta_by_key.get(k)
         if not entry:
             violations.append(f"review-status[{k}]: machine-verified without clip-meta entry")
@@ -222,7 +199,7 @@ if isinstance(review, dict):
 #    unnumbered, text byte-equal to Tanzil 1:1.
 import hashlib as _hashlib
 
-TANZIL_BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+TANZIL_BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 _tanzil_xml = ROOT.parent.parent.parent / "goals" / "fariss" / "hidden_files" / "sources" / "quran-audio" / "tanzil-uthmani-v1.1.xml"
 if _tanzil_xml.exists():
     import xml.etree.ElementTree as _ET
@@ -248,7 +225,7 @@ else:
         violations.append(f"basmala: audio file missing: {_bf.name}")
     elif _hashlib.sha256(_bf.read_bytes()).hexdigest() != basmala_entry.get("sha256"):
         violations.append("basmala: audio file hash does not match clip-meta sha256")
-if isinstance(review, dict) and (review.get("statuses") or {}).get("quran_basmala") != "machine-verified":
+if isinstance(review, dict) and (review.get("statuses") or review.get("exceptions") or {}).get("quran_basmala") != "machine-verified":
     violations.append("basmala: review-status[quran_basmala] must be machine-verified (تحقق آلي — قبول فارس معلّق)")
 
 # app-side manifest must carry the basmala entry with a matching hash

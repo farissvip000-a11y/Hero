@@ -12,7 +12,7 @@
 
 import { computeReward } from './rewards';
 
-export type GameId = 'letter-hunter' | 'word-builder' | 'memory' | 'number-train' | 'shop' | 'maze' | 'daily' | 'phonics-feed';
+export type GameId = 'letter-hunter' | 'word-builder' | 'memory' | 'number-train' | 'shop' | 'maze' | 'daily';
 export type TransferFamily = 'letter-sound' | 'word-build' | 'memory-pairs' | 'number-order' | 'money-change' | 'review-gate' | 'daily-mix';
 
 export interface GameSkillBinding {
@@ -67,11 +67,6 @@ export const GAME_SKILLS: Record<GameId, GameSkillBinding> = {
     gameId: 'daily', titleAr: 'التحدي اليومي',
     skillIds: ['ar-blending', 'ar-letter-sounds', 'math-compare-order', 'math-place-value', 'math-money'],
     transferSkillId: 'ar-blending', family: 'daily-mix', minIndependentCorrect: GAME_MIN_INDEPENDENT_CORRECT,
-  },
-  'phonics-feed': {
-    gameId: 'phonics-feed', titleAr: 'أطعم البطل بالمقاطع',
-    skillIds: ['ar-blending', 'ar-syllables', 'ar-letter-sounds'],
-    transferSkillId: 'ar-blending', family: 'word-build', minIndependentCorrect: GAME_MIN_INDEPENDENT_CORRECT,
   },
 };
 

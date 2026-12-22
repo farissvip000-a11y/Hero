@@ -219,3 +219,107 @@ export function parseBackup(json: string): ParseBackupResult {
   const { data: clean, dropped } = sanitizeBackupData(data);
   return { ok: true, data: clean, exportedAt: file.exportedAt ?? '', sanitizedDropped: dropped };
 }
+
+// ---------------------------------------------------------------------------
+// M-G (Round 7): optional passphrase encryption for exported backups.
+// A plain backup contains the child's name, writings and attempt
+// timestamps — the parent UI warns about this before sharing and offers
+// AES-GCM encryption (PBKDF2-SHA256, 150k iterations) so a shared file
+// reveals nothing without the passphrase. WebCrypto is available on web
+// and in Node tests; where it is unavailable, encryption reports
+// unavailable honestly instead of pretending.
+// ---------------------------------------------------------------------------
+
+export interface EncryptedBackupEnvelope {
+  app: string;
+  encrypted: true;
+  kdf: 'PBKDF2-SHA256';
+  iterations: number;
+  saltB64: string;
+  ivB64: string;
+  dataB64: string;
+}
+
+type SubtleLike = {
+  importKey: (format: string, keyData: ArrayBuffer, algorithm: unknown, extractable: boolean, usages: string[]) => Promise<unknown>;
+  deriveKey: (algorithm: unknown, baseKey: unknown, derivedKeyAlgorithm: unknown, extractable: boolean, usages: string[]) => Promise<unknown>;
+  encrypt: (algorithm: unknown, key: unknown, data: ArrayBuffer) => Promise<ArrayBuffer>;
+  decrypt: (algorithm: unknown, key: unknown, data: ArrayBuffer) => Promise<ArrayBuffer>;
+};
+
+function subtleCrypto(): SubtleLike | null {
+  const c = (globalThis as { crypto?: { subtle?: SubtleLike; getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto;
+  return c?.subtle ?? null;
+}
+
+function randomBytes(n: number): Uint8Array {
+  const c = (globalThis as { crypto?: { getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto;
+  const out = new Uint8Array(n);
+  if (c?.getRandomValues) return c.getRandomValues(out);
+  for (let i = 0; i < n; i++) out[i] = Math.floor(Math.random() * 256);
+  return out;
+}
+
+function bytesToB64(bytes: Uint8Array): string {
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+function b64ToBytes(b64: string): Uint8Array {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveAesKey(subtle: SubtleLike, passphrase: string, salt: Uint8Array, iterations: number): Promise<unknown> {
+  const base = await subtle.importKey('raw', new TextEncoder().encode(passphrase).buffer as ArrayBuffer, 'PBKDF2', false, ['deriveKey']);
+  return subtle.deriveKey(
+    { name: 'PBKDF2', salt: salt.buffer as ArrayBuffer, iterations, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+export function backupEncryptionAvailable(): boolean {
+  return subtleCrypto() !== null;
+}
+
+export async function encryptBackupText(plainJson: string, passphrase: string): Promise<string | null> {
+  const subtle = subtleCrypto();
+  if (!subtle || !passphrase) return null;
+  const iterations = 150000;
+  const salt = randomBytes(16);
+  const iv = randomBytes(12);
+  const key = await deriveAesKey(subtle, passphrase, salt, iterations);
+  const cipher = await subtle.encrypt({ name: 'AES-GCM', iv: iv.buffer as ArrayBuffer }, key,
+    new TextEncoder().encode(plainJson).buffer as ArrayBuffer);
+  const envelope: EncryptedBackupEnvelope = {
+    app: BACKUP_APP, encrypted: true, kdf: 'PBKDF2-SHA256', iterations,
+    saltB64: bytesToB64(salt), ivB64: bytesToB64(iv), dataB64: bytesToB64(new Uint8Array(cipher)),
+  };
+  return JSON.stringify(envelope, null, 2);
+}
+
+export function isEncryptedBackupText(text: string): boolean {
+  try {
+    const p = JSON.parse(text) as Partial<EncryptedBackupEnvelope>;
+    return p?.app === BACKUP_APP && p?.encrypted === true && typeof p.dataB64 === 'string';
+  } catch {
+    return false;
+  }
+}
+
+export async function decryptBackupText(text: string, passphrase: string): Promise<string | null> {
+  const subtle = subtleCrypto();
+  if (!subtle || !passphrase) return null;
+  try {
+    const env = JSON.parse(text) as EncryptedBackupEnvelope;
+    if (env.app !== BACKUP_APP || env.encrypted !== true) return null;
+    const key = await deriveAesKey(subtle, passphrase, b64ToBytes(env.saltB64), env.iterations);
+    const plain = await subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(env.ivB64).buffer as ArrayBuffer }, key,
+      b64ToBytes(env.dataB64).buffer as ArrayBuffer);
+    return new TextDecoder().decode(plain);
+  } catch {
+    return null;
+  }
+}

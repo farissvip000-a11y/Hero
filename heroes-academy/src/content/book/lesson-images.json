@@ -1,0 +1,2540 @@
+{
+ "generatedFrom": "scripts/extract-book-images.py — صور من كتب فارس نفسها (pdfimages + قصّ رسوم)، لا صور خارجية",
+ "noteAr": "كل صورة موثقة بكتابها وصفحتها. الدرس بلا صورة كتاب مناسبة يبقى فارغًا بصدق.",
+ "stats": {
+  "builtLessons": 76,
+  "lessonsWithImages": 64,
+  "totalImages": 134,
+  "totalBytes": 946162,
+  "maxLessonBytes": 40648
+ },
+ "empty": [
+  "ar-3-3",
+  "ar-4-1",
+  "ma-1-4",
+  "ma-2-7",
+  "ma-2-11",
+  "ma-4-2",
+  "ma-4-4",
+  "ma-5-4",
+  "ma-6-3",
+  "sc-1-4",
+  "is-1-1",
+  "is-1-2"
+ ],
+ "lessons": {
+  "ar-1-1": {
+   "subject": "arabic",
+   "titleAr": "ابتهالات",
+   "route": "/curriculum/ar-u1-l1",
+   "aliases": [
+    "ar-u1-l1",
+    "ar-u1l1"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    6,
+    8
+   ],
+   "images": [
+    {
+     "file": "ar-1-1-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 6,
+     "printedPage": 6,
+     "kind": "embedded",
+     "w": 449,
+     "h": 851,
+     "bytes": 20942
+    },
+    {
+     "file": "ar-1-1-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 7,
+     "printedPage": 7,
+     "kind": "crop",
+     "w": 293,
+     "h": 400,
+     "bytes": 7952
+    }
+   ]
+  },
+  "ar-1-2": {
+   "subject": "arabic",
+   "titleAr": "الصداقة كنز لا يفنى",
+   "route": "/curriculum/ar-u1-l2",
+   "aliases": [
+    "ar-u1-l2",
+    "ar-u1l2"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    9,
+    15
+   ],
+   "images": [
+    {
+     "file": "ar-1-2-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 11,
+     "printedPage": 11,
+     "kind": "embedded",
+     "w": 322,
+     "h": 175,
+     "bytes": 9184
+    }
+   ]
+  },
+  "ar-1-3": {
+   "subject": "arabic",
+   "titleAr": "شجاعة ونبل",
+   "route": "/curriculum/ar-u1-l3",
+   "aliases": [
+    "ar-u1-l3",
+    "ar-u1l3"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    16,
+    20
+   ],
+   "images": [
+    {
+     "file": "ar-1-3-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 18,
+     "printedPage": 18,
+     "kind": "crop",
+     "w": 332,
+     "h": 306,
+     "bytes": 2594
+    }
+   ]
+  },
+  "ar-1-4": {
+   "subject": "arabic",
+   "titleAr": "حُرّية سَلام وعَدَالَة",
+   "route": "/curriculum/ar-u1-l4",
+   "aliases": [
+    "ar-u1-l4",
+    "ar-u1l4"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    21,
+    24
+   ],
+   "images": [
+    {
+     "file": "ar-1-4-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 22,
+     "printedPage": 22,
+     "kind": "embedded",
+     "w": 299,
+     "h": 175,
+     "bytes": 6560
+    },
+    {
+     "file": "ar-1-4-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 23,
+     "printedPage": 23,
+     "kind": "crop",
+     "w": 480,
+     "h": 146,
+     "bytes": 7726
+    }
+   ]
+  },
+  "ar-1-5": {
+   "subject": "arabic",
+   "titleAr": "نَصِيحَةُ أُمٍّ لابْنَتِها",
+   "route": "/curriculum/ar-u1-l5",
+   "aliases": [
+    "ar-u1-l5",
+    "ar-u1l5"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    25,
+    27
+   ],
+   "images": [
+    {
+     "file": "ar-1-5-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 25,
+     "printedPage": 25,
+     "kind": "embedded",
+     "w": 254,
+     "h": 405,
+     "bytes": 20244
+    },
+    {
+     "file": "ar-1-5-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 25,
+     "printedPage": 25,
+     "kind": "embedded",
+     "w": 220,
+     "h": 191,
+     "bytes": 8370
+    }
+   ]
+  },
+  "ar-2-1": {
+   "subject": "arabic",
+   "titleAr": "الْمَاءُ فِي حَيَاتِنا",
+   "route": "/curriculum/ar-u2-l1",
+   "aliases": [
+    "ar-u2-l1",
+    "ar-u2l1"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    29,
+    30
+   ],
+   "images": [
+    {
+     "file": "ar-2-1-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 30,
+     "printedPage": 30,
+     "kind": "embedded",
+     "w": 400,
+     "h": 317,
+     "bytes": 8572
+    },
+    {
+     "file": "ar-2-1-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 30,
+     "printedPage": 30,
+     "kind": "embedded",
+     "w": 412,
+     "h": 259,
+     "bytes": 25428
+    }
+   ]
+  },
+  "ar-2-2": {
+   "subject": "arabic",
+   "titleAr": "الْمَطَر",
+   "route": "/curriculum/ar-u2-l2",
+   "aliases": [
+    "ar-u2-l2",
+    "ar-u2l2"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    31,
+    33
+   ],
+   "images": [
+    {
+     "file": "ar-2-2-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 31,
+     "printedPage": 31,
+     "kind": "embedded",
+     "w": 480,
+     "h": 594,
+     "bytes": 26332
+    },
+    {
+     "file": "ar-2-2-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 31,
+     "printedPage": 31,
+     "kind": "embedded",
+     "w": 299,
+     "h": 168,
+     "bytes": 12638
+    }
+   ]
+  },
+  "ar-2-3": {
+   "subject": "arabic",
+   "titleAr": "غابات السودان",
+   "route": "/curriculum/ar-u2-l3",
+   "aliases": [
+    "ar-u2-l3",
+    "ar-u2l3"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    34,
+    37
+   ],
+   "images": [
+    {
+     "file": "ar-2-3-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 34,
+     "printedPage": 34,
+     "kind": "embedded",
+     "w": 480,
+     "h": 520,
+     "bytes": 20766
+    },
+    {
+     "file": "ar-2-3-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 36,
+     "printedPage": 36,
+     "kind": "crop",
+     "w": 279,
+     "h": 77,
+     "bytes": 3526
+    }
+   ]
+  },
+  "ar-2-4": {
+   "subject": "arabic",
+   "titleAr": "التينة الحمقاء",
+   "route": "/curriculum/ar-u2-l4",
+   "aliases": [
+    "ar-u2-l4",
+    "ar-u2l4"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    38,
+    40
+   ],
+   "images": [
+    {
+     "file": "ar-2-4-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 38,
+     "printedPage": 38,
+     "kind": "embedded",
+     "w": 480,
+     "h": 354,
+     "bytes": 19452
+    },
+    {
+     "file": "ar-2-4-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 38,
+     "printedPage": 38,
+     "kind": "crop",
+     "w": 214,
+     "h": 73,
+     "bytes": 1024
+    },
+    {
+     "file": "ar-2-4-3.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 40,
+     "printedPage": 40,
+     "kind": "crop",
+     "w": 480,
+     "h": 97,
+     "bytes": 5218
+    }
+   ]
+  },
+  "ar-2-5": {
+   "subject": "arabic",
+   "titleAr": "تَلَوُّثُ الْمَاءِ والهَوَاء",
+   "route": "/curriculum/ar-u2-l5",
+   "aliases": [
+    "ar-u2-l5",
+    "ar-u2l5"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    41,
+    44
+   ],
+   "images": [
+    {
+     "file": "ar-2-5-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 41,
+     "printedPage": 41,
+     "kind": "embedded",
+     "w": 480,
+     "h": 318,
+     "bytes": 9154
+    }
+   ]
+  },
+  "ar-3-1": {
+   "subject": "arabic",
+   "titleAr": "بابكر بدري (رائد تعليم المرأة في السودان)",
+   "route": "/curriculum/ar-u3-l1",
+   "aliases": [
+    "ar-u3-l1",
+    "ar-u3l1"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    46,
+    49
+   ],
+   "images": [
+    {
+     "file": "ar-3-1-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 48,
+     "printedPage": 48,
+     "kind": "embedded",
+     "w": 480,
+     "h": 563,
+     "bytes": 8066
+    },
+    {
+     "file": "ar-3-1-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 48,
+     "printedPage": 48,
+     "kind": "embedded",
+     "w": 480,
+     "h": 561,
+     "bytes": 11594
+    },
+    {
+     "file": "ar-3-1-3.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 48,
+     "printedPage": 48,
+     "kind": "embedded",
+     "w": 480,
+     "h": 530,
+     "bytes": 13348
+    }
+   ]
+  },
+  "ar-3-2": {
+   "subject": "arabic",
+   "titleAr": "إسماعيل الأزهري",
+   "route": "/curriculum/ar-u3-l2",
+   "aliases": [
+    "ar-u3-l2",
+    "ar-u3l2"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    50,
+    53
+   ],
+   "images": [
+    {
+     "file": "ar-3-2-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 50,
+     "printedPage": 50,
+     "kind": "embedded",
+     "w": 181,
+     "h": 276,
+     "bytes": 9964
+    },
+    {
+     "file": "ar-3-2-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 51,
+     "printedPage": 51,
+     "kind": "crop",
+     "w": 427,
+     "h": 107,
+     "bytes": 4150
+    }
+   ]
+  },
+  "ar-3-3": {
+   "subject": "arabic",
+   "titleAr": "عبد القادر أوكير",
+   "route": "/curriculum/ar-u3-l3",
+   "aliases": [
+    "ar-u3-l3",
+    "ar-u3l3"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    54,
+    56
+   ],
+   "images": []
+  },
+  "ar-3-4": {
+   "subject": "arabic",
+   "titleAr": "الشَّيْخَةُ أَمُّونَةَ تُعَلّم القرآن، وتُطْعِمُ الطَّعَام",
+   "route": "/curriculum/ar-u3-l4",
+   "aliases": [
+    "ar-u3-l4",
+    "ar-u3l4"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    57,
+    59
+   ],
+   "images": [
+    {
+     "file": "ar-3-4-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 58,
+     "printedPage": 58,
+     "kind": "crop",
+     "w": 345,
+     "h": 100,
+     "bytes": 4532
+    }
+   ]
+  },
+  "ar-3-5": {
+   "subject": "arabic",
+   "titleAr": "خَلِيل فَرَح (الْمُغَنّي الثَّائِر)",
+   "route": "/curriculum/ar-u3-l5",
+   "aliases": [
+    "ar-u3-l5",
+    "ar-u3l5"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    60,
+    62
+   ],
+   "images": [
+    {
+     "file": "ar-3-5-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 61,
+     "printedPage": 61,
+     "kind": "crop",
+     "w": 480,
+     "h": 69,
+     "bytes": 5178
+    }
+   ]
+  },
+  "ar-4-1": {
+   "subject": "arabic",
+   "titleAr": "لغة الحيوان",
+   "route": "/curriculum/ar-u4-l1",
+   "aliases": [
+    "ar-u4-l1",
+    "ar-u4l1"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    64,
+    66
+   ],
+   "images": []
+  },
+  "ar-4-2": {
+   "subject": "arabic",
+   "titleAr": "من وفاء الحيوان",
+   "route": "/curriculum/ar-u4-l2",
+   "aliases": [
+    "ar-u4-l2",
+    "ar-u4l2"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    67,
+    72
+   ],
+   "images": [
+    {
+     "file": "ar-4-2-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 67,
+     "printedPage": 67,
+     "kind": "embedded",
+     "w": 400,
+     "h": 267,
+     "bytes": 6846
+    }
+   ]
+  },
+  "ar-4-3": {
+   "subject": "arabic",
+   "titleAr": "الْحَمَامَةُ الْمُطَوَّقَة",
+   "route": "/curriculum/ar-u4-l3",
+   "aliases": [
+    "ar-u4-l3",
+    "ar-u4l3"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    73,
+    75
+   ],
+   "images": [
+    {
+     "file": "ar-4-3-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 74,
+     "printedPage": 74,
+     "kind": "crop",
+     "w": 480,
+     "h": 89,
+     "bytes": 4304
+    },
+    {
+     "file": "ar-4-3-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 75,
+     "printedPage": 75,
+     "kind": "crop",
+     "w": 480,
+     "h": 61,
+     "bytes": 3538
+    }
+   ]
+  },
+  "ar-4-4": {
+   "subject": "arabic",
+   "titleAr": "أُكِلْتُ يَوْمَ أُكِلَ الثَّوْرُ الأَبْيَض",
+   "route": "/curriculum/ar-u4-l4",
+   "aliases": [
+    "ar-u4-l4",
+    "ar-u4l4"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    76,
+    79
+   ],
+   "images": [
+    {
+     "file": "ar-4-4-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 77,
+     "printedPage": 77,
+     "kind": "crop",
+     "w": 480,
+     "h": 325,
+     "bytes": 13832
+    },
+    {
+     "file": "ar-4-4-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 78,
+     "printedPage": 78,
+     "kind": "crop",
+     "w": 338,
+     "h": 110,
+     "bytes": 3494
+    }
+   ]
+  },
+  "ar-4-5": {
+   "subject": "arabic",
+   "titleAr": "مَنْ يُعَلّق الْجَرَسَ؟",
+   "route": "/curriculum/ar-u4-l5",
+   "aliases": [
+    "ar-u4-l5",
+    "ar-u4l5"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    80,
+    84
+   ],
+   "images": [
+    {
+     "file": "ar-4-5-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 81,
+     "printedPage": 81,
+     "kind": "embedded",
+     "w": 476,
+     "h": 252,
+     "bytes": 17210
+    }
+   ]
+  },
+  "ar-5-1": {
+   "subject": "arabic",
+   "titleAr": "نُورُ الْقَمَر",
+   "route": "/curriculum/ar-u5-l1",
+   "aliases": [
+    "ar-u5-l1",
+    "ar-u5l1"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    86,
+    88
+   ],
+   "images": [
+    {
+     "file": "ar-5-1-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 86,
+     "printedPage": 86,
+     "kind": "embedded",
+     "w": 323,
+     "h": 283,
+     "bytes": 5710
+    },
+    {
+     "file": "ar-5-1-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 87,
+     "printedPage": 87,
+     "kind": "crop",
+     "w": 480,
+     "h": 81,
+     "bytes": 4122
+    }
+   ]
+  },
+  "ar-5-2": {
+   "subject": "arabic",
+   "titleAr": "الصَّيَّادُ والْجُمْجُمَة",
+   "route": "/curriculum/ar-u5-l2",
+   "aliases": [
+    "ar-u5-l2",
+    "ar-u5l2"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    89,
+    92
+   ],
+   "images": [
+    {
+     "file": "ar-5-2-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 89,
+     "printedPage": 89,
+     "kind": "embedded",
+     "w": 480,
+     "h": 600,
+     "bytes": 13370
+    }
+   ]
+  },
+  "ar-5-3": {
+   "subject": "arabic",
+   "titleAr": "الْعَلَم",
+   "route": "/curriculum/ar-u5-l3",
+   "aliases": [
+    "ar-u5-l3",
+    "ar-u5l3"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    93,
+    98
+   ],
+   "images": [
+    {
+     "file": "ar-5-3-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 95,
+     "printedPage": 95,
+     "kind": "embedded",
+     "w": 450,
+     "h": 281,
+     "bytes": 6536
+    }
+   ]
+  },
+  "ar-5-4": {
+   "subject": "arabic",
+   "titleAr": "حقوق الطّفل",
+   "route": "/curriculum/ar-u5-l4",
+   "aliases": [
+    "ar-u5-l4",
+    "ar-u5l4"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    99,
+    102
+   ],
+   "images": [
+    {
+     "file": "ar-5-4-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 100,
+     "printedPage": 100,
+     "kind": "embedded",
+     "w": 254,
+     "h": 405,
+     "bytes": 20244
+    },
+    {
+     "file": "ar-5-4-2.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 100,
+     "printedPage": 100,
+     "kind": "crop",
+     "w": 474,
+     "h": 283,
+     "bytes": 8126
+    }
+   ]
+  },
+  "ar-5-5": {
+   "subject": "arabic",
+   "titleAr": "بِلَادِي",
+   "route": "/curriculum/ar-u5-l5",
+   "aliases": [
+    "ar-u5-l5",
+    "ar-u5l5"
+   ],
+   "book": "arb4.pdf (اللغة العربية رابع)",
+   "printedPages": [
+    103,
+    106
+   ],
+   "images": [
+    {
+     "file": "ar-5-5-1.webp",
+     "book": "arb4.pdf (اللغة العربية رابع)",
+     "page": 103,
+     "printedPage": 103,
+     "kind": "embedded",
+     "w": 480,
+     "h": 825,
+     "bytes": 22446
+    }
+   ]
+  },
+  "ma-1-1": {
+   "subject": "math",
+   "titleAr": "الأعداد ضمن عشرات الألوف",
+   "route": "/curriculum/m1-1",
+   "aliases": [
+    "m1-1",
+    "m-u1l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    3,
+    6
+   ],
+   "images": [
+    {
+     "file": "ma-1-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 8,
+     "printedPage": 3,
+     "kind": "crop",
+     "w": 439,
+     "h": 154,
+     "bytes": 4628
+    },
+    {
+     "file": "ma-1-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 8,
+     "printedPage": 3,
+     "kind": "crop",
+     "w": 480,
+     "h": 109,
+     "bytes": 4426
+    },
+    {
+     "file": "ma-1-1-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 10,
+     "printedPage": 5,
+     "kind": "crop",
+     "w": 298,
+     "h": 118,
+     "bytes": 1618
+    }
+   ]
+  },
+  "ma-1-2": {
+   "subject": "math",
+   "titleAr": "الأعداد ضمن مئات الألوف",
+   "route": "/curriculum/m1-2",
+   "aliases": [
+    "m1-2",
+    "m-u1l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    7,
+    8
+   ],
+   "images": [
+    {
+     "file": "ma-1-2-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 13,
+     "printedPage": 8,
+     "kind": "crop",
+     "w": 480,
+     "h": 138,
+     "bytes": 4590
+    }
+   ]
+  },
+  "ma-1-3": {
+   "subject": "math",
+   "titleAr": "الأعداد ضمن الملايين",
+   "route": "/curriculum/m1-3",
+   "aliases": [
+    "m1-3",
+    "m-u1l3"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    9,
+    10
+   ],
+   "images": [
+    {
+     "file": "ma-1-3-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 14,
+     "printedPage": 9,
+     "kind": "crop",
+     "w": 480,
+     "h": 127,
+     "bytes": 3950
+    },
+    {
+     "file": "ma-1-3-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 14,
+     "printedPage": 9,
+     "kind": "crop",
+     "w": 279,
+     "h": 153,
+     "bytes": 1808
+    },
+    {
+     "file": "ma-1-3-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 14,
+     "printedPage": 9,
+     "kind": "crop",
+     "w": 480,
+     "h": 75,
+     "bytes": 2674
+    },
+    {
+     "file": "ma-1-3-4.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 15,
+     "printedPage": 10,
+     "kind": "crop",
+     "w": 301,
+     "h": 144,
+     "bytes": 4258
+    }
+   ]
+  },
+  "ma-1-4": {
+   "subject": "math",
+   "titleAr": "مقارنة الأعداد",
+   "route": "/curriculum/m1-4",
+   "aliases": [
+    "m1-4",
+    "m-u1l4"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    11,
+    12
+   ],
+   "images": []
+  },
+  "ma-1-5": {
+   "subject": "math",
+   "titleAr": "الأعداد الأولية",
+   "route": "/curriculum/m1-5",
+   "aliases": [
+    "m1-5",
+    "m-u1l5"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    13,
+    15
+   ],
+   "images": [
+    {
+     "file": "ma-1-5-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 18,
+     "printedPage": 13,
+     "kind": "crop",
+     "w": 480,
+     "h": 100,
+     "bytes": 3468
+    }
+   ]
+  },
+  "ma-1-6": {
+   "subject": "math",
+   "titleAr": "الأعداد الزوجية والأعداد الفردية",
+   "route": "/curriculum/m1-6",
+   "aliases": [
+    "m1-6",
+    "m-u1l6"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    16,
+    19
+   ],
+   "images": [
+    {
+     "file": "ma-1-6-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 21,
+     "printedPage": 16,
+     "kind": "crop",
+     "w": 391,
+     "h": 328,
+     "bytes": 6424
+    },
+    {
+     "file": "ma-1-6-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 23,
+     "printedPage": 18,
+     "kind": "crop",
+     "w": 480,
+     "h": 124,
+     "bytes": 2714
+    }
+   ]
+  },
+  "ma-2-1": {
+   "subject": "math",
+   "titleAr": "ضرب عدد مكون من ثلاثة أرقام في عدد من ثلاثة أرقام",
+   "route": "/curriculum/m2-1",
+   "aliases": [
+    "m2-1",
+    "m-u2l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    23,
+    24
+   ],
+   "images": [
+    {
+     "file": "ma-2-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 28,
+     "printedPage": 23,
+     "kind": "crop",
+     "w": 417,
+     "h": 350,
+     "bytes": 6754
+    },
+    {
+     "file": "ma-2-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 28,
+     "printedPage": 23,
+     "kind": "crop",
+     "w": 339,
+     "h": 78,
+     "bytes": 1056
+    },
+    {
+     "file": "ma-2-1-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 29,
+     "printedPage": 24,
+     "kind": "crop",
+     "w": 360,
+     "h": 76,
+     "bytes": 1324
+    }
+   ]
+  },
+  "ma-2-2": {
+   "subject": "math",
+   "titleAr": "قابلية القسمة",
+   "route": "/curriculum/m2-2",
+   "aliases": [
+    "m2-2",
+    "m-u2l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    25,
+    27
+   ],
+   "images": [
+    {
+     "file": "ma-2-2-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 30,
+     "printedPage": 25,
+     "kind": "crop",
+     "w": 480,
+     "h": 59,
+     "bytes": 1740
+    },
+    {
+     "file": "ma-2-2-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 32,
+     "printedPage": 27,
+     "kind": "crop",
+     "w": 480,
+     "h": 191,
+     "bytes": 2492
+    }
+   ]
+  },
+  "ma-2-3": {
+   "subject": "math",
+   "titleAr": "قابلية القسمة على 2",
+   "route": "/curriculum/m2-3",
+   "aliases": [
+    "m2-3",
+    "m-u2l3"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    28,
+    29
+   ],
+   "images": [
+    {
+     "file": "ma-2-3-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 33,
+     "printedPage": 28,
+     "kind": "crop",
+     "w": 480,
+     "h": 282,
+     "bytes": 9028
+    }
+   ]
+  },
+  "ma-2-4": {
+   "subject": "math",
+   "titleAr": "قابلية القسمة على ٣",
+   "route": "/curriculum/m2-4",
+   "aliases": [
+    "m2-4",
+    "m-u2l4"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    30,
+    31
+   ],
+   "images": [
+    {
+     "file": "ma-2-4-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 35,
+     "printedPage": 30,
+     "kind": "crop",
+     "w": 480,
+     "h": 209,
+     "bytes": 6028
+    }
+   ]
+  },
+  "ma-2-5": {
+   "subject": "math",
+   "titleAr": "قابلية القسمة على 5",
+   "route": "/curriculum/m2-5",
+   "aliases": [
+    "m2-5",
+    "m-u2l5"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    32,
+    32
+   ],
+   "images": [
+    {
+     "file": "ma-2-5-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 37,
+     "printedPage": 32,
+     "kind": "crop",
+     "w": 480,
+     "h": 81,
+     "bytes": 2528
+    },
+    {
+     "file": "ma-2-5-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 37,
+     "printedPage": 32,
+     "kind": "crop",
+     "w": 480,
+     "h": 100,
+     "bytes": 3034
+    }
+   ]
+  },
+  "ma-2-6": {
+   "subject": "math",
+   "titleAr": "قابلية القسمة على 10",
+   "route": "/curriculum/m2-6",
+   "aliases": [
+    "m2-6",
+    "m-u2l6"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    33,
+    34
+   ],
+   "images": [
+    {
+     "file": "ma-2-6-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 38,
+     "printedPage": 33,
+     "kind": "crop",
+     "w": 480,
+     "h": 109,
+     "bytes": 3074
+    },
+    {
+     "file": "ma-2-6-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 39,
+     "printedPage": 34,
+     "kind": "crop",
+     "w": 480,
+     "h": 119,
+     "bytes": 3190
+    }
+   ]
+  },
+  "ma-2-7": {
+   "subject": "math",
+   "titleAr": "تحليل العدد إلى عوامله الأولية",
+   "route": "/curriculum/m2-7",
+   "aliases": [
+    "m2-7",
+    "m-u2l7"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    35,
+    36
+   ],
+   "images": []
+  },
+  "ma-2-8": {
+   "subject": "math",
+   "titleAr": "القاسم المشترك الأكبر (ق . م . أ)",
+   "route": "/curriculum/m2-8",
+   "aliases": [
+    "m2-8",
+    "m-u2l8"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    37,
+    39
+   ],
+   "images": [
+    {
+     "file": "ma-2-8-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 42,
+     "printedPage": 37,
+     "kind": "crop",
+     "w": 480,
+     "h": 115,
+     "bytes": 4630
+    }
+   ]
+  },
+  "ma-2-9": {
+   "subject": "math",
+   "titleAr": "المضاعف المشترك الأصغر",
+   "route": "/curriculum/m2-9",
+   "aliases": [
+    "m2-9",
+    "m-u2l9"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    40,
+    41
+   ],
+   "images": [
+    {
+     "file": "ma-2-9-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 45,
+     "printedPage": 40,
+     "kind": "crop",
+     "w": 480,
+     "h": 108,
+     "bytes": 5296
+    }
+   ]
+  },
+  "ma-2-10": {
+   "subject": "math",
+   "titleAr": "قسمة عدد على عدد مكون من رقمين",
+   "route": "/curriculum/m2-10",
+   "aliases": [
+    "m2-10",
+    "m-u2l10"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    42,
+    44
+   ],
+   "images": [
+    {
+     "file": "ma-2-10-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 47,
+     "printedPage": 42,
+     "kind": "crop",
+     "w": 480,
+     "h": 602,
+     "bytes": 13644
+    },
+    {
+     "file": "ma-2-10-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 48,
+     "printedPage": 43,
+     "kind": "crop",
+     "w": 172,
+     "h": 102,
+     "bytes": 930
+    }
+   ]
+  },
+  "ma-2-11": {
+   "subject": "math",
+   "titleAr": "قسمة عدد على عدد مكّون من ثلاثة أرقام",
+   "route": "/curriculum/m2-11",
+   "aliases": [
+    "m2-11",
+    "m-u2l11"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    45,
+    47
+   ],
+   "images": []
+  },
+  "ma-3-1": {
+   "subject": "math",
+   "titleAr": "السعة",
+   "route": "/curriculum/m3-1",
+   "aliases": [
+    "m3-1",
+    "m-u3l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    49,
+    52
+   ],
+   "images": [
+    {
+     "file": "ma-3-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 55,
+     "printedPage": 50,
+     "kind": "embedded",
+     "w": 161,
+     "h": 533,
+     "bytes": 4876
+    },
+    {
+     "file": "ma-3-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 54,
+     "printedPage": 49,
+     "kind": "crop",
+     "w": 480,
+     "h": 129,
+     "bytes": 3742
+    },
+    {
+     "file": "ma-3-1-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 54,
+     "printedPage": 49,
+     "kind": "crop",
+     "w": 368,
+     "h": 76,
+     "bytes": 1510
+    },
+    {
+     "file": "ma-3-1-4.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 56,
+     "printedPage": 51,
+     "kind": "crop",
+     "w": 480,
+     "h": 131,
+     "bytes": 2544
+    }
+   ]
+  },
+  "ma-3-2": {
+   "subject": "math",
+   "titleAr": "المكاييل",
+   "route": "/curriculum/m3-2",
+   "aliases": [
+    "m3-2",
+    "m-u3l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    53,
+    54
+   ],
+   "images": [
+    {
+     "file": "ma-3-2-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 58,
+     "printedPage": 53,
+     "kind": "crop",
+     "w": 321,
+     "h": 105,
+     "bytes": 2054
+    }
+   ]
+  },
+  "ma-4-1": {
+   "subject": "math",
+   "titleAr": "مراجعة",
+   "route": "/curriculum/m4-1",
+   "aliases": [
+    "m4-1",
+    "m-u4l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    56,
+    57
+   ],
+   "images": [
+    {
+     "file": "ma-4-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 61,
+     "printedPage": 56,
+     "kind": "crop",
+     "w": 149,
+     "h": 154,
+     "bytes": 2196
+    },
+    {
+     "file": "ma-4-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 61,
+     "printedPage": 56,
+     "kind": "crop",
+     "w": 175,
+     "h": 130,
+     "bytes": 1014
+    },
+    {
+     "file": "ma-4-1-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 61,
+     "printedPage": 56,
+     "kind": "crop",
+     "w": 330,
+     "h": 97,
+     "bytes": 2902
+    },
+    {
+     "file": "ma-4-1-4.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 61,
+     "printedPage": 56,
+     "kind": "crop",
+     "w": 480,
+     "h": 143,
+     "bytes": 3992
+    }
+   ]
+  },
+  "ma-4-2": {
+   "subject": "math",
+   "titleAr": "تمثيل الكسور على الخط العددي",
+   "route": "/curriculum/m4-2",
+   "aliases": [
+    "m4-2",
+    "m-u4l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    58,
+    59
+   ],
+   "images": []
+  },
+  "ma-4-3": {
+   "subject": "math",
+   "titleAr": "جمع الكسور",
+   "route": "/curriculum/m4-3",
+   "aliases": [
+    "m4-3",
+    "m-u4l3"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    60,
+    62
+   ],
+   "images": [
+    {
+     "file": "ma-4-3-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 65,
+     "printedPage": 60,
+     "kind": "crop",
+     "w": 480,
+     "h": 95,
+     "bytes": 1236
+    },
+    {
+     "file": "ma-4-3-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 66,
+     "printedPage": 61,
+     "kind": "crop",
+     "w": 480,
+     "h": 140,
+     "bytes": 5994
+    }
+   ]
+  },
+  "ma-4-4": {
+   "subject": "math",
+   "titleAr": "طرح الكسور",
+   "route": "/curriculum/m4-4",
+   "aliases": [
+    "m4-4",
+    "m-u4l4"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    63,
+    65
+   ],
+   "images": []
+  },
+  "ma-5-1": {
+   "subject": "math",
+   "titleAr": "مفهوم النسبة",
+   "route": "/curriculum/m5-1",
+   "aliases": [
+    "m5-1",
+    "m-u5l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    67,
+    71
+   ],
+   "images": [
+    {
+     "file": "ma-5-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 72,
+     "printedPage": 67,
+     "kind": "crop",
+     "w": 480,
+     "h": 154,
+     "bytes": 4562
+    },
+    {
+     "file": "ma-5-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 72,
+     "printedPage": 67,
+     "kind": "crop",
+     "w": 480,
+     "h": 148,
+     "bytes": 5326
+    }
+   ]
+  },
+  "ma-5-2": {
+   "subject": "math",
+   "titleAr": "طريقة كتابة النسبة",
+   "route": "/curriculum/m5-2",
+   "aliases": [
+    "m5-2",
+    "m-u5l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    72,
+    74
+   ],
+   "images": [
+    {
+     "file": "ma-5-2-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 78,
+     "printedPage": 73,
+     "kind": "crop",
+     "w": 480,
+     "h": 305,
+     "bytes": 9924
+    }
+   ]
+  },
+  "ma-5-3": {
+   "subject": "math",
+   "titleAr": "مقدم النسبة وتالي النسبة",
+   "route": "/curriculum/m5-3",
+   "aliases": [
+    "m5-3",
+    "m-u5l3"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    75,
+    76
+   ],
+   "images": [
+    {
+     "file": "ma-5-3-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 80,
+     "printedPage": 75,
+     "kind": "crop",
+     "w": 343,
+     "h": 224,
+     "bytes": 5126
+    }
+   ]
+  },
+  "ma-5-4": {
+   "subject": "math",
+   "titleAr": "مسائل في النسبة",
+   "route": "/curriculum/m5-4",
+   "aliases": [
+    "m5-4",
+    "m-u5l4"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    77,
+    78
+   ],
+   "images": []
+  },
+  "ma-6-1": {
+   "subject": "math",
+   "titleAr": "مراجعة",
+   "route": "/curriculum/m6-1",
+   "aliases": [
+    "m6-1",
+    "m-u6l1"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    82,
+    82
+   ],
+   "images": [
+    {
+     "file": "ma-6-1-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 87,
+     "printedPage": 82,
+     "kind": "crop",
+     "w": 327,
+     "h": 192,
+     "bytes": 1762
+    },
+    {
+     "file": "ma-6-1-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 87,
+     "printedPage": 82,
+     "kind": "crop",
+     "w": 149,
+     "h": 81,
+     "bytes": 246
+    }
+   ]
+  },
+  "ma-6-2": {
+   "subject": "math",
+   "titleAr": "الشعاع والمستقيم",
+   "route": "/curriculum/m6-2",
+   "aliases": [
+    "m6-2",
+    "m-u6l2"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    83,
+    85
+   ],
+   "images": [
+    {
+     "file": "ma-6-2-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 88,
+     "printedPage": 83,
+     "kind": "crop",
+     "w": 480,
+     "h": 172,
+     "bytes": 4972
+    }
+   ]
+  },
+  "ma-6-3": {
+   "subject": "math",
+   "titleAr": "الزاوية",
+   "route": "/curriculum/m6-3",
+   "aliases": [
+    "m6-3",
+    "m-u6l3"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    86,
+    87
+   ],
+   "images": []
+  },
+  "ma-6-4": {
+   "subject": "math",
+   "titleAr": "قياس الزاوية ورسمها",
+   "route": "/curriculum/m6-4",
+   "aliases": [
+    "m6-4",
+    "m-u6l4"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    88,
+    91
+   ],
+   "images": [
+    {
+     "file": "ma-6-4-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 93,
+     "printedPage": 88,
+     "kind": "embedded",
+     "w": 480,
+     "h": 252,
+     "bytes": 11126
+    }
+   ]
+  },
+  "ma-6-5": {
+   "subject": "math",
+   "titleAr": "أنواع الزوايا",
+   "route": "/curriculum/m6-5",
+   "aliases": [
+    "m6-5",
+    "m-u6l5"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    92,
+    95
+   ],
+   "images": [
+    {
+     "file": "ma-6-5-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 97,
+     "printedPage": 92,
+     "kind": "embedded",
+     "w": 468,
+     "h": 306,
+     "bytes": 1908
+    },
+    {
+     "file": "ma-6-5-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 97,
+     "printedPage": 92,
+     "kind": "embedded",
+     "w": 167,
+     "h": 289,
+     "bytes": 2336
+    },
+    {
+     "file": "ma-6-5-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 97,
+     "printedPage": 92,
+     "kind": "embedded",
+     "w": 223,
+     "h": 199,
+     "bytes": 2594
+    }
+   ]
+  },
+  "ma-6-6": {
+   "subject": "math",
+   "titleAr": "المستقيمات المتعامدة",
+   "route": "/curriculum/m6-6",
+   "aliases": [
+    "m6-6",
+    "m-u6l6"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    96,
+    97
+   ],
+   "images": [
+    {
+     "file": "ma-6-6-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 101,
+     "printedPage": 96,
+     "kind": "crop",
+     "w": 480,
+     "h": 356,
+     "bytes": 14064
+    },
+    {
+     "file": "ma-6-6-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 102,
+     "printedPage": 97,
+     "kind": "crop",
+     "w": 165,
+     "h": 155,
+     "bytes": 1254
+    },
+    {
+     "file": "ma-6-6-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 102,
+     "printedPage": 97,
+     "kind": "crop",
+     "w": 284,
+     "h": 168,
+     "bytes": 1436
+    },
+    {
+     "file": "ma-6-6-4.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 102,
+     "printedPage": 97,
+     "kind": "crop",
+     "w": 244,
+     "h": 109,
+     "bytes": 1012
+    }
+   ]
+  },
+  "ma-6-7": {
+   "subject": "math",
+   "titleAr": "المستقيمات المتوازية",
+   "route": "/curriculum/m6-7",
+   "aliases": [
+    "m6-7",
+    "m-u6l7"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    98,
+    99
+   ],
+   "images": [
+    {
+     "file": "ma-6-7-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 104,
+     "printedPage": 99,
+     "kind": "embedded",
+     "w": 304,
+     "h": 169,
+     "bytes": 3904
+    },
+    {
+     "file": "ma-6-7-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 103,
+     "printedPage": 98,
+     "kind": "crop",
+     "w": 262,
+     "h": 104,
+     "bytes": 2788
+    },
+    {
+     "file": "ma-6-7-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 103,
+     "printedPage": 98,
+     "kind": "crop",
+     "w": 148,
+     "h": 144,
+     "bytes": 1292
+    }
+   ]
+  },
+  "ma-6-8": {
+   "subject": "math",
+   "titleAr": "رسم المثلث",
+   "route": "/curriculum/m6-8",
+   "aliases": [
+    "m6-8",
+    "m-u6l8"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    100,
+    101
+   ],
+   "images": [
+    {
+     "file": "ma-6-8-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 105,
+     "printedPage": 100,
+     "kind": "embedded",
+     "w": 304,
+     "h": 169,
+     "bytes": 3904
+    },
+    {
+     "file": "ma-6-8-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 105,
+     "printedPage": 100,
+     "kind": "crop",
+     "w": 253,
+     "h": 148,
+     "bytes": 2194
+    },
+    {
+     "file": "ma-6-8-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 105,
+     "printedPage": 100,
+     "kind": "crop",
+     "w": 251,
+     "h": 150,
+     "bytes": 1162
+    }
+   ]
+  },
+  "ma-6-9": {
+   "subject": "math",
+   "titleAr": "رسم متوازي الأضلاع",
+   "route": "/curriculum/m6-9",
+   "aliases": [
+    "m6-9",
+    "m-u6l9"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    102,
+    104
+   ],
+   "images": [
+    {
+     "file": "ma-6-9-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 108,
+     "printedPage": 103,
+     "kind": "crop",
+     "w": 480,
+     "h": 65,
+     "bytes": 2774
+    }
+   ]
+  },
+  "ma-6-10": {
+   "subject": "math",
+   "titleAr": "رسم المستطيل",
+   "route": "/curriculum/m6-10",
+   "aliases": [
+    "m6-10",
+    "m-u6l10"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    105,
+    106
+   ],
+   "images": [
+    {
+     "file": "ma-6-10-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 110,
+     "printedPage": 105,
+     "kind": "crop",
+     "w": 365,
+     "h": 220,
+     "bytes": 1360
+    },
+    {
+     "file": "ma-6-10-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 110,
+     "printedPage": 105,
+     "kind": "crop",
+     "w": 287,
+     "h": 178,
+     "bytes": 1888
+    }
+   ]
+  },
+  "ma-6-11": {
+   "subject": "math",
+   "titleAr": "رسم المربع",
+   "route": "/curriculum/m6-11",
+   "aliases": [
+    "m6-11",
+    "m-u6l11"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    107,
+    108
+   ],
+   "images": [
+    {
+     "file": "ma-6-11-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 112,
+     "printedPage": 107,
+     "kind": "crop",
+     "w": 349,
+     "h": 216,
+     "bytes": 1858
+    }
+   ]
+  },
+  "ma-6-12": {
+   "subject": "math",
+   "titleAr": "الدائرة",
+   "route": "/curriculum/m6-12",
+   "aliases": [
+    "m6-12",
+    "m-u6l12"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    109,
+    110
+   ],
+   "images": [
+    {
+     "file": "ma-6-12-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 114,
+     "printedPage": 109,
+     "kind": "crop",
+     "w": 455,
+     "h": 416,
+     "bytes": 16494
+    },
+    {
+     "file": "ma-6-12-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 114,
+     "printedPage": 109,
+     "kind": "crop",
+     "w": 480,
+     "h": 162,
+     "bytes": 7174
+    }
+   ]
+  },
+  "ma-6-13": {
+   "subject": "math",
+   "titleAr": "رسم الدائرة",
+   "route": "/curriculum/m6-13",
+   "aliases": [
+    "m6-13",
+    "m-u6l13"
+   ],
+   "book": "math4.pdf (الرياضيات رابع)",
+   "printedPages": [
+    111,
+    114
+   ],
+   "images": [
+    {
+     "file": "ma-6-13-1.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 116,
+     "printedPage": 111,
+     "kind": "embedded",
+     "w": 247,
+     "h": 299,
+     "bytes": 3486
+    },
+    {
+     "file": "ma-6-13-2.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 117,
+     "printedPage": 112,
+     "kind": "crop",
+     "w": 276,
+     "h": 180,
+     "bytes": 2086
+    },
+    {
+     "file": "ma-6-13-3.webp",
+     "book": "math4.pdf (الرياضيات رابع)",
+     "page": 118,
+     "printedPage": 113,
+     "kind": "crop",
+     "w": 256,
+     "h": 265,
+     "bytes": 3668
+    }
+   ]
+  },
+  "sc-1-1": {
+   "subject": "science",
+   "titleAr": "الهيكل العظمي",
+   "route": "/recovery/lesson/sc-1-1",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    2,
+    5
+   ],
+   "images": [
+    {
+     "file": "sc-1-1-1.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 8,
+     "printedPage": 2,
+     "kind": "embedded",
+     "w": 249,
+     "h": 516,
+     "bytes": 11190
+    },
+    {
+     "file": "sc-1-1-2.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 10,
+     "printedPage": 4,
+     "kind": "embedded",
+     "w": 480,
+     "h": 719,
+     "bytes": 19650
+    },
+    {
+     "file": "sc-1-1-3.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 10,
+     "printedPage": 4,
+     "kind": "embedded",
+     "w": 320,
+     "h": 653,
+     "bytes": 3536
+    },
+    {
+     "file": "sc-1-1-4.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 10,
+     "printedPage": 4,
+     "kind": "embedded",
+     "w": 362,
+     "h": 508,
+     "bytes": 4638
+    }
+   ]
+  },
+  "sc-1-2": {
+   "subject": "science",
+   "titleAr": "وظائف الهيكل العظمي",
+   "route": "/recovery/lesson/sc-1-2",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    6,
+    9
+   ],
+   "images": [
+    {
+     "file": "sc-1-2-1.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 12,
+     "printedPage": 6,
+     "kind": "embedded",
+     "w": 304,
+     "h": 466,
+     "bytes": 7388
+    },
+    {
+     "file": "sc-1-2-2.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 13,
+     "printedPage": 7,
+     "kind": "embedded",
+     "w": 304,
+     "h": 191,
+     "bytes": 3134
+    },
+    {
+     "file": "sc-1-2-3.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 13,
+     "printedPage": 7,
+     "kind": "embedded",
+     "w": 304,
+     "h": 177,
+     "bytes": 8124
+    },
+    {
+     "file": "sc-1-2-4.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 13,
+     "printedPage": 7,
+     "kind": "embedded",
+     "w": 304,
+     "h": 557,
+     "bytes": 13642
+    }
+   ]
+  },
+  "sc-1-3": {
+   "subject": "science",
+   "titleAr": "العضلات",
+   "route": "/recovery/lesson/sc-1-3",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    10,
+    13
+   ],
+   "images": [
+    {
+     "file": "sc-1-3-1.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 16,
+     "printedPage": 10,
+     "kind": "embedded",
+     "w": 354,
+     "h": 690,
+     "bytes": 12048
+    },
+    {
+     "file": "sc-1-3-2.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 17,
+     "printedPage": 11,
+     "kind": "embedded",
+     "w": 354,
+     "h": 247,
+     "bytes": 3880
+    },
+    {
+     "file": "sc-1-3-3.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 19,
+     "printedPage": 13,
+     "kind": "embedded",
+     "w": 354,
+     "h": 285,
+     "bytes": 12400
+    },
+    {
+     "file": "sc-1-3-4.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 19,
+     "printedPage": 13,
+     "kind": "embedded",
+     "w": 354,
+     "h": 401,
+     "bytes": 4090
+    }
+   ]
+  },
+  "sc-1-4": {
+   "subject": "science",
+   "titleAr": "تدريب عام على الوحدة الأولى",
+   "route": "/recovery/lesson/sc-1-4",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    14,
+    14
+   ],
+   "images": []
+  },
+  "sc-2-1": {
+   "subject": "science",
+   "titleAr": "أجزاء النبات",
+   "route": "/recovery/lesson/sc-2-1",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    15,
+    15
+   ],
+   "images": [
+    {
+     "file": "sc-2-1-1.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 21,
+     "printedPage": 15,
+     "kind": "embedded",
+     "w": 480,
+     "h": 653,
+     "bytes": 19398
+    },
+    {
+     "file": "sc-2-1-2.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 21,
+     "printedPage": 15,
+     "kind": "crop",
+     "w": 293,
+     "h": 119,
+     "bytes": 1862
+    },
+    {
+     "file": "sc-2-1-3.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 21,
+     "printedPage": 15,
+     "kind": "crop",
+     "w": 480,
+     "h": 422,
+     "bytes": 10832
+    }
+   ]
+  },
+  "sc-2-2": {
+   "subject": "science",
+   "titleAr": "وظائف أجزاء النبات",
+   "route": "/recovery/lesson/sc-2-2",
+   "aliases": [],
+   "book": "g4-science.pdf (العلوم رابع)",
+   "printedPages": [
+    16,
+    17
+   ],
+   "images": [
+    {
+     "file": "sc-2-2-1.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 22,
+     "printedPage": 16,
+     "kind": "embedded",
+     "w": 182,
+     "h": 277,
+     "bytes": 5778
+    },
+    {
+     "file": "sc-2-2-2.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 23,
+     "printedPage": 17,
+     "kind": "embedded",
+     "w": 480,
+     "h": 810,
+     "bytes": 23726
+    },
+    {
+     "file": "sc-2-2-3.webp",
+     "book": "g4-science.pdf (العلوم رابع)",
+     "page": 23,
+     "printedPage": 17,
+     "kind": "embedded",
+     "w": 175,
+     "h": 184,
+     "bytes": 2148
+    }
+   ]
+  },
+  "is-1-1": {
+   "subject": "islamic",
+   "titleAr": "سور الحفظ: سورة الشمس، سورة الانشقاق، سورة التكوير، سورة المطففين، سورة عبس",
+   "route": "/recovery/lesson/is-1-h1",
+   "aliases": [],
+   "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+   "printedPages": [
+    2,
+    12
+   ],
+   "images": [],
+   "emptyReasonAr": "صفحات سور الحفظ — لا رسوم درس فيها، ولا تُقصّ صفحات القرآن"
+  },
+  "is-1-2": {
+   "subject": "islamic",
+   "titleAr": "سور التلاوة: سورة النبأ، سورة النازعات، سورة المرسلات",
+   "route": "/recovery/lesson/is-1-t1",
+   "aliases": [],
+   "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+   "printedPages": [
+    2,
+    12
+   ],
+   "images": [],
+   "emptyReasonAr": "صفحات سور الحفظ — لا رسوم درس فيها، ولا تُقصّ صفحات القرآن"
+  },
+  "is-2-3": {
+   "subject": "islamic",
+   "titleAr": "الحديث الثالث: من غشنا فليس منا",
+   "route": "/recovery/lesson/is-2-3",
+   "aliases": [],
+   "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+   "printedPages": [
+    18,
+    19
+   ],
+   "images": [
+    {
+     "file": "is-2-3-1.webp",
+     "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+     "page": 23,
+     "printedPage": 18,
+     "kind": "embedded",
+     "w": 354,
+     "h": 471,
+     "bytes": 19598
+    },
+    {
+     "file": "is-2-3-2.webp",
+     "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+     "page": 23,
+     "printedPage": 18,
+     "kind": "crop",
+     "w": 354,
+     "h": 440,
+     "bytes": 13252
+    },
+    {
+     "file": "is-2-3-3.webp",
+     "book": "g4-islamic.pdf (التربية الإسلامية رابع)",
+     "page": 24,
+     "printedPage": 19,
+     "kind": "crop",
+     "w": 173,
+     "h": 79,
+     "bytes": 1622
+    }
+   ]
+  },
+  "ict-1-1": {
+   "subject": "ict",
+   "titleAr": "مفهوم تكنولوجيا المعلومات والاتصالات",
+   "route": "/recovery/lesson/ict-1-1",
+   "aliases": [],
+   "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+   "printedPages": [
+    2,
+    3
+   ],
+   "images": [
+    {
+     "file": "ict-1-1-1.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 8,
+     "printedPage": 2,
+     "kind": "embedded",
+     "w": 412,
+     "h": 225,
+     "bytes": 9190
+    },
+    {
+     "file": "ict-1-1-2.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 8,
+     "printedPage": 2,
+     "kind": "embedded",
+     "w": 412,
+     "h": 317,
+     "bytes": 9368
+    },
+    {
+     "file": "ict-1-1-3.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 9,
+     "printedPage": 3,
+     "kind": "embedded",
+     "w": 412,
+     "h": 288,
+     "bytes": 9792
+    },
+    {
+     "file": "ict-1-1-4.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 9,
+     "printedPage": 3,
+     "kind": "embedded",
+     "w": 412,
+     "h": 256,
+     "bytes": 11890
+    }
+   ]
+  },
+  "ict-3-2": {
+   "subject": "ict",
+   "titleAr": "مكونات الحاسوب",
+   "route": "/recovery/lesson/ict-3-2",
+   "aliases": [],
+   "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+   "printedPages": [
+    28,
+    29
+   ],
+   "images": [
+    {
+     "file": "ict-3-2-1.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 34,
+     "printedPage": 28,
+     "kind": "embedded",
+     "w": 480,
+     "h": 270,
+     "bytes": 14030
+    },
+    {
+     "file": "ict-3-2-2.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 34,
+     "printedPage": 28,
+     "kind": "embedded",
+     "w": 480,
+     "h": 388,
+     "bytes": 12712
+    },
+    {
+     "file": "ict-3-2-3.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 35,
+     "printedPage": 29,
+     "kind": "embedded",
+     "w": 480,
+     "h": 395,
+     "bytes": 7650
+    },
+    {
+     "file": "ict-3-2-4.webp",
+     "book": "g4-ict.pdf (تكنولوجيا المعلومات رابع)",
+     "page": 35,
+     "printedPage": 29,
+     "kind": "embedded",
+     "w": 427,
+     "h": 349,
+     "bytes": 6256
+    }
+   ]
+  }
+ }
+}

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { View, Text, Pressable, StyleSheet, ScrollView, Animated } from 'react-native';
 import { colors, radii, spacing, MIN_TOUCH, GAME_THEMES } from '../theme/colors';
 import { ScreenHeader, ChoiceButton, PrimaryButton, Card, BidiText } from './ui';
-import { hasClipForText } from '../audio/speak';
 import { useTextScale, useSpeak, useSettings } from './hooks';
 import Hero from './Hero';
 import GameArt, { GAME_ART_KEYS } from './art/GameArt';
@@ -45,7 +44,7 @@ import {
   buildTransferTest, scoreTransfer, scheduleGameDelayedTest, getDueGameDelayedTests, completeGameDelayedTest,
   saveTransferRecord, GAME_SKILLS, recordAttempt, recordActivityType, type TransferItem, type TransferSet,
 } from './engineAdapter';
-import { buildQuestionForSkill } from './questionBank';
+import { useQuestionBank } from './useQuestionBank';
 import { skillTitle } from './contentAdapter';
 import Celebration from './Celebration';
 
@@ -78,9 +77,9 @@ function TransferQuiz({ titleAr, items, onDone }: { titleAr: string; items: Tran
       <Text style={{ fontSize: 13 * scale, color: colors.muted, textAlign: 'center' }}>ثلاثة أسئلة قصيرة بنفسك، دون نقاط ودون ضغط — سؤال {idx + 1} من {items.length}</Text>
       {item.visual ? <Text style={{ fontSize: 22 * scale, textAlign: 'center' }}>{item.visual}</Text> : null}
       <BidiText style={{ fontSize: 20 * scale, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{item.promptAr}</BidiText>
-      {item.audioText && <PrimaryButton label={hasClipForText(item.audioText as string, item.audioEnglish ? 'en' : 'ar') ? "🔊 اسمع" : "🔇 الصوت قيد التسجيل"} disabled={!hasClipForText(item.audioText as string, item.audioEnglish ? 'en' : 'ar')} color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakEnglish(item.audioText as string) : speak.speakArabic(item.audioText as string))} />}
+      {item.audioText && <PrimaryButton label="🔊 اسمع" color={colors.sky} onPress={() => (item.audioEnglish ? speak.speakEnglish(item.audioText as string) : speak.speakArabic(item.audioText as string))} />}
       <View style={s.row}>
-        {[...new Set(item.options)].map((o) => (
+        {item.options.map((o) => (
           <ChoiceButton key={o} label={o} state={picked === o ? (o === item.answer ? 'correct' : 'wrong') : picked && o === item.answer ? 'correct' : 'idle'} onPress={() => answer(o)} />
         ))}
       </View>
@@ -121,11 +120,12 @@ export function GameShell({ titleAr, skillTitleAr, instructionAr, difficulty, on
   }, [gameId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (practice && (phase === 'pre' || phase === 'delayed')) setPhase('play'); }, [practice, phase]);
 
+  const bank = useQuestionBank();
   const itemsFor = (set: TransferSet): TransferItem[] =>
-    gameId ? buildTransferTest(gameId, seed, (skillId, s, d) => buildQuestionForSkill(skillId, s, d), set) : [];
-  const preItems = useMemo(() => itemsFor('pre'), [gameId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
-  const postItems = useMemo(() => itemsFor('post'), [gameId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
-  const delayedItems = useMemo(() => itemsFor('delayed'), [gameId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
+    gameId && bank ? buildTransferTest(gameId, seed, (skillId, s, d) => bank.buildQuestionForSkill(skillId, s, d), set) : [];
+  const preItems = useMemo(() => itemsFor('pre'), [gameId, seed, bank]); // eslint-disable-line react-hooks/exhaustive-deps
+  const postItems = useMemo(() => itemsFor('post'), [gameId, seed, bank]); // eslint-disable-line react-hooks/exhaustive-deps
+  const delayedItems = useMemo(() => itemsFor('delayed'), [gameId, seed, bank]); // eslint-disable-line react-hooks/exhaustive-deps
   const primarySkill = gameId ? (GAME_SKILLS[gameId]?.[0] ?? '') : '';
 
   async function finishPre(answers: (string | null)[]) {
@@ -222,7 +222,7 @@ export function useRoundReward() {
 }
 
 const s = StyleSheet.create({
-  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1, alignItems: 'stretch' },
+  wrap: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.bg, flexGrow: 1, alignItems: 'center' },
   skillChip: { backgroundColor: colors.surfaceAlt, borderRadius: radii.chip, paddingVertical: 8, paddingHorizontal: 16, minHeight: MIN_TOUCH, justifyContent: 'center' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   chip: { minHeight: MIN_TOUCH, backgroundColor: colors.card, borderRadius: radii.chip, paddingHorizontal: 16, justifyContent: 'center', borderWidth: 2, borderColor: colors.border },

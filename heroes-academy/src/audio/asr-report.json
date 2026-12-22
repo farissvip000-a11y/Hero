@@ -1,0 +1,2187 @@
+{
+ "model": "faster-whisper small int8",
+ "sampleSize": 269,
+ "converged": 249,
+ "matchRate": 0.9257,
+ "byStratum": {
+  "ar-single-word": {
+   "converged": 49,
+   "total": 60
+  },
+  "ar-sentence": {
+   "converged": 68,
+   "total": 70
+  },
+  "ar-math-digits": {
+   "converged": 38,
+   "total": 40
+  },
+  "ar-poem-verse": {
+   "converged": 20,
+   "total": 20
+  },
+  "ar-recovery": {
+   "converged": 27,
+   "total": 29
+  },
+  "en": {
+   "converged": 47,
+   "total": 50
+  }
+ },
+ "upgradedToMachineVerified": 8,
+ "results": [
+  {
+   "key": "gen_ar_b19eb57bd9",
+   "stratum": "ar-single-word",
+   "text": "الحافلة",
+   "heard": "الحافلة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d65a714fd1",
+   "stratum": "ar-single-word",
+   "text": "أقلام",
+   "heard": "أفلم",
+   "similarity": 0.667,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_491d8a1eb2",
+   "stratum": "ar-single-word",
+   "text": "طفل",
+   "heard": "تنسى",
+   "similarity": 0.0,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_427b37c542",
+   "stratum": "ar-single-word",
+   "text": "الْحَيَوَانَاتِ",
+   "heard": "الحيوانات",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_837d5d8427",
+   "stratum": "ar-single-word",
+   "text": "نمل",
+   "heard": "نم",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_56a6805d94",
+   "stratum": "ar-single-word",
+   "text": "الألف",
+   "heard": "الآلف",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_315c8914f2",
+   "stratum": "ar-single-word",
+   "text": "ٱلشَّاشَةُ",
+   "heard": "أشش",
+   "similarity": 0.444,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_481bee0aba",
+   "stratum": "ar-single-word",
+   "text": "متوسطة",
+   "heard": "مو تواسطة",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_be167da40f",
+   "stratum": "ar-single-word",
+   "text": "ماضٍ",
+   "heard": "مادل",
+   "similarity": 0.571,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_014549cc33",
+   "stratum": "ar-single-word",
+   "text": "طائر",
+   "heard": "طائر",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_302585d3fe",
+   "stratum": "ar-single-word",
+   "text": "الشمعة",
+   "heard": "الشمع",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d1c0f697ec",
+   "stratum": "ar-single-word",
+   "text": "التنوين",
+   "heard": "التلوين",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_70ae10baf1",
+   "stratum": "ar-single-word",
+   "text": "ٱلصُّبْرَةِ",
+   "heard": "أسبرة",
+   "similarity": 0.727,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_8c292df57b",
+   "stratum": "ar-single-word",
+   "text": "المكتبة",
+   "heard": "المكتبة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9fea6f2a33",
+   "stratum": "ar-single-word",
+   "text": "الْمَاءَ",
+   "heard": "الماء",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_44b0234d5f",
+   "stratum": "ar-single-word",
+   "text": "ٱلشَّمْسُ",
+   "heard": "الشمس",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b50c340698",
+   "stratum": "ar-single-word",
+   "text": "للمعلم",
+   "heard": "للمعلم",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_2af0638fdd",
+   "stratum": "ar-single-word",
+   "text": "ليسبح",
+   "heard": "ليسبح",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6b1080f98f",
+   "stratum": "ar-single-word",
+   "text": "أحيانًا",
+   "heard": "أحيانا",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b357778842",
+   "stratum": "ar-single-word",
+   "text": "الأزرق",
+   "heard": "الأزرق",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d54e839f99",
+   "stratum": "ar-single-word",
+   "text": "ٱلرِّيحُ",
+   "heard": "حريف",
+   "similarity": 0.444,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_7a703b952e",
+   "stratum": "ar-single-word",
+   "text": "هاتان",
+   "heard": "ها تاني",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_bb3dcfeffe",
+   "stratum": "ar-single-word",
+   "text": "صُبْرَة",
+   "heard": "صبرة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_fc6a75b8ab",
+   "stratum": "ar-single-word",
+   "text": "لنبكِ",
+   "heard": "لنبكي",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_415093d04c",
+   "stratum": "ar-single-word",
+   "text": "الطيور",
+   "heard": "الطيور",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3a5543cc8f",
+   "stratum": "ar-single-word",
+   "text": "الرقبة",
+   "heard": "أرقبة",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_84852cffaa",
+   "stratum": "ar-single-word",
+   "text": "حمامة",
+   "heard": "حمامة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a7d482e877",
+   "stratum": "ar-single-word",
+   "text": "الغد",
+   "heard": "ألغا دي",
+   "similarity": 0.727,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_0ffbb8f2b6",
+   "stratum": "ar-single-word",
+   "text": "أطعمه",
+   "heard": "أطعمه",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7f9d45feda",
+   "stratum": "ar-single-word",
+   "text": "ذلك",
+   "heard": "ذلك",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3a9a89b89a",
+   "stratum": "ar-single-word",
+   "text": "بَلَلًا",
+   "heard": "بللن",
+   "similarity": 0.75,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_cb61a070de",
+   "stratum": "ar-single-word",
+   "text": "السوق",
+   "heard": "أسوق",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3d8834d27c",
+   "stratum": "ar-single-word",
+   "text": "أنتما",
+   "heard": "انتما",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_622df529cc",
+   "stratum": "ar-single-word",
+   "text": "يهدي",
+   "heard": "يهدي",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_af42a50404",
+   "stratum": "ar-single-word",
+   "text": "الْوَرَقَةِ",
+   "heard": "الورقة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_96bd5a2aec",
+   "stratum": "ar-single-word",
+   "text": "كِتَابٍ",
+   "heard": "كتابن",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_746e4bed2a",
+   "stratum": "ar-single-word",
+   "text": "التي",
+   "heard": "التي",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_869fe54a73",
+   "stratum": "ar-single-word",
+   "text": "موزًا",
+   "heard": "موزن",
+   "similarity": 0.75,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9db44f0426",
+   "stratum": "ar-single-word",
+   "text": "القط",
+   "heard": "القطو",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_380a16ebc4",
+   "stratum": "ar-single-word",
+   "text": "ٱلْمُسْتَطِيلُ",
+   "heard": "المستطيل",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c31ba86f05",
+   "stratum": "ar-single-word",
+   "text": "قدم",
+   "heard": "قدمة",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4caa8b47f2",
+   "stratum": "ar-single-word",
+   "text": "فاسلمي",
+   "heard": "فس لمي",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b8085140e7",
+   "stratum": "ar-single-word",
+   "text": "ٱلْمَالِ",
+   "heard": "المل",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9f78a6a59a",
+   "stratum": "ar-single-word",
+   "text": "ٱلطَّابِعَةُ",
+   "heard": "الضبعة",
+   "similarity": 0.769,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c588c7afb9",
+   "stratum": "ar-single-word",
+   "text": "تعب",
+   "heard": "طابل",
+   "similarity": 0.286,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_5fac784f8a",
+   "stratum": "ar-single-word",
+   "text": "تـ",
+   "heard": "",
+   "similarity": 0.0,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_10481b91b8",
+   "stratum": "ar-single-word",
+   "text": "الدُّجَى",
+   "heard": "الدجل",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6c97229fe8",
+   "stratum": "ar-single-word",
+   "text": "فيما",
+   "heard": "فيمة",
+   "similarity": 0.75,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b71915605a",
+   "stratum": "ar-single-word",
+   "text": "نَجْوَاكِ",
+   "heard": "نجوكي",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_ab834963b6",
+   "stratum": "ar-single-word",
+   "text": "مفرد",
+   "heard": "مفرد",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4ce49a4c69",
+   "stratum": "ar-single-word",
+   "text": "شمسًا",
+   "heard": "شمسل",
+   "similarity": 0.75,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_0b6916a490",
+   "stratum": "ar-single-word",
+   "text": "النهر",
+   "heard": "النهري",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6b07f7faca",
+   "stratum": "ar-single-word",
+   "text": "الأسد",
+   "heard": "الأسد",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c16c03c2ec",
+   "stratum": "ar-single-word",
+   "text": "أبيض",
+   "heard": "أبيض",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_04a5c5d327",
+   "stratum": "ar-single-word",
+   "text": "مُخَادِعٌ",
+   "heard": "مُخَدِع",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_66d94ca996",
+   "stratum": "ar-single-word",
+   "text": "أَكَلَتْ",
+   "heard": "أكلت",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_dfa525ad49",
+   "stratum": "ar-single-word",
+   "text": "ؤ",
+   "heard": "اوه",
+   "similarity": 0.5,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_9b40be23cf",
+   "stratum": "ar-single-word",
+   "text": "بالبئر",
+   "heard": "بالبئر",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_35343b45da",
+   "stratum": "ar-single-word",
+   "text": "الغائب",
+   "heard": "مرحباً",
+   "similarity": 0.182,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_3210abf28c",
+   "stratum": "ar-single-word",
+   "text": "خَافَ",
+   "heard": "خافة",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_298e3ab4ee",
+   "stratum": "ar-sentence",
+   "text": "«الربى» تعني: الأماكن المرتفعة والتلال",
+   "heard": "أربط عني الأماكن المرتفعة والتلان",
+   "similarity": 0.912,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_1c49daa3ad",
+   "stratum": "ar-sentence",
+   "text": "يَا ابْنَةَ الْيَوْمِ وَيَا أُمَّ الْغَدِ",
+   "heard": "يا ابنة اليومي ويا أم الغدي",
+   "similarity": 0.962,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_433c028ce0",
+   "stratum": "ar-sentence",
+   "text": "ما الكلمة الأخيرة في البيت الأول؟",
+   "heard": "مالكلمة الأخيرة في البيت الأول",
+   "similarity": 0.947,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4621b96598",
+   "stratum": "ar-sentence",
+   "text": "الحد الأول مقدم النسبة والحد الثاني تاليها.",
+   "heard": "الحد الأول مقدم النسبة والحد الثاني تليها",
+   "similarity": 0.988,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7fd3dd0f12",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «مَدْرَسَة»؟",
+   "heard": "أي صورة تدل على مدرس",
+   "similarity": 0.93,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d6873dff6d",
+   "stratum": "ar-sentence",
+   "text": "نحافظ على نظافة أجسامنا وبيوتنا",
+   "heard": "نحافظ على نظافة جسامنا وبيوتنا.",
+   "similarity": 0.984,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7368413151",
+   "stratum": "ar-sentence",
+   "text": "فِي كَلِمَةِ «أَسَد» ٱلْهَمْزَةُ فَوْقَ ٱلْأَلِفِ فِي أَوَّلِ ٱلْكَلِمَةِ. وَفِي «سَمَاء» ٱلْهَمْزَةُ فِي آخِرِهَا. ٱلْهَمْزَةُ لَهَا أَمَاكِنُ كَثِيرَةٌ.",
+   "heard": "في كلمة أسد الهمزة فوق العليف في أول الكلمة وفي سماء الهمزة في آخرها  الهمزة لها أماكن كثيرهم",
+   "similarity": 0.976,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c33d91d438",
+   "stratum": "ar-sentence",
+   "text": "التَّعْليمُ حَقٌّ لِكُلِّ طِفْلٍ.",
+   "heard": "أتعليم حق لكل تفلن",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9fe239c2d4",
+   "stratum": "ar-sentence",
+   "text": "ما معنى كلمة «حق»؟",
+   "heard": "ما معنى كلمة حق",
+   "similarity": 0.938,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_ed1aaa80e5",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «dog»؟",
+   "heard": "أي صورة تدل على دوت",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_2564bdf4fd",
+   "stratum": "ar-sentence",
+   "text": "رَفَعَ عَلَمَ السُّودَانِ وَفَرِحَ الشَّعْبُ كُلُّهُ.",
+   "heard": "على ما السودان وفرح الشعب كله",
+   "similarity": 0.881,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d5b04c5f85",
+   "stratum": "ar-sentence",
+   "text": "في جملة «الفكرة الجميلة تحتاج إلى من ينفذها بشجاعة.» ما معنى كلمة «ينفذها»؟",
+   "heard": "جملة الفكرة الجميلة تحتاج إلى من ينفذها بشجاعة مامع كلمة ينفذها",
+   "similarity": 0.962,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_658fbabee4",
+   "stratum": "ar-sentence",
+   "text": "صح أم خطأ: «يجلس الأطفال حولها ويقرؤون بأصوات جميلة.»",
+   "heard": "أمخطئ يجلس الأطفال حولها ويقرأون بأصوات جميلة",
+   "similarity": 0.915,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d36817f18d",
+   "stratum": "ar-sentence",
+   "text": "أكلنا سمكًا من النيل",
+   "heard": "أكلنا سمكن نعميل",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_e51cd99d7c",
+   "stratum": "ar-sentence",
+   "text": "مَا ٱلَّذِي يَأْتِي بَعْدَ «ٱلْوَلَدُ يَشْرَبُ ٱلْمَاء»؟",
+   "heard": "الذي يأتي بعض الولد يشرب الماء",
+   "similarity": 0.892,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_64c0367f35",
+   "stratum": "ar-sentence",
+   "text": "لَكِنَّ بَعْضَ النَّاسِ يُلَوِّثُونَ الْمَاءَ بِرَمْيِ الْأَوْسَاخِ فِيهِ.",
+   "heard": "بعض الناس يلوثون الماء برمي الأوساخ فيه",
+   "similarity": 0.951,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_131001a591",
+   "stratum": "ar-sentence",
+   "text": "«اجتثها» تعني: قلعها من جذورها",
+   "heard": "تعني قلعها من جذورها أي",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c345be1fc3",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى مَعْنَى: ٱلْوَلَدُ يَشْرَبُ؟",
+   "heard": "صورة تدل على معنى الولد يشرب عند",
+   "similarity": 0.875,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_dba88790d8",
+   "stratum": "ar-sentence",
+   "text": "عِنْدَ ٱلْوَقْفِ تُنْطَقُ هَاءً",
+   "heard": "عند الوقف تنطقها",
+   "similarity": 0.941,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_281c7c518d",
+   "stratum": "ar-sentence",
+   "text": "في جملة «نضع النفايات في السلة.» ما معنى كلمة «نفايات»؟",
+   "heard": "جملة نضع نفايات في السله مامع كلمة نفايات",
+   "similarity": 0.916,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_1ac6d32d05",
+   "stratum": "ar-sentence",
+   "text": "إِسْمَاعِيلُ الْأَزْهَرِيُّ مِنْ عُظَمَاءِ السُّودَانِ.",
+   "heard": "الأزهري من عظماء السودان",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6fb4bb1da2",
+   "stratum": "ar-sentence",
+   "text": "ما معنى كلمة «ينفذها»؟",
+   "heard": "ما معنى كلمة ينفذها",
+   "similarity": 0.95,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d86efd31e1",
+   "stratum": "ar-sentence",
+   "text": "أي كلمة فيها تنوين كسر؟",
+   "heard": "كلمة فيها تنوين كسر",
+   "similarity": 0.905,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_5cabf8cda1",
+   "stratum": "ar-sentence",
+   "text": "سُودَانُنَا مَلِيءٌ بِالْعُظَمَاءِ فِي كُلِّ مَدِينَةٍ وَقَرْيَةٍ.",
+   "heard": "مليء بالعظماء في كل مدينة وقرية السماء",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f0c17e40f2",
+   "stratum": "ar-sentence",
+   "text": "السماء فوقنا وفي آخرها همزة",
+   "heard": "فوقنا وفي آخرها همزاه",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u2-l4_v7",
+   "stratum": "ar-sentence",
+   "text": "ولست مثمرة إلا على ثقة أن ليس يطرقني طير ولا بشر",
+   "heard": "مثمرة إلا على ثقة أن ليس يطرقني طير ولا بشر",
+   "similarity": 0.952,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_e9389be0af",
+   "stratum": "ar-sentence",
+   "text": "ما معنى كلمة «استقلال»؟",
+   "heard": "معنى كلمة استقلان أي",
+   "similarity": 0.81,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_cab9b85829",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ كَلِمَةٍ تَعْنِي: يَشْرَبُهُ ٱلنَّبَاتُ؟",
+   "heard": "كلمة تعني يشربه النبات ما",
+   "similarity": 0.863,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6b8d605208",
+   "stratum": "ar-sentence",
+   "text": "ما معنى كلمة «يفنى»؟",
+   "heard": "ما معنى كلمة يثنن",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f30dbe333c",
+   "stratum": "ar-sentence",
+   "text": "يتعلم الأطفال في الخلوة",
+   "heard": "يتعلم الأطفال في الخلوة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_5d7f6b87f6",
+   "stratum": "ar-sentence",
+   "text": "لأنه لم يطق رؤيتها عارية بلا ظل ولا ثمر",
+   "heard": "لم يتقرؤيتها عارية بلا ظل ولا ثمر",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d10026ec54",
+   "stratum": "ar-sentence",
+   "text": "«أصيل» تعني: من أصل طيب قوي",
+   "heard": "تعني من أصل طيب طوي في",
+   "similarity": 0.837,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_5bc0e4ae63",
+   "stratum": "ar-sentence",
+   "text": "في جملة «الصديق معك في السراء والضراء» ما معنى كلمة «السراء»؟",
+   "heard": "السديق معك في السرائي والضراء ما معنى كلمة السرائي",
+   "similarity": 0.848,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7c28eb3be6",
+   "stratum": "ar-sentence",
+   "text": "«سائل» تعني: ما يجري كالماء",
+   "heard": "سائل تعني ما يجري كلماء أي",
+   "similarity": 0.92,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8d9bee179b",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ كَلِمَةٍ تَعْنِي: تَنْقُلُ ٱلْمَاءَ وَتَحْمِلُ ٱلنَّبَاتَ؟",
+   "heard": "كلمة تعني تنقل الماء وتحمل النبات",
+   "similarity": 0.943,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_61ec53875a",
+   "stratum": "ar-sentence",
+   "text": "«أعلن» تعني: أخبر الناس رسميًا",
+   "heard": "أعلن تعني أخبر الناس رسميا",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_79cc2153f2",
+   "stratum": "ar-sentence",
+   "text": "في جملة «من علم الناس الخير بقي ذكره جميلا.» ما معنى كلمة «ذكر»؟",
+   "heard": "جملة من علم الناس الخير بقى ذكره جميلا ما معنى كلمة ذكه",
+   "similarity": 0.964,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3676951da9",
+   "stratum": "ar-sentence",
+   "text": "فَازَّيَّنَتْ وَاكْتَسَتْ بِالسُّنْدُسِ الشَّجَرُ",
+   "heard": "وكتست بالسندس الشجر",
+   "similarity": 0.826,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b81c565546",
+   "stratum": "ar-sentence",
+   "text": "«وفاء» تعني: الإخلاص للصديق",
+   "heard": "وثاء تعني الإخلاص للصديقي",
+   "similarity": 0.939,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_027f4ce68a",
+   "stratum": "ar-sentence",
+   "text": "أن يعيش الإنسان بكرامة",
+   "heard": "يعيش الإنسان بكرامة",
+   "similarity": 0.927,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_dd6d779286",
+   "stratum": "ar-sentence",
+   "text": "في «أكتب الدرس» الضمير المستتر تقديره؟",
+   "heard": "أكتب الدرس الضمير المستتر تقديره",
+   "similarity": 0.985,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_552bce3072",
+   "stratum": "ar-sentence",
+   "text": "«التصحر» تعني: تحول الأرض الخضراء إلى صحراء",
+   "heard": "تعني تحول الأرض الخضراء إلى صحرات ما",
+   "similarity": 0.842,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a9b5d8a7de",
+   "stratum": "ar-sentence",
+   "text": "مَاذَا قَالَ رَسُولُ ٱللَّهِ ﷺ لِلْبَائِعِ؟",
+   "heard": "ماذا قل رسول الله صلى الله عليه وسلم للبائع",
+   "similarity": 0.704,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_2cddafc7b1",
+   "stratum": "ar-sentence",
+   "text": "وَفَاءُ الْحَيَوَانِ دَرْسٌ جَمِيلٌ لِلْإِنْسَانِ.",
+   "heard": "الحيوان درس جميل للإنسان",
+   "similarity": 0.906,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_5c486e2e6c",
+   "stratum": "ar-sentence",
+   "text": "عِنْدَمَا نَقِفُ عَلَى «مَدْرَسَة» نَنْطِقُهَا مَدْرَسَهْ. وَعِنْدَمَا نُكْمِلُ ٱلْكَلَامَ نَنْطِقُهَا تَاءً. جَرِّبْ: مَدْرَسَةٌ كَبِيرَةٌ.",
+   "heard": "نقف على مدرسة ننتقها مدرسة وعندما نكمل الكلام ننتقها تأن جرب مدرسة كبيرة",
+   "similarity": 0.92,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c385753055",
+   "stratum": "ar-sentence",
+   "text": "صح أم خطأ: «زاره عمر وحمل له الدروس كنز»",
+   "heard": "أم خطأا زاره عمر وحمل له الدروس تانزن يحدد",
+   "similarity": 0.835,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_c06d27cb5b",
+   "stratum": "ar-sentence",
+   "text": "يُحَدِّدُ ٱلطِّفْلُ قِيمَةَ كُلِّ رَقْمٍ فِي عَدَدٍ مِنْ رَقْمَيْنِ: آحَادٌ وَعَشَرَاتٌ.",
+   "heard": "التفلقيمة كل رقم في عدد من رقمين أحد وعشرات",
+   "similarity": 0.847,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8b30c9cfbc",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ كَلِمَةٍ تَعْنِي: نَقْرَأُ فِيهِ ٱلْقِصَصَ؟",
+   "heard": "كلمة تعني نقرأ فيه القصصة نقطة",
+   "similarity": 0.828,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3670a17369",
+   "stratum": "ar-sentence",
+   "text": "نُقْطَةٌ وَاحِدَةٌ تَحْتَ. ٱخْتَرِ ٱلْحَرْفَ.",
+   "heard": "نقطة واحدة تحت  اختر الحرفة",
+   "similarity": 0.98,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f8089042bc",
+   "stratum": "ar-sentence",
+   "text": "ٱلتَّاءُ نُقْطَتَانِ فَوْقَ ٱلْحَرْفِ. ٱلثَّاءُ ثَلَاثُ نُقَطٍ فَوْقَ ٱلْحَرْفِ. قُلْ: تَ. قُلْ: ثَ. عُدَّ ٱلنُّقَطَ: وَاحِدَةٌ، ٱثْنَتَانِ، ثَلَاثٌ.",
+   "heard": "نقطتان فوق الحرفة الثاء ثلاث نقط فوق الحرفة قل تاء قل ثات عد النقط واحدة اثنتان ثلاث",
+   "similarity": 0.911,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_66772b1a98",
+   "stratum": "ar-sentence",
+   "text": "الزاوية دأو تتكون من شعاعين ينطلقان من كم نقطة؟",
+   "heard": "الزاوية دأ تتكون منش عين ينطلقان من كاملها",
+   "similarity": 0.854,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a5328d2ca7",
+   "stratum": "ar-sentence",
+   "text": "ٱلسَّاقُ تَحْمِلُ ٱلْأَوْرَاقَ وَٱلْأَزْهَارَ. ٱلْوَرَقَةُ خَضْرَاءُ وَجَمِيلَةٌ.",
+   "heard": "الساق تحمل الأوراق والأزهار الورقة خضراء وجميلة كيف",
+   "similarity": 0.959,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_08a05f6969",
+   "stratum": "ar-sentence",
+   "text": "كَيْفَ لَا وَالْكَوْنُ عَبْدُ",
+   "heard": "كيف لا ولكون عبد",
+   "similarity": 0.97,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_cb197fed76",
+   "stratum": "ar-sentence",
+   "text": "تمثيل الكسور على الخط العددي",
+   "heard": "الكسور على الخط العددية",
+   "similarity": 0.863,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_fad86cacd0",
+   "stratum": "ar-sentence",
+   "text": "صح أم خطأ: «خرج فارس شجاع يسير في طريق طويل.»",
+   "heard": "أم خطأ خرج فارس شجع يسير في طريق طويل",
+   "similarity": 0.944,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_1cbcdd0b22",
+   "stratum": "ar-sentence",
+   "text": "نفكّر في الطريقة: نضرب في الآحاد ثم العشرات ثم المئات ونجمع النواتج مع مراعاة المنازل.",
+   "heard": "في الطريقة نضرب في الأحادي ثم العشرات ثم المئات ونجمع النواتجة مع مراعات المنازلي",
+   "similarity": 0.934,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_0380a37bb0",
+   "stratum": "ar-sentence",
+   "text": "أذهب إلى المدرسة صباحًا",
+   "heard": "إلى المدرسة صباحا",
+   "similarity": 0.872,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8eab5c169a",
+   "stratum": "ar-sentence",
+   "text": "ما معنى كلمة «سأهتف»؟",
+   "heard": "يعني كلمة سأهتف",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l5_v5",
+   "stratum": "ar-sentence",
+   "text": "سأهتف باسمك ما قد حييت",
+   "heard": "بسمك ما قد حييت",
+   "similarity": 0.811,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_399445d80b",
+   "stratum": "ar-sentence",
+   "text": "مَنْ مَرَّ عَلَى صُبْرَةِ ٱلطَّعَامِ؟",
+   "heard": "مر على صبرة الطعام أي",
+   "similarity": 0.837,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_cc0f32a48f",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلْفَأْرَةُ»؟",
+   "heard": "صورة تدل على الفغرة",
+   "similarity": 0.837,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_82517e09c2",
+   "stratum": "ar-sentence",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «ٱلْهَاتِفُ»؟",
+   "heard": "صورة تدل على الهاتف",
+   "similarity": 0.884,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f6cf8fe10d",
+   "stratum": "ar-sentence",
+   "text": "في جملة «الحرية أن نعيش بكرامة ونقول الحق.» ما معنى كلمة «حق»؟",
+   "heard": "جملة الحرية أن نعيش بكرامة ونقول الحقا ما معنى كلمة حق",
+   "similarity": 0.972,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4bc31a1be1",
+   "stratum": "ar-sentence",
+   "text": "لَمْ تُجِبِ الْجُمْجُمَةُ فَحَمَلَهَا الصَّيَّادُ إِلَى بَيْتِهِ.",
+   "heard": "تجب الجمجمة فحملها الصياد إلى بيته",
+   "similarity": 0.958,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_763c9bf9ca",
+   "stratum": "ar-sentence",
+   "text": "أفهم: عدد الطلاب زاد. ما المطلوب؟ العدد الجديد.",
+   "heard": "عدد الطلاب زادة ما المطلوب العدد الجديد",
+   "similarity": 0.916,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7b9f038f3b",
+   "stratum": "ar-sentence",
+   "text": "صح أم خطأ: «كتب أغاني جميلة تحب الوطن وتدعو إلى الحرية.»",
+   "heard": "أم خطأ كتب أغاني جميلة تحب الوطناء وتدعو إلى الحرية جاء",
+   "similarity": 0.916,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_13c924a6ff",
+   "stratum": "ar-sentence",
+   "text": "جاء الطلاب ___ يذاكرون (جمع ذكور)",
+   "heard": "جاء طلاب فراغ فراغ فراغ يذاكرون جمع ذكور",
+   "similarity": 0.732,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_9874b185b4",
+   "stratum": "ar-sentence",
+   "text": "ما يخفى في النفوس من الأسرار",
+   "heard": "يخفف النفوس من الأسرار",
+   "similarity": 0.894,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_992b67b822",
+   "stratum": "ar-sentence",
+   "text": "الكتاب يعلّم القسمة المطوّلة: نقسم، نضرب، نطرح، ننزل الرقم التالي.",
+   "heard": "يعلم القسمة المطولة نقسمه نضرب نطرح ننزل الرقم التالي",
+   "similarity": 0.904,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b4d18ee7bf",
+   "stratum": "ar-sentence",
+   "text": "في جملة «نزح مع أسرته صغيرا إلى مدينة رفاعة.» ما معنى كلمة «نزح»؟",
+   "heard": "جملة النزحة مع أسرته صغيرا إلى مدينة رفعة ما معنى تلمة نزح",
+   "similarity": 0.931,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_073886788c",
+   "stratum": "ar-math-digits",
+   "text": "في فصل ١٠ ولدًا و١٢ بنتًا. نسبة البنين إلى البنات في أبسط صورة: البنين = ؟ (من صورة س : ص)",
+   "heard": "فصل عشرة ولدا وإثنى عشر بنتن نسبة البانين إلى البنات في أبسة صورة البانين يسوي من صورة سيبس",
+   "similarity": 0.855,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4344d769f3",
+   "stratum": "ar-math-digits",
+   "text": "نضرب عدد الأرادب في ١٢",
+   "heard": "نضرب عدد الأراضي في 12",
+   "similarity": 0.895,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_027712a5f9",
+   "stratum": "ar-math-digits",
+   "text": "جد القاسم المشترك الأكبر (ق.م.أ) للعددين ٦٢ و٣٥",
+   "heard": "جد القاسم المشترك الأكبر قافن ميم همزة للعددين 62 و 65 و 30",
+   "similarity": 0.827,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a13ade9b32",
+   "stratum": "ar-math-digits",
+   "text": "لَمَسْنَا ٧.",
+   "heard": "لمسنا سبعة",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_40f6f6ede8",
+   "stratum": "ar-math-digits",
+   "text": "ٱلْمِسْ ١٠ نُجُومٍ. ثُمَّ ٱلْمِسْ «تَمَّ».",
+   "heard": "عشر نبوم ثم المستم",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_98ada1f385",
+   "stratum": "ar-math-digits",
+   "text": "عِنْدَنَا ٨.",
+   "heard": "عندنا ثمانية",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_90d6e1fe5e",
+   "stratum": "ar-math-digits",
+   "text": "نفكّر في الطريقة: نقيس الزاوية بالمنقلة ودرجاتها من ٠ إلى ١٨٠.",
+   "heard": "نفكر في الطريقة نقيس زاوية بالمنقلة ودرجاتها من صبر إلى مائة وثمانينة كم",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_004a525150",
+   "stratum": "ar-math-digits",
+   "text": "كم عدد أرقام العدد ٥٤٦١٧٣؟",
+   "heard": "كم عدد أرقام العددي 546.173",
+   "similarity": 0.943,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7d429b14cb",
+   "stratum": "ar-math-digits",
+   "text": "كسر الوحدة الذي مقامه ٣ بسطه؟",
+   "heard": "كسر الوحدة الذي مقام ثلاث بسطة",
+   "similarity": 0.964,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8a4b6c1437",
+   "stratum": "ar-math-digits",
+   "text": "متوازي أضلاع طولا ضلعيه المتجاورين ٨ و٤ سم. ما محيطه؟",
+   "heard": "متوازي أضلعن طولاً دلعيه المتجاورين 8 و 4 سم. ما مخيطوه.",
+   "similarity": 0.914,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_1cd221cecb",
+   "stratum": "ar-math-digits",
+   "text": "كم عدد أرقام العدد ٥٥٧٥٩٢؟",
+   "heard": "كم عدد أرقام العدد 5775592",
+   "similarity": 0.923,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_48e89e4675",
+   "stratum": "ar-math-digits",
+   "text": "هل يقبل العدد ١٣٤ القسمة على ٥ دون باقٍ؟ (١ = نعم، ٠ = لا)",
+   "heard": "هل يقبل العدد 104 و30 القسمة على 5 دون باقن؟",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a019d67d2c",
+   "stratum": "ar-math-digits",
+   "text": "فِي ٱلْعَدَدِ ٧١: كَمْ عَشْرَةً؟",
+   "heard": "في العدد 71 كم 10",
+   "similarity": 0.774,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_e78e2bfd44",
+   "stratum": "ar-math-digits",
+   "text": "عَدَدْنَا: ١٨، ١٩، ٢٠. ٱلْعَدَدُ ٱلنَّاقِصُ ٢٠.",
+   "heard": "عددنا 18-19-20  العدد النقطس 20",
+   "similarity": 0.903,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8bcace0cf1",
+   "stratum": "ar-math-digits",
+   "text": "عند مزارع ١ أردب و٣ كيلة من الذرة. كم كيلة عنده في الكل؟",
+   "heard": "مزارع واحد أردب وثلاث كيلة من الظراه كم كيلة عند تفلكل",
+   "similarity": 0.835,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_89db06a460",
+   "stratum": "ar-math-digits",
+   "text": "بَعْدَ ٤ يَأْتِي ٥. عَدَدْنَا: ٣، ٤، ٥.",
+   "heard": "أربعة هيأتي خمسة عددنا ثلاثة أربعة",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_d2a6100719",
+   "stratum": "ar-math-digits",
+   "text": "نقرأ السؤال جيدًا: زاوية قياسها ١١٠ درجة. نوعها؟ (١ حادة، ٢ قائمة، ٣ منفرجة، ٤ مستقيمة، ٥ منعكسة)",
+   "heard": "نقرأ سؤال جيدا زاوية قياسها 110 درجة نوعها واحد حده اثنان قائمة ثلاثة من فرجه أربعة مستقيمة خمسة من عكسه",
+   "similarity": 0.944,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7174402ef4",
+   "stratum": "ar-math-digits",
+   "text": "اكتب العدد: ٣٥٨ ألفًا و٩٥٤",
+   "heard": "أبتب العدد 358.954",
+   "similarity": 0.81,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_ded7a82c64",
+   "stratum": "ar-math-digits",
+   "text": "٣ يَنْتَهِي بِرَقْمٍ فَرْدِيٍّ فَهُوَ فَرْدِيٌّ.",
+   "heard": "ثلاثة ينتهي برق من فردي فهو فردي",
+   "similarity": 0.963,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_ca1fb5339a",
+   "stratum": "ar-math-digits",
+   "text": "ما أصغر عامل أولي للعدد ٢١٠؟",
+   "heard": "أصغر عامل أولي للعدد 110",
+   "similarity": 0.885,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f2aedaaf6e",
+   "stratum": "ar-math-digits",
+   "text": "ٱلْمُسْتَطِيلُ لَهُ ٤ أَضْلَاعٍ: ضِلْعَانِ طَوِيلَانِ وَضِلْعَانِ قَصِيرَانِ. ٱلْبَابُ مُسْتَطِيلٌ.",
+   "heard": "له أربعة أضلاع دلعان طويلان ودلعان قصيران الباب مستطيل",
+   "similarity": 0.881,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_0e024d7cd8",
+   "stratum": "ar-math-digits",
+   "text": "احسب: ٣٨٩ × ٢٩٠",
+   "heard": "احسب 389.290",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_59d9253f1e",
+   "stratum": "ar-math-digits",
+   "text": "اكتب العدد: ٧٨٤ ألفًا و٧٩٥",
+   "heard": "اكتب العدد 784795",
+   "similarity": 0.829,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_cdf28f351c",
+   "stratum": "ar-math-digits",
+   "text": "الإجابة الصحيحة: 0. يقبل القسمة على ٥ إذا كان آحاده ٠ أو ٥",
+   "heard": "الإجابة صحيحة صفر يقبل القسمة على خمسة إذا كان أحده صفر أو خمسة",
+   "similarity": 0.972,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_181393f0c4",
+   "stratum": "ar-math-digits",
+   "text": "دائرة نصف قطرها ٧ سم. ما طول قطرها؟",
+   "heard": "دائرة نصف قطرها سبع سنتي مترا ماتول قطرها",
+   "similarity": 0.849,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a2eb86477b",
+   "stratum": "ar-math-digits",
+   "text": "احسب: ٩٥١٢ ÷ ١١٦",
+   "heard": "وحسب 9.512.116",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9b9fd6e447",
+   "stratum": "ar-math-digits",
+   "text": "نقرأ السؤال جيدًا: في النسبة ٦ : ١٧ ما تالي النسبة؟",
+   "heard": "نقرأ سؤال جيدا في النسبة 6-17 ما تالي النسبة",
+   "similarity": 0.965,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_af7ba88400",
+   "stratum": "ar-math-digits",
+   "text": "هل العدد ٢٢ أولي؟ (١ = نعم، ٠ = لا)",
+   "heard": "هل العدد 22 أولي؟",
+   "similarity": 0.739,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_cc42b11c6a",
+   "stratum": "ar-math-digits",
+   "text": "دائرة قطرها ٢٤ سم. ما نصف قطرها؟",
+   "heard": "دائرة قطوها 24 سنتيمترا. ما نصف قطرها.",
+   "similarity": 0.866,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_65a8fdffa1",
+   "stratum": "ar-math-digits",
+   "text": "اكتب نسبة ١٢ إلى ٣ في أبسط صورة. ما الحد الأول؟",
+   "heard": "أكتب نسبة 12 إلى 3 في أبسة صورة.  ملحد الأول؟",
+   "similarity": 0.94,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_af6052f68b",
+   "stratum": "ar-math-digits",
+   "text": "عَدَدْنَا ٱلْمَجْمُوعَةَ: ١٢. هَذِهِ مَجْمُوعَةُ ١٢.",
+   "heard": "عددنا المجموعة ١٠. هذه مجموعة ١٠.",
+   "similarity": 0.935,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_46f8a2bcf2",
+   "stratum": "ar-math-digits",
+   "text": "عَدَدْنَا: ١، ٢، ٣، ٤. عِنْدَنَا ٤ تُفَّاحَاتٍ.",
+   "heard": "عددنا واحد اثنان ثلاثة اربعة عندنا اربعة فاحات",
+   "similarity": 0.931,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_35ee23a130",
+   "stratum": "ar-math-digits",
+   "text": "ٱلرَّقْمُ ٥ فِي مَكَانِ ٱلْعَشَرَاتِ فَقِيمَتُهُ ٥٠.",
+   "heard": "أرقم خمس في مكان العشرات فقيمته خمسينة.",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4e4214554f",
+   "stratum": "ar-math-digits",
+   "text": "مربع طول ضلعه ٦ سم. مجموع طولي ضلعين متجاورين؟",
+   "heard": "مربع طول دلعي ستة سنتمترا  مجموع طول دلعين متجاورين",
+   "similarity": 0.86,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4bc11ce7a7",
+   "stratum": "ar-math-digits",
+   "text": "نقرأ السؤال جيدًا: اكتب نسبة ٤ إلى ١١ في أبسط صورة. ما الحد الأول؟",
+   "heard": "نقرأ السؤال جيدا اكتب نسبة أربعة إلى أحد عشر في أبسة صورة ملحد الأول",
+   "similarity": 0.932,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_6fa8a60254",
+   "stratum": "ar-math-digits",
+   "text": "هل يقبل العدد ٦١٦ القسمة على ١٠؟ (١ = نعم، ٠ = لا)",
+   "heard": "هل يقبل العدد 616 التسمة على 10؟ 1 يساوي نعم، 7 يساوي لا.",
+   "similarity": 0.955,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3eab3e102e",
+   "stratum": "ar-math-digits",
+   "text": "نسبة ٣٠ إلى ٦ في أبسط صورة مجموع حديها؟",
+   "heard": "ثلاثونة إلى ستة في أبسة صورة مجموع حديها في",
+   "similarity": 0.817,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_22577eb61b",
+   "stratum": "ar-math-digits",
+   "text": "في فصل ١٥ ولدًا و١٢ بنتًا. نسبة البنين إلى البنات في أبسط صورة: البنات = ؟ (من صورة س : ص)",
+   "heard": "فصل خمسة عشر ولدا وإثنى عشر بنتن نسبة البنين إلى البنات في أبسة صورة البنات يساوي من صورة سيطس",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_e1f73ce3c2",
+   "stratum": "ar-math-digits",
+   "text": "احسب: ٩٤٥ ÷ ٣٥",
+   "heard": "احسد 945-35",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_96678f504c",
+   "stratum": "ar-math-digits",
+   "text": "ٱلصِّفْرُ وَٱلْأَعْدَادُ ١١–٢٠",
+   "heard": "الصفر والأعداد 11 إلى 20",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l3_v8",
+   "stratum": "ar-poem-verse",
+   "text": "رفرفت فوق ضفاف كل ما فيها يروع وربوع سال فيها صاخب الموج دفوع",
+   "heard": "فوق دفراف كل ما فيها يروع وربوع سلفها صاخب الموجئ دفوع",
+   "similarity": 0.887,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v12",
+   "stratum": "ar-poem-verse",
+   "text": "في خضوع وامتثال",
+   "heard": "وعن وامتثال",
+   "similarity": 0.87,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l5_v6",
+   "stratum": "ar-poem-verse",
+   "text": "واغرسي الأخلاق في أحشائه يا ابنة اليوم ويا أم الغد",
+   "heard": "الأخلاق في أحشائي يا ابنت اليوم ويأم الغدي",
+   "similarity": 0.837,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l5_v10",
+   "stratum": "ar-poem-verse",
+   "text": "وقولي سلام على الأوفياء",
+   "heard": "وقول سلام على الأوفيات",
+   "similarity": 0.933,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v7",
+   "stratum": "ar-poem-verse",
+   "text": "أنت يا ربي قادر فوق كل القادرينا",
+   "heard": "أنت يا ربي قادر فوق كل القادرينة",
+   "similarity": 0.969,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l5_v9",
+   "stratum": "ar-poem-verse",
+   "text": "منك أم منك أخت والزميلة منك نرجو نزع آثار الرذيلة",
+   "heard": "منك أم منك أخت وزميلة منك نرجو نزع أثار رذيلة",
+   "similarity": 0.957,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v6",
+   "stratum": "ar-poem-verse",
+   "text": "وارض عني في ابتهالي",
+   "heard": "ورضعني ابتهالي من",
+   "similarity": 0.848,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u2-l4_v11",
+   "stratum": "ar-poem-verse",
+   "text": "من ليس يسخو بما تسخو الحياة به فإنه أحمق بالحرص ينتحر",
+   "heard": "ليس يسخ بما تسخ الحياة به فإنه أحمق بالحرس ينتحر في",
+   "similarity": 0.931,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v1",
+   "stratum": "ar-poem-verse",
+   "text": "في مسائي في صباحي في غدوي ورواحي",
+   "heard": "مسائي في صباح ورواح",
+   "similarity": 0.821,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l5_v8",
+   "stratum": "ar-poem-verse",
+   "text": "ودوى النداء وحق الفداء",
+   "heard": "ودوى النداء وحق الفداء",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v8",
+   "stratum": "ar-poem-verse",
+   "text": "حينما تبلى السرائر نج قوما عاجزينا",
+   "heard": "تبلى السرائر نجي قوما عاجزينا",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l1_v5",
+   "stratum": "ar-poem-verse",
+   "text": "كم سرنا طول النظر! كم سرنا نور القمر",
+   "heard": "سرنا طول النظa كم سرنا نور القمر",
+   "similarity": 0.933,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v4",
+   "stratum": "ar-poem-verse",
+   "text": "لك يا رب صلاتي لك تقديسي وحبي",
+   "heard": "لك يا ربي صلاة لك تقديسي وحبي",
+   "similarity": 0.931,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u2-l4_v8",
+   "stratum": "ar-poem-verse",
+   "text": "عاد الربيع إلى الدنيا بموكبه فازينت واكتست بالسندس الشجر",
+   "heard": "عاد ربيع إلى الدنيا بموكبه فزينة وكتسب السندس الشجر",
+   "similarity": 0.916,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l3_v5",
+   "stratum": "ar-poem-verse",
+   "text": "أنت حر فامش حرا تحت خفق العلم ظللت أرضك والخلد تراءى في ثراها",
+   "heard": "أنت حرن فمش حرنا تحتخفت العالم ظللت أرضك والخلد طرأ في ثرها",
+   "similarity": 0.895,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v5",
+   "stratum": "ar-poem-verse",
+   "text": "أنت في قلبي وذاتي فأنر بالحق دربي",
+   "heard": "في قلبي وذاتي فأن بالحق دربي",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l3_v7",
+   "stratum": "ar-poem-verse",
+   "text": "وانتفاضات شباب يتسامى في حماها أنت حر فامش حرا تحت خفق العلم",
+   "heard": "شباب يتسام في حماها أنت حرن فمش حرنا تحتخفت العالم",
+   "similarity": 0.827,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u5-l3_v9",
+   "stratum": "ar-poem-verse",
+   "text": "ذروة للطير إن مر حواليها خشوع صورت وثبة شعب فيه للفجر نزوع",
+   "heard": "للطير إن مرح وليها خشوع صورة وثبة شعب فيه للفجر نزوع",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v10",
+   "stratum": "ar-poem-verse",
+   "text": "سبح الكون بحمدك كيف لا والكون عبد",
+   "heard": "الكون بحمدك كيف لا والكون عبي",
+   "similarity": 0.903,
+   "converged": true
+  },
+  {
+   "key": "poem_ar-u1-l1_v3",
+   "stratum": "ar-poem-verse",
+   "text": "فاهدني يا ذا الجلال",
+   "heard": "فهدنية ذا الجلال",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_00ec9743a8",
+   "stratum": "ar-recovery",
+   "text": "أَيُّ كَلِمَةٍ تَعْنِي: شَبَكَةٌ تَصِلُ ٱلْحَوَاسِيبَ؟",
+   "heard": "كلمة تعني شبكة تصل الحواسيب",
+   "similarity": 0.931,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_efc57ba410",
+   "stratum": "ar-recovery",
+   "text": "تِين",
+   "heard": "تين",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a91736d6e2",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسْ كَلِمَةَ «بَاب».",
+   "heard": "المسكلمة باب",
+   "similarity": 0.96,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f8f7bfe07f",
+   "stratum": "ar-recovery",
+   "text": "نَنْظُرُ إِلَى ٱلْعَشَرَاتِ أَوَّلًا: ١٠٠ أَكْبَرُ.",
+   "heard": "ننظر إلى العشرات أولا مئة أكبر",
+   "similarity": 0.9,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_8eb7d146bb",
+   "stratum": "ar-recovery",
+   "text": "فِي ٱلسَّاقِ",
+   "heard": "السق",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f721f13250",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ذَاتَ ٠.",
+   "heard": "المسلمجموعة ذات صور",
+   "similarity": 0.842,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_a2882976e6",
+   "stratum": "ar-recovery",
+   "text": "مَا مَعْنَى «ٱلْحَاسُوبُ»؟",
+   "heard": "ما معنى الحسوب؟",
+   "similarity": 0.938,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_327dda0acf",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسْ كَلِمَةَ «وَحْدَةُ ٱلنِّظَامِ».",
+   "heard": "المسكلمة وحدة النظام أي",
+   "similarity": 0.909,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_959c0355b4",
+   "stratum": "ar-recovery",
+   "text": "أَيُّ كَلِمَةٍ تَبْدَأُ بِٱلثَّاءِ؟",
+   "heard": "كلمة تبدأ بثائي أي",
+   "similarity": 0.75,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_6f7a3a87de",
+   "stratum": "ar-recovery",
+   "text": "أَيُّ كَلِمَةٍ تَعْنِي: مَنْ يَقْرَأُ ٱلْكِتَابَ؟",
+   "heard": "كلمة تعني من يقرأ الكتاب",
+   "similarity": 0.923,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9e7a08c28f",
+   "stratum": "ar-recovery",
+   "text": "كِ + تَا + ب = «كِتَاب». نَقْرَأُ كُلَّ مَقْطَعٍ بِهُدُوءٍ، ثُمَّ نَدْمِجُهَا بِسُرْعَةٍ: كِتَاب.",
+   "heard": "زائد بيسوي كتاب نقرأ كل مقطع بهدوء ثم ندمجها بسرعة كتاب",
+   "similarity": 0.897,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9716b7ffcd",
+   "stratum": "ar-recovery",
+   "text": "لَمَسْنَا ١٥ مَرَّاتٍ. صَنَعْنَا مَجْمُوعَةَ ١٥.",
+   "heard": "لمسنا 15 مرات. صنعنا مجموعة 15.",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b19d5d054c",
+   "stratum": "ar-recovery",
+   "text": "ٱنْظُرْ إِلَى كَلِمَةِ «مَدْرَسَة». آخِرُ حَرْفٍ فِيهَا تَاءٌ مَرْبُوطَةٌ: ة. عَلَيْهَا نُقْطَتَانِ. ٱلْمِسْ «ة» فِي «مَدْرَسَة».",
+   "heard": "إلى كلمة مدرس آخر حرف فيها تاء مربوطة تاء مربوطة عليها نقططان المستاء مربوطة في مدرس",
+   "similarity": 0.829,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_b00d229196",
+   "stratum": "ar-recovery",
+   "text": "ٱلْعَدَدُ ٩: زَوْجِيٌّ أَمْ فَرْدِيٌّ؟",
+   "heard": "العدد 9 زوجي أم فردين",
+   "similarity": 0.952,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_43e1a68932",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسْ كَلِمَةَ «ٱلْعَضَلَةُ».",
+   "heard": "المسكلمة العضلة",
+   "similarity": 0.968,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_9f46633886",
+   "stratum": "ar-recovery",
+   "text": "ٱلْإِنْتَرْنِتُ",
+   "heard": "الانترنت",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_78a79d1a3f",
+   "stratum": "ar-recovery",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى مَعْنَى: مَدْ رَ سَة؟",
+   "heard": "صورة تدل على معنى مدرسة",
+   "similarity": 0.885,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_149ffa6f90",
+   "stratum": "ar-recovery",
+   "text": "أَكْمِلِ ٱلْأَعْدَادَ: ١١، ١٢، ؟",
+   "heard": "أكمل الأعداد 11-12",
+   "similarity": 0.9,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_620a650d9f",
+   "stratum": "ar-recovery",
+   "text": "أَيُّ صُورَةٍ تَدُلُّ عَلَى «لَوْحَةُ ٱلْمَفَاتِيحِ»؟",
+   "heard": "صورة تدل على لوحة المفتيح",
+   "similarity": 0.893,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_fc28b168e7",
+   "stratum": "ar-recovery",
+   "text": "ٱلصَّحْنِ",
+   "heard": "أصحني",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_32e328348b",
+   "stratum": "ar-recovery",
+   "text": "وَضَعَهُ فِي ٱلنَّهْرِ",
+   "heard": "وضعه في النهري",
+   "similarity": 0.952,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_ee0da133fc",
+   "stratum": "ar-recovery",
+   "text": "مَا مَعْنَى «ٱلْوَرَقَةُ»؟",
+   "heard": "معنى الورقة",
+   "similarity": 0.815,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_f54af49a8d",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسِ ٱلْمَجْمُوعَةَ ٱلَّتِي تُسَاوِي ١٦.",
+   "heard": "المسلمجموعة التي تساوي 16",
+   "similarity": 0.962,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_3ffdf36051",
+   "stratum": "ar-recovery",
+   "text": "عِنْدَنَا عَشَرُ نُجُومٍ فِي ٱلْإِطَارِ. نَجْمَةٌ أُخْرَى: أَحَدَ عَشَرَ. نَجْمَةٌ أُخْرَى: ٱثْنَا عَشَرَ. نَجْمَةٌ أُخْرَى: ثَلَاثَةَ عَشَرَ. عَشَرَةٌ وَزِيَادَةٌ!",
+   "heard": "10 نجوم في الإثنى نجمة أخرى 11 نجمة أخرى 12 نجمة أخرى 13 عشرة وزيادة في",
+   "similarity": 0.823,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_fd112b6d46",
+   "stratum": "ar-recovery",
+   "text": "فِي جِسْمِي عِظَامٌ كَثِيرَةٌ. ٱلْعِظَامُ مَعًا تُكَوِّنُ «ٱلْهَيْكَلَ ٱلْعَظْمِيَّ». ٱلْمِسْ ذِرَاعَكَ: تَحْتَ ٱلْجِلْدِ عَظْمٌ قَوِيٌّ.",
+   "heard": "جسمي عظام كثيرة العظام معنى تكون الهيكل العظمية المسذ راعك تحت الجلد عظم قوي كم",
+   "similarity": 0.941,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_7439416a8f",
+   "stratum": "ar-recovery",
+   "text": "كَمْ تُفَّاحَةً هُنَا؟",
+   "heard": "تفاحة هنا؟",
+   "similarity": 0.87,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_25b17d811e",
+   "stratum": "ar-recovery",
+   "text": "ٱلْمِسْ كَلِمَةَ «hat».",
+   "heard": "المسكري متهات",
+   "similarity": 0.538,
+   "converged": false
+  },
+  {
+   "key": "gen_ar_ea36358b93",
+   "stratum": "ar-recovery",
+   "text": "أَكْمِلِ ٱلْأَعْدَادَ: ٩، ١٠، ؟",
+   "heard": "أكمل الأعدادة 9-10",
+   "similarity": 0.872,
+   "converged": true
+  },
+  {
+   "key": "gen_ar_4598cdcbc8",
+   "stratum": "ar-recovery",
+   "text": "ٱلْكِتَابُ جَدِيدٌ",
+   "heard": "الكتاب الجديد",
+   "similarity": 0.917,
+   "converged": true
+  },
+  {
+   "key": "gen_en_26705445f0",
+   "stratum": "en",
+   "text": "yellow",
+   "heard": "Yellow",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_0c84b49ecc",
+   "stratum": "en",
+   "text": "stones",
+   "heard": "Stones",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_8ffad703a1",
+   "stratum": "en",
+   "text": "pan",
+   "heard": "Pan",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_e9acdbf452",
+   "stratum": "en",
+   "text": "Book a she reads.",
+   "heard": "Book a she reads",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_711504ba13",
+   "stratum": "en",
+   "text": "Write the plural of: cat",
+   "heard": "Write the plural of cat",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_c22c84c9be",
+   "stratum": "en",
+   "text": "What do we plant?",
+   "heard": "What do we plant?",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_2262ee836f",
+   "stratum": "en",
+   "text": "chop",
+   "heard": "Chop",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_0764761a12",
+   "stratum": "en",
+   "text": "Open the book",
+   "heard": "Open the book",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_03a0014dc8",
+   "stratum": "en",
+   "text": "Build a sentence: (a / have / book / I)",
+   "heard": "Build a sentence, I have book I",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_fcc5a1b354",
+   "stratum": "en",
+   "text": "The boy reads",
+   "heard": "boy reads",
+   "similarity": 0.818,
+   "converged": true
+  },
+  {
+   "key": "gen_en_6026416e2b",
+   "stratum": "en",
+   "text": "M is for Moon.",
+   "heard": "is for moon",
+   "similarity": 0.917,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3315b5aa9f",
+   "stratum": "en",
+   "text": "food",
+   "heard": "food",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3deefca053",
+   "stratum": "en",
+   "text": "What do we watch?",
+   "heard": "do we watch?",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_en_466dc72137",
+   "stratum": "en",
+   "text": "his teacher",
+   "heard": "His teacher",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_5f44ca56c7",
+   "stratum": "en",
+   "text": "Write your name.",
+   "heard": "your name",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_en_543d67143e",
+   "stratum": "en",
+   "text": "ten",
+   "heard": "",
+   "similarity": 0.0,
+   "converged": false
+  },
+  {
+   "key": "gen_en_865b0bafd5",
+   "stratum": "en",
+   "text": "He has one pencil",
+   "heard": "has one pencil",
+   "similarity": 0.903,
+   "converged": true
+  },
+  {
+   "key": "gen_en_043e8d6ff5",
+   "stratum": "en",
+   "text": "bird",
+   "heard": "bird",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_45ab837541",
+   "stratum": "en",
+   "text": "To get gifts",
+   "heard": "To get gifts",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_cd08aa2478",
+   "stratum": "en",
+   "text": "gave",
+   "heard": "cave",
+   "similarity": 0.75,
+   "converged": true
+  },
+  {
+   "key": "gen_en_5c6fda8a60",
+   "stratum": "en",
+   "text": "What does Sami do with the ball?",
+   "heard": "does Sammy do with the ball?",
+   "similarity": 0.862,
+   "converged": true
+  },
+  {
+   "key": "gen_en_144789854e",
+   "stratum": "en",
+   "text": "mangoes and bread",
+   "heard": "Mangos and bread",
+   "similarity": 0.97,
+   "converged": true
+  },
+  {
+   "key": "gen_en_8b063fd7b9",
+   "stratum": "en",
+   "text": "He likes reading",
+   "heard": "likes reading",
+   "similarity": 0.897,
+   "converged": true
+  },
+  {
+   "key": "gen_en_5961cac7f8",
+   "stratum": "en",
+   "text": "Draw a square",
+   "heard": "a square",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_en_43723bb341",
+   "stratum": "en",
+   "text": "Which word means not small?",
+   "heard": "word means not small?",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_en_44b5853534",
+   "stratum": "en",
+   "text": "news",
+   "heard": "news",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_cdf0deffd7",
+   "stratum": "en",
+   "text": "before sunrise",
+   "heard": "four sunrise",
+   "similarity": 0.846,
+   "converged": true
+  },
+  {
+   "key": "gen_en_9a1191748f",
+   "stratum": "en",
+   "text": "How are the mangoes?",
+   "heard": "are the mangoes?",
+   "similarity": 0.882,
+   "converged": true
+  },
+  {
+   "key": "gen_en_a263bd55e2",
+   "stratum": "en",
+   "text": "stars",
+   "heard": "Stars",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_57826f64e5",
+   "stratum": "en",
+   "text": "Put your hand up",
+   "heard": "your hand up",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_en_4120f7d458",
+   "stratum": "en",
+   "text": "A is for Apple.",
+   "heard": "is for apple",
+   "similarity": 0.923,
+   "converged": true
+  },
+  {
+   "key": "gen_en_c3cec4a7d2",
+   "stratum": "en",
+   "text": "Choose the plural of: box",
+   "heard": "the plural of box",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_en_9648be9c86",
+   "stratum": "en",
+   "text": "a pen",
+   "heard": "a pen",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_7bca520a60",
+   "stratum": "en",
+   "text": "the wind only",
+   "heard": "wind only",
+   "similarity": 0.818,
+   "converged": true
+  },
+  {
+   "key": "gen_en_53988d79c4",
+   "stratum": "en",
+   "text": "Choose: Two ___ (dog)",
+   "heard": "choose, to blank  dog",
+   "similarity": 0.757,
+   "converged": false
+  },
+  {
+   "key": "gen_en_b64c74caaf",
+   "stratum": "en",
+   "text": "The cat sat.",
+   "heard": "cat sat",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_en_152e4dfe54",
+   "stratum": "en",
+   "text": "the hen sleeps",
+   "heard": "hen sleeps",
+   "similarity": 0.833,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3ec2ea4910",
+   "stratum": "en",
+   "text": "grandfather",
+   "heard": "Grandfather",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3e4ceaaab9",
+   "stratum": "en",
+   "text": "Because we are tired",
+   "heard": "Because we are tired",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_8193a0d940",
+   "stratum": "en",
+   "text": "What does Yusuf wear?",
+   "heard": "does Yusuf wear?",
+   "similarity": 0.857,
+   "converged": true
+  },
+  {
+   "key": "gen_en_cf13b2ad9e",
+   "stratum": "en",
+   "text": "leg",
+   "heard": "Leg",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_525cb87a68",
+   "stratum": "en",
+   "text": "Why is the Nile important?",
+   "heard": "is the Nile important?",
+   "similarity": 0.913,
+   "converged": true
+  },
+  {
+   "key": "gen_en_d1ae58cd5b",
+   "stratum": "en",
+   "text": "Which word starts with C?",
+   "heard": "word starts with C?",
+   "similarity": 0.889,
+   "converged": true
+  },
+  {
+   "key": "gen_en_d1de442610",
+   "stratum": "en",
+   "text": "the boats",
+   "heard": "The boats E",
+   "similarity": 0.9,
+   "converged": true
+  },
+  {
+   "key": "gen_en_cf0ee1b869",
+   "stratum": "en",
+   "text": "E is for Egg.",
+   "heard": "E is for egg.",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_2dd9a693f9",
+   "stratum": "en",
+   "text": "tap",
+   "heard": "Tap.",
+   "similarity": 1.0,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3a7d91950c",
+   "stratum": "en",
+   "text": "Clap your hands",
+   "heard": "your hands",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_en_782ebb7748",
+   "stratum": "en",
+   "text": "Choose: ___ is a cat. (for animals/things)",
+   "heard": "Choose, blank blank blank is a cat. For animals things.",
+   "similarity": 0.778,
+   "converged": false
+  },
+  {
+   "key": "gen_en_82d739dab3",
+   "stratum": "en",
+   "text": "Write the plural of: bus",
+   "heard": "the plural of bus Runs",
+   "similarity": 0.8,
+   "converged": true
+  },
+  {
+   "key": "gen_en_3f8a104e22",
+   "stratum": "en",
+   "text": "runs fast",
+   "heard": "Runs fast",
+   "similarity": 1.0,
+   "converged": true
+  }
+ ]
+}
