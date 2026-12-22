@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0});var u=r(d[0]).GameRound,t=r(d[1]).buildCountRound,n=r(d[2]).jsx;e.default=function(){return n(u,{titleAr:"\u0642\u0637\u0627\u0631 \u0627\u0644\u0639\u062f\u0651 \ud83d\ude86",skillId:"ma-count-1-10",buildRound:(u,n)=>t(u,n)})}},4477,[4429,4433,10]);

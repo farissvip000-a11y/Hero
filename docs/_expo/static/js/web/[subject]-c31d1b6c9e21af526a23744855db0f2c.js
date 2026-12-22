@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0});var c=r(d[0]),t=c.Redirect,u=c.useLocalSearchParams,s=r(d[1]).jsx;e.default=function(){const{subject:c}=u();return s(t,{href:`/subject/${'quran'===c?'islamic':c??'arabic'}`})}},3066,[603,10]);

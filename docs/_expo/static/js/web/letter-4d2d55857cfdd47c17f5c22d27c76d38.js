@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0});var t=r(d[0]).GameRound,u=r(d[1]).buildLetterRound,l=r(d[2]).jsx;e.default=function(){return l(t,{titleAr:"\u0627\u0628\u062d\u062b \u0639\u0646 \u0627\u0644\u062d\u0631\u0641 \ud83d\udd24",skillId:"ar-letter-ba",buildRound:(t,l)=>u(t,l)})}},3079,[3032,3037,10]);
