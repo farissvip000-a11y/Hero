@@ -6,3 +6,7 @@ main{padding:12px;max-width:760px;margin:auto}.grid{display:grid;grid-template-c
 .lesson{background:#fff;color:#1e1b4b;border-radius:20px;padding:20px;line-height:2;font-size:20px;white-space:pre-wrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.big{font-size:22px;padding:18px 24px}
 footer{text-align:center;padding:14px;opacity:.9}.star{color:#facc15;font-size:26px}
+#banner{background:#b91c1c;color:#fff;padding:14px;font-size:18px;font-weight:800;text-align:center}
+#banner.update{background:#15803d}.err{background:#fef2f2;color:#b91c1c;border:3px solid #b91c1c;border-radius:16px;padding:14px;font-size:18px;font-weight:800;margin:10px 0}
+.meta{opacity:.85;font-size:16px}.navrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.navrow button{flex:1}
+input.pin{font-size:28px;padding:12px;border-radius:14px;border:0;text-align:center;width:180px;letter-spacing:8px}

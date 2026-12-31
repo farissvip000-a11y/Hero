@@ -1,0 +1,4396 @@
+{
+  "source_dir": "~/workspace/your_files/heroes-chatgpt-package-2026-12-31/books/",
+  "extracted_on": "2026-12-31",
+  "method": "استُخرجت الفهارس من صفحات المحتويات في كل PDF، وقورنت بعناوين الوحدات والدروس داخل المتن وبترقيم الصفحات المطبوع. حيث يذكر الفهرس الوحدات فقط، أُخذت الدروس من عناوينها داخل المتن كما هو موضح في toc_scope لكل كتاب. لم تُخترع عناوين أو صفحات؛ الفروق بين الفهرس والمتن موثقة في notes وtitle_in_body_if_differs.",
+  "field_notes": {
+    "pdf_pages": "عدد صفحات ملف PDF كاملًا",
+    "page_start_printed_toc": "رقم الصفحة كما هو مكتوب في فهرس الكتاب، أو null إذا لم يذكره الفهرس",
+    "page_start_printed_actual": "رقم الصفحة المطبوع الفعلي لبداية الوحدة/الدرس داخل المتن، أو null إذا لم توجد له صفحة",
+    "pdf_page_start_actual": "رقم صفحة PDF الفعلية لبداية الوحدة/الدرس (= المطبوع الفعلي + pdf_minus_printed)",
+    "lessons_count": "عدد بنود lessons؛ في الإسلامية يشمل السور والأحاديث والدروس، وفي الإنجليزية يشمل درس المراجعة الثامن، ولا يشمل التدريبات العامة أو العناوين الفرعية في other_toc_entries"
+  },
+  "totals": {
+    "books": 9,
+    "pdf_pages": 923,
+    "units": 62,
+    "lessons": 374
+  },
+  "books": [
+    {
+      "id": "g4-arabic",
+      "file": "g4-arabic.pdf",
+      "title": "اللغة العربية – الصف الرابع",
+      "pdf_pages": 104,
+      "toc_pdf_pages": [
+        3
+      ],
+      "pdf_minus_printed": 0,
+      "toc_scope": "الفهرس يذكر الوحدات الخمس ومدى صفحاتها فقط؛ عناوين الدروس وصفحات بدايتها من عناوين الدروس داخل المتن",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "قيم وآداب",
+          "page_start_printed_actual": 5,
+          "page_start_printed_toc": 5,
+          "page_end_printed_toc": 27,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "ابتهالات",
+              "kind": "درس",
+              "page_start_printed_actual": 6,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 6
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الصداقة كنز لا يفنى",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 9
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "شجاعة ونبل",
+              "kind": "درس",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 16
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "حرية سلام وعدالة",
+              "kind": "درس",
+              "page_start_printed_actual": 21,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 21
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "نصيحة أم لابنتها",
+              "kind": "درس",
+              "page_start_printed_actual": 25,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 25
+            }
+          ],
+          "pdf_page_start_actual": 5,
+          "lessons_count": 5
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "البيئة",
+          "page_start_printed_actual": 28,
+          "page_start_printed_toc": 28,
+          "page_end_printed_toc": 44,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الماء في حياتنا",
+              "kind": "درس",
+              "page_start_printed_actual": 29,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 29
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "المطر",
+              "kind": "درس",
+              "page_start_printed_actual": 31,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 31
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "غابات السودان",
+              "kind": "درس",
+              "page_start_printed_actual": 34,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 34
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "التينة الحمقاء",
+              "kind": "درس",
+              "page_start_printed_actual": 38,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 38
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "تلوث الماء والهواء",
+              "kind": "درس",
+              "page_start_printed_actual": 41,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 41
+            }
+          ],
+          "pdf_page_start_actual": 28,
+          "lessons_count": 5
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "عظماء من بلادي",
+          "page_start_printed_actual": 45,
+          "page_start_printed_toc": 45,
+          "page_end_printed_toc": 62,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "بابكر بدري (رائد تعليم المرأة في السودان)",
+              "kind": "درس",
+              "page_start_printed_actual": 46,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "إسماعيل الأزهري",
+              "kind": "درس",
+              "page_start_printed_actual": 50,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 50
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "عبد القادر أوكير",
+              "kind": "درس",
+              "page_start_printed_actual": 54,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 54
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "الشيخة أمونة تُعلّم القرآن، وتُطعم الطعام",
+              "kind": "درس",
+              "page_start_printed_actual": 57,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 57
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "خليل فرح (المغني الثائر)",
+              "kind": "درس",
+              "page_start_printed_actual": 60,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 60
+            }
+          ],
+          "pdf_page_start_actual": 45,
+          "lessons_count": 5
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "من قصص الحيوان",
+          "page_start_printed_actual": 63,
+          "page_start_printed_toc": 63,
+          "page_end_printed_toc": 84,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "لغة الحيوان",
+              "kind": "درس",
+              "page_start_printed_actual": 64,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 64
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "من وفاء الحيوان",
+              "kind": "درس",
+              "page_start_printed_actual": 67,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 67
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الحمامة المطوقة",
+              "kind": "درس",
+              "page_start_printed_actual": 73,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 73
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "أُكلت يوم أُكل الثور الأبيض",
+              "kind": "درس",
+              "page_start_printed_actual": 76,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 76
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "من يعلق الجرس؟",
+              "kind": "درس",
+              "page_start_printed_actual": 80,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 80
+            }
+          ],
+          "pdf_page_start_actual": 63,
+          "lessons_count": 5
+        },
+        {
+          "order": 5,
+          "label": "الوحدة الخامسة",
+          "title": "موضوعات متنوعة",
+          "page_start_printed_actual": 85,
+          "page_start_printed_toc": 85,
+          "page_end_printed_toc": 104,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "نور القمر",
+              "kind": "درس",
+              "page_start_printed_actual": 86,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 86
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الصياد والجمجمة",
+              "kind": "درس",
+              "page_start_printed_actual": 89,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 89
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "العلم",
+              "kind": "درس",
+              "page_start_printed_actual": 93,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 93
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "حقوق الطفل",
+              "kind": "درس",
+              "page_start_printed_actual": 99,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 99
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "بلادي",
+              "kind": "درس",
+              "page_start_printed_actual": 103,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 103
+            }
+          ],
+          "pdf_page_start_actual": 85,
+          "lessons_count": 5
+        }
+      ],
+      "units_count": 5,
+      "lessons_count": 25
+    },
+    {
+      "id": "g4-art",
+      "file": "g4-art.pdf",
+      "title": "التربية الفنية – الصف الرابع",
+      "pdf_pages": 52,
+      "toc_pdf_pages": [
+        4,
+        5
+      ],
+      "pdf_minus_printed": 6,
+      "toc_scope": "الفهرس يذكر المجالات والدروس وبعض العناوين الفرعية",
+      "units": [
+        {
+          "order": 1,
+          "label": "المجال الأول",
+          "title": "الرسم",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 1,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "دراسة الأشكال البسيطة",
+              "kind": "درس",
+              "page_start_printed_actual": 2,
+              "page_start_printed_toc": 2,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الضوء والظلال",
+              "kind": "درس",
+              "page_start_printed_actual": 5,
+              "page_start_printed_toc": 5,
+              "title_in_body_if_differs": "الضوء والظل",
+              "pdf_page_start_actual": 11
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "رسم النبات",
+              "kind": "درس",
+              "page_start_printed_actual": 7,
+              "page_start_printed_toc": 7,
+              "pdf_page_start_actual": 13
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "التكوين الفني",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": 9,
+              "pdf_page_start_actual": 15
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "مكونات المجال",
+              "page_start_printed_toc": 1,
+              "page_start_printed_actual": 1
+            }
+          ],
+          "pdf_page_start_actual": 7,
+          "lessons_count": 4
+        },
+        {
+          "order": 2,
+          "label": "المجال الثاني",
+          "title": "التصميم والزخرفة",
+          "page_start_printed_actual": 11,
+          "page_start_printed_toc": 11,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "عناصر التصميم الفني",
+              "kind": "درس",
+              "page_start_printed_actual": 13,
+              "page_start_printed_toc": 13,
+              "pdf_page_start_actual": 19
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "أسس التصميم الفني",
+              "kind": "درس",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": 18,
+              "pdf_page_start_actual": 24
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "التراث الفني السوداني",
+              "kind": "درس",
+              "page_start_printed_actual": 20,
+              "page_start_printed_toc": 20,
+              "pdf_page_start_actual": 26
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "الزخرفة",
+              "kind": "درس",
+              "page_start_printed_actual": 21,
+              "page_start_printed_toc": 21,
+              "pdf_page_start_actual": 27
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "الخط العربي",
+              "kind": "درس",
+              "page_start_printed_actual": 25,
+              "page_start_printed_toc": 25,
+              "pdf_page_start_actual": 31
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "مكونات المجال",
+              "page_start_printed_toc": 11,
+              "page_start_printed_actual": 11
+            },
+            {
+              "title": "أ – العنصر الهندسي",
+              "page_start_printed_toc": 21,
+              "page_start_printed_actual": 21
+            },
+            {
+              "title": "ب – العنصر الكتابي",
+              "page_start_printed_toc": 24,
+              "page_start_printed_actual": 24
+            },
+            {
+              "title": "أ – أنواع الخط العربي",
+              "page_start_printed_toc": 25,
+              "page_start_printed_actual": 25
+            },
+            {
+              "title": "أ – خط النسخ",
+              "page_start_printed_toc": 25,
+              "page_start_printed_actual": 25
+            },
+            {
+              "title": "ب – خط الرقعة",
+              "page_start_printed_toc": 26,
+              "page_start_printed_actual": 26
+            }
+          ],
+          "pdf_page_start_actual": 17,
+          "lessons_count": 5
+        },
+        {
+          "order": 3,
+          "label": "المجال الثالث",
+          "title": "التشكيل والتركيب",
+          "page_start_printed_actual": 28,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "التشكيل بأعمال الطين والخزف",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": 30,
+              "pdf_page_start_actual": 36
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "أعمال المخلفات المنزلية",
+              "kind": "درس",
+              "page_start_printed_actual": 34,
+              "page_start_printed_toc": 34,
+              "pdf_page_start_actual": 40
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الطباعة اليدوية",
+              "kind": "درس",
+              "page_start_printed_actual": 36,
+              "page_start_printed_toc": 36,
+              "pdf_page_start_actual": 42
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "النسيج والأعمال الورقية",
+              "kind": "درس",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": 40,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "التشكيل بالورق",
+              "kind": "درس",
+              "page_start_printed_actual": 42,
+              "page_start_printed_toc": 42,
+              "pdf_page_start_actual": 48
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "نماذج من الصور",
+              "page_start_printed_toc": null,
+              "page_start_printed_actual": 44
+            }
+          ],
+          "note": "الفهرس لا يضع رقم صفحة لعنوان المجال الثالث ولا لـ«نماذج من الصور»؛ بداية المجال الفعلية 28 من صفحة عنوانه داخل المتن، و«نماذج من الصور» تبدأ فعليًا 44",
+          "pdf_page_start_actual": 34,
+          "lessons_count": 5
+        }
+      ],
+      "units_count": 3,
+      "lessons_count": 14
+    },
+    {
+      "id": "g4-english-smile-activity",
+      "file": "g4-english-smile-activity.pdf",
+      "title": "SMILE Series Book 2 – Activity Book – Grade 4",
+      "pdf_pages": 200,
+      "toc_pdf_pages": [
+        10
+      ],
+      "pdf_minus_printed": 10,
+      "toc_scope": "الفهرس يذكر الوحدات الاثنتي عشرة وصفحات بدايتها فقط؛ الدروس الثمانية في كل وحدة من ترويسات المتن، والدرس الثامن Revision في كل وحدة",
+      "units": [
+        {
+          "order": 1,
+          "label": "Unit 1",
+          "title": "Welcome Back to English",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 16,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 1,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 11
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 3,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 13
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 5,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 15
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 7,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 17
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 19
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 11,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 21
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 13,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 23
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 15,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 25
+            }
+          ],
+          "pdf_page_start_actual": 11,
+          "lessons_count": 8
+        },
+        {
+          "order": 2,
+          "label": "Unit 2",
+          "title": "Family and Community",
+          "page_start_printed_actual": 16,
+          "page_start_printed_toc": 16,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 26
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 28
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 20,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 30
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 22,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 32
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 24,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 34
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 26,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 36
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 28,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 38
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 40
+            }
+          ],
+          "pdf_page_start_actual": 26,
+          "lessons_count": 8
+        },
+        {
+          "order": 3,
+          "label": "Unit 3",
+          "title": "People, Plants and Numbers",
+          "page_start_printed_actual": 32,
+          "page_start_printed_toc": 32,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 32,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 42
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 34,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 44
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 36,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 37,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 47
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 39,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 49
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 41,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 51
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 43,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 53
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 45,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 55
+            }
+          ],
+          "pdf_page_start_actual": 42,
+          "lessons_count": 8
+        },
+        {
+          "order": 4,
+          "label": "Unit 4",
+          "title": "Sports and Games",
+          "page_start_printed_actual": 47,
+          "page_start_printed_toc": 47,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 47,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 57
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 49,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 59
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 51,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 61
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 53,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 63
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 55,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 65
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 57,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 67
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 59,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 69
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 61,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 71
+            }
+          ],
+          "pdf_page_start_actual": 57,
+          "lessons_count": 8
+        },
+        {
+          "order": 5,
+          "label": "Unit 5",
+          "title": "Places in Sudan",
+          "page_start_printed_actual": 63,
+          "page_start_printed_toc": 63,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 63,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 73
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 65,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 75
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 67,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 77
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 69,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 79
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 71,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 81
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 73,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 83
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 75,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 85
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 77,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 87
+            }
+          ],
+          "pdf_page_start_actual": 73,
+          "lessons_count": 8
+        },
+        {
+          "order": 6,
+          "label": "Unit 6",
+          "title": "Amazing Animals",
+          "page_start_printed_actual": 79,
+          "page_start_printed_toc": 79,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 79,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 89
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 81,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 91
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 83,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 93
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 85,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 95
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 87,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 97
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 89,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 99
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 91,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 101
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 93,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 103
+            }
+          ],
+          "pdf_page_start_actual": 89,
+          "lessons_count": 8
+        },
+        {
+          "order": 7,
+          "label": "Unit 7",
+          "title": "Time and Weather",
+          "page_start_printed_actual": 95,
+          "page_start_printed_toc": 95,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 95,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 105
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 97,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 107
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 99,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 109
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 101,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 111
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 103,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 113
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 105,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 115
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 107,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 117
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 109,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 119
+            }
+          ],
+          "pdf_page_start_actual": 105,
+          "lessons_count": 8
+        },
+        {
+          "order": 8,
+          "label": "Unit 8",
+          "title": "Money and Home",
+          "page_start_printed_actual": 111,
+          "page_start_printed_toc": 111,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 111,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 121
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 113,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 123
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 115,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 125
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 117,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 127
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 119,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 129
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 121,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 131
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 123,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 133
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 124,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 134
+            }
+          ],
+          "pdf_page_start_actual": 121,
+          "lessons_count": 8
+        },
+        {
+          "order": 9,
+          "label": "Unit 9",
+          "title": "Here to There",
+          "page_start_printed_actual": 126,
+          "page_start_printed_toc": 126,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 126,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 136
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 128,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 138
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 130,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 140
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 132,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 142
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 134,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 144
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 136,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 146
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 138,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 148
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 140,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 150
+            }
+          ],
+          "pdf_page_start_actual": 136,
+          "lessons_count": 8
+        },
+        {
+          "order": 10,
+          "label": "Unit 10",
+          "title": "Machines",
+          "page_start_printed_actual": 142,
+          "page_start_printed_toc": 142,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 142,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 152
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 144,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 154
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 146,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 156
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 148,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 158
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 150,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 160
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 152,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 162
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 154,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 164
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 156,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 166
+            }
+          ],
+          "pdf_page_start_actual": 152,
+          "lessons_count": 8
+        },
+        {
+          "order": 11,
+          "label": "Unit 11",
+          "title": "Free Time Fun",
+          "page_start_printed_actual": 158,
+          "page_start_printed_toc": 158,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 158,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 168
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 160,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 170
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 162,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 172
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 164,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 174
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 166,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 176
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 168,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 178
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 170,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 180
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 172,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 182
+            }
+          ],
+          "pdf_page_start_actual": 168,
+          "lessons_count": 8
+        },
+        {
+          "order": 12,
+          "label": "Unit 12",
+          "title": "A Second Look",
+          "page_start_printed_actual": 174,
+          "page_start_printed_toc": 174,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 174,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 184
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 176,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 186
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 178,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 188
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 180,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 190
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 182,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 192
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 184,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 194
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 186,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 196
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 188,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 198
+            }
+          ],
+          "pdf_page_start_actual": 184,
+          "lessons_count": 8
+        }
+      ],
+      "units_count": 12,
+      "lessons_count": 96
+    },
+    {
+      "id": "g4-english-smile-pupil",
+      "file": "g4-english-smile-pupil.pdf",
+      "title": "SMILE Series Book 2 – Pupil’s Book – Grade 4",
+      "pdf_pages": 127,
+      "toc_pdf_pages": [
+        10
+      ],
+      "pdf_minus_printed": 10,
+      "toc_scope": "الفهرس يذكر الوحدات الاثنتي عشرة وصفحات بدايتها وBook Map وListening Scripts؛ الدروس الثمانية في كل وحدة من ترويسات المتن، والدرس الثامن Revision في كل وحدة، ولكل درس صفحة مطبوعة واحدة",
+      "other_toc_entries": [
+        {
+          "title": "Book Map",
+          "page_start_printed_toc": 97,
+          "page_start_printed_actual": 97
+        },
+        {
+          "title": "Listening Scripts",
+          "page_start_printed_toc": 107,
+          "page_start_printed_actual": 107
+        }
+      ],
+      "units": [
+        {
+          "order": 1,
+          "label": "Unit 1",
+          "title": "Welcome Back to English",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 1,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 1,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 11
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 2,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 12
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 3,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 13
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 4,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 14
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 5,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 15
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 6,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 16
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 7,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 17
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 8,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 18
+            }
+          ],
+          "pdf_page_start_actual": 11,
+          "lessons_count": 8
+        },
+        {
+          "order": 2,
+          "label": "Unit 2",
+          "title": "Family and Community",
+          "page_start_printed_actual": 9,
+          "page_start_printed_toc": 9,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 19
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 10,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 20
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 11,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 21
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 12,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 22
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 13,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 23
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 14,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 24
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 15,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 25
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 26
+            }
+          ],
+          "pdf_page_start_actual": 19,
+          "lessons_count": 8
+        },
+        {
+          "order": 3,
+          "label": "Unit 3",
+          "title": "People, Plants and Numbers",
+          "page_start_printed_actual": 17,
+          "page_start_printed_toc": 17,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 17,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 27
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 28
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 19,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 29
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 20,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 30
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 21,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 31
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 22,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 32
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 23,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 33
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 24,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 34
+            }
+          ],
+          "pdf_page_start_actual": 27,
+          "lessons_count": 8
+        },
+        {
+          "order": 4,
+          "label": "Unit 4",
+          "title": "Sports and Games",
+          "page_start_printed_actual": 25,
+          "page_start_printed_toc": 25,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 25,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 35
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 26,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 36
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 27,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 37
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 28,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 38
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 29,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 39
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 40
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 31,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 41
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 32,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 42
+            }
+          ],
+          "pdf_page_start_actual": 35,
+          "lessons_count": 8
+        },
+        {
+          "order": 5,
+          "label": "Unit 5",
+          "title": "Places in Sudan",
+          "page_start_printed_actual": 33,
+          "page_start_printed_toc": 33,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 33,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 43
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 34,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 44
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 35,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 45
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 36,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 37,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 47
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 38,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 48
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 39,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 49
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 50
+            }
+          ],
+          "pdf_page_start_actual": 43,
+          "lessons_count": 8
+        },
+        {
+          "order": 6,
+          "label": "Unit 6",
+          "title": "Amazing Animals",
+          "page_start_printed_actual": 41,
+          "page_start_printed_toc": 41,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 41,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 51
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 42,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 52
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 43,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 53
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 44,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 54
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 45,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 55
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 46,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 56
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 47,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 57
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 48,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 58
+            }
+          ],
+          "pdf_page_start_actual": 51,
+          "lessons_count": 8
+        },
+        {
+          "order": 7,
+          "label": "Unit 7",
+          "title": "Time and Weather",
+          "page_start_printed_actual": 49,
+          "page_start_printed_toc": 49,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 49,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 59
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 50,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 60
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 51,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 61
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 52,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 62
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 53,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 63
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 54,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 64
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 55,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 65
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 56,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 66
+            }
+          ],
+          "pdf_page_start_actual": 59,
+          "lessons_count": 8
+        },
+        {
+          "order": 8,
+          "label": "Unit 8",
+          "title": "Money and Home",
+          "page_start_printed_actual": 57,
+          "page_start_printed_toc": 57,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 57,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 67
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 58,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 68
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 59,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 69
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 60,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 70
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 61,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 71
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 62,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 72
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 63,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 73
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 64,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 74
+            }
+          ],
+          "pdf_page_start_actual": 67,
+          "lessons_count": 8
+        },
+        {
+          "order": 9,
+          "label": "Unit 9",
+          "title": "Here to There",
+          "page_start_printed_actual": 65,
+          "page_start_printed_toc": 65,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 65,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 75
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 66,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 76
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 67,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 77
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 68,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 78
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 69,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 79
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 70,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 80
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 71,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 81
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 72,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 82
+            }
+          ],
+          "pdf_page_start_actual": 75,
+          "lessons_count": 8
+        },
+        {
+          "order": 10,
+          "label": "Unit 10",
+          "title": "Machines",
+          "page_start_printed_actual": 73,
+          "page_start_printed_toc": 73,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 73,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 83
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 74,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 84
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 75,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 85
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 76,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 86
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 77,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 87
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 78,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 88
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 79,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 89
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 80,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 90
+            }
+          ],
+          "pdf_page_start_actual": 83,
+          "lessons_count": 8
+        },
+        {
+          "order": 11,
+          "label": "Unit 11",
+          "title": "Free Time Fun",
+          "page_start_printed_actual": 81,
+          "page_start_printed_toc": 81,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 81,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 91
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 82,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 92
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 83,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 93
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 84,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 94
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 85,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 95
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 86,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 96
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 87,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 97
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 88,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 98
+            }
+          ],
+          "pdf_page_start_actual": 91,
+          "lessons_count": 8
+        },
+        {
+          "order": 12,
+          "label": "Unit 12",
+          "title": "A Second Look",
+          "page_start_printed_actual": 89,
+          "page_start_printed_toc": 89,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "Lesson 1",
+              "title": "Lesson 1",
+              "kind": "درس",
+              "page_start_printed_actual": 89,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 99
+            },
+            {
+              "order": 2,
+              "label": "Lesson 2",
+              "title": "Lesson 2",
+              "kind": "درس",
+              "page_start_printed_actual": 90,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 100
+            },
+            {
+              "order": 3,
+              "label": "Lesson 3",
+              "title": "Lesson 3",
+              "kind": "درس",
+              "page_start_printed_actual": 91,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 101
+            },
+            {
+              "order": 4,
+              "label": "Lesson 4",
+              "title": "Lesson 4",
+              "kind": "درس",
+              "page_start_printed_actual": 92,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 102
+            },
+            {
+              "order": 5,
+              "label": "Lesson 5",
+              "title": "Lesson 5",
+              "kind": "درس",
+              "page_start_printed_actual": 93,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 103
+            },
+            {
+              "order": 6,
+              "label": "Lesson 6",
+              "title": "Lesson 6",
+              "kind": "درس",
+              "page_start_printed_actual": 94,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 104
+            },
+            {
+              "order": 7,
+              "label": "Lesson 7",
+              "title": "Lesson 7",
+              "kind": "درس",
+              "page_start_printed_actual": 95,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 105
+            },
+            {
+              "order": 8,
+              "label": "Lesson 8",
+              "title": "Revision",
+              "kind": "مراجعة",
+              "page_start_printed_actual": 96,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 106
+            }
+          ],
+          "pdf_page_start_actual": 99,
+          "lessons_count": 8
+        }
+      ],
+      "units_count": 12,
+      "lessons_count": 96
+    },
+    {
+      "id": "g4-history",
+      "file": "g4-history.pdf",
+      "title": "التاريخ والتربية الوطنية – الصف الرابع",
+      "pdf_pages": 75,
+      "toc_pdf_pages": [
+        4,
+        5
+      ],
+      "pdf_minus_printed": 6,
+      "toc_scope": "الفهرس يذكر الوحدات والدروس وصفحاتها؛ الفهرس لا يضع رقم صفحة لعناوين الوحدات، فبداية كل وحدة الفعلية من صفحة عنوانها داخل المتن",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "وطننا السودان",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "التقويم",
+              "kind": "درس",
+              "page_start_printed_actual": 2,
+              "page_start_printed_toc": 2,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "حضارة العصور الحجرية في السودان",
+              "kind": "درس",
+              "page_start_printed_actual": 4,
+              "page_start_printed_toc": 4,
+              "pdf_page_start_actual": 10
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "حضارة كرمة",
+              "kind": "درس",
+              "page_start_printed_actual": 7,
+              "page_start_printed_toc": 7,
+              "pdf_page_start_actual": 13
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "حضارة كوش",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": 9,
+              "pdf_page_start_actual": 15
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "ممالك النوبة المسيحية",
+              "kind": "درس",
+              "page_start_printed_actual": 14,
+              "page_start_printed_toc": 14,
+              "pdf_page_start_actual": 20
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "حضارة المدن الحجرية في دارفور",
+              "kind": "درس",
+              "page_start_printed_actual": 17,
+              "page_start_printed_toc": 17,
+              "pdf_page_start_actual": 23
+            }
+          ],
+          "pdf_page_start_actual": 7,
+          "lessons_count": 6
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "دولتنا الإسلامية",
+          "page_start_printed_actual": 21,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الخلفاء الراشدون",
+              "kind": "درس",
+              "page_start_printed_actual": 22,
+              "page_start_printed_toc": 22,
+              "pdf_page_start_actual": 28
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "خلافة سيدنا أبي بكر الصديق 11-13هـ",
+              "kind": "درس",
+              "page_start_printed_actual": 24,
+              "page_start_printed_toc": 24,
+              "pdf_page_start_actual": 30
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "خلافة سيدنا عمر بن الخطاب 13-23هـ",
+              "kind": "درس",
+              "page_start_printed_actual": 26,
+              "page_start_printed_toc": 26,
+              "pdf_page_start_actual": 32
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "خلافة سيدنا عثمان بن عفان 24-35هـ",
+              "kind": "درس",
+              "page_start_printed_actual": 28,
+              "page_start_printed_toc": 28,
+              "note": "عنوان الدرس داخل المتن يذكر 23-35هـ",
+              "pdf_page_start_actual": 34
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "خلافة سيدنا علي بن أبي طالب 35-40هـ",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": 30,
+              "pdf_page_start_actual": 36
+            }
+          ],
+          "pdf_page_start_actual": 27,
+          "lessons_count": 5
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "قارتنا إفريقيا",
+          "page_start_printed_actual": 34,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "موقع إفريقيا وسكانها",
+              "kind": "درس",
+              "page_start_printed_actual": 35,
+              "page_start_printed_toc": 32,
+              "pdf_page_start_actual": 41
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "نماذج من حضارات إفريقيا القديمة",
+              "kind": "درس",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": 37,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "دخول المسيحية إلى إفريقيا",
+              "kind": "درس",
+              "page_start_printed_actual": 43,
+              "page_start_printed_toc": 40,
+              "pdf_page_start_actual": 49
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "إنتشار الإسلام في إفريقيا",
+              "kind": "درس",
+              "page_start_printed_actual": 46,
+              "page_start_printed_toc": 43,
+              "pdf_page_start_actual": 52
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "دخول الإسلام إلى السودان",
+              "kind": "درس",
+              "page_start_printed_actual": 48,
+              "page_start_printed_toc": 45,
+              "pdf_page_start_actual": 54
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "علاقة السودان بإفريقيا",
+              "kind": "درس",
+              "page_start_printed_actual": 51,
+              "page_start_printed_toc": 48,
+              "pdf_page_start_actual": 57
+            }
+          ],
+          "note": "صفحات دروس هذه الوحدة في الفهرس أقل بثلاث صفحات من ترقيمها المطبوع الفعلي داخل المتن",
+          "pdf_page_start_actual": 40,
+          "lessons_count": 6
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "نحن سودانيون",
+          "page_start_printed_actual": 55,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "خصائص الإنسان السوداني",
+              "kind": "درس",
+              "page_start_printed_actual": 56,
+              "page_start_printed_toc": 53,
+              "pdf_page_start_actual": 62
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "خصائص المجتمع السوداني",
+              "kind": "درس",
+              "page_start_printed_actual": 62,
+              "page_start_printed_toc": 59,
+              "pdf_page_start_actual": 68
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "ميزات الأرض السودانية",
+              "kind": "درس",
+              "page_start_printed_actual": 67,
+              "page_start_printed_toc": 64,
+              "pdf_page_start_actual": 73
+            }
+          ],
+          "note": "صفحات دروس هذه الوحدة في الفهرس أقل بثلاث صفحات من ترقيمها المطبوع الفعلي داخل المتن",
+          "pdf_page_start_actual": 61,
+          "lessons_count": 3
+        }
+      ],
+      "units_count": 4,
+      "lessons_count": 20
+    },
+    {
+      "id": "g4-ict",
+      "file": "g4-ict.pdf",
+      "title": "تكنولوجيا المعلومات والاتصالات – الصف الرابع",
+      "pdf_pages": 68,
+      "toc_pdf_pages": [
+        4,
+        5
+      ],
+      "pdf_minus_printed": 6,
+      "toc_scope": "الفهرس يذكر الوحدات والموضوعات وصفحاتها دون كلمة «الدرس»؛ ترتيب الدروس داخل كل وحدة مؤكد من ترويسات المتن. ترقيم بنود الفهرس يقفز من 16 إلى 18 (لا يوجد بند 17)",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "مدخل إلى تكنولوجيا المعلومات",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 1,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "مفهوم تكنولوجيا المعلومات والاتصالات",
+              "kind": "درس",
+              "page_start_printed_actual": 2,
+              "page_start_printed_toc": 2,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "انتقال المعلومات",
+              "kind": "درس",
+              "page_start_printed_actual": 4,
+              "page_start_printed_toc": 4,
+              "pdf_page_start_actual": 10
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "أهمية استخدام تطبيقات تكنولوجيا المعلومات",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": 9,
+              "pdf_page_start_actual": 15
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "تطبيقات تكنولوجيا المعلومات في حياتنا",
+              "kind": "درس",
+              "page_start_printed_actual": 10,
+              "page_start_printed_toc": 10,
+              "pdf_page_start_actual": 16
+            }
+          ],
+          "note": "صفحة عنوان الوحدة داخل المتن تضيف «والاتصالات» إلى عنوان الوحدة",
+          "pdf_page_start_actual": 7,
+          "lessons_count": 4
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "الحاسوب من حولنا",
+          "page_start_printed_actual": 16,
+          "page_start_printed_toc": 16,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الحاسوب في المنزل",
+              "kind": "درس",
+              "page_start_printed_actual": 17,
+              "page_start_printed_toc": 17,
+              "pdf_page_start_actual": 23
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الحاسوب في المدرسة",
+              "kind": "درس",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": 18,
+              "pdf_page_start_actual": 24
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الحاسوب في المستشفى",
+              "kind": "درس",
+              "page_start_printed_actual": 19,
+              "page_start_printed_toc": 19,
+              "pdf_page_start_actual": 25
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "الحاسوب في الأعمال المختلفة",
+              "kind": "درس",
+              "page_start_printed_actual": 21,
+              "page_start_printed_toc": 21,
+              "pdf_page_start_actual": 27
+            }
+          ],
+          "pdf_page_start_actual": 22,
+          "lessons_count": 4
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "أساسيات الحاسوب",
+          "page_start_printed_actual": 24,
+          "page_start_printed_toc": 24,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "مفهوم الحاسوب",
+              "kind": "درس",
+              "page_start_printed_actual": 25,
+              "page_start_printed_toc": 25,
+              "pdf_page_start_actual": 31
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "مكونات الحاسوب",
+              "kind": "درس",
+              "page_start_printed_actual": 28,
+              "page_start_printed_toc": 28,
+              "pdf_page_start_actual": 34
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "وحدات الإدخال",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": 30,
+              "pdf_page_start_actual": 36
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "وحدات الإخراج",
+              "kind": "درس",
+              "page_start_printed_actual": 32,
+              "page_start_printed_toc": 32,
+              "pdf_page_start_actual": 38
+            }
+          ],
+          "pdf_page_start_actual": 30,
+          "lessons_count": 4
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "الأمان في استخدام الحاسوب",
+          "page_start_printed_actual": 36,
+          "page_start_printed_toc": 36,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "كيف أفتح جهاز الحاسوب",
+              "kind": "درس",
+              "page_start_printed_actual": 37,
+              "page_start_printed_toc": 37,
+              "title_in_body_if_differs": "التعامل السليم مع الحاسوب",
+              "pdf_page_start_actual": 43
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الجلسة الصحيحة",
+              "kind": "درس",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": 40,
+              "pdf_page_start_actual": 46
+            }
+          ],
+          "pdf_page_start_actual": 42,
+          "lessons_count": 2
+        },
+        {
+          "order": 5,
+          "label": "الوحدة الخامسة",
+          "title": "شبكات الحاسوب والإنترنت",
+          "page_start_printed_actual": 42,
+          "page_start_printed_toc": 42,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الشبكات",
+              "kind": "درس",
+              "page_start_printed_actual": 43,
+              "page_start_printed_toc": 45,
+              "pdf_page_start_actual": 49
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الإنترنت",
+              "kind": "درس",
+              "page_start_printed_actual": 45,
+              "page_start_printed_toc": 47,
+              "pdf_page_start_actual": 51
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "البحث عن المعلومات",
+              "kind": "درس",
+              "page_start_printed_actual": 47,
+              "page_start_printed_toc": 49,
+              "pdf_page_start_actual": 53
+            }
+          ],
+          "note": "صفحات دروس هذه الوحدة في الفهرس أكبر بصفحتين من ترقيمها المطبوع الفعلي داخل المتن",
+          "pdf_page_start_actual": 48,
+          "lessons_count": 3
+        },
+        {
+          "order": 6,
+          "label": "الوحدة السادسة",
+          "title": "التعامل مع لوحة المفاتيح والفارة",
+          "page_start_printed_actual": 49,
+          "page_start_printed_toc": 49,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "نظام التشغيل ويندوز",
+              "kind": "درس",
+              "page_start_printed_actual": 50,
+              "page_start_printed_toc": 50,
+              "pdf_page_start_actual": 56
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الفأرة",
+              "kind": "درس",
+              "page_start_printed_actual": 53,
+              "page_start_printed_toc": 53,
+              "pdf_page_start_actual": 59
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "لوحة المفاتيح",
+              "kind": "درس",
+              "page_start_printed_actual": 54,
+              "page_start_printed_toc": 54,
+              "pdf_page_start_actual": 60
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "برنامج المفكرة",
+              "kind": "درس",
+              "page_start_printed_actual": 58,
+              "page_start_printed_toc": 58,
+              "pdf_page_start_actual": 64
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "أساسيات الطباعة البسيطة",
+              "kind": "درس",
+              "page_start_printed_actual": 60,
+              "page_start_printed_toc": 60,
+              "pdf_page_start_actual": 66
+            }
+          ],
+          "pdf_page_start_actual": 55,
+          "lessons_count": 5
+        }
+      ],
+      "units_count": 6,
+      "lessons_count": 22
+    },
+    {
+      "id": "g4-islamic",
+      "file": "g4-islamic.pdf",
+      "title": "التربية الإسلامية – الصف الرابع",
+      "pdf_pages": 81,
+      "toc_pdf_pages": [
+        4
+      ],
+      "pdf_minus_printed": 5,
+      "toc_scope": "الفهرس يذكر الوحدات الست وصفحات بدايتها فقط؛ السور والأحاديث والدروس وصفحاتها من عناوين المتن وقائمة السور في الصفحة المطبوعة 2",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "سور من القرآن الكريم",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 1,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "سور الحفظ",
+              "title": "سورة الشمس",
+              "kind": "سورة حفظ",
+              "page_start_printed_actual": 3,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "سور الحفظ",
+              "title": "سورة الانشقاق",
+              "kind": "سورة حفظ",
+              "page_start_printed_actual": 4,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 9
+            },
+            {
+              "order": 3,
+              "label": "سور الحفظ",
+              "title": "سورة التكوير",
+              "kind": "سورة حفظ",
+              "page_start_printed_actual": 6,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 11
+            },
+            {
+              "order": 4,
+              "label": "سور الحفظ",
+              "title": "سورة المطففين",
+              "kind": "سورة حفظ",
+              "page_start_printed_actual": 8,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 13
+            },
+            {
+              "order": 5,
+              "label": "سور الحفظ",
+              "title": "سورة عبس",
+              "kind": "سورة حفظ",
+              "page_start_printed_actual": null,
+              "page_start_printed_toc": null,
+              "note": "مذكورة في قائمة سور الحفظ في الصفحة المطبوعة 2، لكن لا توجد لها صفحة داخل تسلسل الوحدة (الصفحات المطبوعة 3-12) في هذا الملف",
+              "pdf_page_start_actual": null
+            },
+            {
+              "order": 6,
+              "label": "سور التلاوة",
+              "title": "سورة النبأ",
+              "kind": "سورة تلاوة",
+              "page_start_printed_actual": 10,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 15
+            },
+            {
+              "order": 7,
+              "label": "سور التلاوة",
+              "title": "سورة النازعات",
+              "kind": "سورة تلاوة",
+              "page_start_printed_actual": 11,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 16
+            },
+            {
+              "order": 8,
+              "label": "سور التلاوة",
+              "title": "سورة المرسلات",
+              "kind": "سورة تلاوة",
+              "page_start_printed_actual": 12,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 17
+            }
+          ],
+          "pdf_page_start_actual": 6,
+          "lessons_count": 8
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "أحاديث من الحديث النبوي الشريف",
+          "page_start_printed_actual": 13,
+          "page_start_printed_toc": 13,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الحديث الأول",
+              "title": "الحسد خلق سيئ",
+              "kind": "حديث",
+              "page_start_printed_actual": 14,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 19
+            },
+            {
+              "order": 2,
+              "label": "الحديث الثاني",
+              "title": "الرفق بالحيوان",
+              "kind": "حديث",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 21
+            },
+            {
+              "order": 3,
+              "label": "الحديث الثالث",
+              "title": "من غشنا فليس منا",
+              "kind": "حديث",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 23
+            },
+            {
+              "order": 4,
+              "label": "الحديث الرابع",
+              "title": "من صفات المؤمن",
+              "kind": "حديث",
+              "page_start_printed_actual": 20,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 25
+            },
+            {
+              "order": 5,
+              "label": "الحديث الخامس",
+              "title": "من صفات المنافق",
+              "kind": "حديث",
+              "page_start_printed_actual": 22,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 27
+            },
+            {
+              "order": 6,
+              "label": "الحديث السادس",
+              "title": "بر الرحم",
+              "kind": "حديث",
+              "page_start_printed_actual": 24,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 29
+            }
+          ],
+          "pdf_page_start_actual": 18,
+          "lessons_count": 6
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "من أركان الإيمان",
+          "page_start_printed_actual": 26,
+          "page_start_printed_toc": 26,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "أسماء الله وصفاته في آية الكرسي",
+              "kind": "درس",
+              "page_start_printed_actual": 27,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 32
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الإيمان بالكتب السماوية",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 35
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "من أسماء الله الحسنى (1)",
+              "kind": "درس",
+              "page_start_printed_actual": 34,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 39
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "من أسماء الله الحسنى (2)",
+              "kind": "درس",
+              "page_start_printed_actual": 36,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 41
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "من أسماء الله الحسنى (3)",
+              "kind": "درس",
+              "page_start_printed_actual": 38,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 43
+            }
+          ],
+          "pdf_page_start_actual": 31,
+          "lessons_count": 5
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "الفقه",
+          "page_start_printed_actual": 40,
+          "page_start_printed_toc": 40,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "التشهد",
+              "kind": "درس",
+              "page_start_printed_actual": 41,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الأذان",
+              "kind": "درس",
+              "page_start_printed_actual": 43,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 48
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الإقامة",
+              "kind": "درس",
+              "page_start_printed_actual": 45,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 50
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "من أذكار الصلاة بعد السلام",
+              "kind": "درس",
+              "page_start_printed_actual": 47,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 52
+            }
+          ],
+          "pdf_page_start_actual": 45,
+          "lessons_count": 4
+        },
+        {
+          "order": 5,
+          "label": "الوحدة الخامسة",
+          "title": "من مكارم الأخلاق",
+          "page_start_printed_actual": 49,
+          "page_start_printed_toc": 49,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الأمانة",
+              "kind": "درس",
+              "page_start_printed_actual": 50,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 55
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الصدق منجاة",
+              "kind": "درس",
+              "page_start_printed_actual": 54,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 59
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "حرية .. عدالة",
+              "kind": "درس",
+              "page_start_printed_actual": 56,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 61
+            }
+          ],
+          "pdf_page_start_actual": 54,
+          "lessons_count": 3
+        },
+        {
+          "order": 6,
+          "label": "الوحدة السادسة",
+          "title": "من السيرة النبوية الشريفة",
+          "page_start_printed_actual": 58,
+          "page_start_printed_toc": 59,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "هجرة الصحابة رضي الله عنهم إلى الحبشة الأولى والثانية",
+              "kind": "درس",
+              "page_start_printed_actual": 59,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 64
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الشدة في التعذيب ومحاولة القضاء على رسول الله صلى الله عليه وسلم",
+              "kind": "درس",
+              "page_start_printed_actual": 62,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 67
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "إسلام عمر بن الخطاب رضي الله عنه",
+              "kind": "درس",
+              "page_start_printed_actual": 65,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 70
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "مفاوضات ومساومات قريش لرسول الله صلى الله عليه وسلم",
+              "kind": "درس",
+              "page_start_printed_actual": 68,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 73
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "المقاطعة العامة الجائرة لجميع بني هاشم وبني المطلب",
+              "kind": "درس",
+              "page_start_printed_actual": 71,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 76
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "عام الحزن",
+              "kind": "درس",
+              "page_start_printed_actual": 74,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 79
+            }
+          ],
+          "note": "الفهرس يضع الوحدة السادسة في الصفحة 59، وهي بداية الدرس الأول؛ صفحة عنوان الوحدة الفعلية 58",
+          "pdf_page_start_actual": 63,
+          "lessons_count": 6
+        }
+      ],
+      "units_count": 6,
+      "lessons_count": 32
+    },
+    {
+      "id": "g4-math",
+      "file": "g4-math.pdf",
+      "title": "الرياضيات – الصف الرابع",
+      "pdf_pages": 119,
+      "toc_pdf_pages": [
+        4
+      ],
+      "pdf_minus_printed": 5,
+      "toc_scope": "الفهرس يذكر الوحدات الست وصفحات بدايتها فقط؛ عناوين الدروس وصفحات بدايتها من عناوين الدروس داخل المتن",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "مجموعة الأعداد الكلية",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": 1,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الأعداد ضمن عشرات الألوف",
+              "kind": "درس",
+              "page_start_printed_actual": 3,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الأعداد ضمن مئات الألوف",
+              "kind": "درس",
+              "page_start_printed_actual": 7,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 12
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الأعداد ضمن الملايين",
+              "kind": "درس",
+              "page_start_printed_actual": 9,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 14
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "مقارنة الأعداد",
+              "kind": "درس",
+              "page_start_printed_actual": 11,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 16
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "الأعداد الأولية",
+              "kind": "درس",
+              "page_start_printed_actual": 13,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 18
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "الأعداد الزوجية والأعداد الفردية",
+              "kind": "درس",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 21
+            }
+          ],
+          "pdf_page_start_actual": 6,
+          "lessons_count": 6
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "العمليات على الأعداد الكلية",
+          "page_start_printed_actual": 20,
+          "page_start_printed_toc": 20,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "ضرب عدد مكون من ثلاثة أرقام في عدد من ثلاثة أرقام",
+              "kind": "درس",
+              "page_start_printed_actual": 23,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 28
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "قابلية القسمة",
+              "kind": "درس",
+              "page_start_printed_actual": 25,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 30
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "قابلية القسمة على 2",
+              "kind": "درس",
+              "page_start_printed_actual": 28,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 33
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "قابلية القسمة على 3",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 35
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "قابلية القسمة على 5",
+              "kind": "درس",
+              "page_start_printed_actual": 32,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 37
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "قابلية القسمة على 10",
+              "kind": "درس",
+              "page_start_printed_actual": 33,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 38
+            },
+            {
+              "order": 7,
+              "label": "الدرس السابع",
+              "title": "تحليل العدد إلى عوامله الأولية",
+              "kind": "درس",
+              "page_start_printed_actual": 35,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 40
+            },
+            {
+              "order": 8,
+              "label": "الدرس الثامن",
+              "title": "القاسم المشترك الأكبر (ق.م.أ)",
+              "kind": "درس",
+              "page_start_printed_actual": 37,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 42
+            },
+            {
+              "order": 9,
+              "label": "الدرس التاسع",
+              "title": "المضاعف المشترك الأصغر",
+              "kind": "درس",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 45
+            },
+            {
+              "order": 10,
+              "label": "الدرس العاشر",
+              "title": "قسمة عدد على عدد مكون من رقمين",
+              "kind": "درس",
+              "page_start_printed_actual": 42,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 47
+            },
+            {
+              "order": 11,
+              "label": "الدرس الحادي عشر",
+              "title": "قسمة عدد على عدد مكون من ثلاثة أرقام",
+              "kind": "درس",
+              "page_start_printed_actual": 45,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 50
+            }
+          ],
+          "pdf_page_start_actual": 25,
+          "lessons_count": 11
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "القياس",
+          "page_start_printed_actual": 48,
+          "page_start_printed_toc": 48,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "السعة",
+              "kind": "درس",
+              "page_start_printed_actual": 49,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 54
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "المكاييل",
+              "kind": "درس",
+              "page_start_printed_actual": 53,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 58
+            }
+          ],
+          "pdf_page_start_actual": 53,
+          "lessons_count": 2
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "الكسور العادية",
+          "page_start_printed_actual": 55,
+          "page_start_printed_toc": 55,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "مراجعة",
+              "kind": "درس",
+              "page_start_printed_actual": 56,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 61
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "تمثيل الكسور على الخط العددي",
+              "kind": "درس",
+              "page_start_printed_actual": 58,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 63
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "جمع الكسور",
+              "kind": "درس",
+              "page_start_printed_actual": 60,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 65
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "طرح الكسور",
+              "kind": "درس",
+              "page_start_printed_actual": 63,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 68
+            }
+          ],
+          "pdf_page_start_actual": 60,
+          "lessons_count": 4
+        },
+        {
+          "order": 5,
+          "label": "الوحدة الخامسة",
+          "title": "النسبة",
+          "page_start_printed_actual": 66,
+          "page_start_printed_toc": 66,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "مفهوم النسبة",
+              "kind": "درس",
+              "page_start_printed_actual": 67,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 72
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "طريقة كتابة النسبة",
+              "kind": "درس",
+              "page_start_printed_actual": 72,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 77
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "مقدم النسبة وتالي النسبة",
+              "kind": "درس",
+              "page_start_printed_actual": 75,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 80
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "مسائل في النسبة",
+              "kind": "درس",
+              "page_start_printed_actual": 77,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 82
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "تمرين عام",
+              "kind": "درس",
+              "page_start_printed_actual": 79,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 84
+            }
+          ],
+          "pdf_page_start_actual": 71,
+          "lessons_count": 5
+        },
+        {
+          "order": 6,
+          "label": "الوحدة السادسة",
+          "title": "الهندسة",
+          "page_start_printed_actual": 81,
+          "page_start_printed_toc": 81,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "مراجعة",
+              "kind": "درس",
+              "page_start_printed_actual": 82,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 87
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الشعاع والمستقيم",
+              "kind": "درس",
+              "page_start_printed_actual": 83,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 88
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "الزاوية",
+              "kind": "درس",
+              "page_start_printed_actual": 86,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 91
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "قياس الزاوية ورسمها",
+              "kind": "درس",
+              "page_start_printed_actual": 88,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 93
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "أنواع الزوايا",
+              "kind": "درس",
+              "page_start_printed_actual": 92,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 97
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "المستقيمات المتعامدة",
+              "kind": "درس",
+              "page_start_printed_actual": 96,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 101
+            },
+            {
+              "order": 7,
+              "label": "الدرس السابع",
+              "title": "المستقيمات المتوازية",
+              "kind": "درس",
+              "page_start_printed_actual": 98,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 103
+            },
+            {
+              "order": 8,
+              "label": "الدرس الثامن",
+              "title": "رسم المثلث",
+              "kind": "درس",
+              "page_start_printed_actual": 100,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 105
+            },
+            {
+              "order": 9,
+              "label": "الدرس التاسع",
+              "title": "رسم متوازي الأضلاع",
+              "kind": "درس",
+              "page_start_printed_actual": 102,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 107
+            },
+            {
+              "order": 10,
+              "label": "الدرس العاشر",
+              "title": "رسم المستطيل",
+              "kind": "درس",
+              "page_start_printed_actual": 105,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 110
+            },
+            {
+              "order": 11,
+              "label": "الدرس الحادي عشر",
+              "title": "رسم المربع",
+              "kind": "درس",
+              "page_start_printed_actual": 107,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 112
+            },
+            {
+              "order": 12,
+              "label": "الدرس الثاني عشر",
+              "title": "الدائرة",
+              "kind": "درس",
+              "page_start_printed_actual": 109,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 114
+            },
+            {
+              "order": 13,
+              "label": "الدرس الثالث عشر",
+              "title": "رسم الدائرة",
+              "kind": "درس",
+              "page_start_printed_actual": 111,
+              "page_start_printed_toc": null,
+              "pdf_page_start_actual": 116
+            }
+          ],
+          "pdf_page_start_actual": 86,
+          "lessons_count": 13
+        }
+      ],
+      "units_count": 6,
+      "lessons_count": 41
+    },
+    {
+      "id": "g4-science",
+      "file": "g4-science.pdf",
+      "title": "العلوم الطبيعية – الصف الرابع",
+      "pdf_pages": 97,
+      "toc_pdf_pages": [
+        4,
+        5
+      ],
+      "pdf_minus_printed": 6,
+      "toc_scope": "الفهرس يذكر الوحدات والدروس والتدريب/التمرين العام وصفحاتها؛ الفهرس لا يضع رقم صفحة لعناوين الوحدات، فبداية كل وحدة الفعلية من صفحة عنوانها داخل المتن",
+      "units": [
+        {
+          "order": 1,
+          "label": "الوحدة الأولى",
+          "title": "الجهاز الحركي في الإنسان",
+          "page_start_printed_actual": 1,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الهيكل العظمي",
+              "kind": "درس",
+              "page_start_printed_actual": 2,
+              "page_start_printed_toc": 2,
+              "pdf_page_start_actual": 8
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "وظائف الهيكل العظمي",
+              "kind": "درس",
+              "page_start_printed_actual": 6,
+              "page_start_printed_toc": 6,
+              "pdf_page_start_actual": 12
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "العضلات",
+              "kind": "درس",
+              "page_start_printed_actual": 10,
+              "page_start_printed_toc": 10,
+              "pdf_page_start_actual": 16
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تدريب عام على الوحدة الأولى",
+              "page_start_printed_toc": 14,
+              "page_start_printed_actual": 14
+            }
+          ],
+          "pdf_page_start_actual": 7,
+          "lessons_count": 3
+        },
+        {
+          "order": 2,
+          "label": "الوحدة الثانية",
+          "title": "النباتات",
+          "page_start_printed_actual": 15,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "أجزاء النبات",
+              "kind": "درس",
+              "page_start_printed_actual": 16,
+              "page_start_printed_toc": 15,
+              "pdf_page_start_actual": 22
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "وظائف أجزاء النبات",
+              "kind": "درس",
+              "page_start_printed_actual": 18,
+              "page_start_printed_toc": 16,
+              "pdf_page_start_actual": 24
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "النبات يصنع غذاءه",
+              "kind": "درس",
+              "page_start_printed_actual": 21,
+              "page_start_printed_toc": 18,
+              "pdf_page_start_actual": 27
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تدريب عام على الوحدة الثانية",
+              "page_start_printed_toc": 24,
+              "page_start_printed_actual": 24
+            }
+          ],
+          "note": "صفحات الدروس الثلاثة في الفهرس لا تطابق ترقيمها المطبوع الفعلي داخل المتن (16 و18 و21)",
+          "pdf_page_start_actual": 21,
+          "lessons_count": 3
+        },
+        {
+          "order": 3,
+          "label": "الوحدة الثالثة",
+          "title": "الحيوانات",
+          "page_start_printed_actual": 25,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الحركة في الحيوانات",
+              "kind": "درس",
+              "page_start_printed_actual": 26,
+              "page_start_printed_toc": 26,
+              "pdf_page_start_actual": 32
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "التغذية في الحيوانات",
+              "kind": "درس",
+              "page_start_printed_actual": 30,
+              "page_start_printed_toc": 30,
+              "title_in_body_if_differs": "غذاء الحيوانات",
+              "pdf_page_start_actual": 36
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "غطاء الحيوانات",
+              "kind": "درس",
+              "page_start_printed_actual": 32,
+              "page_start_printed_toc": 32,
+              "title_in_body_if_differs": "غطاء جسم الحيوانات",
+              "pdf_page_start_actual": 38
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تدريب عام على الوحدة الثالثة",
+              "page_start_printed_toc": 35,
+              "page_start_printed_actual": 35
+            }
+          ],
+          "pdf_page_start_actual": 31,
+          "lessons_count": 3
+        },
+        {
+          "order": 4,
+          "label": "الوحدة الرابعة",
+          "title": "بيئات الكائنات الحية",
+          "page_start_printed_actual": 36,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "تكيف الكائنات الحية للعيش في البيئة اليابسة",
+              "kind": "درس",
+              "page_start_printed_actual": 37,
+              "page_start_printed_toc": 37,
+              "pdf_page_start_actual": 43
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "تكيف الكائنات الحية للعيش في البيئة المائية",
+              "kind": "درس",
+              "page_start_printed_actual": 40,
+              "page_start_printed_toc": 40,
+              "pdf_page_start_actual": 46
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "حماية بيئة الكائنات الحية",
+              "kind": "درس",
+              "page_start_printed_actual": 41,
+              "page_start_printed_toc": 41,
+              "pdf_page_start_actual": 47
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تدريب عام على الوحدة الرابعة",
+              "page_start_printed_toc": 42,
+              "page_start_printed_actual": 42
+            }
+          ],
+          "pdf_page_start_actual": 42,
+          "lessons_count": 3
+        },
+        {
+          "order": 5,
+          "label": "الوحدة الخامسة",
+          "title": "المواد",
+          "page_start_printed_actual": 43,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "خواص المواد",
+              "kind": "درس",
+              "page_start_printed_actual": 44,
+              "page_start_printed_toc": 44,
+              "pdf_page_start_actual": 50
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "حالات المادة",
+              "kind": "درس",
+              "page_start_printed_actual": 47,
+              "page_start_printed_toc": 47,
+              "pdf_page_start_actual": 53
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "تغير المواد",
+              "kind": "درس",
+              "page_start_printed_actual": 50,
+              "page_start_printed_toc": 50,
+              "pdf_page_start_actual": 56
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "استخدام المواد",
+              "kind": "درس",
+              "page_start_printed_actual": 53,
+              "page_start_printed_toc": 53,
+              "pdf_page_start_actual": 59
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تمرين عام على الوحدة الخامسة",
+              "page_start_printed_toc": 55,
+              "page_start_printed_actual": 55
+            }
+          ],
+          "pdf_page_start_actual": 49,
+          "lessons_count": 4
+        },
+        {
+          "order": 6,
+          "label": "الوحدة السادسة",
+          "title": "الهواء",
+          "page_start_printed_actual": 56,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "وجود الهواء",
+              "kind": "درس",
+              "page_start_printed_actual": 57,
+              "page_start_printed_toc": 57,
+              "pdf_page_start_actual": 63
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الغازات المكونة للهواء الجوي",
+              "kind": "درس",
+              "page_start_printed_actual": 59,
+              "page_start_printed_toc": 59,
+              "pdf_page_start_actual": 65
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "خواص الهواء",
+              "kind": "درس",
+              "page_start_printed_actual": 62,
+              "page_start_printed_toc": 62,
+              "pdf_page_start_actual": 68
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "فوائد الهواء",
+              "kind": "درس",
+              "page_start_printed_actual": 64,
+              "page_start_printed_toc": 64,
+              "pdf_page_start_actual": 70
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تمرين عام على الوحدة السادسة",
+              "page_start_printed_toc": 69,
+              "page_start_printed_actual": 69
+            }
+          ],
+          "pdf_page_start_actual": 62,
+          "lessons_count": 4
+        },
+        {
+          "order": 7,
+          "label": "الوحدة السابعة",
+          "title": "الصوت",
+          "page_start_printed_actual": 70,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "إصدار الصوت",
+              "kind": "درس",
+              "page_start_printed_actual": 71,
+              "page_start_printed_toc": 71,
+              "pdf_page_start_actual": 77
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "خواص الصوت",
+              "kind": "درس",
+              "page_start_printed_actual": 74,
+              "page_start_printed_toc": 74,
+              "pdf_page_start_actual": 80
+            },
+            {
+              "order": 3,
+              "label": "الدرس الثالث",
+              "title": "انتقال الصوت",
+              "kind": "درس",
+              "page_start_printed_actual": 75,
+              "page_start_printed_toc": 75,
+              "pdf_page_start_actual": 81
+            },
+            {
+              "order": 4,
+              "label": "الدرس الرابع",
+              "title": "كيف نسمع الأصوات",
+              "kind": "درس",
+              "page_start_printed_actual": 76,
+              "page_start_printed_toc": 76,
+              "pdf_page_start_actual": 82
+            },
+            {
+              "order": 5,
+              "label": "الدرس الخامس",
+              "title": "الصدى",
+              "kind": "درس",
+              "page_start_printed_actual": 78,
+              "page_start_printed_toc": 78,
+              "pdf_page_start_actual": 84
+            },
+            {
+              "order": 6,
+              "label": "الدرس السادس",
+              "title": "الضوضاء",
+              "kind": "درس",
+              "page_start_printed_actual": 79,
+              "page_start_printed_toc": 79,
+              "pdf_page_start_actual": 85
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تمرين عام على الوحدة السابعة",
+              "page_start_printed_toc": 80,
+              "page_start_printed_actual": 80
+            }
+          ],
+          "pdf_page_start_actual": 76,
+          "lessons_count": 6
+        },
+        {
+          "order": 8,
+          "label": "الوحدة الثامنة",
+          "title": "الحرارة",
+          "page_start_printed_actual": 82,
+          "page_start_printed_toc": null,
+          "page_end_printed_toc": null,
+          "lessons": [
+            {
+              "order": 1,
+              "label": "الدرس الأول",
+              "title": "الطاقة الحرارية",
+              "kind": "درس",
+              "page_start_printed_actual": 83,
+              "page_start_printed_toc": 83,
+              "pdf_page_start_actual": 89
+            },
+            {
+              "order": 2,
+              "label": "الدرس الثاني",
+              "title": "الموصلات والعوازل",
+              "kind": "درس",
+              "page_start_printed_actual": 87,
+              "page_start_printed_toc": 87,
+              "pdf_page_start_actual": 93
+            }
+          ],
+          "other_toc_entries": [
+            {
+              "title": "تمرين عام على الوحدة الثامنة",
+              "page_start_printed_toc": 90,
+              "page_start_printed_actual": 90
+            }
+          ],
+          "pdf_page_start_actual": 88,
+          "lessons_count": 2
+        }
+      ],
+      "units_count": 8,
+      "lessons_count": 28
+    }
+  ]
+}
