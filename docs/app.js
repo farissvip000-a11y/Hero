@@ -59,14 +59,14 @@ function home(push=true){
   const lastId=localStorage.getItem('hero-last');const last=lastId&&byId[lastId];
   const nextUndone=flat.find(f=>!stars[f.l.id]);
   const cont=last||nextUndone;
-  app.innerHTML=`<h2>يلا يا بطل! اختر مادتك 🚀</h2><p class="star">⭐ أنجزت ${Object.keys(stars).length} من ${D.totals.lessons} درساً</p>
+  app.innerHTML=`<h2>يلا يا بطل! اختر مادتك 🚀</h2><div class="row"><button class="big" style="flex:1" onclick="mathLab()">🧑‍🎓 منصة التعلم الذاتي — رياضيات</button><button class="big" style="flex:1" onclick="lettersHome()">🔤 الحروف عربي وإنجليزي</button></div><p class="star">⭐ أنجزت ${Object.keys(stars).length} من ${D.totals.lessons} درساً</p>
   ${cont?`<button class="big" style="width:100%" onclick="lessonById('${cont.l.id}')">▶️ أكمل من حيث وقفت: ${esc(cont.s.title)} — ${esc(cont.l.title)}</button>`:''}
   <div class="grid" style="margin-top:12px">${D.subjects.map((s,i)=>{const n=s.units.reduce((a,u)=>a+u.lessons.length,0);const done=s.units.reduce((a,u)=>a+u.lessons.filter(l=>stars[l.id]).length,0);
     return `<button class="card" onclick="subject(${i})">${s.emoji}<br>${esc(s.title)}<br><span class="meta">${done}/${n} درساً ⭐</span></button>`}).join('')}</div>`;
   if(push)stack=[()=>home(false)];
 }
 window.subject=function(i){stopAudio();const s=D.subjects[i];
-  go(()=>{app.innerHTML=`<h2>${s.emoji} ${esc(s.title)}</h2>`+s.units.map((u,ui)=>
+  go(()=>{app.innerHTML=`<h2>${s.emoji} ${esc(s.title)}</h2>`+(s.id==='g4-math'?'<div class="row"><button class="big" onclick="mathLab()">🧮 العداد والأدوات وجداول الضرب والعمليات المطولة</button></div>':'')+s.units.map((u,ui)=>
    `<h3>${esc(u.label)}: ${esc(u.title)}${u.page?' <span class="meta">(صفحة '+u.page+')</span>':''}</h3><div class="grid">`+
    u.lessons.map((l,li)=>`<button class="card" onclick="lesson(${i},${ui},${li})">${stars[l.id]?'⭐ ':''}${esc(l.label?l.label+' — ':'')}${esc(l.title)}${l.clips&&l.clips.length?' 🔊':''}</button>`).join('')+'</div>').join('')});
 };
@@ -86,7 +86,7 @@ window.lesson=async function(si,ui,li){stopAudio();const s=D.subjects[si],u=s.un
   <button class="big" id="voiceBtn">🎙️ صوت فارس</button>
   <button class="big" id="doneBtn">✅ أنجزت الدرس</button></div>
   <div id="audioBox">${mine?'<div class="lesson">🎙️ عندك تسجيل بصوت فارس لهذا الدرس — وهو يغلب الصوت المولّد ✅</div>':(!hasClips?'<div class="err">🔇 صوت هذا الدرس لسه ما جاهز — ما في صوت صامت مخفي، دي الحقيقة. سجّل صوت فارس من زر 🎙️ أو اقرأ من الكتاب.</div>':'')}</div>
-  <div id="voiceBox"></div>
+  ${s.id==='g4-math'?`<div class="row"><button class="big" onclick="guidedMath('${l.id}')">🧑‍🎓 اتعلم براك خطوة خطوة</button><button class="big" onclick="bookPages('${l.id}')">📖 صور ونص الكتاب الأصلي</button><button class="big" onclick="mathLab()">🧮 أدوات الرياضيات</button></div>`:''}<div class="row"><button class="big" onclick="readMyself('${l.id}')">📖 أقرأ برايي</button><button class="big" onclick="readFarissVoice('${l.id}')">🎙️ أقرأ بصوت فارس</button></div><div id="voiceBox"></div>
   <div class="navrow">${prev?`<button onclick="lesson(${prev.si},${prev.ui},${prev.li})">⬅️ الدرس السابق</button>`:''}
   <button onclick="subject(${si})">📚 كل دروس المادة</button>
   ${nxt?`<button onclick="lesson(${nxt.si},${nxt.ui},${nxt.li})">الدرس التالي ➡️</button>`:'<button onclick="home()">🏠 خلصت المادة! الرئيسية</button>'}</div>`;
