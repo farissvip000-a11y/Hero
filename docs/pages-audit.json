@@ -1,0 +1,91 @@
+{
+ "books": {
+  "g4-arabic": {
+   "pdf_pages": 104,
+   "linked_once": 104,
+   "all_once": true,
+   "lessons": 25,
+   "lessons_with_pages": 25,
+   "images_bytes": 2337784,
+   "text_empty_pages": 0
+  },
+  "g4-art": {
+   "pdf_pages": 52,
+   "linked_once": 52,
+   "all_once": true,
+   "lessons": 14,
+   "lessons_with_pages": 14,
+   "images_bytes": 1404788,
+   "text_empty_pages": 0
+  },
+  "g4-english-smile-activity": {
+   "pdf_pages": 200,
+   "linked_once": 200,
+   "all_once": true,
+   "lessons": 96,
+   "lessons_with_pages": 96,
+   "images_bytes": 5310386,
+   "text_empty_pages": 0
+  },
+  "g4-english-smile-pupil": {
+   "pdf_pages": 127,
+   "linked_once": 127,
+   "all_once": true,
+   "lessons": 96,
+   "lessons_with_pages": 96,
+   "images_bytes": 7652404,
+   "text_empty_pages": 0
+  },
+  "g4-history": {
+   "pdf_pages": 75,
+   "linked_once": 75,
+   "all_once": true,
+   "lessons": 20,
+   "lessons_with_pages": 20,
+   "images_bytes": 1979212,
+   "text_empty_pages": 1
+  },
+  "g4-ict": {
+   "pdf_pages": 68,
+   "linked_once": 68,
+   "all_once": true,
+   "lessons": 22,
+   "lessons_with_pages": 22,
+   "images_bytes": 1766688,
+   "text_empty_pages": 0
+  },
+  "g4-islamic": {
+   "pdf_pages": 81,
+   "linked_once": 81,
+   "all_once": true,
+   "lessons": 32,
+   "lessons_with_pages": 31,
+   "images_bytes": 2692582,
+   "text_empty_pages": 1
+  },
+  "g4-math": {
+   "pdf_pages": 119,
+   "linked_once": 119,
+   "all_once": true,
+   "lessons": 41,
+   "lessons_with_pages": 41,
+   "images_bytes": 2235294,
+   "text_empty_pages": 0
+  },
+  "g4-science": {
+   "pdf_pages": 97,
+   "linked_once": 97,
+   "all_once": true,
+   "lessons": 28,
+   "lessons_with_pages": 28,
+   "images_bytes": 2564706,
+   "text_empty_pages": 0
+  }
+ },
+ "totals": {
+  "pdf_pages": 923,
+  "linked_once": 923,
+  "lessons": 374,
+  "lessons_with_pages": 373
+ }
+}

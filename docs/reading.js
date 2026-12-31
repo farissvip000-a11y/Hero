@@ -4,7 +4,7 @@ const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function lessonText(l){return (l.text&&l.text.trim())?l.text.trim():''}
 window.readMyself=function(id){const f=byId[id],l=f.l;const text=lessonText(l);
- if(!text){go(()=>{app.innerHTML=`<h2>📖 أقرأ برايي — ${esc(l.title)}</h2><div class="lesson">نص هذا الدرس لسه ما مكتوب هنا بصدق — افتح صفحة الكتاب ${l.page} واقرأ منها بصوت عالٍ، أو سجّل صوت فارس للدرس.${l.id.startsWith('m')?`<div class="row"><button class="big" onclick="bookPages('${id}')">📖 صفحات الكتاب الأصلية</button></div>`:''}</div>`});return}
+ if(!text){go(()=>{app.innerHTML=`<h2>📖 أقرأ برايي — ${esc(l.title)}</h2><div class="lesson">نص هذا الدرس لسه ما مكتوب هنا بصدق — افتح صفحة الكتاب ${l.page} واقرأ منها بصوت عالٍ، أو سجّل صوت فارس للدرس.<div class="row"><button class="big" onclick="bookPages('${id}')">📖 صفحات الكتاب الأصلية</button></div></div>`});return}
  const words=text.split(/\s+/);let i=0,hidden=false;
  function render(){go(()=>{app.innerHTML=`<h2>📖 أقرأ برايي — ${esc(l.title)}</h2>
  <p class="meta">اضغط «الكلمة البعدها» واقرأ كل كلمة بصوت عالٍ براك. كلمة ${Math.min(i+1,words.length)} من ${words.length}</p>

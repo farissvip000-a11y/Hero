@@ -86,7 +86,7 @@ window.lesson=async function(si,ui,li){stopAudio();const s=D.subjects[si],u=s.un
   <button class="big" id="voiceBtn">🎙️ صوت فارس</button>
   <button class="big" id="doneBtn">✅ أنجزت الدرس</button></div>
   <div id="audioBox">${mine?'<div class="lesson">🎙️ عندك تسجيل بصوت فارس لهذا الدرس — وهو يغلب الصوت المولّد ✅</div>':(!hasClips?'<div class="err">🔇 صوت هذا الدرس لسه ما جاهز — ما في صوت صامت مخفي، دي الحقيقة. سجّل صوت فارس من زر 🎙️ أو اقرأ من الكتاب.</div>':'')}</div>
-  ${s.id==='g4-math'?`<div class="row"><button class="big" onclick="guidedMath('${l.id}')">🧑‍🎓 اتعلم براك خطوة خطوة</button><button class="big" onclick="bookPages('${l.id}')">📖 صور ونص الكتاب الأصلي</button><button class="big" onclick="mathLab()">🧮 أدوات الرياضيات</button></div>`:''}<div class="row"><button class="big" onclick="readMyself('${l.id}')">📖 أقرأ برايي</button><button class="big" onclick="readFarissVoice('${l.id}')">🎙️ أقرأ بصوت فارس</button></div><div id="voiceBox"></div>
+  ${s.id==='g4-math'?`<div class="row"><button class="big" onclick="guidedMath('${l.id}')">🧑‍🎓 اتعلم براك خطوة خطوة</button><button class="big" onclick="mathLab()">🧮 أدوات الرياضيات</button></div>`:''}<div class="row"><button class="big" onclick="bookPages('${l.id}')">📖 صفحات الكتاب الأصلية${l.pdf&&l.pdf.length?' ('+l.pdf.length+')':''}</button><button class="big" onclick="readMyself('${l.id}')">📖 أقرأ برايي</button><button class="big" onclick="readFarissVoice('${l.id}')">🎙️ أقرأ بصوت فارس</button></div><div id="voiceBox"></div>
   <div class="navrow">${prev?`<button onclick="lesson(${prev.si},${prev.ui},${prev.li})">⬅️ الدرس السابق</button>`:''}
   <button onclick="subject(${si})">📚 كل دروس المادة</button>
   ${nxt?`<button onclick="lesson(${nxt.si},${nxt.ui},${nxt.li})">الدرس التالي ➡️</button>`:'<button onclick="home()">🏠 خلصت المادة! الرئيسية</button>'}</div>`;
@@ -126,6 +126,7 @@ document.getElementById('parentBtn').onclick=()=>requireParent(async()=>{
   go(()=>{app.innerHTML=`<h2>🔒 لوحة الأب</h2><div class="lesson">الكتب: ${D.totals.books} — الوحدات: ${D.totals.units} — الدروس بترتيب الكتاب: ${D.totals.lessons}
 دروس منجزة: ${Object.keys(stars).length} من ${D.totals.lessons}
 دروس بصوت جاهز: ${withAudio} (منها القرآن ${flat.filter(f=>f.l.quran).length} سور، ${D.totals.quranClips} مقطع آية بقارئ رسمي فقط)
+صفحات PDF مرتبطة بدروسها: ${D.totals.pages||0} صفحة من ${D.totals.books} كتب (صورة الصفحة أو نصها في كل درس)
 دروس بصوت فارس (يغلب المولّد): ${mine}
 دروس لسه بلا صوت: ${D.totals.lessons-withAudio} — ظاهرة للطفل برسالة واضحة، لا صمت مخفي
 القرآن: قارئ رسمي فقط، أبداً لا صوت مولّد.${esc(audit)}

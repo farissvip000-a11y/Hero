@@ -10,11 +10,6 @@ const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return f
 function factors(n){let r=[],d=2;while(n>1){while(n%d===0){r.push(d);n/=d}d++}return r}
 function seedRand(seed){let x=seed;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}}
 function mathLessons(){const s=D.subjects.find(x=>x.id==='g4-math');let out=[];s.units.forEach(u=>u.lessons.forEach(l=>out.push({u,l})));return out}
-function lessonPages(l){const all=mathLessons().map(x=>x.l);const i=all.findIndex(x=>x.id===l.id);const next=all[i+1];let end=next?next.page-1:113;end=Math.min(end,l.page+3,113);let p=[];for(let n=l.page;n<=end;n++)p.push(n);return p}
-window.bookPages=function(id){const f=byId[id];const pages=lessonPages(f.l);
- go(()=>{app.innerHTML=`<h2>📖 صفحات الكتاب الأصلية</h2><p class="meta">${esc(f.l.title)} — النص والصور كما في الكتاب تماماً، صفحة ${pages[0]}${pages.length>1?' إلى '+pages[pages.length-1]:''}. اضغط الصورة لتكبيرها.</p>`+
- pages.map(p=>`<div class="lesson" style="margin:12px 0"><b>صفحة ${p}</b><br><img loading="lazy" src="math-pages/p${String(p).padStart(3,'0')}.webp" alt="صفحة ${p} من كتاب الرياضيات" style="width:100%;border-radius:12px;cursor:zoom-in" onclick="this.style.width=this.style.width==='200%'?'100%':'200%'"></div>`).join('')+
- `<div class="navrow"><button onclick="guidedMath('${id}')">🧑‍🎓 اتعلم الدرس براك خطوة خطوة</button><button onclick="lessonById('${id}')">↩️ ارجع للدرس</button></div>`})};
 
 // ---------- interactive tools ----------
 const TOOLS=[
