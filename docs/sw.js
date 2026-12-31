@@ -1,8 +1,8 @@
-// Heroes SW build 1.1.0.20261231.2 — network-first shell (updates arrive), never cache non-200, audio cache preserved.
-const BUILD='1.1.0.20261231.2';
+// Heroes SW build 1.2.0.20261231.3 — network-first shell (updates arrive), never cache non-200, audio cache preserved.
+const BUILD='1.2.0.20261231.3';
 const SHELL_CACHE='heroes-shell-'+BUILD;
 const AUDIO_CACHE='heroes-audio-v1';
-const SHELL=['./','index.html','style.css','app.js','data.js','manifest.webmanifest'];
+const SHELL=['./','index.html','style.css','app.js','data.js','manifest.webmanifest','math-lab.js','letters.js','reading.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(SHELL_CACHE);
   await Promise.allSettled(SHELL.map(async u=>{try{const r=await fetch(u,{cache:'no-store'});if(r.ok)await c.put(u,r)}catch(_){}}));
@@ -16,7 +16,7 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(e.request.method!=='GET'||url.origin!==location.origin)return;
-  const isAudio=url.pathname.includes('/audio/');
+  const isAudio=url.pathname.includes('/audio/')||url.pathname.includes('/math-pages/');
   e.respondWith((async()=>{
     if(isAudio){
       const c=await caches.open(AUDIO_CACHE);const hit=await c.match(e.request);if(hit)return hit;
