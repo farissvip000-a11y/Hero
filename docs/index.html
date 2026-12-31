@@ -1,38 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>أكاديمية الأبطال</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <meta name="theme-color" content="#8B5CF6">
-<link rel="shortcut icon" href="/Hero/favicon.ico" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" /><link rel="manifest" href="/Hero/manifest.webmanifest" /><meta name="theme-color" content="#8B5CF6" /><link rel="icon" type="image/png" sizes="192x192" href="/Hero/icons/icon-192.png" /><link rel="apple-touch-icon" href="/Hero/icons/icon-192.png" /><script>window.__HA_BUILD__="8700428ec56a938b141f2bef964e0945-22d5d8c7";window.__HA_BASE__="/Hero";if("serviceWorker" in navigator){var haHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!haHadController)return;try{if(sessionStorage.getItem("ha-sw-reloaded")==="8700428ec56a938b141f2bef964e0945-22d5d8c7")return;sessionStorage.setItem("ha-sw-reloaded","8700428ec56a938b141f2bef964e0945-22d5d8c7")}catch(e){}location.reload()});window.addEventListener("load",function(){navigator.serviceWorker.register("/Hero/sw.js",{scope:"/Hero/",updateViaCache:"none"}).then(function(reg){function haCheck(){reg.update().catch(function(){})}haCheck();setInterval(haCheck,1800000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")haCheck()});}).catch(function(e){console.warn("SW",e)})})}</script></head>
-
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript>
-      You need to enable JavaScript to run this app.
-    </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/Hero/_expo/static/js/web/entry-8700428ec56a938b141f2bef964e0945.js" defer></script>
-<style>#ha-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFF7E6;color:#4C1D95;font-family:system-ui,sans-serif;text-align:center;padding:24px;z-index:9999}#ha-loading .ha-star{font-size:64px;animation:ha-pulse 1.2s ease-in-out infinite}@keyframes ha-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}#ha-loading .ha-title{font-size:26px;font-weight:800}#ha-loading .ha-msg{font-size:18px;color:#6D28D9}#ha-loading button{font-size:18px;font-weight:700;padding:12px 28px;border:0;border-radius:999px;background:#8B5CF6;color:#fff}</style><div id="ha-loading" dir="rtl" lang="ar"><div class="ha-star">⭐</div><div class="ha-title">أكاديمية الأبطال</div><div class="ha-msg" id="ha-loading-msg">جاري التحميل… استعد يا بطل 🦸</div><div style="font-size:12px;color:#9CA3AF">إصدار 0.12.0 (تجريبي) — بناء 8700428e</div><div id="ha-loading-retry" style="display:none"><div class="ha-msg">يبدو أن التحميل بطيء. تأكد من الإنترنت ثم حاول مرة أخرى.</div><p><button onclick="location.reload()">حاول مرة أخرى</button></p></div></div><noscript><div dir="rtl" lang="ar" style="text-align:center;padding:24px">هذا التطبيق يحتاج تفعيل JavaScript ليعمل.</div></noscript><script>(function(){var splash=document.getElementById("ha-loading");var root=document.getElementById("root");function done(){if(splash&&root&&root.children.length>0){splash.remove();return true}return false}var obs=new MutationObserver(function(){if(done())obs.disconnect()});if(root)obs.observe(root,{childList:true});var iv=setInterval(function(){if(done()){clearInterval(iv);obs.disconnect()}},300);setTimeout(function(){if(!done()){var r=document.getElementById("ha-loading-retry");var m=document.getElementById("ha-loading-msg");if(r)r.style.display="block";if(m)m.textContent="ما زال التحميل جاريًا…"}},15000);})()</script></body>
-</html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أكاديمية الأبطال</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+<body><header><button id="homeBtn">🏠 الرئيسية</button><h1>🦸 أكاديمية الأبطال</h1><button id="parentBtn">👨‍👩‍👦 الأب</button></header>
+<main id="app"></main><footer id="ver"></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
