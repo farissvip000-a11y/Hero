@@ -1,0 +1,8 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#1e1b4b,#7c3aed 55%,#0ea5e9);color:#fff;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px}h1{font-size:22px;margin:0}
+button{font-size:18px;border:0;border-radius:16px;padding:14px 18px;background:#facc15;color:#1e1b4b;font-weight:800;cursor:pointer;min-height:52px}
+main{padding:12px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:rgba(255,255,255,.95);color:#1e1b4b;border-radius:20px;padding:20px;font-size:20px;font-weight:800;text-align:center;width:100%}
+.lesson{background:#fff;color:#1e1b4b;border-radius:20px;padding:20px;line-height:2;font-size:20px;white-space:pre-wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.big{font-size:22px;padding:18px 24px}
+footer{text-align:center;padding:14px;opacity:.9}.star{color:#facc15;font-size:26px}
