@@ -1,0 +1,177 @@
+{
+ "method": "صفحة صفحة: عدد صفحات PDF الفعلي مقابل الفهرس + وجود عنوان كل درس في صفحة بدايته (مطابقة كلمات تقريبية لتشوه استخراج العربية)",
+ "books": [
+  {
+   "id": "g4-arabic",
+   "title": "اللغة العربية – الصف الرابع",
+   "pdf_pages_index": 104,
+   "pdf_pages_actual": 104,
+   "lessons": 25,
+   "on_page": 23,
+   "nearby_pm2": 1,
+   "not_found": [
+    {
+     "title": "نصيحة أم لابنتها",
+     "pdf_page": 25,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "id": "g4-art",
+   "title": "التربية الفنية – الصف الرابع",
+   "pdf_pages_index": 52,
+   "pdf_pages_actual": 52,
+   "lessons": 14,
+   "on_page": 14,
+   "nearby_pm2": 0,
+   "not_found": []
+  },
+  {
+   "id": "g4-english-smile-activity",
+   "title": "SMILE Series Book 2 – Activity Book – Grade 4",
+   "pdf_pages_index": 200,
+   "pdf_pages_actual": 200,
+   "lessons": 96,
+   "on_page": 96,
+   "nearby_pm2": 0,
+   "not_found": []
+  },
+  {
+   "id": "g4-english-smile-pupil",
+   "title": "SMILE Series Book 2 – Pupil’s Book – Grade 4",
+   "pdf_pages_index": 127,
+   "pdf_pages_actual": 127,
+   "lessons": 96,
+   "on_page": 96,
+   "nearby_pm2": 0,
+   "not_found": []
+  },
+  {
+   "id": "g4-history",
+   "title": "التاريخ والتربية الوطنية – الصف الرابع",
+   "pdf_pages_index": 75,
+   "pdf_pages_actual": 75,
+   "lessons": 20,
+   "on_page": 19,
+   "nearby_pm2": 0,
+   "not_found": [
+    {
+     "title": "إنتشار الإسلام في إفريقيا",
+     "pdf_page": 52,
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "id": "g4-ict",
+   "title": "تكنولوجيا المعلومات والاتصالات – الصف الرابع",
+   "pdf_pages_index": 68,
+   "pdf_pages_actual": 68,
+   "lessons": 22,
+   "on_page": 22,
+   "nearby_pm2": 0,
+   "not_found": []
+  },
+  {
+   "id": "g4-islamic",
+   "title": "التربية الإسلامية – الصف الرابع",
+   "pdf_pages_index": 81,
+   "pdf_pages_actual": 81,
+   "lessons": 32,
+   "on_page": 25,
+   "nearby_pm2": 3,
+   "not_found": [
+    {
+     "title": "سورة التكوير",
+     "pdf_page": 11,
+     "score": 0.0
+    },
+    {
+     "title": "سورة عبس",
+     "pdf_page": null,
+     "score": 0
+    },
+    {
+     "title": "سورة النازعات",
+     "pdf_page": 16,
+     "score": 0.0
+    },
+    {
+     "title": "سورة المرسلات",
+     "pdf_page": 17,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "id": "g4-math",
+   "title": "الرياضيات – الصف الرابع",
+   "pdf_pages_index": 119,
+   "pdf_pages_actual": 119,
+   "lessons": 41,
+   "on_page": 35,
+   "nearby_pm2": 0,
+   "not_found": [
+    {
+     "title": "قابلية القسمة",
+     "pdf_page": 30,
+     "score": 0.5
+    },
+    {
+     "title": "جمع الكسور",
+     "pdf_page": 65,
+     "score": 0.5
+    },
+    {
+     "title": "طرح الكسور",
+     "pdf_page": 68,
+     "score": 0.5
+    },
+    {
+     "title": "مفهوم النسبة",
+     "pdf_page": 72,
+     "score": 0.5
+    },
+    {
+     "title": "مقدم النسبة وتالي النسبة",
+     "pdf_page": 80,
+     "score": 0.5
+    },
+    {
+     "title": "الشعاع والمستقيم",
+     "pdf_page": 88,
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "id": "g4-science",
+   "title": "العلوم الطبيعية – الصف الرابع",
+   "pdf_pages_index": 97,
+   "pdf_pages_actual": 97,
+   "lessons": 28,
+   "on_page": 25,
+   "nearby_pm2": 1,
+   "not_found": [
+    {
+     "title": "العضلات",
+     "pdf_page": 16,
+     "score": 0.0
+    },
+    {
+     "title": "الموصلات والعوازل",
+     "pdf_page": 93,
+     "score": 0.5
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "lessons": 374,
+  "on_page": 355,
+  "nearby": 5,
+  "not_found": 14,
+  "pages": 923
+ }
+}

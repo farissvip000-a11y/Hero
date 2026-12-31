@@ -1,4 +1,35 @@
-const C='heroes-v1-20261231-1';const SHELL=['./','index.html','style.css','app.js','data.js','manifest.webmanifest'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('heroes-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const cp=resp.clone();caches.open(C).then(c=>c.put(e.request,cp));return resp}).catch(()=>caches.match('index.html'))))});
+// Heroes SW build 1.1.0.20261231.2 — network-first shell (updates arrive), never cache non-200, audio cache preserved.
+const BUILD='1.1.0.20261231.2';
+const SHELL_CACHE='heroes-shell-'+BUILD;
+const AUDIO_CACHE='heroes-audio-v1';
+const SHELL=['./','index.html','style.css','app.js','data.js','manifest.webmanifest'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{
+  const c=await caches.open(SHELL_CACHE);
+  await Promise.allSettled(SHELL.map(async u=>{try{const r=await fetch(u,{cache:'no-store'});if(r.ok)await c.put(u,r)}catch(_){}}));
+  await self.skipWaiting();
+})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+  const ks=await caches.keys();
+  await Promise.all(ks.filter(k=>k.startsWith('heroes-')&&k!==SHELL_CACHE&&k!==AUDIO_CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})())});
+self.addEventListener('fetch',e=>{
+  const url=new URL(e.request.url);
+  if(e.request.method!=='GET'||url.origin!==location.origin)return;
+  const isAudio=url.pathname.includes('/audio/');
+  e.respondWith((async()=>{
+    if(isAudio){
+      const c=await caches.open(AUDIO_CACHE);const hit=await c.match(e.request);if(hit)return hit;
+      const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r;
+    }
+    try{
+      const r=await fetch(e.request);
+      if(r.ok){const c=await caches.open(SHELL_CACHE);c.put(e.request,r.clone())}
+      return r;
+    }catch(_){
+      const hit=await caches.match(e.request);if(hit)return hit;
+      if(e.request.mode==='navigate'){const idx=await caches.match('index.html');if(idx)return idx}
+      return new Response('غير متصل',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
+});
